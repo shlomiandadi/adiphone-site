@@ -5,6 +5,10 @@ export type AliasRule = {
 
 export const BLOG_ALIAS_RULES: AliasRule[] = [
   {
+    "source": "/blog/tag/בנייה-וקידום-אתרים-מקצועיים",
+    "destination": "/"
+  },
+  {
     "source": "/services/organic-seo",
     "destination": "/services/seo"
   },

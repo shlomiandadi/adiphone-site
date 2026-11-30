@@ -29,6 +29,17 @@ describe('blog alias 301 map', () => {
     assert.equal(lookupAliasDestination('/services/software'), '/services/software-development');
   });
 
+  test('retired brand tag archive aliases to the homepage', () => {
+    assert.equal(lookupAliasDestination('/blog/tag/בנייה-וקידום-אתרים-מקצועיים'), '/');
+    assert.equal(
+      lookupAliasDestination(
+        '/blog/tag/%D7%91%D7%A0%D7%99%D7%99%D7%94-%D7%95%D7%A7%D7%99%D7%93%D7%95%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%9D-%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%99%D7%9D'
+      ),
+      '/'
+    );
+    assert.equal(lookupAliasDestination('/blog/tag/organic-seo'), null);
+  });
+
   test('trailing slash still matches', () => {
     assert.equal(lookupAliasDestination('/blog/aeo/'), '/blog/What-is-AEO-Answer-Engine-Optimization-and-Why-Does-It-Change');
     assert.equal(normalizeAliasPath('/blog/aeo/'), '/blog/aeo');

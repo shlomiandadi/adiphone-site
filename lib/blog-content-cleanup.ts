@@ -33,6 +33,33 @@ function appendContextualLinks(html: string, slug?: string): string {
   return `${html}\n${block.html}`;
 }
 
+const SHOPIFY_ECOMMERCE_HREF = '/services/ecommerce';
+const SHOPIFY_CTA_MARKER = 'data-shopify-cta';
+const SHOPIFY_CTA_HTML = `<p ${SHOPIFY_CTA_MARKER}><a href="${SHOPIFY_ECOMMERCE_HREF}">רוצים חנות שופיפיי בעברית? נקים לכם אותה</a></p>`;
+
+/** In-body ecommerce links for /blog/shopify (content lives in Neon). */
+function injectShopifyEcommerceLinks(html: string): string {
+  let out = html;
+  const firstParagraph = out.match(/<p\b[^>]*>[\s\S]*?<\/p>/i);
+  if (firstParagraph && !firstParagraph[0].includes(SHOPIFY_ECOMMERCE_HREF)) {
+    let linked = firstParagraph[0].replace(
+      'חנות מקוונת',
+      `<a href="${SHOPIFY_ECOMMERCE_HREF}">חנות מקוונת</a>`
+    );
+    if (linked === firstParagraph[0]) {
+      linked = firstParagraph[0].replace(
+        /shopify/i,
+        (match) => `<a href="${SHOPIFY_ECOMMERCE_HREF}">${match}</a>`
+      );
+    }
+    out = out.replace(firstParagraph[0], linked);
+  }
+  if (!out.includes(SHOPIFY_CTA_MARKER) && !out.includes('רוצים חנות שופיפיי בעברית')) {
+    out = `${out}\n${SHOPIFY_CTA_HTML}`;
+  }
+  return out;
+}
+
 function stripTags(html: string): string {
   return html.replace(/<[^>]+>/g, '');
 }
@@ -119,6 +146,10 @@ export function cleanupBlogHtml(html: string, slug?: string): string {
 
   if (slug === 'ptrvnvt-bynh-mlakvtyt') {
     out = out.replace(GENERIC_AI_INTRO, PRACTICAL_AI_INTRO);
+  }
+
+  if (slug === 'shopify') {
+    out = injectShopifyEcommerceLinks(out);
   }
 
   return appendContextualLinks(out, slug);

@@ -39,6 +39,25 @@ describe('cleanupBlogHtml', () => {
     assert.equal(seo.includes('/services/aeo-geo'), true);
     assert.equal(cleanupBlogHtml('<p>תוכן.</p>', 'other-post').includes('/services/aeo-geo'), false);
   });
+
+  test('shopify slug links the first paragraph and adds an ecommerce CTA', () => {
+    const html =
+      '<p>הקמת חנות מקוונת היא צעד משמעותי עבור עסקים רבים, ופלטפורמת shopify הפכה לפופולרית.</p><p>פסקה שנייה.</p>';
+    const cleaned = cleanupBlogHtml(html, 'shopify');
+    assert.match(
+      cleaned,
+      /<p>הקמת <a href="\/services\/ecommerce">חנות מקוונת<\/a> היא צעד משמעותי/
+    );
+    assert.match(
+      cleaned,
+      /data-shopify-cta><a href="\/services\/ecommerce">רוצים חנות שופיפיי בעברית\? נקים לכם אותה<\/a>/
+    );
+    assert.equal(cleanupBlogHtml(html, 'other-post').includes('/services/ecommerce'), false);
+    const alreadyLinked =
+      '<p>הקמת <a href="/services/ecommerce">חנות מקוונת</a> כבר מקושרת.</p>';
+    const once = cleanupBlogHtml(alreadyLinked, 'shopify');
+    assert.equal(once.split('href="/services/ecommerce"').length - 1, 2);
+  });
 });
 
 describe('extractAndStripAioSummary', () => {

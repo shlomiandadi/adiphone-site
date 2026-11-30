@@ -1,10 +1,18 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { blogTagSpaceRedirectPath } from './lib/blogTagUrl';
+import { blogTagSpaceRedirectPath, retiredHomeTagRedirectPath } from './lib/blogTagUrl';
 import { lookupAliasDestination } from './lib/blogAliasMap';
 import { applySeoAgentRedirects } from './seo-agent-apply/middleware';
 
 export async function middleware(request: NextRequest) {
+  const retiredTagTo = retiredHomeTagRedirectPath(request.nextUrl.pathname);
+  if (retiredTagTo) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = retiredTagTo;
+    destination.search = '';
+    return NextResponse.redirect(destination, 301);
+  }
+
   const aliasTo = lookupAliasDestination(request.nextUrl.pathname);
   if (aliasTo) {
     const destination = request.nextUrl.clone();

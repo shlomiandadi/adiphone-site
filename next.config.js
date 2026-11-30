@@ -117,6 +117,18 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Retired noindex tag archive (Google query "בנייה וקידום אתרים") → homepage.
+      // Raw Hebrew and percent-encoded paths both 301 once to `/` (no hyphen hop).
+      {
+        source: '/blog/tag/בנייה-וקידום-אתרים-מקצועיים',
+        destination: '/',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/tag/%D7%91%D7%A0%D7%99%D7%99%D7%94-%D7%95%D7%A7%D7%99%D7%93%D7%95%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%9D-%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%99%D7%9D',
+        destination: '/',
+        statusCode: 301,
+      },
       // Duplicate / thin service stubs → primary service URLs (fixes cannibalization + orphans)
       {
         source: '/services/organic-seo',

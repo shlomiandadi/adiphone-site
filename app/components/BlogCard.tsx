@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { isRetiredHomeTag } from '../../lib/blogTagUrl';
 
 interface BlogPost {
   id: string;
@@ -75,9 +76,9 @@ export default function BlogCard({ post }: BlogCardProps) {
           {post.excerpt}
         </p>
         
-        {post.tags && post.tags.length > 0 && (
+        {post.tags && post.tags.filter((tag) => !isRetiredHomeTag(tag)).length > 0 && (
           <div className="flex flex-wrap gap-2 mb-4">
-            {post.tags.slice(0, 3).map((tag, index) => (
+            {post.tags.filter((tag) => !isRetiredHomeTag(tag)).slice(0, 3).map((tag, index) => (
               <span 
                 key={index} 
                 className="text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full"

@@ -1,4 +1,5 @@
 import { FAQ_TOPICS } from '../faq';
+import { isRetiredHomeTag } from '../blogTagUrl';
 import { getPublishedPortfolioList } from '../portfolioPublic';
 import {
   getCategoryLeafRows,
@@ -121,6 +122,7 @@ export async function loadBreadcrumbLeaves(): Promise<Record<string, string>> {
     tags.forEach((tag) => {
       const name = tag.name?.trim();
       if (!name) return;
+      if (isRetiredHomeTag(name) || (tag.slug && isRetiredHomeTag(tag.slug))) return;
       if (tag.slug) leaves[`/blog/tag/${tag.slug}`] = name;
       leaves[`/blog/tag/${encodeURIComponent(name)}`] = name;
     });

@@ -1,5 +1,9 @@
 [
   {
+    "source": "/blog/tag/בנייה-וקידום-אתרים-מקצועיים",
+    "destination": "/"
+  },
+  {
     "source": "/services/organic-seo",
     "destination": "/services/seo"
   },

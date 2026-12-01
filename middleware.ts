@@ -5,23 +5,6 @@ import { lookupAliasDestination } from './lib/blogAliasMap';
 import { applySeoAgentRedirects } from './seo-agent-apply/middleware';
 
 export async function middleware(request: NextRequest) {
-  // Netlify's redirect rules copy a trailing slash onto Location, so
-  // /services/website-tadmit/ becomes /services/web-development/ and Next
-  // then 308s. This response is produced by the Next middleware edge
-  // function, which runs before those rules.
-  const pathWithoutSlash = request.nextUrl.pathname.replace(/\/+$/, '') || '/';
-  if (pathWithoutSlash === '/services/website-tadmit') {
-    const destination = request.nextUrl.clone();
-    destination.pathname = '/services/web-development';
-    destination.search = request.nextUrl.search;
-    const response = NextResponse.redirect(destination, 301);
-    // Absolute Location. A relative one is rewritten by the Netlify CDN to
-    // keep the request's trailing slash, which makes Next issue a second 308.
-    response.headers.set('location', destination.toString());
-    response.headers.set('x-tadmit-redirect', 'middleware');
-    return response;
-  }
-
   const retiredTagTo = retiredHomeTagRedirectPath(request.nextUrl.pathname);
   if (retiredTagTo) {
     const destination = request.nextUrl.clone();

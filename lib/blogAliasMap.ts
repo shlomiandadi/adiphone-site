@@ -25,14 +25,6 @@ export const BLOG_ALIAS_RULES: AliasRule[] = [
     "destination": "/services/software-development"
   },
   {
-    "source": "/services/website-tadmit",
-    "destination": "/services/web-development"
-  },
-  {
-    "source": "/services/website-tadmit/",
-    "destination": "/services/web-development"
-  },
-  {
     "source": "/blog/nyhvl-kmpyynym-mmvmnym",
     "destination": "/blog/nyhvl-kmpyyn-mmvmn"
   },

@@ -11,7 +11,13 @@ import RelatedArticleLinks from '../../components/RelatedArticleLinks';
 import ServiceCtaBanner from '../../components/ServiceCtaBanner';
 import BlogPostToc from '../../components/BlogPostToc';
 import BlogKeyTakeaways from '../../components/BlogKeyTakeaways';
-import { BLOG_META_OVERRIDES, getSiteUrl, normalizeCanonicalUrl, resolveBlogOgImage } from '../../../lib/seo';
+import {
+  applyHardcodedBlogMetadata,
+  BLOG_META_OVERRIDES,
+  getSiteUrl,
+  normalizeCanonicalUrl,
+  resolveBlogOgImage,
+} from '../../../lib/seo';
 import { cleanupBlogHtml, extractAndStripAioSummary } from '../../../lib/blog-content-cleanup';
 import { enhanceBlogHtml } from '../../../lib/blog-article-enhance';
 import { isRedirectedBlogSlug } from '../../../lib/blogAliasMap';
@@ -227,8 +233,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   );
 
   const ogImage = resolveBlogOgImage(post);
-  const metadata = mergeSeoAgentMetadata(`/blog/${post.slug}`, {
-    title,
+  const metadata = await mergeSeoAgentMetadata(`/blog/${post.slug}`, {
+    title: title.includes(' | Top Webstak') ? { absolute: title } : title,
     description,
     keywords: post.tags?.join(', '),
     authors: [{ name: post.authorName }],
@@ -255,7 +261,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   });
   // Next metadata has no first-class preconnect field; the page also emits
   // <link rel="preconnect"> so App Router hoists it into <head>.
-  return metadata;
+  return applyHardcodedBlogMetadata(post.slug, metadata);
 }
 
 export default async function BlogPost({ params }: { params: { slug: string } }) {

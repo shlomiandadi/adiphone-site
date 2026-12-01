@@ -144,15 +144,71 @@ export const BLOG_META_OVERRIDES: Record<
     relatedService: SERVICE_CANONICALS.webDevelopment,
     relatedLabel: 'אתרי תדמית לעסקים',
   },
+  shopify: {
+    metaTitle: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak',
+    metaDesc:
+      'אתר שופיפיי בעברית: כמה עולה חנות Shopify, מה היתרונות והחסרונות, ומתי זה מתאים לעסק. קבלו ייעוץ חינם מ-Top Webstak ונקים לכם חנות שמוכרת.',
+    relatedService: '/services/ecommerce',
+    relatedLabel: 'הקמת חנות אונליין',
+  },
+  'bnyyt-atrym-laskym-ktnym': {
+    metaTitle: 'בניית אתר לעסק קטן: כמה זה עולה ב-2026 | Top Webstak',
+    metaDesc:
+      'בניית אתר לעסק קטן ב-2026: כמה עולה להתחיל, איך בוחרים דף נחיתה או אתר תדמית, ומה לבדוק לפני שמתקדמים. מדריך מעשי מ-Top Webstak.',
+    relatedService: SERVICE_CANONICALS.webDevelopment,
+    relatedLabel: 'אתרי תדמית לעסקים',
+  },
   'ai-bot-for-businesses': {
     relatedService: SERVICE_CANONICALS.aeoGeo,
     relatedLabel: 'קידום במנועי AI (AEO ו-GEO)',
+  },
+  'chatgpt-business-mvl-profil-chevra': {
+    relatedService: SERVICE_CANONICALS.chatgptBusinessHub,
+    relatedLabel: 'עסק ב-ChatGPT Business Hub',
   },
   'What-is-AEO-Answer-Engine-Optimization-and-Why-Does-It-Change': {
     relatedService: SERVICE_CANONICALS.aeoGeo,
     relatedLabel: 'קידום במנועי AI (AEO ו-GEO)',
   },
 };
+
+const TITLE_BRAND_SUFFIX = ' | Top Webstak';
+
+/**
+ * Re-apply code-level blog title/description after CMS and seo-agent merges.
+ * Those stores currently overwrite generateMetadata, which is why Neon/CMS titles
+ * were still rendering on /blog/shopify and /blog/bnyyt-atrym-laskym-ktnym.
+ */
+export function applyHardcodedBlogMetadata(slug: string, meta: Metadata): Metadata {
+  const override = BLOG_META_OVERRIDES[slug];
+  const title = override?.metaTitle?.trim();
+  const description = override?.metaDesc?.trim();
+  if (!title && !description) return meta;
+
+  const next: Metadata = { ...meta };
+  if (title) {
+    next.title = title.includes(TITLE_BRAND_SUFFIX) ? { absolute: title } : title;
+  }
+  if (description) {
+    next.description = description;
+  }
+
+  const openGraph =
+    next.openGraph && typeof next.openGraph === 'object' ? { ...next.openGraph } : {};
+  const twitter =
+    next.twitter && typeof next.twitter === 'object' ? { ...next.twitter } : {};
+  if (title) {
+    openGraph.title = title;
+    twitter.title = title;
+  }
+  if (description) {
+    openGraph.description = description;
+    twitter.description = description;
+  }
+  next.openGraph = openGraph;
+  next.twitter = twitter;
+  return next;
+}
 
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_API_URL || DEFAULT_SITE_URL;

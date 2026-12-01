@@ -24,6 +24,14 @@ const CONTEXTUAL_INTERNAL_LINKS: Record<string, { marker: string; html: string }
     marker: 'data-contextual-links="bnyyt-atrym-laskym-ktnym"',
     html: `<p data-contextual-links="bnyyt-atrym-laskym-ktnym">לעסק קטן באזור השרון והצפון יש עמוד ייעודי: <a href="/services/bniyat-atarim-pardes-hana">בניית אתרים בפרדס חנה</a>, <a href="/services/bniyat-atarim-haifa">בניית אתרים בחיפה</a>, <a href="/services/bniyat-atarim-hadera">בניית אתרים בחדרה</a>, <a href="/services/bniyat-atarim-netanya">בניית אתרים בנתניה</a>, <a href="/services/bniyat-atarim-caesarea">בניית אתרים בקיסריה</a>, <a href="/services/bniyat-atarim-zichron-yaakov">בניית אתרים בזכרון יעקב</a>, <a href="/services/bniyat-atarim-or-akiva">בניית אתרים באור עקיבא</a>, <a href="/services/bniyat-atarim-binyamina">בניית אתרים בבנימינה</a>, <a href="/services/bniyat-atarim-yokneam">בניית אתרים ביוקנעם</a> ו<a href="/services/bniyat-atarim-afula">בניית אתרים בעפולה</a>. לפירוט על חבילת תדמית ראו <a href="/services/web-development">אתרי תדמית לעסקים</a>.</p>`,
   },
+  'chatgpt-business-mvl-profil-chevra': {
+    marker: 'data-chatgpt-hub-link="chatgpt-business-mvl-profil-chevra"',
+    html: `<p data-chatgpt-hub-link="chatgpt-business-mvl-profil-chevra">אחרי שמבינים את המסלולים, השלב הבא הוא <a href="/services/chatgpt-business-hub">לתבוע ולנהל את כרטיס החברה ב-ChatGPT</a> מול הצוות של Top Webstak.</p>`,
+  },
+  'ai-bot-for-businesses': {
+    marker: 'data-chatgpt-hub-link="ai-bot-for-businesses"',
+    html: `<p data-chatgpt-hub-link="ai-bot-for-businesses">בוט באתר עונה ללקוחות; כדי שהעסק יופיע גם בשיחות ב-ChatGPT כדאי <a href="/services/chatgpt-business-hub">לחבר את העסק ל-ChatGPT Business Hub</a>.</p>`,
+  },
 };
 
 function appendContextualLinks(html: string, slug?: string): string {
@@ -36,6 +44,19 @@ function appendContextualLinks(html: string, slug?: string): string {
 const SHOPIFY_ECOMMERCE_HREF = '/services/ecommerce';
 const SHOPIFY_CTA_MARKER = 'data-shopify-cta';
 const SHOPIFY_CTA_HTML = `<p ${SHOPIFY_CTA_MARKER}><a href="${SHOPIFY_ECOMMERCE_HREF}">רוצים חנות שופיפיי בעברית? נקים לכם אותה</a></p>`;
+
+const SMALL_BUSINESS_INTRO_MARKER = 'data-small-business-cost-intro';
+const SMALL_BUSINESS_INTRO_HTML = `<p ${SMALL_BUSINESS_INTRO_MARKER}>בניית אתר לעסק קטן מתחילה מהעלות ומהשלב הראשון: אפיון קצר, עמודים ברורים ותוכן אמיתי. דף נחיתה החל מ-2,500 ₪ ואתר תדמית החל מ-6,500 ₪. איך מתחילים? ראו את תהליך <a href="/services/web-development">בניית אתר תדמית לעסקים</a>.</p>`;
+
+/** Informational cost/how-to lead for /blog/bnyyt-atrym-laskym-ktnym (Neon body). */
+function injectSmallBusinessCostIntro(html: string): string {
+  if (html.includes(SMALL_BUSINESS_INTRO_MARKER)) return html;
+  const firstHeading = html.search(/<h[1-6]\b/i);
+  if (firstHeading > 0) {
+    return `${html.slice(0, firstHeading)}${SMALL_BUSINESS_INTRO_HTML}\n${html.slice(firstHeading)}`;
+  }
+  return `${SMALL_BUSINESS_INTRO_HTML}\n${html}`;
+}
 
 /** In-body ecommerce links for /blog/shopify (content lives in Neon). */
 function injectShopifyEcommerceLinks(html: string): string {
@@ -150,6 +171,10 @@ export function cleanupBlogHtml(html: string, slug?: string): string {
 
   if (slug === 'shopify') {
     out = injectShopifyEcommerceLinks(out);
+  }
+
+  if (slug === 'bnyyt-atrym-laskym-ktnym') {
+    out = injectSmallBusinessCostIntro(out);
   }
 
   return appendContextualLinks(out, slug);

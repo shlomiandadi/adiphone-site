@@ -32,9 +32,13 @@ describe('cleanupBlogHtml', () => {
   });
 
   test('adds city and AEO contextual links on target slugs only', () => {
-    const local = cleanupBlogHtml('<p>תוכן.</p>', 'bnyyt-atrym-laskym-ktnym');
+    const local = cleanupBlogHtml('<h2>איך מתחילים</h2><p>תוכן.</p>', 'bnyyt-atrym-laskym-ktnym');
     assert.equal(local.includes('/services/bniyat-atarim-haifa'), true);
     assert.equal(local.includes('/services/web-development'), true);
+    assert.match(local, /data-small-business-cost-intro/);
+    assert.match(local, /דף נחיתה החל מ-2,500 ₪/);
+    assert.match(local, /אתר תדמית החל מ-6,500 ₪/);
+    assert.equal(local.includes('/services/web-development">בניית אתר תדמית לעסקים'), true);
     const seo = cleanupBlogHtml('<p>תוכן.</p>', 'mh-zh-seo');
     assert.equal(seo.includes('/services/aeo-geo'), true);
     assert.equal(cleanupBlogHtml('<p>תוכן.</p>', 'other-post').includes('/services/aeo-geo'), false);
@@ -57,6 +61,16 @@ describe('cleanupBlogHtml', () => {
       '<p>הקמת <a href="/services/ecommerce">חנות מקוונת</a> כבר מקושרת.</p>';
     const once = cleanupBlogHtml(alreadyLinked, 'shopify');
     assert.equal(once.split('href="/services/ecommerce"').length - 1, 2);
+  });
+
+  test('injects distinct ChatGPT Business Hub anchors on the two AI posts', () => {
+    const profile = cleanupBlogHtml('<p>תוכן.</p>', 'chatgpt-business-mvl-profil-chevra');
+    const bot = cleanupBlogHtml('<p>תוכן.</p>', 'ai-bot-for-businesses');
+    assert.match(profile, /לתבוע ולנהל את כרטיס החברה ב-ChatGPT/);
+    assert.match(bot, /לחבר את העסק ל-ChatGPT Business Hub/);
+    assert.equal(profile.includes('/services/chatgpt-business-hub'), true);
+    assert.equal(bot.includes('/services/chatgpt-business-hub'), true);
+    assert.equal(cleanupBlogHtml('<p>תוכן.</p>', 'other-post').includes('/services/chatgpt-business-hub'), false);
   });
 });
 

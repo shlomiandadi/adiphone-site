@@ -143,6 +143,20 @@ export default function WebDevelopmentView({ projects }: Props) {
       )}
       beforeFaq={(
         <>
+        <section data-reveal className="bg-gray-50 px-4 py-16 dark:bg-gray-800">
+          <div className="container mx-auto max-w-3xl text-right">
+            <h2 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white">כמה עולה בניית אתר תדמית?</h2>
+            <p className="mb-6 text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+              דף נחיתה החל מ-2,500 ₪ ואתר תדמית החל מ-6,500 ₪. המחיר הסופי נקבע אחרי אפיון קצר לפי היקף העמודים והתוכן.
+            </p>
+            <a
+              href="/pricing"
+              className="inline-flex items-center rounded-lg bg-blue-700 px-6 py-3 text-lg font-semibold text-white hover:bg-blue-800"
+            >
+              למחירון בניית אתרים
+            </a>
+          </div>
+        </section>
         <section data-reveal className="bg-white px-4 py-16 dark:bg-gray-900">
           <div className="container mx-auto max-w-3xl text-right text-lg leading-relaxed text-gray-700 dark:text-gray-300">
             <h2 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white">מהו אתר תדמית, ומה הוא לא</h2>

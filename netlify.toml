@@ -17,6 +17,17 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
+# Runs before the redirect rules. Those rules copy a trailing slash from the
+# request onto Location, and Next then 308s /services/web-development/ back
+# to the canonical path. This function emits one 301 to the exact path.
+[[edge_functions]]
+  function = "website-tadmit-redirect"
+  path = "/services/website-tadmit"
+
+[[edge_functions]]
+  function = "website-tadmit-redirect"
+  path = "/services/website-tadmit/"
+
 [functions]
   # Do not set node_bundler = "esbuild" here: @netlify/plugin-nextjs ships its
   # own server handler with bundler "none". Re-bundling drops prerendered HTML

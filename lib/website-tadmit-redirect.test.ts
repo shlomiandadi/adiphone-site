@@ -27,6 +27,8 @@ describe('website-tadmit consolidation redirects', () => {
     const toml = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8');
     assert.match(toml, /from = "\/services\/website-tadmit"\s+to = "\/services\/web-development"/);
     assert.match(toml, /from = "\/services\/website-tadmit\/"\s+to = "\/services\/web-development"/);
+    assert.match(toml, /function = "website-tadmit-redirect"/);
+    assert.match(toml, /path = "\/services\/website-tadmit\/"/);
   });
 
   test('edge handler sends both slash variants to the exact path in one 301', async () => {
@@ -43,6 +45,7 @@ describe('website-tadmit consolidation redirects', () => {
       for (const path of ['/services/website-tadmit', '/services/website-tadmit/']) {
         const response = handler(new Request(`https://adi-phone.co.il${path}?utm=old`));
         assert.equal(response.status, 301);
+        assert.equal(response.headers.get('x-tadmit-redirect'), 'edge');
         assert.equal(
           response.headers.get('location'),
           'https://adi-phone.co.il/services/web-development?utm=old'

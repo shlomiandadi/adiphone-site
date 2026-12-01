@@ -8,7 +8,10 @@ export default function websiteTadmitRedirect(request) {
   const incoming = new URL(request.url);
   const target = new URL('/services/web-development', incoming.origin);
   target.search = incoming.search;
-  return Response.redirect(target.toString(), 301);
+  const response = Response.redirect(target.toString(), 301);
+  const headers = new Headers(response.headers);
+  headers.set('x-tadmit-redirect', 'edge');
+  return new Response(null, { status: 301, headers });
 }
 
 export const config = {

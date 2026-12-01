@@ -1,7 +1,11 @@
 import { metadata as pageMetadata, viewport as pageViewport } from './metadata';
-import { createSeoAgentGenerateMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
+import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
+import { reapplyCodeMetadata } from '../../../lib/seo';
 
-export const generateMetadata = createSeoAgentGenerateMetadata('/services/bniyat-atarim-pardes-hana', pageMetadata);
+export async function generateMetadata() {
+  const merged = await mergeSeoAgentMetadata('/services/bniyat-atarim-pardes-hana', pageMetadata);
+  return reapplyCodeMetadata('/services/bniyat-atarim-pardes-hana', pageMetadata, merged);
+}
 export const viewport = pageViewport;
 
 export default function BniyatAtarimPardesHanaLayout({

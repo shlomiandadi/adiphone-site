@@ -60,7 +60,7 @@ describe('cleanupBlogHtml', () => {
     const alreadyLinked =
       '<p>הקמת <a href="/services/ecommerce">חנות מקוונת</a> כבר מקושרת.</p>';
     const once = cleanupBlogHtml(alreadyLinked, 'shopify');
-    assert.equal(once.split('href="/services/ecommerce"').length - 1, 2);
+    assert.equal(once.split('href="/services/ecommerce"').length - 1, 3);
   });
 
   test('injects distinct ChatGPT Business Hub anchors on the two AI posts', () => {

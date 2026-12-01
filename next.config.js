@@ -177,11 +177,6 @@ const nextConfig = {
         destination: '/services/bniyat-atarim-pardes-hana',
         permanent: true,
       },
-      {
-        source: '/blog/bnyyt-atry-ayntrnt-bprds-chnh',
-        destination: '/services/bniyat-atarim-pardes-hana',
-        permanent: true,
-      },
       // Blog cleanup: merged/deleted posts → canonical targets (content plan)
       {
         source: '/blog/building-websites-for-businesses',

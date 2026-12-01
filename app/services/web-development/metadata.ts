@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
-import { absoluteUrl } from '../../../lib/seo';
+import { absoluteUrl, PAGE_META_OVERRIDES } from '../../../lib/seo';
 
-const title = 'בניית אתר תדמית לעסקים | בהתאמה אישית | Top Webstak';
-const description =
-  'בניית אתר תדמית לעסק: עיצוב מותאם, התאמה מלאה לנייד ומהירות. אתר ממוקד מוכן לרוב תוך 14–21 יום כשהתכנים מוכנים. חייגו 050-9159951';
+const { title, description } = PAGE_META_OVERRIDES['/services/web-development'];
 
 export const metadata: Metadata = {
   title: { absolute: title },

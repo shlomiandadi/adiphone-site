@@ -1,3 +1,5 @@
+import { injectCodeFaqs } from './code-faq.ts';
+
 const GENERIC_AI_INTRO =
   /<p>\s*בינה מלאכותית \(AI\) היא ענף במדעי המחשב[\s\S]*?<\/p>/i;
 
@@ -6,23 +8,43 @@ const PRACTICAL_AI_INTRO = `<p>ב-Top Webstak אנחנו מיישמים בינה
 const CONTEXTUAL_INTERNAL_LINKS: Record<string, { marker: string; html: string }> = {
   'mh-zh-seo': {
     marker: 'data-contextual-links="mh-zh-seo"',
-    html: `<p data-contextual-links="mh-zh-seo">אחרי הבסיס של SEO כדאי גם לבדוק איך העסק מופיע בתשובות של מנועי AI: <a href="/services/aeo-geo">קידום במנועי AI (AEO ו-GEO)</a>.</p>`,
+    html: `<p data-contextual-links="mh-zh-seo">אחרי הבסיס של SEO כדאי גם לבדוק איך העסק מופיע בתשובות של מנועי AI: <a href="/services/aeo-geo">קידום במנועי AI (AEO ו-GEO)</a>. לשירות עצמו ראו <a href="/services/seo">קידום אתרים לעסק</a>, ולהסבר על התוצאות בלי תשלום לקליק ראו <a href="/blog/mh-zh-kydvm-avrgny">מה זה קידום אורגני</a>.</p>`,
   },
   'ayk-lbchvr-chbrt-kydvm-atrym': {
     marker: 'data-contextual-links="ayk-lbchvr-chbrt-kydvm-atrym"',
-    html: `<p data-contextual-links="ayk-lbchvr-chbrt-kydvm-atrym">כשבוחרים חברת קידום, בדקו גם יכולת ב-<a href="/services/aeo-geo">קידום במנועי AI (AEO ו-GEO)</a> ולא רק דירוגים בגוגל.</p>`,
+    html: `<p data-contextual-links="ayk-lbchvr-chbrt-kydvm-atrym">כשבוחרים חברת קידום, בדקו גם יכולת ב-<a href="/services/aeo-geo">קידום במנועי AI (AEO ו-GEO)</a> ולא רק דירוגים בגוגל. להגדרה הקצרה ראו <a href="/blog/mh-zh-kydvm-avrgny">הסבר על קידום אורגני</a>.</p>`,
   },
   'ptrvnvt-bann': {
     marker: 'data-contextual-links="ptrvnvt-bann"',
     html: `<p data-contextual-links="ptrvnvt-bann">תשתית הענן היא הבסיס לאתר ולשיווק. לפירוט על האירוח אצלנו ראו <a href="/services/cloud">שירותי ענן</a>, ולנראות במנועי AI ראו <a href="/services/aeo-geo">קידום במנועי AI (AEO ו-GEO)</a>.</p>`,
   },
+  'mh-zh-kydvm-avrgny': {
+    marker: 'data-contextual-links="mh-zh-kydvm-avrgny"',
+    html: `<p data-contextual-links="mh-zh-kydvm-avrgny">מי שרוצה שצוות יבצע את זה בפועל, ולא רק יקרא את המדריך, יכול לפנות ל<a href="/services/seo">קידום אתרים אורגני לעסק</a>.</p>`,
+  },
+  'mvmchh-vvrdprs': {
+    marker: 'data-contextual-links="mvmchh-vvrdprs"',
+    html: `<p data-contextual-links="mvmchh-vvrdprs">וורדפרס הוא אחת הדרכים לבנות את האתר. כשהמטרה היא חלון ראווה בלי חנות, ראו <a href="/services/web-development">בניית אתר תדמית</a>.</p>`,
+  },
+  'dp-nchyth': {
+    marker: 'data-contextual-links="dp-nchyth"',
+    html: `<p data-contextual-links="dp-nchyth">דף נחיתה מספיק כשיש מסר אחד. כשיש כמה שירותים והלקוח בודק את העסק, עדיף <a href="/services/web-development">בניית אתר תדמית</a>.</p>`,
+  },
+  'pytvch-tvknh': {
+    marker: 'data-contextual-links="pytvch-tvknh"',
+    html: `<p data-contextual-links="pytvch-tvknh">פיתוח אתר לעסק שצריך להציג שירותים ולהביא פניות מתחיל ב<a href="/services/web-development">הקמת אתר תדמית</a>.</p>`,
+  },
+  'bnyyt-chnvyvt-avnlyyn': {
+    marker: 'data-contextual-links="bnyyt-chnvyvt-avnlyyn"',
+    html: `<p data-contextual-links="bnyyt-chnvyvt-avnlyyn">למי שמשווה פלטפורמות, יש גם מדריך על <a href="/blog/shopify">אתר שופיפיי בעברית</a> — מחיר, יתרונות ומתי זה פחות מתאים.</p>`,
+  },
   'nyhvl-kmpyyn-mmvmn': {
     marker: 'data-contextual-links="nyhvl-kmpyyn-mmvmn"',
-    html: `<p data-contextual-links="nyhvl-kmpyyn-mmvmn">ניהול תקציב ממומן משלים קידום אורגני וגם <a href="/services/aeo-geo">קידום במנועי AI (AEO ו-GEO)</a>. לפירוט על השירות ראו <a href="/services/ppc">קמפיינים ממומנים</a>.</p>`,
+    html: `<p data-contextual-links="nyhvl-kmpyyn-mmvmn">ניהול תקציב ממומן משלים <a href="/blog/mh-zh-kydvm-avrgny">קידום אורגני בלי תשלום לקליק</a> וגם <a href="/services/aeo-geo">קידום במנועי AI (AEO ו-GEO)</a>. לפירוט על השירות ראו <a href="/services/ppc">קמפיינים ממומנים</a>.</p>`,
   },
   'bnyyt-atrym-laskym-ktnym': {
     marker: 'data-contextual-links="bnyyt-atrym-laskym-ktnym"',
-    html: `<p data-contextual-links="bnyyt-atrym-laskym-ktnym">לעסק קטן באזור השרון והצפון יש עמוד ייעודי: <a href="/services/bniyat-atarim-pardes-hana">בניית אתרים בפרדס חנה</a>, <a href="/services/bniyat-atarim-haifa">בניית אתרים בחיפה</a>, <a href="/services/bniyat-atarim-hadera">בניית אתרים בחדרה</a>, <a href="/services/bniyat-atarim-netanya">בניית אתרים בנתניה</a>, <a href="/services/bniyat-atarim-caesarea">בניית אתרים בקיסריה</a>, <a href="/services/bniyat-atarim-zichron-yaakov">בניית אתרים בזכרון יעקב</a>, <a href="/services/bniyat-atarim-or-akiva">בניית אתרים באור עקיבא</a>, <a href="/services/bniyat-atarim-binyamina">בניית אתרים בבנימינה</a>, <a href="/services/bniyat-atarim-yokneam">בניית אתרים ביוקנעם</a> ו<a href="/services/bniyat-atarim-afula">בניית אתרים בעפולה</a>. לפירוט על חבילת תדמית ראו <a href="/services/web-development">אתרי תדמית לעסקים</a>.</p>`,
+    html: `<p data-contextual-links="bnyyt-atrym-laskym-ktnym">לעסק קטן באזור השרון והצפון יש עמוד ייעודי: <a href="/services/bniyat-atarim-pardes-hana">בניית אתרים בפרדס חנה</a>, <a href="/services/bniyat-atarim-haifa">בניית אתרים בחיפה</a>, <a href="/services/bniyat-atarim-hadera">בניית אתרים בחדרה</a>, <a href="/services/bniyat-atarim-netanya">בניית אתרים בנתניה</a>, <a href="/services/bniyat-atarim-caesarea">בניית אתרים בקיסריה</a>, <a href="/services/bniyat-atarim-zichron-yaakov">בניית אתרים בזכרון יעקב</a>, <a href="/services/bniyat-atarim-or-akiva">בניית אתרים באור עקיבא</a>, <a href="/services/bniyat-atarim-binyamina">בניית אתרים בבנימינה</a>, <a href="/services/bniyat-atarim-yokneam">בניית אתרים ביוקנעם</a> ו<a href="/services/bniyat-atarim-afula">בניית אתרים בעפולה</a>. לפירוט על חבילת התדמית ראו <a href="/services/web-development">בניית אתרי תדמית</a>.</p>`,
   },
   'chatgpt-business-mvl-profil-chevra': {
     marker: 'data-chatgpt-hub-link="chatgpt-business-mvl-profil-chevra"',
@@ -39,6 +61,15 @@ function appendContextualLinks(html: string, slug?: string): string {
   const block = CONTEXTUAL_INTERNAL_LINKS[slug];
   if (!block || html.includes(block.marker)) return html;
   return `${html}\n${block.html}`;
+}
+
+const PARDES_BUILDING_SLUG = 'bnyyt-atry-ayntrnt-bprds-chnh';
+const PARDES_BUILDING_MARKER = 'data-pardes-building-cta';
+const PARDES_BUILDING_CTA = `<aside ${PARDES_BUILDING_MARKER} class="not-prose my-8 rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6 text-right"><p class="mb-3 text-lg leading-relaxed text-gray-800">המדריך הזה הוא הסבר על התהליך. מי שמחפש את השירות עצמו — אתר לעסק בפרדס חנה-כרכור, עם פגישה בזמיר 95 או בזום — מוזמן לעמוד <a href="/services/bniyat-atarim-pardes-hana">בניית אתרים בפרדס חנה</a>.</p><p><a href="/services/bniyat-atarim-pardes-hana">לקביעת שיחת ייעוץ על בניית אתר בפרדס חנה</a></p></aside>`;
+
+function injectPardesBuildingCta(html: string): string {
+  if (html.includes(PARDES_BUILDING_MARKER)) return html;
+  return `${PARDES_BUILDING_CTA}\n${html}`;
 }
 
 const SHOPIFY_ECOMMERCE_HREF = '/services/ecommerce';
@@ -177,5 +208,9 @@ export function cleanupBlogHtml(html: string, slug?: string): string {
     out = injectSmallBusinessCostIntro(out);
   }
 
-  return appendContextualLinks(out, slug);
+  if (slug === PARDES_BUILDING_SLUG) {
+    out = injectPardesBuildingCta(out);
+  }
+
+  return injectCodeFaqs(appendContextualLinks(out, slug), slug);
 }

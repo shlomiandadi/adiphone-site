@@ -1,12 +1,10 @@
 import { Metadata } from 'next';
-import { absoluteUrl } from '../../../lib/seo';
+import { absoluteUrl, PAGE_META_OVERRIDES } from '../../../lib/seo';
 
-const title = 'בניית חנות אינטרנטית לעסקים | Top Webstak | פתרונות מסחר מתקדמים';
-const description =
-  'בניית חנות אינטרנטית לעסקים: חנות אונליין ממירה, מאובטחת וקלה לניהול. מעיצוב ועד סליקה וקידום עם Top Webstak.';
+const { title, description } = PAGE_META_OVERRIDES['/services/ecommerce'];
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: {
     canonical: absoluteUrl('/services/ecommerce'),
@@ -14,6 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
+    url: absoluteUrl('/services/ecommerce'),
     type: 'website',
     locale: 'he_IL',
     siteName: 'Top Webstak',
@@ -23,4 +22,4 @@ export const metadata: Metadata = {
     title,
     description,
   },
-}; 
+};

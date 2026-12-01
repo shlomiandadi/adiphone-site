@@ -121,6 +121,9 @@ export const BLOG_META_OVERRIDES: Record<
     relatedLabel: 'שירות פתרונות AI לעסקים',
   },
   'mh-zh-seo': {
+    metaTitle: 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstak',
+    metaDesc:
+      'SEO למתחילים: מה זה קידום אתרים, איך גוגל קורא את האתר, ומה לבדוק לפני שמשלמים על קידום. קבלו ייעוץ חינם מ-Top Webstak ונצא לדרך ברורה, בלי ז׳רגון מיותר.',
     relatedService: SERVICE_CANONICALS.aeoGeo,
     relatedLabel: 'קידום במנועי AI (AEO ו-GEO)',
   },
@@ -134,15 +137,15 @@ export const BLOG_META_OVERRIDES: Record<
   },
   'pytvch-tvknh': {
     relatedService: SERVICE_CANONICALS.webDevelopment,
-    relatedLabel: 'אתרי תדמית לעסקים',
+    relatedLabel: 'בניית אתר תדמית',
   },
   'pytvch-atrym-seo-shyvvk-dygytly': {
     relatedService: SERVICE_CANONICALS.webDevelopment,
-    relatedLabel: 'אתרי תדמית לעסקים',
+    relatedLabel: 'בניית אתרי תדמית',
   },
   'kama-oleh-bniyat-atar-2026': {
     relatedService: SERVICE_CANONICALS.webDevelopment,
-    relatedLabel: 'אתרי תדמית לעסקים',
+    relatedLabel: 'הקמת אתר תדמית',
   },
   shopify: {
     metaTitle: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak',
@@ -156,7 +159,11 @@ export const BLOG_META_OVERRIDES: Record<
     metaDesc:
       'בניית אתר לעסק קטן ב-2026: כמה עולה להתחיל, איך בוחרים דף נחיתה או אתר תדמית, ומה לבדוק לפני שמתקדמים. מדריך מעשי מ-Top Webstak.',
     relatedService: SERVICE_CANONICALS.webDevelopment,
-    relatedLabel: 'אתרי תדמית לעסקים',
+    relatedLabel: 'בניית אתר תדמית לעסק',
+  },
+  'bnyyt-atry-ayntrnt-bprds-chnh': {
+    relatedService: '/services/bniyat-atarim-pardes-hana',
+    relatedLabel: 'בניית אתרים בפרדס חנה',
   },
   'ai-bot-for-businesses': {
     relatedService: SERVICE_CANONICALS.aeoGeo,
@@ -175,16 +182,29 @@ export const BLOG_META_OVERRIDES: Record<
 const TITLE_BRAND_SUFFIX = ' | Top Webstak';
 
 /**
- * Re-apply code-level blog title/description after CMS and seo-agent merges.
- * Those stores currently overwrite generateMetadata, which is why Neon/CMS titles
- * were still rendering on /blog/shopify and /blog/bnyyt-atrym-laskym-ktnym.
+ * Code-owned titles for service pages. Re-applied after mergeSeoAgentMetadata
+ * so a Neon/CMS row cannot put the old description or title back.
  */
-export function applyHardcodedBlogMetadata(slug: string, meta: Metadata): Metadata {
-  const override = BLOG_META_OVERRIDES[slug];
-  const title = override?.metaTitle?.trim();
-  const description = override?.metaDesc?.trim();
-  if (!title && !description) return meta;
+export const PAGE_META_OVERRIDES: Record<string, { title: string; description: string }> = {
+  '/services/seo': {
+    title: 'קידום אתרים אורגני לעסקים | Top Webstak',
+    description:
+      'קידום אתרים אורגני לעסקים: מחקר מילות מפתח, תוכן ושיפור טכני שמביאים פניות מגוגל. קבלו ייעוץ חינם מ-Top Webstak ונבנה תוכנית שמתאימה לעסק שלכם.',
+  },
+  '/services/web-development': {
+    title: 'בניית אתר תדמית לעסקים | Top Webstak',
+    description:
+      'בניית אתר תדמית לעסק: אתר מותאם, מהיר ונוח בנייד, שמסביר את השירות ומביא פניות. קבלו ייעוץ חינם מ-Top Webstak. אתר תדמית מ-6,500 ₪. נתחיל בשיחה קצרה.',
+  },
+  '/services/ecommerce': {
+    title: 'בניית חנות אינטרנטית לעסק | Top Webstak',
+    description:
+      'בניית חנות אינטרנטית לעסק: קטלוג, סליקה ישראלית ומשלוחים, עם ניהול שקל לעדכן מהנייד. קבלו ייעוץ חינם מ-Top Webstak ונקים חנות שמוכרת, בלי מערכת מיותרת.',
+  },
+};
 
+function stampHardcodedMeta(meta: Metadata, title?: string, description?: string): Metadata {
+  if (!title && !description) return meta;
   const next: Metadata = { ...meta };
   if (title) {
     next.title = title.includes(TITLE_BRAND_SUFFIX) ? { absolute: title } : title;
@@ -207,6 +227,80 @@ export function applyHardcodedBlogMetadata(slug: string, meta: Metadata): Metada
   }
   next.openGraph = openGraph;
   next.twitter = twitter;
+  return next;
+}
+
+/**
+ * Re-apply code-level blog title/description after CMS and seo-agent merges.
+ * Those stores currently overwrite generateMetadata, which is why Neon/CMS titles
+ * were still rendering on /blog/shopify and /blog/bnyyt-atrym-laskym-ktnym.
+ * Titles that already include the brand are `{ absolute }` so the root template
+ * does not append `| Top Webstak` again.
+ */
+export function applyHardcodedBlogMetadata(slug: string, meta: Metadata): Metadata {
+  const override = BLOG_META_OVERRIDES[slug];
+  return stampHardcodedMeta(meta, override?.metaTitle?.trim(), override?.metaDesc?.trim());
+}
+
+/**
+ * Re-apply service-page title, description, Open Graph and a self canonical
+ * after mergeSeoAgentMetadata. CMS rows were still serving the old web-development
+ * meta description even when the code file had moved on.
+ */
+function withSelfCanonical(path: string, meta: Metadata): Metadata {
+  const canonical = absoluteUrl(path);
+  const next: Metadata = {
+    ...meta,
+    alternates: {
+      ...(meta.alternates && typeof meta.alternates === 'object' ? meta.alternates : {}),
+      canonical,
+    },
+  };
+  if (next.openGraph && typeof next.openGraph === 'object') {
+    next.openGraph = { ...next.openGraph, url: canonical };
+  }
+  return next;
+}
+
+export function applyHardcodedPageMetadata(path: string, meta: Metadata): Metadata {
+  const override = PAGE_META_OVERRIDES[path];
+  if (!override) return meta;
+  return withSelfCanonical(path, stampHardcodedMeta(meta, override.title, override.description));
+}
+
+function metadataTitleText(title: Metadata['title']): string | undefined {
+  if (typeof title === 'string' && title.trim()) return title.trim();
+  if (title && typeof title === 'object' && 'absolute' in title && title.absolute) {
+    return String(title.absolute);
+  }
+  return undefined;
+}
+
+/**
+ * Put the code metadata back on top of a CMS/seo-agent merge.
+ * Local pages have no seo-agent row, but a Neon description can still replace
+ * the code one — including phrases that should only live on /services/web-development.
+ */
+export function reapplyCodeMetadata(path: string, code: Metadata, merged: Metadata): Metadata {
+  const title = metadataTitleText(code.title);
+  const description = typeof code.description === 'string' ? code.description : undefined;
+  const next = withSelfCanonical(path, stampHardcodedMeta(merged, title, description));
+  const codeOg = code.openGraph && typeof code.openGraph === 'object' ? code.openGraph : undefined;
+  const codeTw = code.twitter && typeof code.twitter === 'object' ? code.twitter : undefined;
+  if (codeOg && next.openGraph && typeof next.openGraph === 'object') {
+    next.openGraph = {
+      ...next.openGraph,
+      ...(codeOg.title ? { title: codeOg.title } : {}),
+      ...(codeOg.description ? { description: codeOg.description } : {}),
+    };
+  }
+  if (codeTw && next.twitter && typeof next.twitter === 'object') {
+    next.twitter = {
+      ...next.twitter,
+      ...('title' in codeTw && codeTw.title ? { title: codeTw.title } : {}),
+      ...('description' in codeTw && codeTw.description ? { description: codeTw.description } : {}),
+    };
+  }
   return next;
 }
 

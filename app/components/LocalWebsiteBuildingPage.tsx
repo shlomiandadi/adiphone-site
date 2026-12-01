@@ -21,6 +21,7 @@ import {
   REGIONAL_PORTFOLIO_INTRO,
   inCity,
   originFromPardesHana,
+  tadmitLinkLabels,
   type LocalCityContent,
 } from '../../lib/local-website-building';
 
@@ -86,6 +87,7 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
   const pageUrl = `${siteUrl}${content.path}`;
   const h1 = `בניית אתרים ${inCity(content.cityName)}`;
   const localCta = getServiceCta('local');
+  const tadmitLabels = tadmitLinkLabels(content.path);
   const projects = await getPublishedPortfolioProjects('websites', 3);
   const projectImage = projects.find((project) => project.image && !project.image.endsWith('.svg'))?.image;
   const localBusinessSchema = buildLocalBusinessJsonLd({
@@ -183,7 +185,7 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
             <p className="text-lg leading-relaxed text-gray-700">
               בין אם אתם צריכים{' '}
               <Link href="/services/web-development" className="text-blue-700 underline">
-                אתרי תדמית לעסקים
+                {tadmitLabels.primary}
               </Link>
               ,{' '}
               <Link href="/services/ecommerce" className="text-blue-700 underline">
@@ -431,7 +433,7 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
             </Link>
             {' '}ולעמוד{' '}
             <Link href="/services/web-development" className="font-semibold text-blue-700 underline">
-              בניית אתר תדמית
+              {tadmitLabels.secondary}
             </Link>
             .
           </p>

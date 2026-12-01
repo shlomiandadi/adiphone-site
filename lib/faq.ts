@@ -211,6 +211,7 @@ const RELATED_BY_TOPIC: Record<string, FaqRelatedLink[]> = {
   ],
   ecommerce: [
     { href: '/services/ecommerce', label: 'חנויות אינטרנט' },
+    { href: '/blog/shopify', label: 'אתר שופיפיי בעברית' },
     { href: '/services/web-development', label: 'בניית אתרים' },
     { href: '/pricing', label: 'מחירון' },
     { href: '/contact', label: 'צור קשר' },
@@ -278,6 +279,7 @@ const RELATED_BY_TOPIC: Record<string, FaqRelatedLink[]> = {
   ],
   seo: [
     { href: '/services/seo', label: 'קידום אתרים SEO' },
+    { href: '/blog/mh-zh-kydvm-avrgny', label: 'מה זה קידום אורגני' },
     { href: '/services/aeo-geo', label: 'קידום במנועי AI' },
     { href: '/pricing', label: 'מחירון' },
     { href: '/contact', label: 'צור קשר' },
@@ -303,7 +305,7 @@ const RELATED_BY_TOPIC: Record<string, FaqRelatedLink[]> = {
     { href: '/contact', label: 'צור קשר' },
   ],
   'web-development': [
-    { href: '/services/web-development', label: 'בניית אתרים' },
+    { href: '/services/web-development', label: 'בניית אתר תדמית' },
     { href: '/services/wordpress', label: 'אתרי וורדפרס' },
     { href: '/pricing', label: 'מחירון' },
     { href: '/contact', label: 'צור קשר' },

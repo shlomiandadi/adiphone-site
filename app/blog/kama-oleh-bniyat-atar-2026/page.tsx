@@ -125,6 +125,10 @@ export default function WebsiteCostGuidePage() {
             <Link href="/services/web-development" className="font-semibold text-[#02336E] underline">
               בניית אתר תדמית
             </Link>
+            . לעסק בתחילת הדרך:{' '}
+            <Link href="/blog/bnyyt-atrym-laskym-ktnym" className="font-semibold text-[#02336E] underline">
+              בניית אתר לעסק קטן
+            </Link>
             .
           </p>
         </div>

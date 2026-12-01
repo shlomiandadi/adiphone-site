@@ -1,9 +1,13 @@
 import { metadata as serviceMetadata } from './metadata';
-import { createSeoAgentGenerateMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
+import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
+import { applyHardcodedPageMetadata } from '../../../lib/seo';
 
 export const revalidate = 3600;
 
-export const generateMetadata = createSeoAgentGenerateMetadata('/services/ecommerce', serviceMetadata);
+export async function generateMetadata() {
+  const merged = await mergeSeoAgentMetadata('/services/ecommerce', serviceMetadata);
+  return applyHardcodedPageMetadata('/services/ecommerce', merged);
+}
 
 export default function EcommerceLayout({
   children,

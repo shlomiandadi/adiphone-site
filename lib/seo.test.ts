@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import {
   applyHardcodedBlogMetadata,
+  applyHardcodedPageMetadata,
   BLOG_META_OVERRIDES,
   completeOpenGraph,
   DEFAULT_OG_IMAGE,
+  PAGE_META_OVERRIDES,
+  reapplyCodeMetadata,
   resolveBlogOgImage,
 } from './seo.ts';
 
@@ -92,6 +95,91 @@ describe('blog meta overrides', () => {
       absolute: 'בניית אתר לעסק קטן: כמה זה עולה ב-2026 | Top Webstak',
     });
     assert.equal(small.description, BLOG_META_OVERRIDES['bnyyt-atrym-laskym-ktnym'].metaDesc);
+  });
+
+  test('mh-zh-seo title is re-applied after the seo-agent title', () => {
+    const row = BLOG_META_OVERRIDES['mh-zh-seo'];
+    assert.equal(row.metaTitle, 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstak');
+    assert.ok((row.metaTitle?.length || 0) <= 60);
+    assert.match(row.metaTitle || '', /^SEO למתחילים/);
+    assert.ok((row.metaDesc?.length || 0) >= 120);
+    assert.match(row.metaDesc || '', /ייעוץ חינם/);
+
+    const merged = applyHardcodedBlogMetadata('mh-zh-seo', {
+      title: { absolute: 'SEO למתחילים: המדריך המלא לקידום אתרים אורגני' },
+      description: 'המדריך המלא לקידום אתרים אורגני, צעד אחר צעד.',
+      openGraph: { title: 'SEO למתחילים: המדריך המלא לקידום אתרים אורגני', description: 'old og' },
+      twitter: { title: 'old tw', description: 'old tw desc' },
+    });
+    assert.deepEqual(merged.title, { absolute: row.metaTitle });
+    assert.equal(merged.description, row.metaDesc);
+    assert.equal(merged.openGraph?.title, row.metaTitle);
+    assert.equal(merged.openGraph?.description, row.metaDesc);
+    assert.equal(merged.twitter && 'title' in merged.twitter ? merged.twitter.title : '', row.metaTitle);
+  });
+});
+
+describe('service page meta overrides', () => {
+  test('titles stay within 60 characters and keep the keyword first', () => {
+    const expectedStart: Record<string, string> = {
+      '/services/seo': 'קידום אתרים אורגני',
+      '/services/web-development': 'בניית אתר תדמית',
+      '/services/ecommerce': 'בניית חנות אינטרנטית',
+    };
+    for (const [path, start] of Object.entries(expectedStart)) {
+      const row = PAGE_META_OVERRIDES[path];
+      assert.ok(row, path);
+      assert.ok(row.title.length <= 60, `${path} title is ${row.title.length} chars`);
+      assert.ok(row.title.startsWith(start), row.title);
+      assert.match(row.title, /\| Top Webstak$/);
+      assert.ok(row.description.length >= 120 && row.description.length <= 170, `${path} description is ${row.description.length}`);
+      assert.match(row.description, /ייעוץ חינם/);
+    }
+  });
+
+  test('web-development description and self canonical win over the CMS row', () => {
+    const row = PAGE_META_OVERRIDES['/services/web-development'];
+    const merged = applyHardcodedPageMetadata('/services/web-development', {
+      title: { absolute: 'בניית אתר תדמית לעסקים | בהתאמה אישית | Top Webstak' },
+      description:
+        'זקוקים לאתר תדמית מקצועי? אנו ב-Top Webstak מתמחים בבניית אתרים בהתאמה אישית לעסקים, המעוצבים בקפידה ומותאמים לצרכים הייחודיים שלכם. צרו קשר עוד היום!',
+      alternates: { canonical: 'https://adi-phone.co.il/' },
+      openGraph: {
+        title: 'old',
+        description: 'old og',
+        url: 'https://adi-phone.co.il/',
+      },
+    });
+    assert.deepEqual(merged.title, { absolute: row.title });
+    assert.equal(merged.description, row.description);
+    assert.equal(merged.alternates?.canonical, 'https://adi-phone.co.il/services/web-development');
+    assert.equal(merged.openGraph?.url, 'https://adi-phone.co.il/services/web-development');
+    assert.equal(merged.openGraph?.description, row.description);
+  });
+
+  test('local code description is restored after a CMS overwrite', () => {
+    const code = {
+      title: { absolute: 'בניית אתרים בחיפה לעסקים | Top Webstak' },
+      description: 'בניית אתרים בחיפה, בהדר, בכרמל, בקריות ובמפרץ. אתר שמסביר את השירות.',
+      openGraph: {
+        title: 'בניית אתרים בחיפה לעסקים | Top Webstak',
+        description: 'אתרים לעסקים בחיפה, בקריות ובמטרופולין.',
+        url: 'https://adi-phone.co.il/services/bniyat-atarim-haifa',
+      },
+      twitter: {
+        title: 'בניית אתרים בחיפה לעסקים | Top Webstak',
+        description: 'אתרים לעסקים בחיפה, בקריות ובמטרופולין.',
+      },
+    };
+    const merged = reapplyCodeMetadata('/services/bniyat-atarim-haifa', code, {
+      ...code,
+      description: 'בניית אתרים בחיפה ובקריות: אתרי תדמית, חנויות ומערכות.',
+      alternates: { canonical: 'https://example.com/old' },
+    });
+    assert.equal(merged.description, code.description);
+    assert.equal(merged.alternates?.canonical, 'https://adi-phone.co.il/services/bniyat-atarim-haifa');
+    assert.equal(merged.openGraph?.description, 'אתרים לעסקים בחיפה, בקריות ובמטרופולין.');
+    assert.equal(merged.description?.includes('אתרי תדמית'), false);
   });
 });
 

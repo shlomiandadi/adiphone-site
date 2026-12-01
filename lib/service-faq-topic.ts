@@ -20,7 +20,7 @@ export const FAQ_TOPIC_TITLE_HE: Record<string, string> = {
   social: 'סושיאל ורשתות חברתיות',
   'ui-software-analytics-cloud': 'עיצוב UI/UX, פיתוח מערכות, אנליטיקס וענן',
   verticals: 'אתרים לפי תחום עסק',
-  'web-development': 'בניית אתרים, אתר תדמית ווורדפרס',
+  'web-development': 'בניית אתרים ווורדפרס',
 };
 
 const EXACT_SERVICE_FAQ_TOPIC: Record<string, string> = {

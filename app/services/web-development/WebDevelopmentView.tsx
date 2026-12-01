@@ -20,16 +20,16 @@ type Props = {
 export default function WebDevelopmentView({ projects }: Props) {
   return (
     <ServiceLayout
-      title="בניית אתר תדמית לעסקים"
-      subtitle="אתרים מקצועיים ומותאמים אישית"
-      intro="בניית אתרים היא תהליך הקמת אתר מקצועי לעסק – תדמית, קטלוג או מערכת – שמהיר, מאובטח ומותאם לנייד."
+      title="בניית אתר תדמית"
+      subtitle="אתר לעסק, מותאם אישית ומוכן לפניות"
+      intro="בניית אתר תדמית היא הקמת האתר שמציג את העסק ומביא פניות: כמה עמודים ברורים, התאמה לנייד, וטלפון או וואטסאפ בהישג יד. זה העמוד של השירות עצמו."
       serviceType="web-development"
       disableMotionHide
       heroVisual={
         <Hero3D
           theme="web-development"
-          title="בניית אתר תדמית לעסקים"
-          subtitle="אתרים מקצועיים ומותאמים אישית"
+          title="בניית אתר תדמית"
+          subtitle="אתר לעסק, מותאם אישית ומוכן לפניות"
           ctas={[
             { href: '/contact', label: 'ייעוץ לבניית אתר' },
             { href: '/pricing', label: 'מחירון בניית אתרים', variant: 'secondary' },
@@ -101,7 +101,7 @@ export default function WebDevelopmentView({ projects }: Props) {
             {' '}— פגישה בעיר או ליווי מרחוק מפרדס חנה.
           </p>
           <p>
-            לעסקים במקצועות ספציפיים יש גם דפים על <a href="/services/web-development/lawyers">בניית אתר לעורך דין</a>, <a href="/services/web-development/clinics">בניית אתר לקליניקה</a> ו<a href="/services/web-development/accountants">בניית אתר לרואה חשבון</a>. דוגמאות מהתיק: <a href="/portfolio/avora-home">AVORA</a>, <a href="/portfolio/top-aventa">Top Aventa</a> ו<a href="/portfolio/lev-bagan">לב בגן</a>.
+            לעסקים במקצועות ספציפיים יש גם דפים על <a href="/services/web-development/lawyers">בניית אתר לעורך דין</a>, <a href="/services/web-development/clinics">בניית אתר לקליניקה</a> ו<a href="/services/web-development/accountants">בניית אתר לרואה חשבון</a>. לעסק קטן שמתחיל מהעלות, יש גם מדריך על <a href="/blog/bnyyt-atrym-laskym-ktnym">בניית אתרים לעסקים קטנים</a>. דוגמאות מהתיק: <a href="/portfolio/avora-home">AVORA</a>, <a href="/portfolio/top-aventa">Top Aventa</a> ו<a href="/portfolio/lev-bagan">לב בגן</a>.
           </p>
           <h2><strong>מהו פיתוח אתרים מקצועי, ומה ההבדל בין אתר &quot;חובבני&quot; לאתר מנצח?</strong></h2>
           <p>בניית אתר היא תהליך הנדסי של הפיכת עיצוב גרפי למערכת חיה, פונקציונלית ואינטראקטיבית. בעוד שכל אחד יכול &quot;לגרור ולשחרר&quot; אלמנטים בפלטפורמה כזו או אחרת, פיתוח מקצועי מתמקד ביסודות הבלתי נראים שקובעים את הצלחת האתר:</p>

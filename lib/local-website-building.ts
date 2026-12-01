@@ -121,6 +121,59 @@ export const LOCAL_WEBSITE_PAGES: readonly LocalCityLink[] = [
 
 export const LOCAL_WEBSITE_PAGE_PATHS = LOCAL_WEBSITE_PAGES.map((page) => page.path);
 
+/** Varied anchors to the one page that targets «אתר תדמית». */
+const TADMIT_ANCHORS: Record<string, { primary: string; secondary: string }> = {
+  '/services/bniyat-atarim-haifa': {
+    primary: 'בניית אתר תדמית',
+    secondary: 'העמוד על בניית אתר תדמית',
+  },
+  '/services/bniyat-atarim-hadera': {
+    primary: 'בניית אתר תדמית לעסק',
+    secondary: 'בניית אתרי תדמית',
+  },
+  '/services/bniyat-atarim-caesarea': {
+    primary: 'אתר תדמית לעסק מקומי',
+    secondary: 'בניית אתר תדמית',
+  },
+  '/services/bniyat-atarim-zichron-yaakov': {
+    primary: 'בניית אתרי תדמית',
+    secondary: 'אתר תדמית לעסק',
+  },
+  '/services/bniyat-atarim-netanya': {
+    primary: 'הקמת אתר תדמית',
+    secondary: 'בניית אתר תדמית',
+  },
+  '/services/bniyat-atarim-or-akiva': {
+    primary: 'אתר תדמית לעסק קטן',
+    secondary: 'בניית אתר תדמית',
+  },
+  '/services/bniyat-atarim-binyamina': {
+    primary: 'בניית אתר תדמית מקצועי',
+    secondary: 'בניית אתרי תדמית',
+  },
+  '/services/bniyat-atarim-yokneam': {
+    primary: 'אתר תדמית לחברה',
+    secondary: 'בניית אתר תדמית',
+  },
+  '/services/bniyat-atarim-afula': {
+    primary: 'בניית אתר תדמית באזור',
+    secondary: 'בניית אתרי תדמית',
+  },
+  '/services/bniyat-atarim-pardes-hana': {
+    primary: 'בניית אתר תדמית לעסקים',
+    secondary: 'בניית אתר תדמית',
+  },
+};
+
+export function tadmitLinkLabels(path: string): { primary: string; secondary: string } {
+  return (
+    TADMIT_ANCHORS[path] || {
+      primary: 'בניית אתר תדמית',
+      secondary: 'בניית אתרי תדמית',
+    }
+  );
+}
+
 export function isLocalWebsiteBuildingPath(path: string): boolean {
   const normalized = path.length > 1 ? path.replace(/\/+$/, '') : path;
   return LOCAL_WEBSITE_PAGE_PATHS.includes(normalized as (typeof LOCAL_WEBSITE_PAGE_PATHS)[number]);

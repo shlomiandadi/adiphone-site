@@ -21,6 +21,7 @@ import {
   REGIONAL_PORTFOLIO_INTRO,
   inCity,
   originFromPardesHana,
+  tadmitLinkLabels,
   type LocalCityContent,
 } from '../../lib/local-website-building';
 
@@ -86,6 +87,7 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
   const pageUrl = `${siteUrl}${content.path}`;
   const h1 = `בניית אתרים ${inCity(content.cityName)}`;
   const localCta = getServiceCta('local');
+  const tadmitLabels = tadmitLinkLabels(content.path);
   const projects = await getPublishedPortfolioProjects('websites', 3);
   const projectImage = projects.find((project) => project.image && !project.image.endsWith('.svg'))?.image;
   const localBusinessSchema = buildLocalBusinessJsonLd({
@@ -183,7 +185,7 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
             <p className="text-lg leading-relaxed text-gray-700">
               בין אם אתם צריכים{' '}
               <Link href="/services/web-development" className="text-blue-700 underline">
-                אתרי תדמית לעסקים
+                {tadmitLabels.primary}
               </Link>
               ,{' '}
               <Link href="/services/ecommerce" className="text-blue-700 underline">
@@ -307,7 +309,8 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
                   key={project.slug}
                   project={{
                     title: project.name,
-                    image: `project${(index % 3) + 1}`,
+                    image: project.image ? 'project' : `project${(index % 3) + 1}`,
+                    imageSrc: project.image || undefined,
                     description: project.description || '',
                     category: '',
                     href: `/portfolio/${project.slug}`,
@@ -350,7 +353,9 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
         <section data-reveal className="px-4 py-16">
           <div className="container mx-auto max-w-3xl text-right">
             <h2 className="mb-4 text-3xl font-bold text-gray-900">{content.localExamples.title}</h2>
-            <p className="mb-4 text-lg leading-relaxed text-gray-700">{REGIONAL_PORTFOLIO_INTRO}</p>
+            <p className="mb-4 text-lg leading-relaxed text-gray-700">
+              {content.localExamples.paragraphs[0] || REGIONAL_PORTFOLIO_INTRO}
+            </p>
             <Link href={content.localExamples.href} className="text-lg font-semibold text-blue-700 underline">
               {content.localExamples.label}
             </Link>
@@ -431,7 +436,7 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
             </Link>
             {' '}ולעמוד{' '}
             <Link href="/services/web-development" className="font-semibold text-blue-700 underline">
-              בניית אתר תדמית
+              {tadmitLabels.secondary}
             </Link>
             .
           </p>

@@ -25,14 +25,6 @@ export const BLOG_ALIAS_RULES: AliasRule[] = [
     "destination": "/services/software-development"
   },
   {
-    "source": "/services/website-tadmit",
-    "destination": "/services/web-development"
-  },
-  {
-    "source": "/services/website-tadmit/",
-    "destination": "/services/web-development"
-  },
-  {
     "source": "/blog/nyhvl-kmpyynym-mmvmnym",
     "destination": "/blog/nyhvl-kmpyyn-mmvmn"
   },
@@ -42,10 +34,6 @@ export const BLOG_ALIAS_RULES: AliasRule[] = [
   },
   {
     "source": "/blog/bnyyt-atrym-prds-chnh",
-    "destination": "/services/bniyat-atarim-pardes-hana"
-  },
-  {
-    "source": "/blog/bnyyt-atry-ayntrnt-bprds-chnh",
     "destination": "/services/bniyat-atarim-pardes-hana"
   },
   {

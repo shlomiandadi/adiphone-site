@@ -1,7 +1,11 @@
 import { metadata as serviceMetadata, viewport as serviceViewport } from './metadata';
-import { createSeoAgentGenerateMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
+import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
+import { applyHardcodedPageMetadata } from '../../../lib/seo';
 
-export const generateMetadata = createSeoAgentGenerateMetadata('/services/seo', serviceMetadata);
+export async function generateMetadata() {
+  const merged = await mergeSeoAgentMetadata('/services/seo', serviceMetadata);
+  return applyHardcodedPageMetadata('/services/seo', merged);
+}
 export const viewport = serviceViewport;
 
 export default function SEOLayout({

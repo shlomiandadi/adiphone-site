@@ -1,21 +1,26 @@
 import type { Metadata } from 'next';
-import { absoluteUrl } from '../../../lib/seo';
+import { absoluteUrl, PAGE_META_OVERRIDES } from '../../../lib/seo';
+
+const { title, description } = PAGE_META_OVERRIDES['/services/seo'];
 
 export const metadata: Metadata = {
-  title: 'קידום אתרים ושירותי SEO לעסקים | Top Webstak',
-  description:
-    'מחפשים קידום אתרים אורגני שמביא תוצאות? Top Webstak בונה אסטרטגיית SEO מלאה: מחקר מילות מפתח, אופטימיזציה טכנית, תוכן ובניית קישורים.',
+  title: { absolute: title },
+  description,
   alternates: {
     canonical: absoluteUrl('/services/seo'),
   },
   openGraph: {
-    title: 'שירותי SEO וקידום אתרים אורגני | Top Webstak',
-    description:
-      'אסטרטגיית SEO מלאה לעסקים: מחקר, טכני, תוכן וקישורים — עם מדידה ושקיפות.',
+    title,
+    description,
     url: absoluteUrl('/services/seo'),
     type: 'website',
     locale: 'he_IL',
     siteName: 'Top Webstak',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
   },
 };
 

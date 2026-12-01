@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { completeOpenGraph, DEFAULT_OG_IMAGE, resolveBlogOgImage } from './seo.ts';
+import { BLOG_META_OVERRIDES, completeOpenGraph, DEFAULT_OG_IMAGE, resolveBlogOgImage } from './seo.ts';
 
 describe('resolveBlogOgImage', () => {
   test('empty ogImage and mainImage fall back to the default OG image', () => {
@@ -35,6 +35,29 @@ describe('resolveBlogOgImage', () => {
         alt: 'Hero post',
       }
     );
+  });
+});
+
+describe('blog meta overrides', () => {
+  test('shopify and small-business titles are unique, branded, and within ~60 chars', () => {
+    const shopify = BLOG_META_OVERRIDES.shopify;
+    const smallBiz = BLOG_META_OVERRIDES['bnyyt-atrym-laskym-ktnym'];
+    assert.equal(shopify?.metaTitle, 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak');
+    assert.ok((shopify?.metaTitle?.length || 0) <= 60);
+    assert.match(shopify?.metaDesc || '', /אתר שופיפיי/);
+    assert.equal(smallBiz?.metaTitle, 'בניית אתר לעסק קטן: כמה זה עולה ב-2026 | Top Webstak');
+    const titles = Object.entries(BLOG_META_OVERRIDES)
+      .map(([slug, row]) => ({ slug, title: row.metaTitle }))
+      .filter((row) => row.title);
+    const counts = new Map<string, string[]>();
+    for (const row of titles) {
+      const list = counts.get(row.title!) || [];
+      list.push(row.slug);
+      counts.set(row.title!, list);
+    }
+    for (const [title, slugs] of counts) {
+      assert.equal(slugs.length, 1, `duplicate meta title "${title}" on ${slugs.join(', ')}`);
+    }
   });
 });
 

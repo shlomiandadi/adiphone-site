@@ -28,4 +28,21 @@ describe('web development niche pages', () => {
     assert.equal(LAWYERS_NICHE.path, '/services/web-development/lawyers');
     assert.equal(ACCOUNTANTS_NICHE.path, '/services/web-development/accountants');
   });
+
+  test('lawyers FAQ includes starting prices and a /pricing link in copy and JSON-LD', () => {
+    const priceFaq = LAWYERS_NICHE.faq.find((item) => item.question.includes('כמה עולה אתר'));
+    assert.ok(priceFaq);
+    assert.match(priceFaq.answer, /דף נחיתה החל מ-2,500 ₪/);
+    assert.match(priceFaq.answer, /אתר תדמית החל מ-6,500 ₪/);
+    assert.match(priceFaq.answer, /href="\/pricing"/);
+    assert.doesNotMatch(priceFaq.answer, /מע.?מ/);
+    const graph = buildNicheJsonLd(LAWYERS_NICHE)['@graph'];
+    const faqPage = graph.find((node) => node['@type'] === 'FAQPage') as {
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    const schemaItem = faqPage.mainEntity.find((item) => item.name === priceFaq.question);
+    assert.ok(schemaItem);
+    assert.match(schemaItem.acceptedAnswer.text, /מחירון בניית אתרים \(https:\/\/adi-phone\.co\.il\/pricing\)/);
+    assert.equal(schemaItem.acceptedAnswer.text.includes('<a'), false);
+  });
 });

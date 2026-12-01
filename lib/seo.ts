@@ -144,9 +144,27 @@ export const BLOG_META_OVERRIDES: Record<
     relatedService: SERVICE_CANONICALS.webDevelopment,
     relatedLabel: 'אתרי תדמית לעסקים',
   },
+  shopify: {
+    metaTitle: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak',
+    metaDesc:
+      'אתר שופיפיי בעברית: כמה עולה חנות Shopify, מה היתרונות והחסרונות, ומתי זה מתאים לעסק. קבלו ייעוץ חינם מ-Top Webstak ונקים לכם חנות שמוכרת.',
+    relatedService: '/services/ecommerce',
+    relatedLabel: 'הקמת חנות אונליין',
+  },
+  'bnyyt-atrym-laskym-ktnym': {
+    metaTitle: 'בניית אתר לעסק קטן: כמה זה עולה ב-2026 | Top Webstak',
+    metaDesc:
+      'בניית אתר לעסק קטן ב-2026: כמה עולה להתחיל, איך בוחרים דף נחיתה או אתר תדמית, ומה לבדוק לפני שמתקדמים. מדריך מעשי מ-Top Webstak.',
+    relatedService: SERVICE_CANONICALS.webDevelopment,
+    relatedLabel: 'אתרי תדמית לעסקים',
+  },
   'ai-bot-for-businesses': {
     relatedService: SERVICE_CANONICALS.aeoGeo,
     relatedLabel: 'קידום במנועי AI (AEO ו-GEO)',
+  },
+  'chatgpt-business-mvl-profil-chevra': {
+    relatedService: SERVICE_CANONICALS.chatgptBusinessHub,
+    relatedLabel: 'עסק ב-ChatGPT Business Hub',
   },
   'What-is-AEO-Answer-Engine-Optimization-and-Why-Does-It-Change': {
     relatedService: SERVICE_CANONICALS.aeoGeo,

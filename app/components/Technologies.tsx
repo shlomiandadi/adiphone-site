@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FaReact, FaNodeJs, FaPython, FaPhp, FaJava, FaAngular, FaVuejs, FaLaravel, FaWordpress, FaDocker } from 'react-icons/fa';
 import { SiNextdotjs, SiTypescript, SiMongodb, SiPostgresql, SiMysql, SiDjango, SiSpring, SiNestjs } from 'react-icons/si';
 
@@ -29,7 +30,11 @@ export default function Technologies() {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold mb-4 dark:text-white">הטכנולוגיות שלנו</h2>
           <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            אנחנו עובדים עם מגוון רחב של טכנולוגיות מתקדמות כדי להתאים את הפתרון המושלם עבור העסק שלך
+            אנחנו עובדים עם מגוון רחב של טכנולוגיות מתקדמות כדי להתאים את הפתרון המושלם עבור העסק שלך, כולל{' '}
+            <Link href="/services/chatgpt-business-hub" className="font-semibold text-blue-700 underline dark:text-blue-400">
+              נוכחות העסק ב-ChatGPT
+            </Link>
+            .
           </p>
         </div>
         

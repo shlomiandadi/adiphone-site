@@ -183,7 +183,7 @@ export const LAWYERS_NICHE: WebDevNicheContent = {
     {
       question: 'כמה עולה אתר למשרד עורכי דין?',
       answer:
-        'דף נחיתה החל מ-2,500 ₪, ואתר תדמית למשרד עורכי דין החל מ-6,500 ₪. המחיר הסופי תלוי במספר עמודי התחומים, בכתיבת התוכן ובחיבורים למערכות קיימות.',
+        'דף נחיתה החל מ-2,500 ₪ ואתר תדמית החל מ-6,500 ₪. פירוט החבילות ב<a href="/pricing">מחירון בניית אתרים</a>.',
     },
     {
       question: 'האם צריך עמוד לכל תחום עיסוק?',
@@ -488,6 +488,12 @@ export const ACCOUNTANTS_NICHE: WebDevNicheContent = {
 
 export const WEB_DEV_NICHES = [LAWYERS_NICHE, CLINICS_NICHE, ACCOUNTANTS_NICHE] as const;
 
+function faqAnswerPlainText(answer: string): string {
+  return answer
+    .replace(/<a href="(\/[^"]+)">([^<]+)<\/a>/g, (_, href, label) => `${label} (https://adi-phone.co.il${href})`)
+    .replace(/<[^>]+>/g, '');
+}
+
 export function buildNicheJsonLd(content: WebDevNicheContent) {
   const url = pageUrl(content.path);
   return {
@@ -507,7 +513,7 @@ export function buildNicheJsonLd(content: WebDevNicheContent) {
         mainEntity: content.faq.map((item) => ({
           '@type': 'Question',
           name: item.question,
-          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          acceptedAnswer: { '@type': 'Answer', text: faqAnswerPlainText(item.answer) },
         })),
       },
     ],

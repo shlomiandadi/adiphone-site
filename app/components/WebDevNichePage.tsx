@@ -191,7 +191,14 @@ export default function WebDevNichePage({ content }: Props) {
               {content.faq.map((item) => (
                 <article key={item.question} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
                   <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.question}</h3>
-                  <p className="text-gray-700">{item.answer}</p>
+                  {item.answer.includes('<a ') ? (
+                    <p
+                      className="text-gray-700 [&_a]:font-semibold [&_a]:text-blue-700 [&_a]:underline"
+                      dangerouslySetInnerHTML={{ __html: item.answer }}
+                    />
+                  ) : (
+                    <p className="text-gray-700">{item.answer}</p>
+                  )}
                 </article>
               ))}
             </div>

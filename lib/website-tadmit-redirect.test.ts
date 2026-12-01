@@ -23,10 +23,9 @@ describe('website-tadmit consolidation redirects', () => {
     }
   });
 
-  test('netlify.toml mirrors the same 301 rules', () => {
+  test('netlify.toml does not redirect website-tadmit with a slash-copying rule', () => {
     const toml = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8');
-    assert.match(toml, /from = "\/services\/website-tadmit"\s+to = "\/services\/web-development"/);
-    assert.match(toml, /from = "\/services\/website-tadmit\/"\s+to = "\/services\/web-development"/);
+    assert.doesNotMatch(toml, /from = "\/services\/website-tadmit"/);
     assert.match(toml, /function = "website-tadmit-redirect"/);
     assert.match(toml, /path = "\/services\/website-tadmit\/"/);
   });

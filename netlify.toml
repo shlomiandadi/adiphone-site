@@ -154,17 +154,9 @@
   status = 301
   force = true
 
-[[redirects]]
-  from = "/services/website-tadmit"
-  to = "/services/web-development"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/services/website-tadmit/"
-  to = "/services/web-development"
-  status = 301
-  force = true
+# /services/website-tadmit is redirected by middleware (and the edge function
+# above), not by a redirect rule. A rule copies the request's trailing slash
+# onto Location, and Next then 308s that slash away.
 
 [[redirects]]
   from = "/blog/nyhvl-kmpyynym-mmvmnym"

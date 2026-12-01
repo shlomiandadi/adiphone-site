@@ -309,7 +309,8 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
                   key={project.slug}
                   project={{
                     title: project.name,
-                    image: `project${(index % 3) + 1}`,
+                    image: project.image ? 'project' : `project${(index % 3) + 1}`,
+                    imageSrc: project.image || undefined,
                     description: project.description || '',
                     category: '',
                     href: `/portfolio/${project.slug}`,
@@ -352,7 +353,9 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
         <section data-reveal className="px-4 py-16">
           <div className="container mx-auto max-w-3xl text-right">
             <h2 className="mb-4 text-3xl font-bold text-gray-900">{content.localExamples.title}</h2>
-            <p className="mb-4 text-lg leading-relaxed text-gray-700">{REGIONAL_PORTFOLIO_INTRO}</p>
+            <p className="mb-4 text-lg leading-relaxed text-gray-700">
+              {content.localExamples.paragraphs[0] || REGIONAL_PORTFOLIO_INTRO}
+            </p>
             <Link href={content.localExamples.href} className="text-lg font-semibold text-blue-700 underline">
               {content.localExamples.label}
             </Link>

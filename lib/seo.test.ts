@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { BLOG_META_OVERRIDES, completeOpenGraph, DEFAULT_OG_IMAGE, resolveBlogOgImage } from './seo.ts';
+import {
+  applyHardcodedBlogMetadata,
+  BLOG_META_OVERRIDES,
+  completeOpenGraph,
+  DEFAULT_OG_IMAGE,
+  resolveBlogOgImage,
+} from './seo.ts';
 
 describe('resolveBlogOgImage', () => {
   test('empty ogImage and mainImage fall back to the default OG image', () => {
@@ -58,6 +64,34 @@ describe('blog meta overrides', () => {
     for (const [title, slugs] of counts) {
       assert.equal(slugs.length, 1, `duplicate meta title "${title}" on ${slugs.join(', ')}`);
     }
+  });
+
+  test('hardcoded blog metadata wins over CMS/seo-agent titles after merge', () => {
+    const shopify = applyHardcodedBlogMetadata('shopify', {
+      title: { absolute: 'שופיפיי בעברית: יתרונות, חסרונות ומחיר חנות Shopify | Top Webstak' },
+      description: 'old shopify desc',
+      openGraph: { title: 'old og', description: 'old og desc' },
+      twitter: { title: 'old tw', description: 'old tw desc' },
+    });
+    assert.deepEqual(shopify.title, {
+      absolute: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak',
+    });
+    assert.equal(
+      shopify.description,
+      BLOG_META_OVERRIDES.shopify.metaDesc
+    );
+    assert.equal(shopify.openGraph?.title, BLOG_META_OVERRIDES.shopify.metaTitle);
+    assert.equal(shopify.openGraph?.description, BLOG_META_OVERRIDES.shopify.metaDesc);
+    assert.equal(shopify.twitter && 'title' in shopify.twitter ? shopify.twitter.title : '', BLOG_META_OVERRIDES.shopify.metaTitle);
+
+    const small = applyHardcodedBlogMetadata('bnyyt-atrym-laskym-ktnym', {
+      title: 'בניית אתרים לעסקים קטנים',
+      description: 'old small biz',
+    });
+    assert.deepEqual(small.title, {
+      absolute: 'בניית אתר לעסק קטן: כמה זה עולה ב-2026 | Top Webstak',
+    });
+    assert.equal(small.description, BLOG_META_OVERRIDES['bnyyt-atrym-laskym-ktnym'].metaDesc);
   });
 });
 

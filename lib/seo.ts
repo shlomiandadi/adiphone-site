@@ -172,6 +172,44 @@ export const BLOG_META_OVERRIDES: Record<
   },
 };
 
+const TITLE_BRAND_SUFFIX = ' | Top Webstak';
+
+/**
+ * Re-apply code-level blog title/description after CMS and seo-agent merges.
+ * Those stores currently overwrite generateMetadata, which is why Neon/CMS titles
+ * were still rendering on /blog/shopify and /blog/bnyyt-atrym-laskym-ktnym.
+ */
+export function applyHardcodedBlogMetadata(slug: string, meta: Metadata): Metadata {
+  const override = BLOG_META_OVERRIDES[slug];
+  const title = override?.metaTitle?.trim();
+  const description = override?.metaDesc?.trim();
+  if (!title && !description) return meta;
+
+  const next: Metadata = { ...meta };
+  if (title) {
+    next.title = title.includes(TITLE_BRAND_SUFFIX) ? { absolute: title } : title;
+  }
+  if (description) {
+    next.description = description;
+  }
+
+  const openGraph =
+    next.openGraph && typeof next.openGraph === 'object' ? { ...next.openGraph } : {};
+  const twitter =
+    next.twitter && typeof next.twitter === 'object' ? { ...next.twitter } : {};
+  if (title) {
+    openGraph.title = title;
+    twitter.title = title;
+  }
+  if (description) {
+    openGraph.description = description;
+    twitter.description = description;
+  }
+  next.openGraph = openGraph;
+  next.twitter = twitter;
+  return next;
+}
+
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_API_URL || DEFAULT_SITE_URL;
   return raw.replace(/\/$/, '').replace(/^http:\/\//i, 'https://');

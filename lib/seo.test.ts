@@ -97,6 +97,19 @@ describe('blog meta overrides', () => {
     assert.equal(small.description, BLOG_META_OVERRIDES['bnyyt-atrym-laskym-ktnym'].metaDesc);
   });
 
+  test('AI blog title does not compete with the AI service head term', () => {
+    const row = BLOG_META_OVERRIDES['ptrvnvt-bynh-mlakvtyt'];
+    assert.equal(row.metaTitle, 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstak');
+    assert.ok((row.metaTitle?.length || 0) <= 60);
+    assert.equal(row.metaTitle?.includes('בינה מלאכותית לעסקים'), false);
+    const merged = applyHardcodedBlogMetadata('ptrvnvt-bynh-mlakvtyt', {
+      title: { absolute: 'בינה מלאכותית לעסקים: מדריך מעשי ליישום ב-2026 | Top Webstak' },
+      description: 'old ai blog',
+    });
+    assert.deepEqual(merged.title, { absolute: row.metaTitle });
+    assert.equal(merged.description, row.metaDesc);
+  });
+
   test('mh-zh-seo title is re-applied after the seo-agent title', () => {
     const row = BLOG_META_OVERRIDES['mh-zh-seo'];
     assert.equal(row.metaTitle, 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstak');

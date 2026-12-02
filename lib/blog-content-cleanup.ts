@@ -72,6 +72,85 @@ function injectPardesBuildingCta(html: string): string {
   return `${PARDES_BUILDING_CTA}\n${html}`;
 }
 
+const ECOMMERCE_POST_SLUG = 'bnyyt-chnvyvt-avnlyyn';
+const ECOMMERCE_POST_CTA_MARKER = 'data-ecommerce-post-cta';
+const ECOMMERCE_POST_CTA = `<aside ${ECOMMERCE_POST_CTA_MARKER} class="not-prose my-8 rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6 text-right"><p class="mb-3 text-lg leading-relaxed text-gray-800">המדריך הזה משווה אפשרויות לחנות. מי שמחפש את השירות עצמו — קטלוג, סליקה ישראלית ומשלוחים — מוזמן לעמוד <a href="/services/ecommerce">בניית חנות אינטרנטית</a>.</p><p><a href="/services/ecommerce">לקביעת שיחת ייעוץ על בניית חנות אינטרנטית</a></p></aside>`;
+
+function injectEcommercePostCta(html: string): string {
+  if (html.includes(ECOMMERCE_POST_CTA_MARKER)) return html;
+  return `${ECOMMERCE_POST_CTA}\n${html}`;
+}
+
+type PhraseLinkRule = {
+  phrase: string;
+  href: string;
+  fallbackMarker: string;
+  fallbackHtml: string;
+};
+
+const PHRASE_LINKS_BY_SLUG: Record<string, PhraseLinkRule> = {
+  'bnyyt-chnvyvt-avnlyyn': {
+    phrase: 'בניית חנות אינטרנטית',
+    href: '/services/ecommerce',
+    fallbackMarker: 'data-ecommerce-phrase-fallback',
+    fallbackHtml: `<p data-ecommerce-phrase-fallback>מי שרוצה חנות מוכנה לעסק, ולא רק השוואת פלטפורמות, יכול לפנות ל<a href="/services/ecommerce">בניית חנות אינטרנטית</a>.</p>`,
+  },
+  'ptrvnvt-bynh-mlakvtyt': {
+    phrase: 'בינה מלאכותית לעסקים',
+    href: '/services/ai',
+    fallbackMarker: 'data-ai-phrase-fallback',
+    fallbackHtml: `<p data-ai-phrase-fallback>ליישום באתר, בבוט ובשיווק אפשר לפנות לשירות <a href="/services/ai">בינה מלאכותית לעסקים</a>.</p>`,
+  },
+};
+
+function isInsideOpenAnchor(before: string): boolean {
+  const lastOpen = before.lastIndexOf('<a ');
+  const lastOpenSelf = before.lastIndexOf('<a>');
+  const openIdx = Math.max(lastOpen, lastOpenSelf);
+  const lastClose = before.lastIndexOf('</a>');
+  return openIdx !== -1 && openIdx > lastClose;
+}
+
+function isInsideTag(before: string): boolean {
+  const lastLt = before.lastIndexOf('<');
+  const lastGt = before.lastIndexOf('>');
+  return lastLt > lastGt;
+}
+
+/** Wrap the first plain-text occurrence of a phrase; skip tags and existing links. */
+function linkFirstPhrase(html: string, phrase: string, href: string): { html: string; linked: boolean } {
+  const already = `href="${href}">${phrase}<`;
+  if (html.includes(already)) {
+    return { html, linked: true };
+  }
+
+  let searchFrom = 0;
+  while (searchFrom < html.length) {
+    const idx = html.indexOf(phrase, searchFrom);
+    if (idx === -1) return { html, linked: false };
+    const before = html.slice(0, idx);
+    if (isInsideOpenAnchor(before) || isInsideTag(before)) {
+      searchFrom = idx + phrase.length;
+      continue;
+    }
+    return {
+      html: `${html.slice(0, idx)}<a href="${href}">${phrase}</a>${html.slice(idx + phrase.length)}`,
+      linked: true,
+    };
+  }
+  return { html, linked: false };
+}
+
+function injectPhraseOrFallback(html: string, slug?: string): string {
+  if (!slug) return html;
+  const rule = PHRASE_LINKS_BY_SLUG[slug];
+  if (!rule) return html;
+  const wrapped = linkFirstPhrase(html, rule.phrase, rule.href);
+  if (wrapped.linked) return wrapped.html;
+  if (html.includes(rule.fallbackMarker)) return html;
+  return `${wrapped.html}\n${rule.fallbackHtml}`;
+}
+
 const SHOPIFY_ECOMMERCE_HREF = '/services/ecommerce';
 const SHOPIFY_CTA_MARKER = 'data-shopify-cta';
 const SHOPIFY_CTA_HTML = `<p ${SHOPIFY_CTA_MARKER}><a href="${SHOPIFY_ECOMMERCE_HREF}">רוצים חנות שופיפיי בעברית? נקים לכם אותה</a></p>`;
@@ -208,8 +287,14 @@ export function cleanupBlogHtml(html: string, slug?: string): string {
     out = injectSmallBusinessCostIntro(out);
   }
 
+  out = injectPhraseOrFallback(out, slug);
+
   if (slug === PARDES_BUILDING_SLUG) {
     out = injectPardesBuildingCta(out);
+  }
+
+  if (slug === ECOMMERCE_POST_SLUG) {
+    out = injectEcommercePostCta(out);
   }
 
   return injectCodeFaqs(appendContextualLinks(out, slug), slug);

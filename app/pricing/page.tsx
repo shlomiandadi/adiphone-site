@@ -286,6 +286,21 @@ export default function PricingPage() {
         </div>
       </section>
 
+      <section data-reveal className="px-4 pb-16">
+        <div className="container mx-auto max-w-3xl text-right">
+          <h3 className="mb-3 text-xl font-semibold text-gray-900">כמה עולה חנות אינטרנטית?</h3>
+          <p className="text-lg leading-relaxed text-gray-700">
+            המחיר תלוי במספר המוצרים, בסליקה ובתשלומים, בחיבורים למלאי או למשלוחים ובעיצוב הקטלוג.
+            אין מספר אחד שמתאים לכל עסק — אחרי אפיון קצר תקבלו הצעת מחיר מותאמת.
+            לפירוט על הקמה וסליקה ראו{' '}
+            <Link href="/services/ecommerce" className="font-semibold text-blue-700 underline">
+              בניית חנות אינטרנטית
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
       <section data-reveal className="px-4 py-16">
         <div className="container mx-auto max-w-6xl">
           <h2 className="mb-8 text-center text-3xl font-bold text-gray-900">השוואת חבילות</h2>

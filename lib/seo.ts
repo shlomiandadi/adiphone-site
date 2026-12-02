@@ -114,7 +114,7 @@ export const BLOG_META_OVERRIDES: Record<
     relatedLabel: 'שירות ניהול קמפיינים ממומנים',
   },
   'ptrvnvt-bynh-mlakvtyt': {
-    metaTitle: 'בינה מלאכותית לעסקים: מדריך מעשי ליישום ב-2026',
+    metaTitle: 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstak',
     metaDesc:
       'מדריך מעשי ליישום בינה מלאכותית בעסק: צ׳אטבוט, לידים וקידום במנועי AI. איך בוחרים פתרון ומתחילים בליווי Top Webstak.',
     relatedService: SERVICE_CANONICALS.ai,
@@ -153,6 +153,17 @@ export const BLOG_META_OVERRIDES: Record<
       'אתר שופיפיי בעברית: כמה עולה חנות Shopify, מה היתרונות והחסרונות, ומתי זה מתאים לעסק. קבלו ייעוץ חינם מ-Top Webstak ונקים לכם חנות שמוכרת.',
     relatedService: '/services/ecommerce',
     relatedLabel: 'הקמת חנות אונליין',
+  },
+  'bnyyt-chnvyvt-avnlyyn': {
+    relatedService: '/services/ecommerce',
+    relatedLabel: 'בניית חנות אינטרנטית',
+  },
+  'bnyyt-atr-ayntrnt-chyph': {
+    metaTitle: 'טיפים לבניית אתר לעסק בחיפה: מדריך לבעלי עסקים | Top Webstak',
+    metaDesc:
+      'טיפים לבניית אתר לעסק בחיפה: מה לבדוק בעיצוב, בנייד ובפניות לפני שמתחילים. מדריך לבעלי עסקים מ-Top Webstak, בלי לבלבל עם עמוד השירות.',
+    relatedService: '/services/bniyat-atarim-haifa',
+    relatedLabel: 'בניית אתרים בחיפה',
   },
   'bnyyt-atrym-laskym-ktnym': {
     metaTitle: 'בניית אתר לעסק קטן: כמה זה עולה ב-2026 | Top Webstak',

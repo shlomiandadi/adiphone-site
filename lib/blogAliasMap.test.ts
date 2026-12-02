@@ -25,7 +25,8 @@ describe('blog alias 301 map', () => {
     assert.equal(lookupAliasDestination('/blog/tyk-abvdvt'), '/portfolio');
     assert.equal(lookupAliasDestination('/blog/ptrvnvt-cloud-abtchh-v-devops'), '/services/cloud');
     assert.equal(lookupAliasDestination('/blog/pytvch-atrym-seo-shyvvk-dygytly'), '/services');
-    assert.equal(lookupAliasDestination('/blog/bnyyt-atr-ayntrnt-chyph'), '/services/bniyat-atarim-haifa');
+    assert.equal(lookupAliasDestination('/blog/bnyyt-atr-ayntrnt-chyph'), null);
+    assert.equal(isRedirectedBlogSlug('bnyyt-atr-ayntrnt-chyph'), false);
     assert.equal(lookupAliasDestination('/services/software'), '/services/software-development');
   });
 

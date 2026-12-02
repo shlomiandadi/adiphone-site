@@ -63,6 +63,54 @@ describe('cleanupBlogHtml', () => {
     assert.equal(once.split('href="/services/ecommerce"').length - 1, 3);
   });
 
+  test('ecommerce store post wraps the first phrase and injects a top CTA', () => {
+    const html =
+      '<h2>איך בוחרים</h2><p>בניית חנות אינטרנטית מתחילה בפלטפורמה. אחר כך שוב בניית חנות אינטרנטית.</p>';
+    const cleaned = cleanupBlogHtml(html, 'bnyyt-chnvyvt-avnlyyn');
+    assert.match(cleaned, /data-ecommerce-post-cta/);
+    assert.equal(cleaned.startsWith('<aside'), true);
+    assert.equal(cleaned.split('href="/services/ecommerce">בניית חנות אינטרנטית').length - 1, 2);
+    assert.equal(cleaned.includes('data-ecommerce-phrase-fallback'), false);
+    assert.equal(cleanupBlogHtml(html, 'other-post').includes('/services/ecommerce'), false);
+
+    const missing = cleanupBlogHtml('<p>תוכן על חנויות.</p>', 'bnyyt-chnvyvt-avnlyyn');
+    assert.match(missing, /data-ecommerce-phrase-fallback/);
+    assert.match(missing, /href="\/services\/ecommerce">בניית חנות אינטרנטית/);
+  });
+
+  test('haifa tips post wraps the first local-service phrase or falls back', () => {
+    const html = '<p>לפני שבוחרים ספק, בניית אתרים בחיפה דורשת גם נוכחות בנייד.</p>';
+    const cleaned = cleanupBlogHtml(html, 'bnyyt-atr-ayntrnt-chyph');
+    assert.match(cleaned, /data-haifa-building-cta/);
+    assert.match(
+      cleaned,
+      /לפני שבוחרים ספק, <a href="\/services\/bniyat-atarim-haifa">בניית אתרים בחיפה<\/a> דורשת/
+    );
+    assert.equal(cleaned.includes('data-haifa-phrase-fallback'), false);
+    assert.equal(cleaned.startsWith('<aside'), true);
+
+    const missing = cleanupBlogHtml('<p>טיפים לעסק בחיפה.</p>', 'bnyyt-atr-ayntrnt-chyph');
+    assert.match(missing, /data-haifa-phrase-fallback/);
+    assert.match(missing, /href="\/services\/bniyat-atarim-haifa">בניית אתרים בחיפה/);
+  });
+
+  test('AI solutions post wraps the first business-facing phrase or falls back', () => {
+    const html = '<p>המדריך הזה מסביר בינה מלאכותית לעסקים בלי ז׳רגון מיותר.</p>';
+    const cleaned = cleanupBlogHtml(html, 'ptrvnvt-bynh-mlakvtyt');
+    assert.match(
+      cleaned,
+      /המדריך הזה מסביר <a href="\/services\/ai">בינה מלאכותית לעסקים<\/a> בלי/
+    );
+    assert.equal(cleaned.includes('data-ai-phrase-fallback'), false);
+    assert.equal(cleanupBlogHtml('<p>תוכן.</p>', 'other-post').includes('/services/ai'), false);
+
+    const encyclopedia =
+      '<p>בינה מלאכותית (AI) היא ענף במדעי המחשב שמטרתו לפתח מכונות המסוגלות לחשוב, ללמוד, להבין, ולבצע משימות באופן המדמה אינטליגנציה אנושית.</p>';
+    const fallback = cleanupBlogHtml(encyclopedia, 'ptrvnvt-bynh-mlakvtyt');
+    assert.match(fallback, /data-ai-phrase-fallback/);
+    assert.match(fallback, /href="\/services\/ai">בינה מלאכותית לעסקים/);
+  });
+
   test('injects distinct ChatGPT Business Hub anchors on the two AI posts', () => {
     const profile = cleanupBlogHtml('<p>תוכן.</p>', 'chatgpt-business-mvl-profil-chevra');
     const bot = cleanupBlogHtml('<p>תוכן.</p>', 'ai-bot-for-businesses');

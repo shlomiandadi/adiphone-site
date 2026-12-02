@@ -78,22 +78,6 @@ describe('cleanupBlogHtml', () => {
     assert.match(missing, /href="\/services\/ecommerce">בניית חנות אינטרנטית/);
   });
 
-  test('haifa tips post wraps the first local-service phrase or falls back', () => {
-    const html = '<p>לפני שבוחרים ספק, בניית אתרים בחיפה דורשת גם נוכחות בנייד.</p>';
-    const cleaned = cleanupBlogHtml(html, 'bnyyt-atr-ayntrnt-chyph');
-    assert.match(cleaned, /data-haifa-building-cta/);
-    assert.match(
-      cleaned,
-      /לפני שבוחרים ספק, <a href="\/services\/bniyat-atarim-haifa">בניית אתרים בחיפה<\/a> דורשת/
-    );
-    assert.equal(cleaned.includes('data-haifa-phrase-fallback'), false);
-    assert.equal(cleaned.startsWith('<aside'), true);
-
-    const missing = cleanupBlogHtml('<p>טיפים לעסק בחיפה.</p>', 'bnyyt-atr-ayntrnt-chyph');
-    assert.match(missing, /data-haifa-phrase-fallback/);
-    assert.match(missing, /href="\/services\/bniyat-atarim-haifa">בניית אתרים בחיפה/);
-  });
-
   test('AI solutions post wraps the first business-facing phrase or falls back', () => {
     const html = '<p>המדריך הזה מסביר בינה מלאכותית לעסקים בלי ז׳רגון מיותר.</p>';
     const cleaned = cleanupBlogHtml(html, 'ptrvnvt-bynh-mlakvtyt');

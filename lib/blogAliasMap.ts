@@ -37,6 +37,10 @@ export const BLOG_ALIAS_RULES: AliasRule[] = [
     "destination": "/services/bniyat-atarim-pardes-hana"
   },
   {
+    "source": "/blog/bnyyt-atr-ayntrnt-chyph",
+    "destination": "/services/bniyat-atarim-haifa"
+  },
+  {
     "source": "/blog/building-websites-for-businesses",
     "destination": "/blog/bnyyt-atrym-laskym-ktnym"
   },

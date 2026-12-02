@@ -81,15 +81,6 @@ function injectEcommercePostCta(html: string): string {
   return `${ECOMMERCE_POST_CTA}\n${html}`;
 }
 
-const HAIFA_POST_SLUG = 'bnyyt-atr-ayntrnt-chyph';
-const HAIFA_POST_CTA_MARKER = 'data-haifa-building-cta';
-const HAIFA_POST_CTA = `<aside ${HAIFA_POST_CTA_MARKER} class="not-prose my-8 rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6 text-right"><p class="mb-3 text-lg leading-relaxed text-gray-800">המדריך הזה הוא טיפים לבעלי עסקים. מי שמחפש את השירות עצמו בחיפה ובקריות מוזמן לעמוד <a href="/services/bniyat-atarim-haifa">בניית אתרים בחיפה</a>.</p><p><a href="/services/bniyat-atarim-haifa">לקביעת שיחת ייעוץ על בניית אתרים בחיפה</a></p></aside>`;
-
-function injectHaifaBuildingCta(html: string): string {
-  if (html.includes(HAIFA_POST_CTA_MARKER)) return html;
-  return `${HAIFA_POST_CTA}\n${html}`;
-}
-
 type PhraseLinkRule = {
   phrase: string;
   href: string;
@@ -103,12 +94,6 @@ const PHRASE_LINKS_BY_SLUG: Record<string, PhraseLinkRule> = {
     href: '/services/ecommerce',
     fallbackMarker: 'data-ecommerce-phrase-fallback',
     fallbackHtml: `<p data-ecommerce-phrase-fallback>מי שרוצה חנות מוכנה לעסק, ולא רק השוואת פלטפורמות, יכול לפנות ל<a href="/services/ecommerce">בניית חנות אינטרנטית</a>.</p>`,
-  },
-  'bnyyt-atr-ayntrnt-chyph': {
-    phrase: 'בניית אתרים בחיפה',
-    href: '/services/bniyat-atarim-haifa',
-    fallbackMarker: 'data-haifa-phrase-fallback',
-    fallbackHtml: `<p data-haifa-phrase-fallback>הטיפים האלה משלימים את השירות עצמו. לעסק בחיפה ובקריות שצריך אתר בפועל, ראו <a href="/services/bniyat-atarim-haifa">בניית אתרים בחיפה</a>.</p>`,
   },
   'ptrvnvt-bynh-mlakvtyt': {
     phrase: 'בינה מלאכותית לעסקים',
@@ -310,10 +295,6 @@ export function cleanupBlogHtml(html: string, slug?: string): string {
 
   if (slug === ECOMMERCE_POST_SLUG) {
     out = injectEcommercePostCta(out);
-  }
-
-  if (slug === HAIFA_POST_SLUG) {
-    out = injectHaifaBuildingCta(out);
   }
 
   return injectCodeFaqs(appendContextualLinks(out, slug), slug);

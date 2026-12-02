@@ -158,13 +158,6 @@ export const BLOG_META_OVERRIDES: Record<
     relatedService: '/services/ecommerce',
     relatedLabel: 'בניית חנות אינטרנטית',
   },
-  'bnyyt-atr-ayntrnt-chyph': {
-    metaTitle: 'טיפים לבניית אתר לעסק בחיפה: מדריך לבעלי עסקים | Top Webstak',
-    metaDesc:
-      'טיפים לבניית אתר לעסק בחיפה: מה לבדוק בעיצוב, בנייד ובפניות לפני שמתחילים. מדריך לבעלי עסקים מ-Top Webstak, בלי לבלבל עם עמוד השירות.',
-    relatedService: '/services/bniyat-atarim-haifa',
-    relatedLabel: 'בניית אתרים בחיפה',
-  },
   'bnyyt-atrym-laskym-ktnym': {
     metaTitle: 'בניית אתר לעסק קטן: כמה זה עולה ב-2026 | Top Webstak',
     metaDesc:

@@ -110,25 +110,6 @@ describe('blog meta overrides', () => {
     assert.equal(merged.description, row.metaDesc);
   });
 
-  test('haifa blog title is a tips guide and is re-applied after CMS merge', () => {
-    const row = BLOG_META_OVERRIDES['bnyyt-atr-ayntrnt-chyph'];
-    assert.equal(row.metaTitle, 'טיפים לבניית אתר לעסק בחיפה: מדריך לבעלי עסקים | Top Webstak');
-    assert.ok((row.metaTitle?.length || 0) <= 60);
-    assert.match(row.metaTitle || '', /^טיפים לבניית אתר/);
-    assert.equal(row.metaTitle?.includes('בניית אתרים בחיפה'), false);
-    assert.equal(row.relatedService, '/services/bniyat-atarim-haifa');
-
-    const merged = applyHardcodedBlogMetadata('bnyyt-atr-ayntrnt-chyph', {
-      title: { absolute: 'בניית אתרים בחיפה | Top Webstak' },
-      description: 'old haifa blog',
-      openGraph: { title: 'old og', description: 'old og desc' },
-      twitter: { title: 'old tw', description: 'old tw desc' },
-    });
-    assert.deepEqual(merged.title, { absolute: row.metaTitle });
-    assert.equal(merged.description, row.metaDesc);
-    assert.equal(merged.openGraph?.title, row.metaTitle);
-  });
-
   test('mh-zh-seo title is re-applied after the seo-agent title', () => {
     const row = BLOG_META_OVERRIDES['mh-zh-seo'];
     assert.equal(row.metaTitle, 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstak');

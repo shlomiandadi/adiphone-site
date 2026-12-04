@@ -17,6 +17,7 @@ import {
   getSiteUrl,
   normalizeCanonicalUrl,
   resolveBlogOgImage,
+  stripBrandFromHeading,
 } from '../../../lib/seo';
 import { cleanupBlogHtml, extractAndStripAioSummary } from '../../../lib/blog-content-cleanup';
 import { enhanceBlogHtml } from '../../../lib/blog-article-enhance';
@@ -53,9 +54,10 @@ export async function generateStaticParams() {
 }
 
 /**
- * The page template already renders the single <h1> (post.title). Some DB-stored
- * post bodies contain an additional <h1>, producing two H1s per page. Demote any
- * in-content <h1> to <h2> so each post has exactly one H1.
+ * On-page H1 is `BLOG_META_OVERRIDES[slug].metaTitle` when set, otherwise Neon
+ * `Post.title`. Both can carry a trailing " | Top Webstak"; stripBrandFromHeading
+ * sanitizes the rendered H1. <title> still uses metaTitle / Post.metaTitle.
+ * Some DB-stored post bodies contain an extra <h1>; demote those to <h2>.
  */
 function demoteContentHeadings(html: string): string {
   if (!html) return html;
@@ -352,7 +354,9 @@ export default async function BlogPost({ params }: { params: { slug: string } })
               {post.category}
             </span>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              {BLOG_META_OVERRIDES[post.slug]?.metaTitle || post.title}
+              {stripBrandFromHeading(
+                BLOG_META_OVERRIDES[post.slug]?.metaTitle || post.title
+              )}
             </h1>
             <div className="flex items-center justify-center space-x-4">
               <span>{formatDate(post.createdAt)}</span>

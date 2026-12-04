@@ -9,10 +9,13 @@ describe('relatedArticleLinks', () => {
     assert.ok(hrefs.includes('/blog/ayk-lbchvr-chbrt-kydvm-atrym'));
   });
 
-  test('AI posts point at the AI guide and AEO page', () => {
+  test('AI posts point at the AI guide, AEO page, and ChatGPT Business Hub', () => {
     const hrefs = relatedArticleLinks('ai-bot-for-businesses', 'AI').map((item) => item.href);
     assert.ok(hrefs.includes('/blog/ptrvnvt-bynh-mlakvtyt'));
     assert.ok(hrefs.includes('/services/aeo-geo'));
+    assert.ok(hrefs.includes('/services/chatgpt-business-hub'));
+    const aiGuide = relatedArticleLinks('ptrvnvt-bynh-mlakvtyt', 'בינה מלאכותית').map((item) => item.href);
+    assert.ok(aiGuide.includes('/services/chatgpt-business-hub'));
   });
 
   test('small-business website post points at web-development and a city page', () => {

@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
 import { metadata as blogMetadata } from '../../metadata';
+import { applyBlogCategoryMetadata, BLOG_CATEGORY_META } from '../../../../lib/seo';
 import { getPostsByCategorySlugCached } from '../../../../lib/posts';
 import { SetBreadcrumbLeaf } from '../../../components/BreadcrumbLeaf';
 import PageBreadcrumbJsonLd from '../../../components/PageBreadcrumbJsonLd';
@@ -39,7 +40,9 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return mergeSeoAgentMetadata(`/blog/category/${params.category}`, blogMetadata);
+  const path = `/blog/category/${params.category}`;
+  const merged = await mergeSeoAgentMetadata(path, blogMetadata);
+  return applyBlogCategoryMetadata(params.category, merged);
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -52,6 +55,7 @@ export default async function CategoryPage({ params }: Props) {
 
   const Icon = categoryIcons[category] || FaBlog;
   const title = categoryTitles[category] || categoryRecord.name;
+  const categorySeo = BLOG_CATEGORY_META[params.category];
   const description = categoryRecord.description?.trim() || '';
 
   return (
@@ -64,7 +68,15 @@ export default async function CategoryPage({ params }: Props) {
           <Icon className="text-4xl text-primary" />
           <h1 className="text-4xl font-bold">{title}</h1>
         </div>
-        {description ? (
+        {categorySeo ? (
+          <p className="mt-4 mx-auto max-w-2xl text-gray-600 leading-relaxed">
+            {categorySeo.intro}{' '}
+            <Link href={categorySeo.introHref} className="font-semibold text-blue-700 underline">
+              {categorySeo.introAnchor}
+            </Link>
+            .
+          </p>
+        ) : description ? (
           <p className="mt-4 mx-auto max-w-2xl text-gray-600">{description}</p>
         ) : null}
       </div>

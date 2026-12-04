@@ -8,6 +8,7 @@ const SEO_GUIDES: RelatedLink[] = [
 const AI_GUIDES: RelatedLink[] = [
   { href: '/blog/ptrvnvt-bynh-mlakvtyt', label: 'מדריך בינה מלאכותית לעסקים' },
   { href: '/services/aeo-geo', label: 'קידום במנועי AI' },
+  { href: '/services/chatgpt-business-hub', label: 'עסק ב-ChatGPT Business Hub' },
 ];
 
 const SEO_SLUGS = new Set([
@@ -23,6 +24,15 @@ const AI_SLUGS = new Set([
   'ptrvnvt-bynh-mlakvtyt',
   'ai-bot-for-businesses',
   'ptrvnvt-cloud-abtchh-v-devops',
+  'chatgpt-business-mvl-profil-chevra',
+  'What-is-AEO-Answer-Engine-Optimization-and-Why-Does-It-Change',
+]);
+
+/** AI posts that should show a ChatGPT Business Hub service callout (code-level, not DB). */
+export const CHATGPT_HUB_CALLOUT_SLUGS = new Set([
+  'ptrvnvt-bynh-mlakvtyt',
+  'ai-bot-for-businesses',
+  'What-is-AEO-Answer-Engine-Optimization-and-Why-Does-It-Change',
 ]);
 
 const WEBSITE_SLUGS = new Set([

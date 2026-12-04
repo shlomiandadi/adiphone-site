@@ -186,6 +186,48 @@ export const BLOG_META_OVERRIDES: Record<
 const TITLE_BRAND_SUFFIX = ' | Top Webstak';
 
 /**
+ * Visible H1 only: drop a trailing brand suffix that belongs in <title>, not on-page H1.
+ * Does not change document titles.
+ */
+export function stripBrandFromHeading(heading: string): string {
+  const stripped = heading
+    .replace(/\s*\|\s*Top Webstak\s*$/i, '')
+    .replace(/\s*-\s*Top Webstak\s*$/i, '')
+    .trim();
+  return stripped || heading;
+}
+
+export type BlogCategoryMeta = {
+  title: string;
+  description: string;
+  intro: string;
+  introHref: string;
+  introAnchor: string;
+};
+
+/** Code-level category SEO (Neon category rows are not unique vs /blog). */
+export const BLOG_CATEGORY_META: Record<string, BlogCategoryMeta> = {
+  'web-development': {
+    title: 'מדריכי בניית אתרים ופיתוח אתרים לעסק | Top Webstak',
+    description:
+      'מדריכים בעברית על בניית אתרים ופיתוח אתרים: תכנון אתר תדמית, בחירת פלטפורמה ושיפור אתר קיים. קראו את המדריכים והמשיכו לשירות בניית אתרים של Top Webstak.',
+    intro:
+      'בקטגוריה הזו תמצאו מדריכים על בניית אתרים ופיתוח אתרים לעסקים: איך מתכננים אתר תדמית, מה לבדוק לפני בחירת פלטפורמה, ואיך משפרים אתר קיים. המאמרים מתמקדים בתהליך, בתוכן ובחוויית משתמש. אם אתם מוכנים להקים אתר, המשיכו לעמוד',
+    introHref: '/services/web-development',
+    introAnchor: 'בניית אתרים',
+  },
+};
+
+export function applyBlogCategoryMetadata(slug: string, meta: Metadata): Metadata {
+  const path = `/blog/category/${slug}`;
+  const override = BLOG_CATEGORY_META[slug];
+  const stamped = override
+    ? stampHardcodedMeta(meta, override.title, override.description)
+    : meta;
+  return withSelfCanonical(path, stamped);
+}
+
+/**
  * Code-owned titles for service pages. Re-applied after mergeSeoAgentMetadata
  * so a Neon/CMS row cannot put the old description or title back.
  */

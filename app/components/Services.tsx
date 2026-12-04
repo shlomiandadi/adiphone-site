@@ -91,6 +91,10 @@ export default function Services() {
           <Link href="/services/aeo-geo" className="font-semibold text-blue-700 underline dark:text-blue-400">
             קידום במנועי AI (AEO ו-GEO)
           </Link>
+          {' '}או{' '}
+          <Link href="/services/chatgpt-business-hub" className="font-semibold text-blue-700 underline dark:text-blue-400">
+            הקמת עסק ב-ChatGPT Business Hub
+          </Link>
           ?
         </p>
         <div className="text-center mt-12">

@@ -1,14 +1,17 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import {
+  applyBlogCategoryMetadata,
   applyHardcodedBlogMetadata,
   applyHardcodedPageMetadata,
+  BLOG_CATEGORY_META,
   BLOG_META_OVERRIDES,
   completeOpenGraph,
   DEFAULT_OG_IMAGE,
   PAGE_META_OVERRIDES,
   reapplyCodeMetadata,
   resolveBlogOgImage,
+  stripBrandFromHeading,
 } from './seo.ts';
 
 describe('resolveBlogOgImage', () => {
@@ -129,6 +132,57 @@ describe('blog meta overrides', () => {
     assert.equal(merged.openGraph?.title, row.metaTitle);
     assert.equal(merged.openGraph?.description, row.metaDesc);
     assert.equal(merged.twitter && 'title' in merged.twitter ? merged.twitter.title : '', row.metaTitle);
+  });
+});
+
+describe('stripBrandFromHeading', () => {
+  test('drops trailing brand from blog H1 sources without touching inner titles', () => {
+    assert.equal(
+      stripBrandFromHeading('פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstak'),
+      'פתרונות בינה מלאכותית: מדריך מעשי לעסק'
+    );
+    assert.equal(stripBrandFromHeading('אתר שופיפיי בעברית| Top Webstak'), 'אתר שופיפיי בעברית');
+    assert.equal(stripBrandFromHeading('מה זה SEO - Top Webstak'), 'מה זה SEO');
+    assert.equal(stripBrandFromHeading('בניית אתר לעסק קטן'), 'בניית אתר לעסק קטן');
+  });
+});
+
+describe('blog category meta', () => {
+  test('web-development category has unique branded title and description', () => {
+    const row = BLOG_CATEGORY_META['web-development'];
+    assert.ok(row);
+    assert.ok(row.title.length >= 50 && row.title.length <= 60, `title is ${row.title.length}`);
+    assert.match(row.title, /\| Top Webstak$/);
+    assert.match(row.title, /בניית אתרים/);
+    assert.match(row.title, /פיתוח אתרים/);
+    assert.ok(row.description.length >= 140 && row.description.length <= 155, `desc is ${row.description.length}`);
+    assert.match(row.description, /בניית אתרים/);
+    assert.match(row.description, /פיתוח אתרים/);
+    assert.equal(row.description.includes('מע"מ'), false);
+    assert.equal(row.introHref, '/services/web-development');
+    assert.equal(row.introAnchor, 'בניית אתרים');
+    assert.match(row.intro, /בניית אתרים/);
+  });
+
+  test('category metadata sets a self canonical and unique title vs /blog', () => {
+    const merged = applyBlogCategoryMetadata('web-development', {
+      title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak' },
+      description: 'בלוג בניית וקידום אתרים של Top Webstak: מדריכים מעשיים ל-SEO.',
+      alternates: { canonical: '/blog' },
+    });
+    assert.deepEqual(merged.title, { absolute: BLOG_CATEGORY_META['web-development'].title });
+    assert.equal(merged.description, BLOG_CATEGORY_META['web-development'].description);
+    assert.equal(merged.alternates?.canonical, 'https://adi-phone.co.il/blog/category/web-development');
+
+    const other = applyBlogCategoryMetadata('seo', {
+      title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak' },
+      description: 'shared',
+      alternates: { canonical: '/blog' },
+    });
+    assert.equal(other.alternates?.canonical, 'https://adi-phone.co.il/blog/category/seo');
+    assert.deepEqual(other.title, {
+      absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak',
+    });
   });
 });
 

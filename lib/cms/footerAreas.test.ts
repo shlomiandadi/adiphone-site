@@ -10,7 +10,14 @@ import {
   withRequiredServiceLinks,
   withServiceAreaColumn,
 } from './footerData.ts';
-import { SOCIAL_INSTAGRAM, SOCIAL_X } from '../social.ts';
+import {
+  PUBLISHED_SOCIAL_NAV_LINKS,
+  SOCIAL_INSTAGRAM,
+  SOCIAL_TIKTOK,
+  SOCIAL_TIKTOK_ENABLED,
+  SOCIAL_X,
+  SOCIAL_YOUTUBE,
+} from '../social.ts';
 
 describe('withRequiredFaqLink', () => {
   test('injects FAQ into quick links when CMS omitted it', () => {
@@ -97,20 +104,31 @@ describe('withServiceAreaColumn', () => {
 });
 
 describe('withRequiredSocialLinks', () => {
-  test('hardcoded contact column already includes Instagram and X', () => {
+  test('hardcoded contact column already includes the public social nav', () => {
     const urls = FOOTER_CONTACT_LINKS.map((link) => link.url);
+    for (const link of PUBLISHED_SOCIAL_NAV_LINKS) {
+      assert.ok(urls.includes(link.url));
+    }
     assert.ok(urls.includes(SOCIAL_INSTAGRAM));
     assert.ok(urls.includes(SOCIAL_X));
+    assert.ok(urls.includes(SOCIAL_YOUTUBE));
+    assert.equal(urls.includes(SOCIAL_TIKTOK), SOCIAL_TIKTOK_ENABLED);
   });
 
-  test('injects missing Instagram and X into a CMS contact column', () => {
+  test('injects missing Instagram, X and YouTube into a CMS contact column', () => {
     const merged = withRequiredSocialLinks({
       ...HARDCODED_FOOTER,
       columns: HARDCODED_FOOTER.columns.map((column) =>
         column.kind === 'contact'
           ? {
               ...column,
-              links: column.links.filter((link) => link.icon !== 'instagram' && link.icon !== 'x'),
+              links: column.links.filter(
+                (link) =>
+                  link.icon !== 'instagram' &&
+                  link.icon !== 'x' &&
+                  link.icon !== 'youtube' &&
+                  link.icon !== 'tiktok'
+              ),
             }
           : column
       ),
@@ -119,5 +137,27 @@ describe('withRequiredSocialLinks', () => {
     const urls = column?.links.map((link) => link.url) || [];
     assert.ok(urls.includes(SOCIAL_INSTAGRAM));
     assert.ok(urls.includes(SOCIAL_X));
+    assert.ok(urls.includes(SOCIAL_YOUTUBE));
+    assert.equal(urls.includes(SOCIAL_TIKTOK), SOCIAL_TIKTOK_ENABLED);
+  });
+
+  test('strips TikTok from a CMS contact column while the handle is unpublished', () => {
+    const merged = withRequiredSocialLinks({
+      ...HARDCODED_FOOTER,
+      columns: HARDCODED_FOOTER.columns.map((column) =>
+        column.kind === 'contact'
+          ? {
+              ...column,
+              links: [
+                ...column.links,
+                { title: 'TikTok', url: SOCIAL_TIKTOK, icon: 'tiktok', openInNewTab: true },
+              ],
+            }
+          : column
+      ),
+    });
+    const column = merged.columns.find((item) => item.kind === 'contact');
+    const urls = column?.links.map((link) => link.url) || [];
+    assert.equal(urls.includes(SOCIAL_TIKTOK), SOCIAL_TIKTOK_ENABLED);
   });
 });

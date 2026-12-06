@@ -1,5 +1,5 @@
 import type { PortfolioDemo } from '../../lib/portfolioDemos';
-import PortfolioDemoPlayer from './PortfolioDemoPlayer';
+import PortfolioDemoPlayerIsland from './PortfolioDemoPlayerIsland';
 
 export default function PortfolioDemoCard({
   demo,
@@ -25,7 +25,7 @@ export default function PortfolioDemoCard({
             {new URL(demo.liveUrl).host}
           </span>
         </div>
-        <PortfolioDemoPlayer demo={demo} />
+        <PortfolioDemoPlayerIsland demo={demo} />
       </div>
 
       <div className="flex flex-1 flex-col p-6 pb-24 md:pb-6">

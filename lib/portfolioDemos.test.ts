@@ -20,6 +20,10 @@ const pageSource = readFileSync(join(repoRoot, 'app/portfolio/page.tsx'), 'utf8'
 const sectionSource = readFileSync(join(repoRoot, 'app/components/PortfolioDemos.tsx'), 'utf8');
 const cardSource = readFileSync(join(repoRoot, 'app/components/PortfolioDemoCard.tsx'), 'utf8');
 const playerSource = readFileSync(join(repoRoot, 'app/components/PortfolioDemoPlayer.tsx'), 'utf8');
+const islandSource = readFileSync(
+  join(repoRoot, 'app/components/PortfolioDemoPlayerIsland.tsx'),
+  'utf8'
+);
 const demosSource = readFileSync(join(repoRoot, 'lib/portfolioDemos.ts'), 'utf8');
 const landingViewSource = readFileSync(
   join(repoRoot, 'app/services/landing-pages/View.tsx'),
@@ -59,6 +63,7 @@ const showcaseUi =
   sectionSource +
   cardSource +
   playerSource +
+  islandSource +
   landingExampleSource +
   cardExampleSource +
   serviceExampleSource;
@@ -144,10 +149,14 @@ describe('portfolio demo videos', () => {
     assert.match(playerSource, /playsInline/);
     assert.match(playerSource, /preload="none"/);
     assert.doesNotMatch(playerSource, /poster=\{demo\.poster\}|poster="/);
-    assert.match(playerSource, /rootMargin: '200px 0px'/);
+    assert.match(islandSource, /rootMargin: '200px 0px'/);
+    assert.match(islandSource, /import\('\.\/PortfolioDemoPlayer'\)/);
+    assert.doesNotMatch(islandSource, /framer-motion/);
+    assert.match(islandSource, /loading="lazy"/);
+    assert.match(islandSource, /decoding="async"/);
+    assert.match(cardSource, /PortfolioDemoPlayerIsland/);
+    assert.doesNotMatch(cardSource, /from '\.\/PortfolioDemoPlayer'/);
     assert.match(playerSource, /nearViewport \?/);
-    assert.match(playerSource, /loading="lazy"/);
-    assert.match(playerSource, /width=\{640\}/);
     assert.doesNotMatch(playerSource, /priority/);
     assert.match(playerSource, /<source src=\{demo\.webm\} type="video\/webm" \/>/);
     assert.match(playerSource, /<source src=\{demo\.mp4\} type="video\/mp4" \/>/);
@@ -171,10 +180,10 @@ describe('portfolio demo videos', () => {
   });
 
   test('landing-pages service shows the landing demo example without changing meta', () => {
-    assert.match(landingViewSource, /next\/dynamic/);
+    assert.doesNotMatch(landingViewSource, /next\/dynamic/);
     assert.match(
       landingViewSource,
-      /dynamic\(\s*\(\) => import\('\.\.\/\.\.\/components\/LandingPageDemoExample'\)/
+      /import LandingPageDemoExample from '\.\.\/\.\.\/components\/LandingPageDemoExample'/
     );
     assert.match(landingViewSource, /beforeFaq=\{<LandingPageDemoExample \/>\}/);
     assert.match(landingExampleSource, /דוגמה לדף נחיתה שבנינו/);
@@ -188,10 +197,10 @@ describe('portfolio demo videos', () => {
   });
 
   test('digital-business-card service shows the card demo example without changing meta', () => {
-    assert.match(cardViewSource, /next\/dynamic/);
+    assert.doesNotMatch(cardViewSource, /next\/dynamic/);
     assert.match(
       cardViewSource,
-      /dynamic\(\s*\(\) => import\('\.\.\/\.\.\/components\/DigitalBusinessCardDemoExample'\)/
+      /import DigitalBusinessCardDemoExample from '\.\.\/\.\.\/components\/DigitalBusinessCardDemoExample'/
     );
     assert.match(cardViewSource, /beforeFaq=\{<DigitalBusinessCardDemoExample \/>\}/);
     assert.match(cardExampleSource, /דוגמה לכרטיס ביקור דיגיטלי שבנינו/);

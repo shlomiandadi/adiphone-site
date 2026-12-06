@@ -1,12 +1,8 @@
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import { FaBullseye, FaCheck, FaMobileAlt, FaPaintBrush, FaRocket, FaWpforms } from 'react-icons/fa';
 import HebrewServiceLanding from '../../components/HebrewServiceLanding';
+import LandingPageDemoExample from '../../components/LandingPageDemoExample';
 import { FAQ, PAGE } from './content';
-
-const LandingPageDemoExample = dynamic(
-  () => import('../../components/LandingPageDemoExample')
-);
 
 const WHAT = [
   {

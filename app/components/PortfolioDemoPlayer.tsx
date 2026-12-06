@@ -8,7 +8,7 @@ export default function PortfolioDemoPlayer({ demo }: { demo: PortfolioDemo }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [nearViewport, setNearViewport] = useState(false);
+  const [nearViewport, setNearViewport] = useState(true);
   const [inView, setInView] = useState(false);
   const [playing, setPlaying] = useState(false);
 

@@ -10,7 +10,7 @@ import {
   withRequiredServiceLinks,
   withServiceAreaColumn,
 } from './footerData.ts';
-import { SOCIAL_INSTAGRAM, SOCIAL_X } from '../social.ts';
+import { SOCIAL_INSTAGRAM, SOCIAL_NAV_LINKS, SOCIAL_TIKTOK, SOCIAL_X, SOCIAL_YOUTUBE } from '../social.ts';
 
 describe('withRequiredFaqLink', () => {
   test('injects FAQ into quick links when CMS omitted it', () => {
@@ -97,20 +97,31 @@ describe('withServiceAreaColumn', () => {
 });
 
 describe('withRequiredSocialLinks', () => {
-  test('hardcoded contact column already includes Instagram and X', () => {
+  test('hardcoded contact column already includes the public social nav', () => {
     const urls = FOOTER_CONTACT_LINKS.map((link) => link.url);
+    for (const link of SOCIAL_NAV_LINKS) {
+      assert.ok(urls.includes(link.url));
+    }
     assert.ok(urls.includes(SOCIAL_INSTAGRAM));
     assert.ok(urls.includes(SOCIAL_X));
+    assert.ok(urls.includes(SOCIAL_YOUTUBE));
+    assert.ok(urls.includes(SOCIAL_TIKTOK));
   });
 
-  test('injects missing Instagram and X into a CMS contact column', () => {
+  test('injects missing Instagram, X, YouTube and TikTok into a CMS contact column', () => {
     const merged = withRequiredSocialLinks({
       ...HARDCODED_FOOTER,
       columns: HARDCODED_FOOTER.columns.map((column) =>
         column.kind === 'contact'
           ? {
               ...column,
-              links: column.links.filter((link) => link.icon !== 'instagram' && link.icon !== 'x'),
+              links: column.links.filter(
+                (link) =>
+                  link.icon !== 'instagram' &&
+                  link.icon !== 'x' &&
+                  link.icon !== 'youtube' &&
+                  link.icon !== 'tiktok'
+              ),
             }
           : column
       ),
@@ -119,5 +130,7 @@ describe('withRequiredSocialLinks', () => {
     const urls = column?.links.map((link) => link.url) || [];
     assert.ok(urls.includes(SOCIAL_INSTAGRAM));
     assert.ok(urls.includes(SOCIAL_X));
+    assert.ok(urls.includes(SOCIAL_YOUTUBE));
+    assert.ok(urls.includes(SOCIAL_TIKTOK));
   });
 });

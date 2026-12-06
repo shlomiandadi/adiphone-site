@@ -67,6 +67,29 @@ export const portfolioDemos: PortfolioDemo[] = [
     height: 720,
     uploadDate: '2026-12-06',
   },
+  {
+    slug: 'card',
+    business: 'מאיה אור / סטודיו אור',
+    industry: 'עיצוב תאורה',
+    typeBadge: 'כרטיס ביקור דיגיטלי',
+    description:
+      'כרטיס ביקור דיגיטלי דמו למעצבת התאורה מאיה אור מסטודיו אור בתל אביב. במרכז עומד כרטיס תלת־ממדי שאפשר להטות ולהפוך, עם קוד QR לשמירת איש קשר, רציף פעולות לשיחה וואטסאפ ומייל, וגלריית עבודות שנפתחת לתצוגה. הדמות, הכתובת והטלפון בדיוניים, והאתר עוצב ונבנה ע״י Top Webstak.',
+    services: [
+      'כרטיס ביקור תלת־ממדי עם הטיה, הפיכה והחזר אור',
+      'שמירת איש קשר בקובץ vCard ובקוד QR',
+      'רציף יצירת קשר: שיחה, וואטסאפ, מייל, שיתוף ומפה',
+      'גלריית עבודות עם החלקה הצידה ותצוגה מוגדלת',
+    ],
+    liveUrl: 'https://card.topwebstack.app',
+    poster:
+      'https://res.cloudinary.com/dooxg35gj/image/upload/f_auto,q_auto/portfolio-demos/card/poster',
+    webm: 'https://res.cloudinary.com/dooxg35gj/video/upload/f_webm,q_auto/portfolio-demos/card/demo-webm',
+    mp4: 'https://res.cloudinary.com/dooxg35gj/video/upload/f_mp4,q_auto/portfolio-demos/card/demo',
+    durationSeconds: 25,
+    width: 1280,
+    height: 720,
+    uploadDate: '2026-12-06',
+  },
 ];
 
 export function getPortfolioDemo(slug: string): PortfolioDemo | undefined {

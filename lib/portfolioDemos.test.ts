@@ -37,9 +37,31 @@ const landingContentSource = readFileSync(
   join(repoRoot, 'app/services/landing-pages/content.ts'),
   'utf8'
 );
+const cardViewSource = readFileSync(
+  join(repoRoot, 'app/services/digital-business-card/View.tsx'),
+  'utf8'
+);
+const cardExampleSource = readFileSync(
+  join(repoRoot, 'app/components/DigitalBusinessCardDemoExample.tsx'),
+  'utf8'
+);
+const cardMetaSource = readFileSync(
+  join(repoRoot, 'app/services/digital-business-card/metadata.ts'),
+  'utf8'
+);
+const serviceExampleSource = readFileSync(
+  join(repoRoot, 'app/components/ServicePageDemoExample.tsx'),
+  'utf8'
+);
 
 const noPriceOrVat = /מע["״]?מ|₪|\bprice\b|\bpricing\b|מחיר/i;
-const showcaseUi = sectionSource + cardSource + playerSource + landingExampleSource;
+const showcaseUi =
+  sectionSource +
+  cardSource +
+  playerSource +
+  landingExampleSource +
+  cardExampleSource +
+  serviceExampleSource;
 
 describe('portfolio demo videos', () => {
   test('first demo matches the law showcase meta', () => {
@@ -80,9 +102,31 @@ describe('portfolio demo videos', () => {
     assert.doesNotMatch(JSON.stringify(schema), noPriceOrVat);
   });
 
+  test('card demo matches the מאיה אור showcase meta', () => {
+    const card = getPortfolioDemo('card');
+    assert.ok(card);
+    assert.equal(card.business, 'מאיה אור / סטודיו אור');
+    assert.equal(card.industry, 'עיצוב תאורה');
+    assert.equal(card.typeBadge, 'כרטיס ביקור דיגיטלי');
+    assert.equal(card.liveUrl, 'https://card.topwebstack.app');
+    assert.equal(card.durationSeconds, 25);
+    assert.equal(card.width, 1280);
+    assert.equal(card.height, 720);
+    assert.equal(card.uploadDate, '2026-12-06');
+    assert.ok(card.webm.includes('f_webm'));
+    assert.ok(card.webm.includes('demo-webm'));
+    assert.ok(card.mp4.includes('f_mp4'));
+    assert.equal(card.services.length, 4);
+    assert.ok(card.services.some((item) => item.includes('תלת־ממדי')));
+    const schema = portfolioDemoVideoObject(card);
+    assert.equal(schema.duration, 'PT25S');
+    assert.equal(schema.uploadDate, '2026-12-06');
+    assert.doesNotMatch(JSON.stringify(schema), noPriceOrVat);
+  });
+
   test('VideoObject JSON-LD has required fields and no prices', () => {
     const schemas = portfolioDemoVideoObjects();
-    assert.equal(schemas.length, 2);
+    assert.equal(schemas.length, 3);
     assert.equal(schemas[0]['@type'], 'VideoObject');
     assert.equal(schemas[0].thumbnailUrl, portfolioDemos[0].poster);
     assert.equal(schemas[0].contentUrl, portfolioDemos[0].mp4);
@@ -117,19 +161,31 @@ describe('portfolio demo videos', () => {
     assert.doesNotMatch(sectionSource, /md:grid-cols-2/);
     assert.match(cardSource, /pb-24 md:pb-6/);
     assert.doesNotMatch(demosSource + showcaseUi, noPriceOrVat);
-    assert.equal(portfolioDemos.length, 2);
+    assert.equal(portfolioDemos.length, 3);
   });
 
   test('landing-pages service shows the landing demo example without changing meta', () => {
     assert.match(landingViewSource, /beforeFaq=\{<LandingPageDemoExample \/>\}/);
     assert.match(landingExampleSource, /דוגמה לדף נחיתה שבנינו/);
-    assert.match(landingExampleSource, /href="\/portfolio"/);
-    assert.match(landingExampleSource, /portfolioDemoVideoObject/);
-    assert.match(landingExampleSource, /getPortfolioDemo\('landing'\)/);
-    assert.match(landingExampleSource, /PortfolioDemoCard/);
+    assert.match(landingExampleSource, /slug="landing"/);
+    assert.match(serviceExampleSource, /href="\/portfolio"/);
+    assert.match(serviceExampleSource, /portfolioDemoVideoObject/);
+    assert.match(serviceExampleSource, /PortfolioDemoCard/);
     assert.doesNotMatch(landingExampleSource, noPriceOrVat);
     assert.match(landingMetaSource, /בניית דף נחיתה לקמפיין \| Top Webstak/);
     assert.match(landingContentSource, /דף נחיתה מ-2,500/);
+  });
+
+  test('digital-business-card service shows the card demo example without changing meta', () => {
+    assert.match(cardViewSource, /beforeFaq=\{<DigitalBusinessCardDemoExample \/>\}/);
+    assert.match(cardExampleSource, /דוגמה לכרטיס ביקור דיגיטלי שבנינו/);
+    assert.match(cardExampleSource, /slug="card"/);
+    assert.match(serviceExampleSource, /href="\/portfolio"/);
+    assert.match(serviceExampleSource, /portfolioDemoVideoObject/);
+    assert.match(serviceExampleSource, /PortfolioDemoCard/);
+    assert.match(serviceExampleSource, /preload|getPortfolioDemo/);
+    assert.doesNotMatch(cardExampleSource + serviceExampleSource, noPriceOrVat);
+    assert.match(cardMetaSource, /כרטיס ביקור דיגיטלי לעסקים \| Top Webstak/);
   });
 });
 

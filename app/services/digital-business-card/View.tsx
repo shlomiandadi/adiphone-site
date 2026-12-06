@@ -8,6 +8,7 @@ import {
   FaWhatsapp,
 } from 'react-icons/fa';
 import HebrewServiceLanding from '../../components/HebrewServiceLanding';
+import DigitalBusinessCardDemoExample from '../../components/DigitalBusinessCardDemoExample';
 import { FAQ, PAGE } from './content';
 
 const WHAT = [
@@ -138,6 +139,7 @@ export default function DigitalBusinessCardView() {
       process={PROCESS}
       whyTitle="למה Top Webstak"
       whyItems={WHY}
+      beforeFaq={<DigitalBusinessCardDemoExample />}
       faq={FAQ}
       serviceKey="digital-business-card"
       related={

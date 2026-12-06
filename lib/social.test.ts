@@ -3,7 +3,9 @@ import { describe, test } from 'node:test';
 import {
   ORGANIZATION_SAME_AS,
   PERSON_SAME_AS,
+  PUBLISHED_SOCIAL_NAV_LINKS,
   SOCIAL_NAV_LINKS,
+  SOCIAL_TIKTOK_ENABLED,
   organizationSameAs,
   SOCIAL_FACEBOOK,
   SOCIAL_GOODFIRMS,
@@ -24,7 +26,7 @@ describe('verified social profiles', () => {
         SOCIAL_FACEBOOK,
         SOCIAL_INSTAGRAM,
         SOCIAL_YOUTUBE,
-        SOCIAL_TIKTOK,
+        ...(SOCIAL_TIKTOK_ENABLED ? [SOCIAL_TIKTOK] : []),
         SOCIAL_WHATSAPP_CHANNEL,
         SOCIAL_WHATSAPP_CHAT,
         SOCIAL_GOODFIRMS,
@@ -32,6 +34,7 @@ describe('verified social profiles', () => {
     );
     assert.ok(!(ORGANIZATION_SAME_AS as readonly string[]).includes(SOCIAL_LINKEDIN));
     assert.ok(!(ORGANIZATION_SAME_AS as readonly string[]).includes(SOCIAL_X));
+    assert.equal((ORGANIZATION_SAME_AS as readonly string[]).includes(SOCIAL_TIKTOK), SOCIAL_TIKTOK_ENABLED);
   });
 
   test('person sameAs is LinkedIn and X only', () => {
@@ -53,6 +56,8 @@ describe('verified social profiles', () => {
       'whatsapp-channel',
     ]);
     assert.equal(new Set(SOCIAL_NAV_LINKS.map((link) => link.url)).size, SOCIAL_NAV_LINKS.length);
+    const published = PUBLISHED_SOCIAL_NAV_LINKS.map((link) => link.id);
+    assert.equal(published.includes('tiktok'), SOCIAL_TIKTOK_ENABLED);
   });
 
   test('organizationSameAs keeps Google Maps, dedupes, and drops personal profiles', () => {

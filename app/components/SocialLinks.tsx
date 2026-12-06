@@ -1,4 +1,4 @@
-import { SOCIAL_NAV_LINKS, type SocialNetworkId } from '../../lib/social';
+import { PUBLISHED_SOCIAL_NAV_LINKS, type SocialNetworkId } from '../../lib/social';
 
 const ICON = {
   width: 22,
@@ -112,7 +112,7 @@ export function SocialIconLink({
 export default function SocialLinks({ variant }: { variant: 'footer' | 'contact' }) {
   return (
     <nav aria-label="רשתות חברתיות" className="flex flex-wrap items-center gap-1">
-      {SOCIAL_NAV_LINKS.map((link) => (
+      {PUBLISHED_SOCIAL_NAV_LINKS.map((link) => (
         <SocialIconLink
           key={link.id}
           name={link.icon}

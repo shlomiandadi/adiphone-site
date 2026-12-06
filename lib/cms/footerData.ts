@@ -1,4 +1,4 @@
-import { SOCIAL_NAV_LINKS } from '../social.ts';
+import { isPublishedSocialIcon, PUBLISHED_SOCIAL_NAV_LINKS, SOCIAL_NAV_LINKS } from '../social.ts';
 
 export type FooterLinkView = {
   id?: string;
@@ -80,7 +80,7 @@ export const FOOTER_CONTACT_LINKS: FooterLinkView[] = [
   { title: 'info@adi-phone.co.il', url: 'mailto:info@adi-phone.co.il', icon: 'envelope' },
   { title: 'info@topwebstack.app', url: 'mailto:info@topwebstack.app', icon: 'envelope' },
   { title: 'זמיר 95, פרדס חנה', url: '', icon: 'map-marker' },
-  ...SOCIAL_NAV_LINKS.map((link) => ({
+  ...PUBLISHED_SOCIAL_NAV_LINKS.map((link) => ({
     title: link.title,
     url: link.url,
     icon: link.icon,
@@ -89,7 +89,7 @@ export const FOOTER_CONTACT_LINKS: FooterLinkView[] = [
 ];
 
 const REQUIRED_SOCIAL_LINKS = FOOTER_CONTACT_LINKS.filter((link) =>
-  SOCIAL_NAV_LINKS.some((item) => item.icon === link.icon)
+  PUBLISHED_SOCIAL_NAV_LINKS.some((item) => item.icon === link.icon)
 );
 
 const REQUIRED_EMAIL_LINKS = FOOTER_CONTACT_LINKS.filter((link) => link.icon === 'envelope');
@@ -120,7 +120,13 @@ export function withRequiredSocialLinks(data: FooterView): FooterView {
   const index = data.columns.findIndex((column) => column.kind === 'contact');
   if (index < 0) return data;
   const column = data.columns[index];
-  const links = [...column.links];
+  const configuredIcons = new Set(SOCIAL_NAV_LINKS.map((item) => item.icon));
+  const links = column.links.filter((link) => {
+    if (!link.icon || !configuredIcons.has(link.icon as (typeof SOCIAL_NAV_LINKS)[number]['icon'])) {
+      return true;
+    }
+    return isPublishedSocialIcon(link.icon);
+  });
   for (const item of REQUIRED_SOCIAL_LINKS) {
     if (!links.some((link) => link.url === item.url || link.icon === item.icon)) {
       links.push(item);

@@ -12,7 +12,7 @@ import {
   type FooterLinkView,
   type FooterView,
 } from '../../lib/cms/footerData';
-import { SOCIAL_LABELS, type SocialNetworkId } from '../../lib/social';
+import { isPublishedSocialIcon, SOCIAL_LABELS, type SocialNetworkId } from '../../lib/social';
 import { isolateLatinPhrases } from '../../lib/bidi';
 import BrandLogo from './BrandLogo';
 import BusinessDetails from './BusinessDetails';
@@ -64,7 +64,9 @@ function LinkColumn({ title, links, services }: { title: string; links: FooterLi
 
 function ContactColumn({ title, links }: { title: string; links: FooterLinkView[] }) {
   const details = links.filter((link) => !link.icon || link.icon in DETAIL_ICONS);
-  const socials = links.filter((link) => link.icon && link.icon in SOCIAL_LABELS);
+  const socials = links.filter(
+    (link) => link.icon && link.icon in SOCIAL_LABELS && isPublishedSocialIcon(link.icon)
+  );
   return (
     <div>
       <h3 className="text-xl font-bold mb-4">{title}</h3>

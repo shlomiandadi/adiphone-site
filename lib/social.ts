@@ -5,7 +5,8 @@ export const SOCIAL_FACEBOOK =
   'https://www.facebook.com/profile.php?id=61578707397365';
 export const SOCIAL_INSTAGRAM = 'https://www.instagram.com/topwebstack/';
 export const SOCIAL_YOUTUBE = 'https://www.youtube.com/@topwebstack';
-/** TikTok username is not final yet — change this one line when the handle is confirmed. */
+/** Flip to true when the TikTok handle is confirmed — one-line enable for footer, contact, and sameAs. */
+export const SOCIAL_TIKTOK_ENABLED = false;
 export const SOCIAL_TIKTOK = 'https://www.tiktok.com/@topwebstack';
 export const SOCIAL_GOODFIRMS = 'https://www.goodfirms.co/company/top-webstak';
 export const SOCIAL_LINKEDIN = 'https://www.linkedin.com/in/shlomi-malfuf-709961221/';
@@ -31,6 +32,7 @@ export type SocialNavLink = {
   icon: SocialNetworkId;
   labelHe: string;
   openInNewTab: true;
+  enabled: boolean;
 };
 
 /**
@@ -45,6 +47,7 @@ export const SOCIAL_NAV_LINKS: SocialNavLink[] = [
     icon: 'facebook',
     labelHe: 'פייסבוק',
     openInNewTab: true,
+    enabled: true,
   },
   {
     id: 'instagram',
@@ -53,6 +56,7 @@ export const SOCIAL_NAV_LINKS: SocialNavLink[] = [
     icon: 'instagram',
     labelHe: 'אינסטגרם',
     openInNewTab: true,
+    enabled: true,
   },
   {
     id: 'youtube',
@@ -61,6 +65,7 @@ export const SOCIAL_NAV_LINKS: SocialNavLink[] = [
     icon: 'youtube',
     labelHe: 'יוטיוב',
     openInNewTab: true,
+    enabled: true,
   },
   {
     id: 'tiktok',
@@ -69,6 +74,7 @@ export const SOCIAL_NAV_LINKS: SocialNavLink[] = [
     icon: 'tiktok',
     labelHe: 'טיקטוק',
     openInNewTab: true,
+    enabled: SOCIAL_TIKTOK_ENABLED,
   },
   {
     id: 'linkedin',
@@ -77,6 +83,7 @@ export const SOCIAL_NAV_LINKS: SocialNavLink[] = [
     icon: 'linkedin',
     labelHe: 'לינקדאין',
     openInNewTab: true,
+    enabled: true,
   },
   {
     id: 'x',
@@ -85,6 +92,7 @@ export const SOCIAL_NAV_LINKS: SocialNavLink[] = [
     icon: 'x',
     labelHe: 'איקס',
     openInNewTab: true,
+    enabled: true,
   },
   {
     id: 'whatsapp',
@@ -93,6 +101,7 @@ export const SOCIAL_NAV_LINKS: SocialNavLink[] = [
     icon: 'whatsapp',
     labelHe: 'וואטסאפ',
     openInNewTab: true,
+    enabled: true,
   },
   {
     id: 'whatsapp-channel',
@@ -101,8 +110,18 @@ export const SOCIAL_NAV_LINKS: SocialNavLink[] = [
     icon: 'whatsapp-channel',
     labelHe: 'ערוץ וואטסאפ',
     openInNewTab: true,
+    enabled: true,
   },
 ];
+
+/** Footer, contact, and CMS inject — unpublished networks stay in SOCIAL_NAV_LINKS only. */
+export const PUBLISHED_SOCIAL_NAV_LINKS = SOCIAL_NAV_LINKS.filter((link) => link.enabled);
+
+export function isPublishedSocialIcon(icon: string | null | undefined): boolean {
+  if (!icon) return false;
+  const match = SOCIAL_NAV_LINKS.find((link) => link.icon === icon);
+  return Boolean(match?.enabled);
+}
 
 export const SOCIAL_LABELS: Record<string, string> = Object.fromEntries(
   SOCIAL_NAV_LINKS.map((link) => [link.icon, link.labelHe])
@@ -113,7 +132,7 @@ export const ORGANIZATION_SAME_AS = [
   SOCIAL_FACEBOOK,
   SOCIAL_INSTAGRAM,
   SOCIAL_YOUTUBE,
-  SOCIAL_TIKTOK,
+  ...(SOCIAL_TIKTOK_ENABLED ? [SOCIAL_TIKTOK] : []),
   SOCIAL_WHATSAPP_CHANNEL,
   SOCIAL_WHATSAPP_CHAT,
   SOCIAL_GOODFIRMS,

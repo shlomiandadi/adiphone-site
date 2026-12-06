@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FaBullseye, FaCheck, FaMobileAlt, FaPaintBrush, FaRocket, FaWpforms } from 'react-icons/fa';
 import HebrewServiceLanding from '../../components/HebrewServiceLanding';
+import LandingPageDemoExample from '../../components/LandingPageDemoExample';
 import { FAQ, PAGE } from './content';
 
 const WHAT = [
@@ -140,6 +141,7 @@ export default function LandingPagesView() {
       process={PROCESS}
       whyTitle="למה Top Webstak"
       whyItems={WHY}
+      beforeFaq={<LandingPageDemoExample />}
       faq={FAQ}
       serviceKey="landing-pages"
       related={

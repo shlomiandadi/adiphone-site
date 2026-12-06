@@ -2,6 +2,7 @@ export type PortfolioDemo = {
   slug: string;
   business: string;
   industry: string;
+  typeBadge: string;
   description: string;
   services: string[];
   liveUrl: string;
@@ -23,6 +24,7 @@ export const portfolioDemos: PortfolioDemo[] = [
     slug: 'law',
     business: 'שורן ושות׳',
     industry: 'משרד עורכי דין',
+    typeBadge: 'אתר דמו',
     description:
       'אתר תדמית למשרד עורכי דין בוטיק, עם רגע חתימה: חוזה שנגלל ומתוקן מול העיניים.',
     services: [
@@ -42,7 +44,34 @@ export const portfolioDemos: PortfolioDemo[] = [
     height: 720,
     uploadDate: '2026-12-06',
   },
+  {
+    slug: 'landing',
+    business: 'אחיזה – אולם בולדרינג',
+    industry: 'ספורט וכושר: אולם טיפוס קיר (בולדרינג)',
+    typeBadge: 'דף נחיתה',
+    description:
+      'אחיזה הוא דף נחיתה דמו לאולם בולדרינג בדיוני בתל אביב. המסר אחד — שיעור ניסיון לקבוצה קטנה — עם טופס לידים שאינו שולח מידע, ועם מצלמה שעולה על קיר טיפוס אמיתי לאורך שלבי ההרשמה. העסק, הכתובת והטלפון הם דוגמה בלבד, והאתר עוצב ונבנה ע״י Top Webstak.',
+    services: [
+      'מצלמת גלילה שעולה על קיר הטיפוס לאורך ארבעה שלבים',
+      'טופס לידים עם הודעת הצלחה לדמו (לא שולח מידע)',
+      'בחירת קהל יעד ושאלות נפוצות',
+      'כפתור פעולה אחד שחוזר לאורך העמוד',
+    ],
+    liveUrl: 'https://landing.topwebstack.app',
+    poster:
+      'https://res.cloudinary.com/dooxg35gj/image/upload/f_auto,q_auto/portfolio-demos/landing/poster',
+    webm: 'https://res.cloudinary.com/dooxg35gj/video/upload/f_webm,q_auto/portfolio-demos/landing/demo-webm',
+    mp4: 'https://res.cloudinary.com/dooxg35gj/video/upload/f_mp4,q_auto/portfolio-demos/landing/demo',
+    durationSeconds: 32,
+    width: 1280,
+    height: 720,
+    uploadDate: '2026-12-06',
+  },
 ];
+
+export function getPortfolioDemo(slug: string): PortfolioDemo | undefined {
+  return portfolioDemos.find((demo) => demo.slug === slug);
+}
 
 export function iso8601Duration(seconds: number): string {
   return `PT${Math.round(seconds)}S`;

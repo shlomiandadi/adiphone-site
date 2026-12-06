@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, test } from 'node:test';
 import { createRequire } from 'node:module';
 import {
+  getPortfolioDemo,
   iso8601Duration,
   portfolioDemos,
   portfolioDemoVideoObject,
@@ -17,17 +18,36 @@ const nextConfig = require('../next.config.js');
 const netlifyToml = readFileSync(join(repoRoot, 'netlify.toml'), 'utf8');
 const pageSource = readFileSync(join(repoRoot, 'app/portfolio/page.tsx'), 'utf8');
 const sectionSource = readFileSync(join(repoRoot, 'app/components/PortfolioDemos.tsx'), 'utf8');
+const cardSource = readFileSync(join(repoRoot, 'app/components/PortfolioDemoCard.tsx'), 'utf8');
 const playerSource = readFileSync(join(repoRoot, 'app/components/PortfolioDemoPlayer.tsx'), 'utf8');
 const demosSource = readFileSync(join(repoRoot, 'lib/portfolioDemos.ts'), 'utf8');
+const landingViewSource = readFileSync(
+  join(repoRoot, 'app/services/landing-pages/View.tsx'),
+  'utf8'
+);
+const landingExampleSource = readFileSync(
+  join(repoRoot, 'app/components/LandingPageDemoExample.tsx'),
+  'utf8'
+);
+const landingMetaSource = readFileSync(
+  join(repoRoot, 'app/services/landing-pages/metadata.ts'),
+  'utf8'
+);
+const landingContentSource = readFileSync(
+  join(repoRoot, 'app/services/landing-pages/content.ts'),
+  'utf8'
+);
 
 const noPriceOrVat = /מע["״]?מ|₪|\bprice\b|\bpricing\b|מחיר/i;
+const showcaseUi = sectionSource + cardSource + playerSource + landingExampleSource;
 
 describe('portfolio demo videos', () => {
   test('first demo matches the law showcase meta', () => {
-    const law = portfolioDemos.find((demo) => demo.slug === 'law');
+    const law = getPortfolioDemo('law');
     assert.ok(law);
     assert.equal(law.business, 'שורן ושות׳');
     assert.equal(law.industry, 'משרד עורכי דין');
+    assert.equal(law.typeBadge, 'אתר דמו');
     assert.equal(law.liveUrl, 'https://law.topwebstack.app');
     assert.equal(law.durationSeconds, 33);
     assert.equal(law.width, 1280);
@@ -38,17 +58,40 @@ describe('portfolio demo videos', () => {
     assert.equal(law.services.length, 5);
   });
 
-  test('VideoObject JSON-LD has required fields and no prices', () => {
-    const [schema] = portfolioDemoVideoObjects();
-    assert.equal(schema['@type'], 'VideoObject');
-    assert.equal(schema.thumbnailUrl, portfolioDemos[0].poster);
-    assert.equal(schema.contentUrl, portfolioDemos[0].mp4);
+  test('landing demo matches the אחיזה showcase meta', () => {
+    const landing = getPortfolioDemo('landing');
+    assert.ok(landing);
+    assert.equal(landing.business, 'אחיזה – אולם בולדרינג');
+    assert.equal(landing.industry, 'ספורט וכושר: אולם טיפוס קיר (בולדרינג)');
+    assert.equal(landing.typeBadge, 'דף נחיתה');
+    assert.equal(landing.liveUrl, 'https://landing.topwebstack.app');
+    assert.equal(landing.durationSeconds, 32);
+    assert.equal(landing.width, 1280);
+    assert.equal(landing.height, 720);
+    assert.equal(landing.uploadDate, '2026-12-06');
+    assert.ok(landing.webm.includes('f_webm'));
+    assert.ok(landing.webm.includes('demo-webm'));
+    assert.ok(landing.mp4.includes('f_mp4'));
+    assert.equal(landing.services.length, 4);
+    assert.ok(landing.services.some((item) => item.includes('מצלמת גלילה')));
+    const schema = portfolioDemoVideoObject(landing);
+    assert.equal(schema.duration, 'PT32S');
     assert.equal(schema.uploadDate, '2026-12-06');
-    assert.equal(schema.duration, iso8601Duration(33));
-    assert.equal(schema.duration, 'PT33S');
+    assert.doesNotMatch(JSON.stringify(schema), noPriceOrVat);
+  });
+
+  test('VideoObject JSON-LD has required fields and no prices', () => {
+    const schemas = portfolioDemoVideoObjects();
+    assert.equal(schemas.length, 2);
+    assert.equal(schemas[0]['@type'], 'VideoObject');
+    assert.equal(schemas[0].thumbnailUrl, portfolioDemos[0].poster);
+    assert.equal(schemas[0].contentUrl, portfolioDemos[0].mp4);
+    assert.equal(schemas[0].uploadDate, '2026-12-06');
+    assert.equal(schemas[0].duration, iso8601Duration(33));
+    assert.equal(schemas[0].duration, 'PT33S');
     const serialized = JSON.stringify(portfolioDemoVideoObject(portfolioDemos[0]));
     assert.doesNotMatch(serialized, noPriceOrVat);
-    assert.equal('offers' in schema, false);
+    assert.equal('offers' in schemas[0], false);
   });
 
   test('player is performance-safe and section sits on /portfolio', () => {
@@ -60,19 +103,33 @@ describe('portfolio demo videos', () => {
     assert.match(playerSource, /<source src=\{demo\.mp4\} type="video\/mp4" \/>/);
     assert.match(playerSource, /IntersectionObserver/);
     assert.match(playerSource, /prefers-reduced-motion/);
-    assert.match(sectionSource, /אתר דמו/);
-    assert.match(sectionSource, /לצפייה באתר החי/);
-    assert.match(sectionSource, /target="_blank"/);
-    assert.match(sectionSource, /rel="noopener"/);
-    assert.match(sectionSource, /bg-blue-600/);
-    assert.match(sectionSource, /hover:bg-blue-700/);
-    assert.match(sectionSource, /bg-blue-50/);
-    assert.match(sectionSource, /text-blue-700/);
-    assert.doesNotMatch(sectionSource + playerSource, /bg-primary|text-primary|border-l-primary/);
-    assert.match(sectionSource, /max-w-4xl/);
-    assert.match(sectionSource, /pb-24 md:pb-6/);
-    assert.match(sectionSource, /portfolioDemos\.length > 1/);
-    assert.doesNotMatch(demosSource + sectionSource + playerSource, noPriceOrVat);
+    assert.match(cardSource, /אתר דמו|typeBadge/);
+    assert.match(cardSource, /לצפייה באתר החי/);
+    assert.match(cardSource, /target="_blank"/);
+    assert.match(cardSource, /rel="noopener"/);
+    assert.match(cardSource, /bg-blue-600/);
+    assert.match(cardSource, /hover:bg-blue-700/);
+    assert.match(cardSource, /bg-blue-50/);
+    assert.match(cardSource, /text-blue-700/);
+    assert.doesNotMatch(showcaseUi, /bg-primary|text-primary|border-l-primary/);
+    assert.match(sectionSource, /flex flex-col gap-8/);
+    assert.match(sectionSource, /reverse=\{index % 2 === 1\}/);
+    assert.doesNotMatch(sectionSource, /md:grid-cols-2/);
+    assert.match(cardSource, /pb-24 md:pb-6/);
+    assert.doesNotMatch(demosSource + showcaseUi, noPriceOrVat);
+    assert.equal(portfolioDemos.length, 2);
+  });
+
+  test('landing-pages service shows the landing demo example without changing meta', () => {
+    assert.match(landingViewSource, /beforeFaq=\{<LandingPageDemoExample \/>\}/);
+    assert.match(landingExampleSource, /דוגמה לדף נחיתה שבנינו/);
+    assert.match(landingExampleSource, /href="\/portfolio"/);
+    assert.match(landingExampleSource, /portfolioDemoVideoObject/);
+    assert.match(landingExampleSource, /getPortfolioDemo\('landing'\)/);
+    assert.match(landingExampleSource, /PortfolioDemoCard/);
+    assert.doesNotMatch(landingExampleSource, noPriceOrVat);
+    assert.match(landingMetaSource, /בניית דף נחיתה לקמפיין \| Top Webstak/);
+    assert.match(landingContentSource, /דף נחיתה מ-2,500/);
   });
 });
 

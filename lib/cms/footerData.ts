@@ -42,19 +42,26 @@ export const FOOTER_QUICK_LINKS: FooterLinkView[] = [
 
 export const FOOTER_SERVICE_LINKS: FooterLinkView[] = [
   { title: 'בניית אתרים', url: '/services/web-development' },
+  { title: 'כרטיס ביקור דיגיטלי', url: '/services/digital-business-card' },
+  { title: 'בניית דף נחיתה', url: '/services/landing-pages' },
   { title: 'מחירון בניית אתרים', url: '/pricing' },
   { title: 'אתרי וורדפרס', url: '/services/wordpress' },
   { title: 'קידום אתרים SEO', url: '/services/seo' },
+  { title: 'קידום אתרים לוקאלי', url: '/services/local-seo' },
   { title: 'קידום במנועי AI (AEO/GEO)', url: '/services/aeo-geo' },
   { title: 'עסק ב-ChatGPT', url: '/services/chatgpt-business-hub' },
   { title: 'מודעות ב-ChatGPT', url: '/services/chatgpt-ads' },
   { title: 'קידום ממומן PPC', url: '/services/ppc' },
+  { title: 'פרסום בפייסבוק ובאינסטגרם', url: '/services/ppc/meta-ads' },
+  { title: 'פרסום בטיקטוק', url: '/services/ppc/tiktok-ads' },
   { title: 'חנויות אונליין', url: '/services/ecommerce' },
   { title: 'פיתוח אפליקציות', url: '/services/mobile-apps' },
   { title: 'עיצוב UI/UX', url: '/services/ui-design' },
   { title: 'פיתוח תוכנה', url: '/services/software-development' },
+  { title: 'מערכת CRM מותאמת', url: '/services/crm' },
   { title: 'אנליטיקס', url: '/services/analytics' },
   { title: 'פתרונות AI', url: '/services/ai' },
+  { title: 'אוטומציה לעסקים', url: '/services/automation' },
   { title: 'שירותי ענן', url: '/services/cloud' },
   { title: 'בלוג', url: '/blog' },
   { title: 'כמה עולה בניית אתר ב-2026', url: '/blog/kama-oleh-bniyat-atar-2026' },
@@ -183,6 +190,16 @@ const REQUIRED_FOOTER_ADS_LINK: FooterLinkView = {
   url: '/services/chatgpt-ads',
 };
 
+const REQUIRED_FOOTER_SERVICE_INSERTS: Array<{ after: string; link: FooterLinkView }> = [
+  { after: '/services/web-development', link: { title: 'כרטיס ביקור דיגיטלי', url: '/services/digital-business-card' } },
+  { after: '/services/digital-business-card', link: { title: 'בניית דף נחיתה', url: '/services/landing-pages' } },
+  { after: '/services/seo', link: { title: 'קידום אתרים לוקאלי', url: '/services/local-seo' } },
+  { after: '/services/ppc', link: { title: 'פרסום בפייסבוק ובאינסטגרם', url: '/services/ppc/meta-ads' } },
+  { after: '/services/ppc/meta-ads', link: { title: 'פרסום בטיקטוק', url: '/services/ppc/tiktok-ads' } },
+  { after: '/services/software-development', link: { title: 'מערכת CRM מותאמת', url: '/services/crm' } },
+  { after: '/services/ai', link: { title: 'אוטומציה לעסקים', url: '/services/automation' } },
+];
+
 /** Ensure CMS quick links include the FAQ hub. */
 export function withRequiredFaqLink(data: FooterView): FooterView {
   const index = data.columns.findIndex(
@@ -245,6 +262,13 @@ export function withRequiredServiceLinks(data: FooterView): FooterView {
     const hubIndex = links.findIndex((link) => link.url === REQUIRED_FOOTER_HUB_LINK.url);
     const insertAt = hubIndex >= 0 ? hubIndex + 1 : links.length;
     links.splice(insertAt, 0, REQUIRED_FOOTER_ADS_LINK);
+  }
+
+  for (const item of REQUIRED_FOOTER_SERVICE_INSERTS) {
+    if (links.some((link) => link.url === item.link.url)) continue;
+    const afterIndex = links.findIndex((link) => link.url === item.after);
+    const insertAt = afterIndex >= 0 ? afterIndex + 1 : links.length;
+    links.splice(insertAt, 0, item.link);
   }
 
   const columns = [...data.columns];

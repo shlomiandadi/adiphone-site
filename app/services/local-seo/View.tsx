@@ -64,7 +64,8 @@ export default function LocalSeoView() {
       serviceType={PAGE.serviceType}
       serviceName={PAGE.serviceName}
       description={PAGE.description}
-      heroTheme="seo"
+      heroTheme="local"
+      cityName="האזור"
       h1={PAGE.h1}
       subtitle={PAGE.subtitle}
       accentClass="border-green-600"
@@ -143,6 +144,18 @@ export default function LocalSeoView() {
           ·{' '}
           <Link href="/blog/kydvm-atrym-mkvmy" className="underline">
             מדריך קידום מקומי
+          </Link>{' '}
+          ·{' '}
+          <Link href="/services/bniyat-atarim-pardes-hana" className="underline">
+            בניית אתרים בפרדס חנה
+          </Link>{' '}
+          ·{' '}
+          <Link href="/services/bniyat-atarim-hadera" className="underline">
+            בניית אתרים בחדרה
+          </Link>{' '}
+          ·{' '}
+          <Link href="/services/bniyat-atarim-haifa" className="underline">
+            בניית אתרים בחיפה
           </Link>
         </>
       }

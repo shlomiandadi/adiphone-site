@@ -64,7 +64,7 @@ export default function LandingPagesView() {
       serviceType={PAGE.serviceType}
       serviceName={PAGE.serviceName}
       description={PAGE.description}
-      heroTheme="web-development"
+      heroTheme="wordpress"
       h1={PAGE.h1}
       subtitle={PAGE.subtitle}
       priceLine={PAGE.priceLine}

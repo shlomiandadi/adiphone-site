@@ -1,7 +1,7 @@
 /** FAQ hub titles (must match data/faq/index.json). Safe for client components. */
 export const FAQ_TOPIC_TITLE_HE: Record<string, string> = {
   'aeo-geo': 'קידום במנועי AI (AEO/GEO)',
-  'ai-bots': 'בינה מלאכותית, בוטים ואוטומציה',
+  'ai-bots': 'בינה מלאכותית ובוטים',
   'chatgpt-ads': 'פרסום ממומן ב-ChatGPT',
   'chatgpt-business-hub': 'פרופיל עסקי ב-ChatGPT (Business Hub)',
   ecommerce: 'חנות אינטרנטית',

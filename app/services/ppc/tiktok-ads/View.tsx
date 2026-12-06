@@ -63,7 +63,7 @@ export default function TiktokAdsView() {
       serviceType={PAGE.serviceType}
       serviceName={PAGE.serviceName}
       description={PAGE.description}
-      heroTheme="ppc"
+      heroTheme="ui-design"
       h1={PAGE.h1}
       subtitle={PAGE.subtitle}
       accentClass="border-orange-500"

@@ -91,6 +91,22 @@ export default function ServicesPage() {
       features: ["Google Ads", "מדיה חברתית", "רימרקטינג", "אופטימיזציה"]
     },
     {
+      title: "פרסום בפייסבוק ובאינסטגרם",
+      description: "קמפיינים במטא תחת קידום ממומן: קהלים, קריאייטיב ומעקב המרות",
+      icon: <FaBullhorn className="w-8 h-8 text-blue-600" />,
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+      link: "/services/ppc/meta-ads",
+      features: ["פייסבוק", "אינסטגרם", "פיקסל", "קהלים"]
+    },
+    {
+      title: "פרסום בטיקטוק",
+      description: "קידום ממומן בטיקטוק: פורמטים קצרים ומדידת פניות",
+      icon: <FaBullhorn className="w-8 h-8 text-blue-600" />,
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+      link: "/services/ppc/tiktok-ads",
+      features: ["TikTok Ads", "קריאייטיב", "פיקסל", "מדידה"]
+    },
+    {
       title: "אנליטיקס ומדידה",
       description: "ניתוח נתונים מתקדם לקבלת החלטות מבוססות מידע",
       icon: <FaChartLine className="w-8 h-8 text-blue-600" />,

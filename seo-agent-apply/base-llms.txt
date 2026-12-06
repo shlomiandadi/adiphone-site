@@ -54,10 +54,15 @@
 - [בניית אתרים ביוקנעם](https://adi-phone.co.il/services/bniyat-atarim-yokneam)
 - [בניית אתרים בעפולה](https://adi-phone.co.il/services/bniyat-atarim-afula)
 
+## אתרים לפי תחום
+- [בניית אתר לעורך דין ולמשרדי עורכי דין](https://adi-phone.co.il/services/web-development/lawyers)
+- [בניית אתר לקליניקה ולמטפלים](https://adi-phone.co.il/services/web-development/clinics)
+- [בניית אתר לרואה חשבון ולהנהלת חשבונות](https://adi-phone.co.il/services/web-development/accountants)
+
 ## שאלות נפוצות
 - [שאלות נפוצות](https://adi-phone.co.il/faq): מרכז שאלות ותשובות על בניית אתרים, קידום אורגני, ממומן, AI, מחירים, אחסון ואמון
 - [קידום במנועי AI (AEO/GEO)](https://adi-phone.co.il/faq/aeo-geo): שאלות ותשובות על קידום ב-ChatGPT, ב-Gemini ובמנועי AI (AEO/GEO).
-- [בינה מלאכותית, בוטים ואוטומציה](https://adi-phone.co.il/faq/ai-bots): שאלות ותשובות על בוטים, אוטומציה ופתרונות AI לעסקים.
+- [בינה מלאכותית ובוטים](https://adi-phone.co.il/faq/ai-bots): שאלות ותשובות על בוטים, אוטומציה ופתרונות AI לעסקים.
 - [אוטומציה לעסקים](https://adi-phone.co.il/faq/automation): שאלות ותשובות על אוטומציה עסקית, בוט וואטסאפ וצ׳אט בוט.
 - [מערכת CRM מותאמת לעסק](https://adi-phone.co.il/faq/crm): שאלות ותשובות על מערכת ניהול לידים ולקוחות מותאמת.
 - [כרטיס ביקור דיגיטלי](https://adi-phone.co.il/faq/digital-business-card): שאלות ותשובות על כרטיס ביקור דיגיטלי לעסק.

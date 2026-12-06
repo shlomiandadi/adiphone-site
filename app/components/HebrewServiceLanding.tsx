@@ -26,6 +26,7 @@ export type HebrewServiceLandingProps = {
   serviceName: string;
   description: string;
   heroTheme: HeroTheme;
+  cityName?: string;
   h1: string;
   subtitle: string;
   priceLine?: string;
@@ -91,7 +92,7 @@ export default function HebrewServiceLanding(props: HebrewServiceLandingProps) {
   };
 
   return (
-    <div className="min-h-screen bg-white" dir="rtl">
+    <div className="h3d-split-hero min-h-screen bg-white" dir="rtl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -100,7 +101,8 @@ export default function HebrewServiceLanding(props: HebrewServiceLandingProps) {
         title={props.h1}
         subtitle={props.subtitle}
         priceLine={props.priceLine}
-        align="center"
+        align="start"
+        cityName={props.cityName}
         ctas={[
           { href: `tel:${PHONE_TEL}`, label: `חייגו: ${PHONE_DISPLAY}` },
           { href: '/contact', label: 'לייעוץ והצעת מחיר', variant: 'secondary' },

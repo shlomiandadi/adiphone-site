@@ -78,7 +78,7 @@ export default function DigitalBusinessCardView() {
       serviceType={PAGE.serviceType}
       serviceName={PAGE.serviceName}
       description={PAGE.description}
-      heroTheme="web-development"
+      heroTheme="apps"
       h1={PAGE.h1}
       subtitle={PAGE.subtitle}
       accentClass="border-blue-600"

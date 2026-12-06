@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '../../../../lib/seo';
 
 export const metadata: Metadata = {
-  title: "פרסום בטיקטוק וקידום ממומן בטיקטוק | Top Webstak",
+  title: "פרסום בטיקטוק לעסקים | Top Webstak",
   description:
     "פרסום בטיקטוק וקידום ממומן בטיקטוק: פורמטים קצרים, פיקסל ומדידת פניות. ערוץ נפרד מגוגל וממטא. Top Webstak.",
   keywords:
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     canonical: absoluteUrl("/services/ppc/tiktok-ads"),
   },
   openGraph: {
-    title: "פרסום בטיקטוק וקידום ממומן בטיקטוק | Top Webstak",
+    title: "פרסום בטיקטוק לעסקים | Top Webstak",
     description:
       "פרסום בטיקטוק וקידום ממומן בטיקטוק: פורמטים קצרים, פיקסל ומדידת פניות. ערוץ נפרד מגוגל וממטא. Top Webstak.",
     url: absoluteUrl("/services/ppc/tiktok-ads"),

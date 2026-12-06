@@ -13,7 +13,7 @@ export const dynamic = 'force-static';
 export const revalidate = false;
 
 const FAQ_HUB_META_DESCRIPTION =
-  'תשובות בעברית: כמה עולה אתר תדמית, מה זה SEO, ומה זה AEO במנועי AI. 505 שאלות על בניית אתרים, מחירים, אחסון, אמון ויצירת קשר.';
+  `תשובות בעברית: כמה עולה אתר תדמית, מה זה SEO, ומה זה AEO במנועי AI. ${FAQ_TOTAL} שאלות על בניית אתרים, מחירים, אחסון, אמון ויצירת קשר.`;
 
 export const metadata: Metadata = {
   title: 'שאלות נפוצות על בניית אתרים, SEO וקידום דיגיטלי',

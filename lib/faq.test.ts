@@ -136,6 +136,8 @@ describe('faq data', () => {
     assert.match(topicPage, /requireFaqTopic/);
     assert.match(topicPage, /Known slugs must not call notFound/);
     assert.match(topicPage, /if \(!isFaqTopic\(slug\)\) notFound\(\)/);
+    assert.match(hubPage, /FAQ_TOTAL/);
+    assert.equal(/505 שאלות/.test(hubPage), false);
   });
 
   test('requireFaqTopic returns every bundled slug and throws on unknown', () => {

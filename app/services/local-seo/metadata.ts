@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '../../../lib/seo';
 
 export const metadata: Metadata = {
-  title: "ניהול גוגל ביזנס וקידום בגוגל מפות | Top Webstak",
+  title: "קידום אתרים לוקאלי וגוגל ביזנס | Top Webstak",
   description:
     "ניהול גוגל ביזנס לעסקים, קידום בגוגל מפות וקידום אתרים לוקאלי. Top Webstak מטפלת בפרופיל, בנתונים ובעמודי אזור.",
   keywords:
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     canonical: absoluteUrl("/services/local-seo"),
   },
   openGraph: {
-    title: "ניהול גוגל ביזנס וקידום בגוגל מפות | Top Webstak",
+    title: "קידום אתרים לוקאלי וגוגל ביזנס | Top Webstak",
     description:
       "ניהול גוגל ביזנס לעסקים, קידום בגוגל מפות וקידום אתרים לוקאלי. Top Webstak מטפלת בפרופיל, בנתונים ובעמודי אזור.",
     url: absoluteUrl("/services/local-seo"),

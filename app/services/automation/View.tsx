@@ -64,7 +64,7 @@ export default function AutomationView() {
       serviceType={PAGE.serviceType}
       serviceName={PAGE.serviceName}
       description={PAGE.description}
-      heroTheme="ai"
+      heroTheme="analytics"
       h1={PAGE.h1}
       subtitle={PAGE.subtitle}
       accentClass="border-blue-600"

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '../../../lib/seo';
 
 export const metadata: Metadata = {
-  title: "בניית דף נחיתה שממיר פניות | Top Webstak",
+  title: "בניית דף נחיתה לקמפיין | Top Webstak",
   description:
     "בניית דף נחיתה לקמפיין או לשירות אחד: מסר ברור, טופס, וואטסאפ ומדידה. דף נחיתה מ-2,500 ₪. Top Webstak.",
   keywords:
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     canonical: absoluteUrl("/services/landing-pages"),
   },
   openGraph: {
-    title: "בניית דף נחיתה שממיר פניות | Top Webstak",
+    title: "בניית דף נחיתה לקמפיין | Top Webstak",
     description:
       "בניית דף נחיתה לקמפיין או לשירות אחד: מסר ברור, טופס, וואטסאפ ומדידה. דף נחיתה מ-2,500 ₪. Top Webstak.",
     url: absoluteUrl("/services/landing-pages"),

@@ -41,7 +41,7 @@ const WEBSITE_SLUGS = new Set([
   'bnyyt-atrym-laskym-ktnym',
 ]);
 
-const PPC_SLUGS = new Set(['nyhvl-kmpyyn-mmvmn']);
+const PPC_SLUGS = new Set(['nyhvl-kmpyyn-mmvmn', 'mvmchh-kydvm-mmvmn']);
 const CLOUD_SLUGS = new Set(['ptrvnvt-bann', 'ptrvnvt-cloud-abtchh-v-devops', 'shyrvty-ann-laskym']);
 
 function looksSeo(category: string) {
@@ -80,6 +80,8 @@ export function relatedArticleLinks(slug: string, category = ''): RelatedLink[] 
   if (PPC_SLUGS.has(slug)) {
     pushAll([
       { href: '/services/ppc', label: 'קמפיינים ממומנים' },
+      { href: '/services/ppc/meta-ads', label: 'פרסום בפייסבוק ובאינסטגרם' },
+      { href: '/services/ppc/tiktok-ads', label: 'פרסום בטיקטוק' },
       { href: '/services/aeo-geo', label: 'קידום במנועי AI' },
     ]);
   }
@@ -112,8 +114,8 @@ export const PORTFOLIO_RELATED_SERVICE: Record<string, PortfolioRelated> = {
   'meditation-day': { serviceHref: '/services/web-development', serviceLabel: 'אתר תדמית' },
   'shaer-finance': { serviceHref: '/services/web-development', serviceLabel: 'אתר תדמית' },
   'work-accidents': { serviceHref: '/services/web-development', serviceLabel: 'אתר תדמית' },
-  'topwebstack-landing': { serviceHref: '/services/web-development', serviceLabel: 'דף נחיתה' },
-  'leads-wa-system': { serviceHref: '/services/software-development', serviceLabel: 'פיתוח תוכנה' },
+  'topwebstack-landing': { serviceHref: '/services/landing-pages', serviceLabel: 'דף נחיתה' },
+  'leads-wa-system': { serviceHref: '/services/crm', serviceLabel: 'מערכת CRM מותאמת' },
 };
 
 export const FEATURED_HOME_PORTFOLIO: RelatedLink[] = [

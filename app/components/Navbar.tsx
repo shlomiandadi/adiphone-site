@@ -8,15 +8,22 @@ import SearchBar from './SearchBar';
 
 const services = [
   { title: 'בניית אתרים', href: '/services/web-development', icon: FaGlobe },
+  { title: 'כרטיס ביקור דיגיטלי', href: '/services/digital-business-card', icon: FaGlobe },
+  { title: 'בניית דף נחיתה', href: '/services/landing-pages', icon: FaGlobe },
   { title: 'קידום אתרים', href: '/services/seo', icon: FaSearch },
+  { title: 'קידום אתרים לוקאלי', href: '/services/local-seo', icon: FaSearch },
   { title: 'SEO אורגני', href: '/services/organic-seo', icon: FaRocket },
   { title: 'קידום ממומן', href: '/services/ppc', icon: FaAd },
+  { title: 'פרסום בפייסבוק ובאינסטגרם', href: '/services/ppc/meta-ads', icon: FaAd },
+  { title: 'פרסום בטיקטוק', href: '/services/ppc/tiktok-ads', icon: FaAd },
   { title: 'פיתוח תוכנה', href: '/services/software-development', icon: FaCode },
+  { title: 'מערכת CRM מותאמת', href: '/services/crm', icon: FaCode },
   { title: 'פיתוח אפליקציות', href: '/services/mobile-apps', icon: FaMobileAlt },
   { title: 'אתרי וורדפרס', href: '/services/wordpress', icon: FaWordpress },
   { title: 'חנויות אינטרנט', href: '/services/ecommerce', icon: FaShoppingCart },
   { title: 'עיצוב ממשק', href: '/services/ui-design', icon: FaPaintBrush },
-  { title: 'אנליטיקס', href: '/services/analytics', icon: FaChartLine }
+  { title: 'אנליטיקס', href: '/services/analytics', icon: FaChartLine },
+  { title: 'אוטומציה לעסקים', href: '/services/automation', icon: FaRocket }
 ];
 
 export default function Navbar() {

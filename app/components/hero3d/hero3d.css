@@ -822,6 +822,46 @@
   .h3d-align-start .h3d-copy {
     max-width: 34rem;
   }
+
+  /* New Hebrew service pages: keep copy in a reserved start column so the
+     laptop/phone mockup cannot cover the H1, price line, or subtitle. */
+  .h3d-split-hero .h3d-copy {
+    max-width: min(36rem, 46%);
+    text-align: start;
+  }
+
+  .h3d-split-hero .h3d-content .flex {
+    justify-content: flex-start;
+  }
+
+  .h3d-split-hero .h3d-scene {
+    width: min(34rem, 40vw);
+    height: min(28rem, 58vh);
+    inset-inline-start: auto;
+    inset-inline-end: 2%;
+    top: 56%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .h3d-split-hero .h3d-copy {
+    max-width: min(38rem, 44%);
+  }
+
+  .h3d-split-hero .h3d-scene {
+    width: min(36rem, 38vw);
+  }
+}
+
+@media (min-width: 1920px) {
+  .h3d-split-hero .h3d-copy {
+    max-width: 40rem;
+  }
+
+  .h3d-split-hero .h3d-scene {
+    width: min(38rem, 34vw);
+    inset-inline-end: 6%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

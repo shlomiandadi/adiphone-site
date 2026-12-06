@@ -21,10 +21,17 @@ describe('withRequiredHeaderMenu', () => {
     const services = merged[0].submenu?.map((item) => item.href);
     assert.deepEqual(services, [
       '/services/seo',
+      '/services/local-seo',
       '/services/aeo-geo',
       '/services/chatgpt-business-hub',
       '/services/chatgpt-ads',
       '/services/web-development',
+      '/services/digital-business-card',
+      '/services/landing-pages',
+      '/services/ppc/meta-ads',
+      '/services/ppc/tiktok-ads',
+      '/services/crm',
+      '/services/automation',
     ]);
   });
 

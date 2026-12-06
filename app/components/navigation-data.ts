@@ -100,6 +100,12 @@ export const navigation: NavigationItem[] = [
         description: "קידום אורגני מקצועי לעסקים"
       },
       {
+        name: "קידום אתרים לוקאלי",
+        href: "/services/local-seo",
+        icon: "chart-line",
+        description: "גוגל ביזנס, מפות וקידום מקומי"
+      },
+      {
         name: "קידום במנועי AI (AEO/GEO)",
         href: "/services/aeo-geo",
         icon: "chart-line",
@@ -122,6 +128,18 @@ export const navigation: NavigationItem[] = [
         href: "/services/web-development",
         icon: "globe",
         description: "פיתוח אתרי תדמית ומערכות Web"
+      },
+      {
+        name: "כרטיס ביקור דיגיטלי",
+        href: "/services/digital-business-card",
+        icon: "globe",
+        description: "QR וקישור לפרטי קשר, וואטסאפ וניווט"
+      },
+      {
+        name: "בניית דף נחיתה",
+        href: "/services/landing-pages",
+        icon: "globe",
+        description: "עמוד אחד לקמפיין או לשירות בודד"
       },
       {
         name: "מחירון בניית אתרים",
@@ -160,6 +178,18 @@ export const navigation: NavigationItem[] = [
         description: "ניהול קמפיינים בגוגל ופייסבוק"
       },
       {
+        name: "פרסום בפייסבוק ובאינסטגרם",
+        href: "/services/ppc/meta-ads",
+        icon: "chart-line",
+        description: "קמפיינים במטא תחת קידום ממומן"
+      },
+      {
+        name: "פרסום בטיקטוק",
+        href: "/services/ppc/tiktok-ads",
+        icon: "chart-line",
+        description: "קמפיינים בטיקטוק תחת קידום ממומן"
+      },
+      {
         name: "אנליטיקס ומדידה",
         href: "/services/analytics",
         icon: "chart-line",
@@ -178,10 +208,22 @@ export const navigation: NavigationItem[] = [
         description: "בניית מערכות Web ו-Desktop מאפס"
       },
       {
+        name: "מערכת CRM מותאמת",
+        href: "/services/crm",
+        icon: "code",
+        description: "ניהול לידים ולקוחות לפי התהליך שלכם"
+      },
+      {
         name: "פתרונות AI",
         href: "/services/ai",
         icon: "code",
         description: "שילוב בינה מלאכותית בעסק"
+      },
+      {
+        name: "אוטומציה לעסקים",
+        href: "/services/automation",
+        icon: "code",
+        description: "בוט וואטסאפ, צ׳אט בוט ותהליכים חוזרים"
       },
       {
         name: "שירותי ענן",

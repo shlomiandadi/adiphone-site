@@ -19,13 +19,13 @@ import {
 } from './faq.ts';
 
 describe('faq data', () => {
-  test('index lists 21 topics totaling 506 questions', () => {
-    assert.equal(FAQ_TOPICS.length, 21);
+  test('index lists 24 topics totaling 535 questions', () => {
+    assert.equal(FAQ_TOPICS.length, 24);
     assert.equal(
       FAQ_TOPICS.reduce((sum, topic) => sum + topic.count, 0),
       FAQ_TOTAL
     );
-    assert.equal(FAQ_TOTAL, 506);
+    assert.equal(FAQ_TOTAL, 535);
   });
 
   test('loads a topic file with matching items', () => {
@@ -57,7 +57,7 @@ describe('faq data', () => {
   test('sitemap paths include hub and every topic', () => {
     const paths = faqSitemapPaths();
     assert.equal(paths[0], '/faq');
-    assert.equal(paths.length, 22);
+    assert.equal(paths.length, 25);
     assert.ok(paths.includes('/faq/web-development'));
   });
 
@@ -100,8 +100,8 @@ describe('faq data', () => {
     );
   });
 
-  test('static params cover all 21 bundled topic files and match the index', () => {
-    assert.equal(FAQ_FILE_SLUGS.length, 21);
+  test('static params cover all 24 bundled topic files and match the index', () => {
+    assert.equal(FAQ_FILE_SLUGS.length, 24);
     assert.deepEqual([...FAQ_FILE_SLUGS].sort(), [...FAQ_TOPICS.map((t) => t.topic)].sort());
     assert.deepEqual([...KNOWN_FAQ_SLUGS].sort(), [...FAQ_TOPIC_SLUGS].sort());
   });
@@ -111,7 +111,7 @@ describe('faq data', () => {
       readFileSync(new URL('../data/faq/index.json', import.meta.url), 'utf8')
     ) as { topics: { topic: string }[] };
     const slugs = fromDisk.topics.map((topic) => topic.topic);
-    assert.equal(slugs.length, 21);
+    assert.equal(slugs.length, 24);
     for (const slug of slugs) {
       assert.equal(isFaqTopic(slug), true, slug);
       const file = getFaqTopic(slug);

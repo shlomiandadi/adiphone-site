@@ -171,6 +171,17 @@ export default async function PpcServicePage() {
             </Link>
             . תקציב המדיה נקבע בנפרד לכל פלטפורמה.
           </p>
+          <p className="mt-4 text-lg text-gray-800">
+            לפייסבוק ולאינסטגרם ראו{' '}
+            <Link href="/services/ppc/meta-ads" className="font-semibold text-orange-700 underline">
+              פרסום בפייסבוק ובאינסטגרם
+            </Link>
+            . לטיקטוק ראו{' '}
+            <Link href="/services/ppc/tiktok-ads" className="font-semibold text-orange-700 underline">
+              פרסום בטיקטוק
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

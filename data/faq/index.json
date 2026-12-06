@@ -8,7 +8,12 @@
     {
       "topic": "ai-bots",
       "titleHe": "בינה מלאכותית, בוטים ואוטומציה",
-      "count": 19
+      "count": 20
+    },
+    {
+      "topic": "automation",
+      "titleHe": "אוטומציה לעסקים",
+      "count": 8
     },
     {
       "topic": "chatgpt-ads",
@@ -19,6 +24,16 @@
       "topic": "chatgpt-business-hub",
       "titleHe": "פרופיל עסקי ב-ChatGPT (Business Hub)",
       "count": 23
+    },
+    {
+      "topic": "crm",
+      "titleHe": "מערכת CRM מותאמת לעסק",
+      "count": 8
+    },
+    {
+      "topic": "digital-business-card",
+      "titleHe": "כרטיס ביקור דיגיטלי",
+      "count": 8
     },
     {
       "topic": "ecommerce",
@@ -38,7 +53,7 @@
     {
       "topic": "landing-page",
       "titleHe": "דף נחיתה",
-      "count": 12
+      "count": 13
     },
     {
       "topic": "local-areas",
@@ -48,7 +63,7 @@
     {
       "topic": "local-seo",
       "titleHe": "קידום מקומי וגוגל העסק שלי",
-      "count": 12
+      "count": 13
     },
     {
       "topic": "mobile-apps",
@@ -68,7 +83,7 @@
     {
       "topic": "ppc",
       "titleHe": "קמפיינים ממומנים: גוגל, פייסבוק ואינסטגרם",
-      "count": 25
+      "count": 26
     },
     {
       "topic": "pricing",
@@ -88,7 +103,7 @@
     {
       "topic": "social",
       "titleHe": "סושיאל ורשתות חברתיות",
-      "count": 7
+      "count": 8
     },
     {
       "topic": "ui-software-analytics-cloud",
@@ -106,5 +121,5 @@
       "count": 57
     }
   ],
-  "total": 506
+  "total": 535
 }

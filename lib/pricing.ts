@@ -31,8 +31,8 @@ export const PRICING_PACKAGES: PricingPackage[] = [
       'טופס יצירת קשר וכפתור וואטסאפ',
       'חיבור לאנליטיקס ולפיקסל',
     ],
-    serviceHref: '/services/web-development',
-    serviceLabel: 'בניית אתרים',
+    serviceHref: '/services/landing-pages',
+    serviceLabel: 'בניית דף נחיתה',
     whatsappText: 'שלום, אשמח לקבל הצעת מחיר לדף נחיתה.',
   },
   {

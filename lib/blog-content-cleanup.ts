@@ -28,7 +28,19 @@ const CONTEXTUAL_INTERNAL_LINKS: Record<string, { marker: string; html: string }
   },
   'dp-nchyth': {
     marker: 'data-contextual-links="dp-nchyth"',
-    html: `<p data-contextual-links="dp-nchyth">דף נחיתה מספיק כשיש מסר אחד. כשיש כמה שירותים והלקוח בודק את העסק, עדיף <a href="/services/web-development">בניית אתר תדמית</a>.</p>`,
+    html: `<p data-contextual-links="dp-nchyth">המדריך הזה מסביר מהו דף נחיתה. להזמנת העמוד עצמו ראו <a href="/services/landing-pages">בניית דף נחיתה</a>. כשיש כמה שירותים והלקוח בודק את העסק, עדיף <a href="/services/web-development">בניית אתר תדמית</a>.</p>`,
+  },
+  'idkun-kartis-esk-b-chatgpt': {
+    marker: 'data-contextual-links="idkun-kartis-esk-b-chatgpt"',
+    html: `<p data-contextual-links="idkun-kartis-esk-b-chatgpt">המדריך מסביר איך לעדכן כרטיס. להקמת כרטיס ביקור דיגיטלי לעסק ראו <a href="/services/digital-business-card">כרטיס ביקור דיגיטלי</a>.</p>`,
+  },
+  'kydvm-atrym-mkvmy': {
+    marker: 'data-contextual-links="kydvm-atrym-mkvmy"',
+    html: `<p data-contextual-links="kydvm-atrym-mkvmy">המדריך נשאר הסבר כללי. לניהול גוגל ביזנס ולקידום בגוגל מפות ראו <a href="/services/local-seo">קידום אתרים לוקאלי</a>.</p>`,
+  },
+  'mvmchh-kydvm-mmvmn': {
+    marker: 'data-contextual-links="mvmchh-kydvm-mmvmn"',
+    html: `<p data-contextual-links="mvmchh-kydvm-mmvmn">לניהול בפועל ראו <a href="/services/ppc">קידום ממומן</a>, <a href="/services/ppc/meta-ads">פרסום בפייסבוק ובאינסטגרם</a> ו<a href="/services/ppc/tiktok-ads">פרסום בטיקטוק</a>.</p>`,
   },
   'pytvch-tvknh': {
     marker: 'data-contextual-links="pytvch-tvknh"',
@@ -40,7 +52,7 @@ const CONTEXTUAL_INTERNAL_LINKS: Record<string, { marker: string; html: string }
   },
   'nyhvl-kmpyyn-mmvmn': {
     marker: 'data-contextual-links="nyhvl-kmpyyn-mmvmn"',
-    html: `<p data-contextual-links="nyhvl-kmpyyn-mmvmn">ניהול תקציב ממומן משלים <a href="/blog/mh-zh-kydvm-avrgny">קידום אורגני בלי תשלום לקליק</a> וגם <a href="/services/aeo-geo">קידום במנועי AI (AEO ו-GEO)</a>. לפירוט על השירות ראו <a href="/services/ppc">קמפיינים ממומנים</a>.</p>`,
+    html: `<p data-contextual-links="nyhvl-kmpyyn-mmvmn">ניהול תקציב ממומן משלים <a href="/blog/mh-zh-kydvm-avrgny">קידום אורגני בלי תשלום לקליק</a> וגם <a href="/services/aeo-geo">קידום במנועי AI (AEO ו-GEO)</a>. לפירוט על השירות ראו <a href="/services/ppc">קמפיינים ממומנים</a>, <a href="/services/ppc/meta-ads">פרסום בפייסבוק</a> ו<a href="/services/ppc/tiktok-ads">פרסום בטיקטוק</a>.</p>`,
   },
   'bnyyt-atrym-laskym-ktnym': {
     marker: 'data-contextual-links="bnyyt-atrym-laskym-ktnym"',
@@ -52,7 +64,7 @@ const CONTEXTUAL_INTERNAL_LINKS: Record<string, { marker: string; html: string }
   },
   'ai-bot-for-businesses': {
     marker: 'data-chatgpt-hub-link="ai-bot-for-businesses"',
-    html: `<p data-chatgpt-hub-link="ai-bot-for-businesses">בוט באתר עונה ללקוחות; כדי שהעסק יופיע גם בשיחות ב-ChatGPT כדאי <a href="/services/chatgpt-business-hub">לחבר את העסק ל-ChatGPT Business Hub</a>.</p>`,
+    html: `<p data-chatgpt-hub-link="ai-bot-for-businesses">בוט באתר עונה ללקוחות; להקמת תהליך ובוט וואטסאפ ראו <a href="/services/automation">אוטומציה לעסקים</a>. כדי שהעסק יופיע גם בשיחות ב-ChatGPT כדאי <a href="/services/chatgpt-business-hub">לחבר את העסק ל-ChatGPT Business Hub</a>. סוכני AI נשארים ב<a href="/services/ai">פתרונות AI</a>.</p>`,
   },
 };
 

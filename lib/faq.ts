@@ -1,8 +1,11 @@
 import faqIndex from '../data/faq/index.json' with { type: 'json' };
 import aeoGeo from '../data/faq/aeo-geo.json' with { type: 'json' };
 import aiBots from '../data/faq/ai-bots.json' with { type: 'json' };
+import automation from '../data/faq/automation.json' with { type: 'json' };
 import chatgptAds from '../data/faq/chatgpt-ads.json' with { type: 'json' };
 import chatgptBusinessHub from '../data/faq/chatgpt-business-hub.json' with { type: 'json' };
+import crm from '../data/faq/crm.json' with { type: 'json' };
+import digitalBusinessCard from '../data/faq/digital-business-card.json' with { type: 'json' };
 import ecommerce from '../data/faq/ecommerce.json' with { type: 'json' };
 import general from '../data/faq/general.json' with { type: 'json' };
 import glossary from '../data/faq/glossary.json' with { type: 'json' };
@@ -83,8 +86,11 @@ function unwrapJsonModule<T extends object>(mod: T | { default: T } | null | und
 const TOPIC_FILES: Record<string, FaqTopicFile> = {
   'aeo-geo': unwrapJsonModule(aeoGeo as FaqTopicFile)!,
   'ai-bots': unwrapJsonModule(aiBots as FaqTopicFile)!,
+  automation: unwrapJsonModule(automation as FaqTopicFile)!,
   'chatgpt-ads': unwrapJsonModule(chatgptAds as FaqTopicFile)!,
   'chatgpt-business-hub': unwrapJsonModule(chatgptBusinessHub as FaqTopicFile)!,
+  crm: unwrapJsonModule(crm as FaqTopicFile)!,
+  'digital-business-card': unwrapJsonModule(digitalBusinessCard as FaqTopicFile)!,
   ecommerce: unwrapJsonModule(ecommerce as FaqTopicFile)!,
   general: unwrapJsonModule(general as FaqTopicFile)!,
   glossary: unwrapJsonModule(glossary as FaqTopicFile)!,
@@ -193,8 +199,15 @@ const RELATED_BY_TOPIC: Record<string, FaqRelatedLink[]> = {
   ],
   'ai-bots': [
     { href: '/services/ai', label: 'פתרונות AI' },
+    { href: '/services/automation', label: 'אוטומציה לעסקים' },
     { href: '/services/chatgpt-business-hub', label: 'עסק ב-ChatGPT' },
     { href: '/pricing', label: 'מחירון' },
+    { href: '/contact', label: 'צור קשר' },
+  ],
+  automation: [
+    { href: '/services/automation', label: 'אוטומציה לעסקים' },
+    { href: '/services/ai', label: 'פתרונות AI' },
+    { href: '/services/crm', label: 'מערכת CRM מותאמת' },
     { href: '/contact', label: 'צור קשר' },
   ],
   'chatgpt-ads': [
@@ -207,6 +220,18 @@ const RELATED_BY_TOPIC: Record<string, FaqRelatedLink[]> = {
     { href: '/services/chatgpt-business-hub', label: 'פרופיל עסקי ב-ChatGPT' },
     { href: '/services/aeo-geo', label: 'קידום במנועי AI' },
     { href: '/pricing', label: 'מחירון' },
+    { href: '/contact', label: 'צור קשר' },
+  ],
+  crm: [
+    { href: '/services/crm', label: 'מערכת CRM מותאמת' },
+    { href: '/portfolio/leads-wa-system', label: 'מערכת לידים לוואטסאפ' },
+    { href: '/services/automation', label: 'אוטומציה' },
+    { href: '/contact', label: 'צור קשר' },
+  ],
+  'digital-business-card': [
+    { href: '/services/digital-business-card', label: 'כרטיס ביקור דיגיטלי' },
+    { href: '/blog/idkun-kartis-esk-b-chatgpt', label: 'עדכון כרטיס עסק' },
+    { href: '/services/web-development', label: 'בניית אתרים' },
     { href: '/contact', label: 'צור קשר' },
   ],
   ecommerce: [
@@ -228,6 +253,7 @@ const RELATED_BY_TOPIC: Record<string, FaqRelatedLink[]> = {
     { href: '/contact', label: 'צור קשר' },
   ],
   'landing-page': [
+    { href: '/services/landing-pages', label: 'בניית דף נחיתה' },
     { href: '/services/web-development', label: 'בניית אתרים' },
     { href: '/pricing', label: 'מחירון' },
     { href: '/contact', label: 'צור קשר' },
@@ -239,6 +265,7 @@ const RELATED_BY_TOPIC: Record<string, FaqRelatedLink[]> = {
     { href: '/contact', label: 'צור קשר' },
   ],
   'local-seo': [
+    { href: '/services/local-seo', label: 'קידום אתרים לוקאלי' },
     { href: '/services/seo', label: 'קידום אתרים SEO' },
     { href: '/services/bniyat-atarim-pardes-hana', label: 'בניית אתרים בפרדס חנה' },
     { href: '/pricing', label: 'מחירון' },
@@ -262,6 +289,8 @@ const RELATED_BY_TOPIC: Record<string, FaqRelatedLink[]> = {
   ],
   ppc: [
     { href: '/services/ppc', label: 'קמפיינים ממומנים' },
+    { href: '/services/ppc/meta-ads', label: 'פרסום בפייסבוק ובאינסטגרם' },
+    { href: '/services/ppc/tiktok-ads', label: 'פרסום בטיקטוק' },
     { href: '/services/seo', label: 'קידום אתרים SEO' },
     { href: '/pricing', label: 'מחירון' },
     { href: '/contact', label: 'צור קשר' },
@@ -286,6 +315,8 @@ const RELATED_BY_TOPIC: Record<string, FaqRelatedLink[]> = {
   ],
   social: [
     { href: '/services/ppc', label: 'קמפיינים ממומנים' },
+    { href: '/services/ppc/meta-ads', label: 'פרסום בפייסבוק' },
+    { href: '/services/ppc/tiktok-ads', label: 'פרסום בטיקטוק' },
     { href: '/pricing', label: 'מחירון' },
     { href: '/contact', label: 'צור קשר' },
   ],

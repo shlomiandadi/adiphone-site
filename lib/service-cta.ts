@@ -98,6 +98,48 @@ const SERVICE_CTA_BY_KEY: Record<string, ServiceCtaCopy> = {
     whatsappText: 'שלום, אשמח לקבוע שיחת ייעוץ קצרה.',
     topic: 'websites',
   },
+  'digital-business-card': {
+    title: 'כרטיס ביקור דיגיטלי שהלקוח באמת שומר בנייד',
+    text: 'שיחת ייעוץ של 15 דקות – בחינם. נגדיר מי מופיע על הכרטיס ואילו פעולות חשובות.',
+    whatsappText: 'שלום, אשמח לשיחת ייעוץ על כרטיס ביקור דיגיטלי.',
+    topic: 'websites',
+  },
+  'landing-pages': {
+    title: 'דף נחיתה ממוקד לקמפיין — דף נחיתה מ-2,500 ₪',
+    text: 'שיחת ייעוץ של 15 דקות – בחינם. נחדד מסר אחד וטופס שעובד בנייד.',
+    whatsappText: 'שלום, אשמח לשיחת ייעוץ על בניית דף נחיתה.',
+    topic: 'websites',
+  },
+  crm: {
+    title: 'מערכת ניהול לידים לפי התהליך שלכם',
+    text: 'שיחת ייעוץ של 15 דקות – בחינם. נמפה מאיפה מגיע ליד ומי חייב לראות אותו.',
+    whatsappText: 'שלום, אשמח לשיחת ייעוץ על מערכת CRM מותאמת.',
+    topic: 'software',
+  },
+  'local-seo': {
+    title: 'נסדר את גוגל ביזנס ואת האותות המקומיים',
+    text: 'שיחת ייעוץ של 15 דקות – בחינם. בלי הבטחת מיקום במפות.',
+    whatsappText: 'שלום, אשמח לשיחת ייעוץ על קידום מקומי וגוגל ביזנס.',
+    topic: 'seo',
+  },
+  automation: {
+    title: 'אוטומציה לתהליך אחד שחוזר כל יום',
+    text: 'שיחת ייעוץ של 15 דקות – בחינם. נבדיל בין בוט וואטסאפ לבין סוכן AI.',
+    whatsappText: 'שלום, אשמח לשיחת ייעוץ על אוטומציה לעסקים.',
+    topic: 'software',
+  },
+  'meta-ads': {
+    title: 'קמפיין פייסבוק ואינסטגרם עם מעקב פניות',
+    text: 'שיחת ייעוץ של 15 דקות – בחינם. החשבון נשאר על שם העסק.',
+    whatsappText: 'שלום, אשמח לשיחת ייעוץ על פרסום בפייסבוק ובאינסטגרם.',
+    topic: 'seo',
+  },
+  'tiktok-ads': {
+    title: 'נבדוק אם טיקטוק בכלל מתאים לעסק',
+    text: 'שיחת ייעוץ של 15 דקות – בחינם. בלי לשרוף תקציב על ערוץ לא מתאים.',
+    whatsappText: 'שלום, אשמח לשיחת ייעוץ על פרסום בטיקטוק.',
+    topic: 'seo',
+  },
   local: {
     title: 'אתר מקומי שעובד בטלפון – מוכן תוך 14–21 יום',
     text: 'שיחת ייעוץ של 15 דקות – בחינם. נתאים את האתר לעיר ולאזור השירות שלכם.',
@@ -129,6 +171,13 @@ const PATH_TO_KEY: Record<string, string> = {
   '/services/ui-design': 'ui-design',
   '/services/cloud': 'cloud',
   '/services': 'services',
+  '/services/digital-business-card': 'digital-business-card',
+  '/services/landing-pages': 'landing-pages',
+  '/services/crm': 'crm',
+  '/services/local-seo': 'local-seo',
+  '/services/automation': 'automation',
+  '/services/ppc/meta-ads': 'meta-ads',
+  '/services/ppc/tiktok-ads': 'tiktok-ads',
 };
 
 export function getServiceCta(keyOrPath?: string): ServiceCtaCopy {

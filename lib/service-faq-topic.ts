@@ -21,12 +21,22 @@ export const FAQ_TOPIC_TITLE_HE: Record<string, string> = {
   'ui-software-analytics-cloud': 'עיצוב UI/UX, פיתוח מערכות, אנליטיקס וענן',
   verticals: 'אתרים לפי תחום עסק',
   'web-development': 'בניית אתרים ווורדפרס',
+  automation: 'אוטומציה לעסקים',
+  crm: 'מערכת CRM מותאמת לעסק',
+  'digital-business-card': 'כרטיס ביקור דיגיטלי',
 };
 
 const EXACT_SERVICE_FAQ_TOPIC: Record<string, string> = {
   '/services/seo': 'seo',
   '/services/organic-seo': 'seo',
   '/services/ppc': 'ppc',
+  '/services/ppc/meta-ads': 'ppc',
+  '/services/ppc/tiktok-ads': 'social',
+  '/services/digital-business-card': 'digital-business-card',
+  '/services/landing-pages': 'landing-page',
+  '/services/crm': 'crm',
+  '/services/local-seo': 'local-seo',
+  '/services/automation': 'automation',
   '/services/paid-promotion': 'ppc',
   '/services/aeo-geo': 'aeo-geo',
   '/services/chatgpt-ads': 'chatgpt-ads',

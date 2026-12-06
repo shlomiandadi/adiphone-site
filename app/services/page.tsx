@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FaSearch, FaWordpress, FaShoppingCart, FaMobileAlt, FaPaintBrush, FaBullhorn, FaChartLine, FaCode, FaBrain, FaCloud, FaRobot } from 'react-icons/fa';
+import { FaSearch, FaWordpress, FaShoppingCart, FaMobileAlt, FaPaintBrush, FaBullhorn, FaChartLine, FaCode, FaBrain, FaCloud, FaRobot, FaAddressCard, FaMapMarkerAlt, FaCogs, FaUsers } from 'react-icons/fa';
 import { AGENCY_PROVIDER, SERVICES_HUB_ITEMS, buildServiceJsonLd } from '../../lib/service-schema';
 import { absoluteUrl } from '../../lib/seo';
 import { CITY_SERVICE_AREAS } from '../../lib/service-areas';
@@ -147,6 +147,46 @@ export default function ServicesPage() {
         "רמזי הקשר וקריאייטיב",
         "אופטימיזציה ודיווח",
       ],
+    },
+    {
+      title: "כרטיס ביקור דיגיטלי",
+      description: "QR וקישור לפרטי קשר, וואטסאפ וניווט — בלי אפליקציה מיותרת",
+      icon: <FaAddressCard className="w-8 h-8 text-blue-600" />,
+      image: "/images/services/web-development.svg",
+      link: "/services/digital-business-card",
+      features: ["עמוד לנייד", "QR וקישור קצר", "עדכון מרכזי", "חיבור לאתר"]
+    },
+    {
+      title: "בניית דף נחיתה",
+      description: "עמוד אחד לקמפיין או לשירות בודד, עם טופס ומדידה",
+      icon: <FaBullhorn className="w-8 h-8 text-blue-600" />,
+      image: "/images/services/web-development.svg",
+      link: "/services/landing-pages",
+      features: ["מסר אחד", "טופס ווואטסאפ", "פיקסל", "דף נחיתה מ-2,500 ₪"]
+    },
+    {
+      title: "מערכת CRM מותאמת",
+      description: "ניהול לידים ולקוחות לפי התהליך שלכם, לא תוכנת מדף",
+      icon: <FaUsers className="w-8 h-8 text-blue-600" />,
+      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800",
+      link: "/services/crm",
+      features: ["צינור לידים", "כרטיס לקוח", "הרשאות", "חיבור לואטסאפ"]
+    },
+    {
+      title: "קידום אתרים לוקאלי",
+      description: "ניהול גוגל ביזנס, מפות וקידום מקומי לעסק באזור",
+      icon: <FaMapMarkerAlt className="w-8 h-8 text-blue-600" />,
+      image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800",
+      link: "/services/local-seo",
+      features: ["גוגל ביזנס", "מפות", "NAP", "עמודי אזור"]
+    },
+    {
+      title: "אוטומציה לעסקים",
+      description: "תהליכים, בוט וואטסאפ וצ׳אט בוט — סוכני AI בעמוד AI",
+      icon: <FaCogs className="w-8 h-8 text-blue-600" />,
+      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800",
+      link: "/services/automation",
+      features: ["WhatsApp Business", "בוט וואטסאפ", "צ׳אט בוט", "חיבור מערכות"]
     },
     {
       title: "שירותי ענן",

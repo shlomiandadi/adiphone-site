@@ -204,6 +204,24 @@ describe('service page meta overrides', () => {
     }
   });
 
+  test('ppc title and og/twitter titles win over a stale CMS row', () => {
+    const row = PAGE_META_OVERRIDES['/services/ppc'];
+    const stale =
+      'שירותי קידום ממומן (PPC) | Top Webstak | קמפיינים מנצחים בגוגל';
+    const merged = applyHardcodedPageMetadata('/services/ppc', {
+      title: { absolute: stale },
+      description: row.description,
+      openGraph: { title: stale, description: row.description },
+      twitter: { title: stale, description: row.description },
+    });
+    assert.deepEqual(merged.title, { absolute: row.title });
+    assert.equal(merged.description, row.description);
+    assert.equal(merged.openGraph?.title, row.title);
+    assert.equal(merged.twitter?.title, row.title);
+    assert.match(row.title, /\| Top Webstak$/);
+    assert.ok(row.title.length <= 60, `ppc title is ${row.title.length} chars`);
+  });
+
   test('web-development description and self canonical win over the CMS row', () => {
     const row = PAGE_META_OVERRIDES['/services/web-development'];
     const merged = applyHardcodedPageMetadata('/services/web-development', {

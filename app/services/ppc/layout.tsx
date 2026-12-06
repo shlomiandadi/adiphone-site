@@ -1,7 +1,11 @@
 import { metadata as serviceMetadata, viewport as serviceViewport } from './metadata';
-import { createSeoAgentGenerateMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
+import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
+import { applyHardcodedPageMetadata } from '../../../lib/seo';
 
-export const generateMetadata = createSeoAgentGenerateMetadata('/services/ppc', serviceMetadata);
+export async function generateMetadata() {
+  const merged = await mergeSeoAgentMetadata('/services/ppc', serviceMetadata);
+  return applyHardcodedPageMetadata('/services/ppc', merged);
+}
 export const viewport = serviceViewport;
 
 export default function PPCLayout({

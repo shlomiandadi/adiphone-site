@@ -247,6 +247,11 @@ export const PAGE_META_OVERRIDES: Record<string, { title: string; description: s
     description:
       'בניית חנות אינטרנטית לעסק: קטלוג, סליקה ישראלית ומשלוחים, עם ניהול שקל לעדכן מהנייד. קבלו ייעוץ חינם מ-Top Webstak ונקים חנות שמוכרת, בלי מערכת מיותרת.',
   },
+  '/services/ppc': {
+    title: 'שירותי קידום ממומן (PPC) – קמפיינים בגוגל | Top Webstak',
+    description:
+      'רוצים לקוחות כאן ועכשיו? Top Webstak מתמחה בניהול קמפיינים של קידום ממומן (PPC) בגוגל, פייסבוק ואינסטגרם. מקסום ROI והבאת לידים איכותיים.',
+  },
 };
 
 function stampHardcodedMeta(meta: Metadata, title?: string, description?: string): Metadata {

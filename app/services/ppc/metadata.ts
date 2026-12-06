@@ -1,12 +1,26 @@
 import type { Metadata } from 'next';
-import { absoluteUrl } from '../../../lib/seo';
+import { absoluteUrl, PAGE_META_OVERRIDES } from '../../../lib/seo';
+
+const { title, description } = PAGE_META_OVERRIDES['/services/ppc'];
 
 export const metadata: Metadata = {
-  title: 'שירותי קידום ממומן (PPC) – קמפיינים בגוגל | Top Webstak',
-  description:
-    'רוצים לקוחות כאן ועכשיו? Top Webstak מתמחה בניהול קמפיינים של קידום ממומן (PPC) בגוגל, פייסבוק ואינסטגרם. מקסום ROI והבאת לידים איכותיים.',
+  title: { absolute: title },
+  description,
   alternates: {
     canonical: absoluteUrl('/services/ppc'),
+  },
+  openGraph: {
+    title,
+    description,
+    url: absoluteUrl('/services/ppc'),
+    type: 'website',
+    locale: 'he_IL',
+    siteName: 'Top Webstak',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
   },
 };
 

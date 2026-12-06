@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import {
   FaAddressCard,
   FaCheck,
@@ -8,8 +9,11 @@ import {
   FaWhatsapp,
 } from 'react-icons/fa';
 import HebrewServiceLanding from '../../components/HebrewServiceLanding';
-import DigitalBusinessCardDemoExample from '../../components/DigitalBusinessCardDemoExample';
 import { FAQ, PAGE } from './content';
+
+const DigitalBusinessCardDemoExample = dynamic(
+  () => import('../../components/DigitalBusinessCardDemoExample')
+);
 
 const WHAT = [
   {

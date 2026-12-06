@@ -8,6 +8,7 @@ export default function PortfolioDemoPlayer({ demo }: { demo: PortfolioDemo }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [nearViewport, setNearViewport] = useState(false);
   const [inView, setInView] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -25,9 +26,12 @@ export default function PortfolioDemoPlayer({ demo }: { demo: PortfolioDemo }) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        setInView(entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.35));
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) setNearViewport(true);
+        setInView(entry.isIntersecting && entry.intersectionRatio >= 0.35);
       },
-      { threshold: [0, 0.35, 0.6, 1] }
+      { rootMargin: '200px 0px', threshold: [0, 0.35, 0.6, 1] }
     );
     observer.observe(frame);
     return () => observer.disconnect();
@@ -42,7 +46,7 @@ export default function PortfolioDemoPlayer({ demo }: { demo: PortfolioDemo }) {
     }
     const playAttempt = video.play();
     if (playAttempt) playAttempt.catch(() => {});
-  }, [inView, reducedMotion]);
+  }, [inView, reducedMotion, nearViewport]);
 
   const onToggle = useCallback(() => {
     const video = videoRef.current;
@@ -64,31 +68,33 @@ export default function PortfolioDemoPlayer({ demo }: { demo: PortfolioDemo }) {
       className="relative overflow-hidden bg-gray-100"
       style={{ aspectRatio: `${demo.width} / ${demo.height}` }}
     >
-      <video
-        ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover"
-        muted
-        playsInline
-        loop
-        preload="none"
-        poster={demo.poster}
-        width={demo.width}
-        height={demo.height}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        aria-label={`סרטון הדגמה: ${demo.business}`}
-      >
-        <source src={demo.webm} type="video/webm" />
-        <source src={demo.mp4} type="video/mp4" />
-      </video>
+      {nearViewport ? (
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover"
+          muted
+          playsInline
+          loop
+          preload="none"
+          width={demo.width}
+          height={demo.height}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          aria-label={`סרטון הדגמה: ${demo.business}`}
+        >
+          <source src={demo.webm} type="video/webm" />
+          <source src={demo.mp4} type="video/mp4" />
+        </video>
+      ) : null}
 
       {showPoster ? (
         <Image
           src={demo.poster}
           alt=""
-          width={demo.width}
-          height={demo.height}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 560px"
+          width={640}
+          height={360}
+          sizes="(max-width: 640px) 100vw, 640px"
+          loading="lazy"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
       ) : null}

@@ -143,6 +143,12 @@ describe('portfolio demo videos', () => {
     assert.match(playerSource, /muted/);
     assert.match(playerSource, /playsInline/);
     assert.match(playerSource, /preload="none"/);
+    assert.doesNotMatch(playerSource, /poster=\{demo\.poster\}|poster="/);
+    assert.match(playerSource, /rootMargin: '200px 0px'/);
+    assert.match(playerSource, /nearViewport \?/);
+    assert.match(playerSource, /loading="lazy"/);
+    assert.match(playerSource, /width=\{640\}/);
+    assert.doesNotMatch(playerSource, /priority/);
     assert.match(playerSource, /<source src=\{demo\.webm\} type="video\/webm" \/>/);
     assert.match(playerSource, /<source src=\{demo\.mp4\} type="video\/mp4" \/>/);
     assert.match(playerSource, /IntersectionObserver/);
@@ -165,6 +171,11 @@ describe('portfolio demo videos', () => {
   });
 
   test('landing-pages service shows the landing demo example without changing meta', () => {
+    assert.match(landingViewSource, /next\/dynamic/);
+    assert.match(
+      landingViewSource,
+      /dynamic\(\s*\(\) => import\('\.\.\/\.\.\/components\/LandingPageDemoExample'\)/
+    );
     assert.match(landingViewSource, /beforeFaq=\{<LandingPageDemoExample \/>\}/);
     assert.match(landingExampleSource, /דוגמה לדף נחיתה שבנינו/);
     assert.match(landingExampleSource, /slug="landing"/);
@@ -177,6 +188,11 @@ describe('portfolio demo videos', () => {
   });
 
   test('digital-business-card service shows the card demo example without changing meta', () => {
+    assert.match(cardViewSource, /next\/dynamic/);
+    assert.match(
+      cardViewSource,
+      /dynamic\(\s*\(\) => import\('\.\.\/\.\.\/components\/DigitalBusinessCardDemoExample'\)/
+    );
     assert.match(cardViewSource, /beforeFaq=\{<DigitalBusinessCardDemoExample \/>\}/);
     assert.match(cardExampleSource, /דוגמה לכרטיס ביקור דיגיטלי שבנינו/);
     assert.match(cardExampleSource, /slug="card"/);

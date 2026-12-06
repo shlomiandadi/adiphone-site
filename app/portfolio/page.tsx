@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Hero3D from '../components/hero3d/Hero3D';
+import PortfolioDemos from '../components/PortfolioDemos';
 import { responsiveAttributes } from '../../lib/responsiveImage';
 import { getPublishedPortfolioList } from '../../lib/portfolioPublic';
 
@@ -36,6 +37,7 @@ export default async function PortfolioPage() {
         align="center"
         ctas={[{ href: '/contact', label: 'דברו איתנו על הפרויקט הבא' }]}
       />
+      <PortfolioDemos />
       <div data-reveal className="max-w-6xl mx-auto px-4 py-12">
       {projects.length === 0 ? (
         <div className="text-center text-gray-500">לא נמצאו פרויקטים.</div>

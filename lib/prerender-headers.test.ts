@@ -86,6 +86,10 @@ describe('next.config header scoping', () => {
         rule.headers.find((header) => header.key === 'Content-Security-Policy-Report-Only')?.value || '',
         /googletagmanager/
       );
+      assert.match(
+        rule.headers.find((header) => header.key === 'Content-Security-Policy-Report-Only')?.value || '',
+        /media-src 'self' https:\/\/res\.cloudinary\.com blob:/
+      );
       assert.equal(
         rule.headers.find((header) => header.key === 'Content-Security-Policy'),
         undefined

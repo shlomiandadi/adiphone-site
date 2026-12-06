@@ -61,7 +61,12 @@ export default function WebDevelopmentView({ projects }: Props) {
         {
           title: 'דף נחיתה',
           description: 'עמוד אחד ממוקד לקמפיין או לשירות בודד.',
-          href: '/pricing',
+          href: '/services/landing-pages',
+        },
+        {
+          title: 'כרטיס ביקור דיגיטלי',
+          description: 'עמוד קצר עם QR, וואטסאפ וניווט — בלי אפליקציה מיותרת.',
+          href: '/services/digital-business-card',
         },
         {
           title: 'חנות אונליין',
@@ -120,7 +125,8 @@ export default function WebDevelopmentView({ projects }: Props) {
             <li><strong>פורטלים ותוכן:</strong> אתרים מורכבים המבוססים על תוכן רב, קהילות משתמשים, אינדקסים ומערכות חיפוש מתקדמות.</li>
             <li><strong>מערכות Web ייעודיות:</strong> כאשר האתר שלכם הוא למעשה <a href="/services/software-development"><strong>תוכנה</strong></a> שלמה (SaaS, פלטפורמה ייעודית), אנו מפתחים מערכות מורכבות מאפס.</li>
             <li><strong>חנויות אונליין:</strong> עבור אתרים שמטרתם מכירה ישירה עם סליקה ישראלית ומשלוחים, אנו מציעים שירות ייעודי של הקמת <a href="/services/ecommerce"><strong>חנויות איקומרס</strong></a>.</li>
-            <li><strong>דף נחיתה:</strong> עמוד אחד ממוקד לקמפיין או לשירות בודד.</li>
+            <li><strong>דף נחיתה:</strong> עמוד אחד ממוקד לקמפיין או לשירות בודד. פירוט ב<a href="/services/landing-pages"><strong>בניית דף נחיתה</strong></a>.</li>
+            <li><strong>כרטיס ביקור דיגיטלי:</strong> QR וקישור לפרטי קשר. פירוט ב<a href="/services/digital-business-card"><strong>כרטיס ביקור דיגיטלי</strong></a>.</li>
             <li><strong>אתר וורדפרס:</strong> אתר על <a href="/services/wordpress"><strong>וורדפרס</strong></a> עם מערכת ניהול נוחה.</li>
             <li><strong>אתר לעורכי דין:</strong> עמודי תחומי עיסוק ופנייה מסודרת למשרד. פירוט בעמוד <a href="/services/web-development/lawyers">בניית אתר לעורך דין</a>.</li>
             <li><strong>אתר לקליניקות:</strong> עמודי טיפולים, קביעת תור וטפסים שמכבדים פרטיות.</li>

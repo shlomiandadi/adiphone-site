@@ -25,9 +25,16 @@
 - [חנויות אונליין (איקומרס)](https://adi-phone.co.il/services/ecommerce)
 - [קידום אתרים אורגני (SEO)](https://adi-phone.co.il/services/seo)
 - [קידום ממומן (PPC)](https://adi-phone.co.il/services/ppc)
+- [כרטיס ביקור דיגיטלי](https://adi-phone.co.il/services/digital-business-card)
+- [בניית דף נחיתה](https://adi-phone.co.il/services/landing-pages): דף נחיתה מ-2,500 ₪
+- [מערכת CRM מותאמת](https://adi-phone.co.il/services/crm)
+- [קידום אתרים לוקאלי](https://adi-phone.co.il/services/local-seo)
+- [אוטומציה לעסקים](https://adi-phone.co.il/services/automation)
+- [פרסום בפייסבוק ובאינסטגרם](https://adi-phone.co.il/services/ppc/meta-ads)
+- [פרסום בטיקטוק](https://adi-phone.co.il/services/ppc/tiktok-ads)
 - [קידום במנועי AI – AEO ו-GEO](https://adi-phone.co.il/services/aeo-geo)
 - [עסק ב-ChatGPT Business Hub](https://adi-phone.co.il/services/chatgpt-business-hub): תביעת פרופיל, אימות וניהול Insights
-- [פרסום ממומן ב-ChatGPT](https://adi-phone.co.il/services/chatgpt-ads): הקמת חשבון Ads Manager, מודעות וניהול קמפיינים (תקציב מדיה ל-OpenAI בנפרד)
+- [פרסום ממומן ב-ChatGPT](https://adi-phone.co.il/services/chatgpt-ads): הקמת חשבון Ads Manager, מודעות וניהול קמפיינים
 - [פיתוח אפליקציות](https://adi-phone.co.il/services/mobile-apps)
 - [עיצוב UI/UX](https://adi-phone.co.il/services/ui-design)
 - [אנליטיקס וניתוח נתונים](https://adi-phone.co.il/services/analytics)
@@ -55,7 +62,10 @@
 ## שאלות נפוצות
 - [שאלות נפוצות](https://adi-phone.co.il/faq): מרכז שאלות ותשובות על בניית אתרים, קידום אורגני, ממומן, AI, מחירים, אחסון ואמון
 - [קידום במנועי AI (AEO/GEO)](https://adi-phone.co.il/faq/aeo-geo): שאלות ותשובות על קידום ב-ChatGPT, ב-Gemini ובמנועי AI (AEO/GEO).
-- [בינה מלאכותית, בוטים ואוטומציה](https://adi-phone.co.il/faq/ai-bots): שאלות ותשובות על בוטים, אוטומציה ופתרונות AI לעסקים.
+- [בינה מלאכותית ובוטים](https://adi-phone.co.il/faq/ai-bots): שאלות ותשובות על בוטים, אוטומציה ופתרונות AI לעסקים.
+- [אוטומציה לעסקים](https://adi-phone.co.il/faq/automation): שאלות ותשובות על אוטומציה עסקית, בוט וואטסאפ וצ׳אט בוט.
+- [מערכת CRM מותאמת לעסק](https://adi-phone.co.il/faq/crm): שאלות ותשובות על מערכת ניהול לידים ולקוחות מותאמת.
+- [כרטיס ביקור דיגיטלי](https://adi-phone.co.il/faq/digital-business-card): שאלות ותשובות על כרטיס ביקור דיגיטלי לעסק.
 - [פרסום ממומן ב-ChatGPT](https://adi-phone.co.il/faq/chatgpt-ads): שאלות ותשובות על פרסום ממומן וקמפיינים ב-ChatGPT Ads.
 - [פרופיל עסקי ב-ChatGPT (Business Hub)](https://adi-phone.co.il/faq/chatgpt-business-hub): שאלות ותשובות על פרופיל עסקי ב-ChatGPT Business Hub.
 - [חנות אינטרנטית](https://adi-phone.co.il/faq/ecommerce): שאלות ותשובות על בניית חנות אונליין וסחר אלקטרוני.

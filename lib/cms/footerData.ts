@@ -1,9 +1,4 @@
-import {
-  SOCIAL_FACEBOOK,
-  SOCIAL_INSTAGRAM,
-  SOCIAL_LINKEDIN,
-  SOCIAL_X,
-} from '../social.ts';
+import { isPublishedSocialIcon, PUBLISHED_SOCIAL_NAV_LINKS, SOCIAL_NAV_LINKS } from '../social.ts';
 
 export type FooterLinkView = {
   id?: string;
@@ -47,19 +42,26 @@ export const FOOTER_QUICK_LINKS: FooterLinkView[] = [
 
 export const FOOTER_SERVICE_LINKS: FooterLinkView[] = [
   { title: 'בניית אתרים', url: '/services/web-development' },
+  { title: 'כרטיס ביקור דיגיטלי', url: '/services/digital-business-card' },
+  { title: 'בניית דף נחיתה', url: '/services/landing-pages' },
   { title: 'מחירון בניית אתרים', url: '/pricing' },
   { title: 'אתרי וורדפרס', url: '/services/wordpress' },
   { title: 'קידום אתרים SEO', url: '/services/seo' },
+  { title: 'קידום אתרים לוקאלי', url: '/services/local-seo' },
   { title: 'קידום במנועי AI (AEO/GEO)', url: '/services/aeo-geo' },
   { title: 'עסק ב-ChatGPT', url: '/services/chatgpt-business-hub' },
   { title: 'מודעות ב-ChatGPT', url: '/services/chatgpt-ads' },
   { title: 'קידום ממומן PPC', url: '/services/ppc' },
+  { title: 'פרסום בפייסבוק ובאינסטגרם', url: '/services/ppc/meta-ads' },
+  { title: 'פרסום בטיקטוק', url: '/services/ppc/tiktok-ads' },
   { title: 'חנויות אונליין', url: '/services/ecommerce' },
   { title: 'פיתוח אפליקציות', url: '/services/mobile-apps' },
   { title: 'עיצוב UI/UX', url: '/services/ui-design' },
   { title: 'פיתוח תוכנה', url: '/services/software-development' },
+  { title: 'מערכת CRM מותאמת', url: '/services/crm' },
   { title: 'אנליטיקס', url: '/services/analytics' },
   { title: 'פתרונות AI', url: '/services/ai' },
+  { title: 'אוטומציה לעסקים', url: '/services/automation' },
   { title: 'שירותי ענן', url: '/services/cloud' },
   { title: 'בלוג', url: '/blog' },
   { title: 'כמה עולה בניית אתר ב-2026', url: '/blog/kama-oleh-bniyat-atar-2026' },
@@ -85,40 +87,16 @@ export const FOOTER_CONTACT_LINKS: FooterLinkView[] = [
   { title: 'info@adi-phone.co.il', url: 'mailto:info@adi-phone.co.il', icon: 'envelope' },
   { title: 'info@topwebstack.app', url: 'mailto:info@topwebstack.app', icon: 'envelope' },
   { title: 'זמיר 95, פרדס חנה', url: '', icon: 'map-marker' },
-  {
-    title: 'Facebook',
-    url: SOCIAL_FACEBOOK,
-    icon: 'facebook',
-    openInNewTab: true,
-  },
-  {
-    title: 'WhatsApp',
-    url: 'https://wa.me/972509159951?text=%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%A9%D7%99%D7%A8%D7%95%D7%AA%20%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%90%D7%AA%D7%A8%D7%99%D7%9D%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%A9%D7%AA%D7%97%D7%96%D7%A8%D7%95%20%D7%90%D7%9C%D7%99',
-    icon: 'whatsapp',
-    openInNewTab: true,
-  },
-  {
-    title: 'LinkedIn',
-    url: SOCIAL_LINKEDIN,
-    icon: 'linkedin',
-    openInNewTab: true,
-  },
-  {
-    title: 'Instagram',
-    url: SOCIAL_INSTAGRAM,
-    icon: 'instagram',
-    openInNewTab: true,
-  },
-  {
-    title: 'X',
-    url: SOCIAL_X,
-    icon: 'x',
-    openInNewTab: true,
-  },
+  ...PUBLISHED_SOCIAL_NAV_LINKS.map((link) => ({
+    title: link.title,
+    url: link.url,
+    icon: link.icon,
+    openInNewTab: link.openInNewTab,
+  })),
 ];
 
 const REQUIRED_SOCIAL_LINKS = FOOTER_CONTACT_LINKS.filter((link) =>
-  ['facebook', 'instagram', 'linkedin', 'x'].includes(link.icon || '')
+  PUBLISHED_SOCIAL_NAV_LINKS.some((item) => item.icon === link.icon)
 );
 
 const REQUIRED_EMAIL_LINKS = FOOTER_CONTACT_LINKS.filter((link) => link.icon === 'envelope');
@@ -149,7 +127,13 @@ export function withRequiredSocialLinks(data: FooterView): FooterView {
   const index = data.columns.findIndex((column) => column.kind === 'contact');
   if (index < 0) return data;
   const column = data.columns[index];
-  const links = [...column.links];
+  const configuredIcons = new Set(SOCIAL_NAV_LINKS.map((item) => item.icon));
+  const links = column.links.filter((link) => {
+    if (!link.icon || !configuredIcons.has(link.icon as (typeof SOCIAL_NAV_LINKS)[number]['icon'])) {
+      return true;
+    }
+    return isPublishedSocialIcon(link.icon);
+  });
   for (const item of REQUIRED_SOCIAL_LINKS) {
     if (!links.some((link) => link.url === item.url || link.icon === item.icon)) {
       links.push(item);
@@ -205,6 +189,16 @@ const REQUIRED_FOOTER_ADS_LINK: FooterLinkView = {
   title: 'מודעות ב-ChatGPT',
   url: '/services/chatgpt-ads',
 };
+
+const REQUIRED_FOOTER_SERVICE_INSERTS: Array<{ after: string; link: FooterLinkView }> = [
+  { after: '/services/web-development', link: { title: 'כרטיס ביקור דיגיטלי', url: '/services/digital-business-card' } },
+  { after: '/services/digital-business-card', link: { title: 'בניית דף נחיתה', url: '/services/landing-pages' } },
+  { after: '/services/seo', link: { title: 'קידום אתרים לוקאלי', url: '/services/local-seo' } },
+  { after: '/services/ppc', link: { title: 'פרסום בפייסבוק ובאינסטגרם', url: '/services/ppc/meta-ads' } },
+  { after: '/services/ppc/meta-ads', link: { title: 'פרסום בטיקטוק', url: '/services/ppc/tiktok-ads' } },
+  { after: '/services/software-development', link: { title: 'מערכת CRM מותאמת', url: '/services/crm' } },
+  { after: '/services/ai', link: { title: 'אוטומציה לעסקים', url: '/services/automation' } },
+];
 
 /** Ensure CMS quick links include the FAQ hub. */
 export function withRequiredFaqLink(data: FooterView): FooterView {
@@ -268,6 +262,13 @@ export function withRequiredServiceLinks(data: FooterView): FooterView {
     const hubIndex = links.findIndex((link) => link.url === REQUIRED_FOOTER_HUB_LINK.url);
     const insertAt = hubIndex >= 0 ? hubIndex + 1 : links.length;
     links.splice(insertAt, 0, REQUIRED_FOOTER_ADS_LINK);
+  }
+
+  for (const item of REQUIRED_FOOTER_SERVICE_INSERTS) {
+    if (links.some((link) => link.url === item.link.url)) continue;
+    const afterIndex = links.findIndex((link) => link.url === item.after);
+    const insertAt = afterIndex >= 0 ? afterIndex + 1 : links.length;
+    links.splice(insertAt, 0, item.link);
   }
 
   const columns = [...data.columns];

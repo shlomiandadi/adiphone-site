@@ -409,6 +409,21 @@ export default function PricingPage() {
               </Link>
             </li>
             <li>
+              <Link href="/services/landing-pages" className="font-semibold text-blue-700 underline">
+                בניית דף נחיתה
+              </Link>
+            </li>
+            <li>
+              <Link href="/services/crm" className="font-semibold text-blue-700 underline">
+                מערכת CRM מותאמת
+              </Link>
+            </li>
+            <li>
+              <Link href="/services/local-seo" className="font-semibold text-blue-700 underline">
+                קידום אתרים לוקאלי
+              </Link>
+            </li>
+            <li>
               <Link href="/services/bniyat-atarim-pardes-hana" className="font-semibold text-blue-700 underline">
                 בניית אתרים בפרדס חנה
               </Link>

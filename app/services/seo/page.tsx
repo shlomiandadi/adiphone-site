@@ -328,6 +328,7 @@ export default async function SeoServicePage() {
       <section data-reveal className="px-4 pb-4 text-center">
         <p className="text-gray-600">
           קשור:{' '}
+          <Link href="/services/local-seo" className="underline">קידום אתרים לוקאלי</Link> ·{' '}
           <Link href="/services/ppc" className="underline">קידום ממומן (PPC)</Link> ·{' '}
           <Link href="/services/aeo-geo" className="underline">קידום במנועי AI (AEO/GEO)</Link>
         </p>

@@ -1,10 +1,6 @@
+import { ORGANIZATION_SAME_AS, PERSON_SAME_AS, SOCIAL_LINKEDIN } from './social.ts';
+
 const DEFAULT_SITE_URL = 'https://adi-phone.co.il';
-const SOCIAL_LINKEDIN = 'https://www.linkedin.com/in/shlomi-malfuf-709961221/';
-const ORGANIZATION_SAME_AS = [
-  'https://www.facebook.com/profile.php?id=61578707397365',
-  'https://www.instagram.com/topwebstack/',
-];
-const PERSON_SAME_AS = [SOCIAL_LINKEDIN, 'https://x.com/shlomiMalfuf'];
 
 /** Same default as getSiteUrl(), kept local so this module has no relative imports. */
 function siteUrl(): string {

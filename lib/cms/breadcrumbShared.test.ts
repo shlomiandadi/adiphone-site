@@ -55,6 +55,12 @@ describe('fallbackBreadcrumbItems', () => {
     ]);
   });
 
+  test('new service pages use Hebrew names', () => {
+    assert.equal(fallbackBreadcrumbItems('/services/landing-pages').at(-1)?.title, 'בניית דף נחיתה');
+    assert.equal(fallbackBreadcrumbItems('/services/ppc/meta-ads').at(-1)?.title, 'פרסום בפייסבוק ובאינסטגרם');
+    assert.equal(fallbackBreadcrumbItems('/services/ppc/tiktok-ads').at(-1)?.title, 'פרסום בטיקטוק');
+  });
+
   test('chatgpt-business-hub uses the Hebrew service name', () => {
     assert.deepEqual(fallbackBreadcrumbItems('/services/chatgpt-business-hub'), [
       { url: '/services', title: 'שירותים', isActive: false },

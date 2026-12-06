@@ -49,6 +49,9 @@ const FAQ_TOPICS = [
   'ui-software-analytics-cloud',
   'verticals',
   'web-development',
+  'automation',
+  'crm',
+  'digital-business-card',
 ];
 
 const EXTRA_FILES = {
@@ -97,6 +100,13 @@ const ROUTES = [
   '/services/aeo-geo',
   '/services/chatgpt-business-hub',
   '/services/chatgpt-ads',
+  '/services/digital-business-card',
+  '/services/landing-pages',
+  '/services/crm',
+  '/services/local-seo',
+  '/services/automation',
+  '/services/ppc/meta-ads',
+  '/services/ppc/tiktok-ads',
   '/services/software-development',
   '/services/ui-design',
   '/services/web-development',

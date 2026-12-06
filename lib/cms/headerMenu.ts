@@ -18,6 +18,75 @@ export const REQUIRED_CHATGPT_ADS_NAV_LINK = {
   description: 'הקמת חשבון, מודעות ומדידה ב-ChatGPT Ads Manager',
 } as const;
 
+const REQUIRED_SERVICE_NAV_INSERTS: Array<{
+  after: string;
+  link: { name: string; href: string; icon: string; description: string };
+}> = [
+  {
+    after: '/services/web-development',
+    link: {
+      name: 'כרטיס ביקור דיגיטלי',
+      href: '/services/digital-business-card',
+      icon: 'globe',
+      description: 'QR וקישור לפרטי קשר, וואטסאפ וניווט',
+    },
+  },
+  {
+    after: '/services/digital-business-card',
+    link: {
+      name: 'בניית דף נחיתה',
+      href: '/services/landing-pages',
+      icon: 'globe',
+      description: 'עמוד אחד לקמפיין או לשירות בודד',
+    },
+  },
+  {
+    after: '/services/seo',
+    link: {
+      name: 'קידום אתרים לוקאלי',
+      href: '/services/local-seo',
+      icon: 'chart-line',
+      description: 'גוגל ביזנס, מפות וקידום מקומי',
+    },
+  },
+  {
+    after: '/services/ppc',
+    link: {
+      name: 'פרסום בפייסבוק ובאינסטגרם',
+      href: '/services/ppc/meta-ads',
+      icon: 'chart-line',
+      description: 'קמפיינים במטא תחת קידום ממומן',
+    },
+  },
+  {
+    after: '/services/ppc/meta-ads',
+    link: {
+      name: 'פרסום בטיקטוק',
+      href: '/services/ppc/tiktok-ads',
+      icon: 'chart-line',
+      description: 'קמפיינים בטיקטוק תחת קידום ממומן',
+    },
+  },
+  {
+    after: '/services/software-development',
+    link: {
+      name: 'מערכת CRM מותאמת',
+      href: '/services/crm',
+      icon: 'code',
+      description: 'ניהול לידים ולקוחות לפי התהליך שלכם',
+    },
+  },
+  {
+    after: '/services/ai',
+    link: {
+      name: 'אוטומציה לעסקים',
+      href: '/services/automation',
+      icon: 'code',
+      description: 'בוט וואטסאפ, צ׳אט בוט ותהליכים חוזרים',
+    },
+  },
+];
+
 function servicesSubmenu(item: NavigationItem): NavigationItem['submenu'] | undefined {
   if (item.href === '/services' && item.submenu?.length) return item.submenu;
   if (item.name === 'שירותים' && item.submenu?.length) return item.submenu;
@@ -58,6 +127,13 @@ export function withRequiredHeaderMenu(items: NavigationItem[] | null | undefine
       const hubIndex = nextSubmenu.findIndex((link) => link.href === REQUIRED_CHATGPT_NAV_LINK.href);
       const insertAt = hubIndex >= 0 ? hubIndex + 1 : nextSubmenu.length;
       nextSubmenu.splice(insertAt, 0, { ...REQUIRED_CHATGPT_ADS_NAV_LINK });
+    }
+
+    for (const itemInsert of REQUIRED_SERVICE_NAV_INSERTS) {
+      if (nextSubmenu.some((link) => link.href === itemInsert.link.href)) continue;
+      const afterIndex = nextSubmenu.findIndex((link) => link.href === itemInsert.after);
+      const insertAt = afterIndex >= 0 ? afterIndex + 1 : nextSubmenu.length;
+      nextSubmenu.splice(insertAt, 0, { ...itemInsert.link });
     }
 
     return { ...item, submenu: nextSubmenu };

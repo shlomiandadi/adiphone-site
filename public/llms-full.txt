@@ -33,7 +33,7 @@ Top Webstak היא סוכנות דיגיטל מבית עדי פון תקשורת
 ## שאלות נפוצות
 - שאלות נפוצות: מרכז שאלות ותשובות על בניית אתרים, קידום אורגני, ממומן, AI, מחירים, אחסון ואמון. https://adi-phone.co.il/faq
 - קידום במנועי AI (AEO/GEO): שאלות ותשובות על קידום ב-ChatGPT, ב-Gemini ובמנועי AI (AEO/GEO). https://adi-phone.co.il/faq/aeo-geo
-- בינה מלאכותית, בוטים ואוטומציה: שאלות ותשובות על בוטים, אוטומציה ופתרונות AI לעסקים. https://adi-phone.co.il/faq/ai-bots
+- בינה מלאכותית ובוטים: שאלות ותשובות על בוטים, אוטומציה ופתרונות AI לעסקים. https://adi-phone.co.il/faq/ai-bots
 - פרסום ממומן ב-ChatGPT: שאלות ותשובות על פרסום ממומן וקמפיינים ב-ChatGPT Ads. https://adi-phone.co.il/faq/chatgpt-ads
 - פרופיל עסקי ב-ChatGPT (Business Hub): שאלות ותשובות על פרופיל עסקי ב-ChatGPT Business Hub. https://adi-phone.co.il/faq/chatgpt-business-hub
 - חנות אינטרנטית: שאלות ותשובות על בניית חנות אונליין וסחר אלקטרוני. https://adi-phone.co.il/faq/ecommerce

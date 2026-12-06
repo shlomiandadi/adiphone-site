@@ -15,8 +15,14 @@ const INCLUDED = [
     description: 'מודעות חיפוש שמופיעות ללקוחות בדיוק כשהם מחפשים את השירות או המוצר שלכם.',
   },
   {
-    title: 'קמפיינים בפייסבוק ובאינסטגרם',
-    description: 'מודעות ממוקדות בפייסבוק ובאינסטגרם לפי קהל, תחומי עניין ומיקום.',
+    title: 'פרסום בפייסבוק ובאינסטגרם',
+    description: 'קהלים, קריאייטיב ומעקב המרות במטא. פירוט בעמוד הייעודי.',
+    href: '/services/ppc/meta-ads',
+  },
+  {
+    title: 'פרסום בטיקטוק',
+    description: 'פורמטים קצרים ופיקסל נפרד מגוגל וממטא. פירוט בעמוד הייעודי.',
+    href: '/services/ppc/tiktok-ads',
   },
   {
     title: 'דפי נחיתה ומסרים שמביאים פניות',
@@ -171,6 +177,17 @@ export default async function PpcServicePage() {
             </Link>
             . תקציב המדיה נקבע בנפרד לכל פלטפורמה.
           </p>
+          <p className="mt-4 text-lg text-gray-800">
+            לפייסבוק ולאינסטגרם ראו{' '}
+            <Link href="/services/ppc/meta-ads" className="font-semibold text-orange-700 underline">
+              פרסום בפייסבוק ובאינסטגרם
+            </Link>
+            . לטיקטוק ראו{' '}
+            <Link href="/services/ppc/tiktok-ads" className="font-semibold text-orange-700 underline">
+              פרסום בטיקטוק
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
@@ -181,7 +198,15 @@ export default async function PpcServicePage() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {INCLUDED.map((item) => (
               <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
+                <h3 className="mb-2 text-xl font-semibold text-gray-900">
+                  {'href' in item && item.href ? (
+                    <Link href={item.href} className="text-orange-700 underline">
+                      {item.title}
+                    </Link>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
                 <p className="text-gray-600">{item.description}</p>
               </div>
             ))}

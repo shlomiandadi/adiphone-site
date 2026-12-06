@@ -90,4 +90,11 @@ export const SERVICES_HUB_ITEMS = [
   { name: 'אנליטיקס ומדידה', path: '/services/analytics' },
   { name: 'פתרונות AI', path: '/services/ai' },
   { name: 'שירותי ענן', path: '/services/cloud' },
+  { name: 'כרטיס ביקור דיגיטלי', path: '/services/digital-business-card' },
+  { name: 'בניית דף נחיתה', path: '/services/landing-pages' },
+  { name: 'מערכת CRM מותאמת', path: '/services/crm' },
+  { name: 'קידום אתרים לוקאלי', path: '/services/local-seo' },
+  { name: 'אוטומציה לעסקים', path: '/services/automation' },
+  { name: 'פרסום בפייסבוק ובאינסטגרם', path: '/services/ppc/meta-ads' },
+  { name: 'פרסום בטיקטוק', path: '/services/ppc/tiktok-ads' },
 ] as const;

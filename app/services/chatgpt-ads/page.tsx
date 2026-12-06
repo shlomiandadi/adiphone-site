@@ -383,6 +383,45 @@ export default function ChatGptAdsPage() {
         </div>
       </section>
 
+      <section data-reveal className="border-y border-blue-100 bg-blue-50 px-4 py-16">
+        <div className="container mx-auto max-w-3xl text-right">
+          <h2 className="mb-4 text-3xl font-bold text-gray-900">
+            {isolateLatinPhrases('סוכן AI ממומן ב-ChatGPT (Sponsored Business Agents)')}
+          </h2>
+          <div className="space-y-4 text-lg leading-relaxed text-gray-800">
+            <p>
+              {isolateLatinPhrases(
+                'סוכן AI ממומן הוא פורמט בקידום ממומן ב-ChatGPT: במודעה זכאית אפשר לבחור Start chat ולשאול על מוצרים או שירותים בתוך ChatGPT, או Visit site לאתר. לפי OpenAI המודעות אינן משפיעות על התשובות האורגניות. זה פרסום סוכן עסקי ב-ChatGPT — Sponsored Agents של OpenAI — שמתאים לעסק שרוצה לידים והמרות מתוך השיחה, לא רק כרטיס מתחת לתשובה.'
+              )}
+            </p>
+            <p>
+              {isolateLatinPhrases(
+                'הפורמט בהשקה הדרגתית למפרסמים זכאים ב-Ads Manager, בלי רשימת מדינות שפורסמה. Top Webstak מחברת אותו ברגע שהוא נפתח בחשבון שלכם. לפי '
+              )}
+              <a
+                href="https://help.openai.com/en/articles/20001651-setting-up-a-sponsored-business-agent-in-ads-manager"
+                className="text-blue-700 underline"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {isolateLatinPhrases('מרכז העזרה של OpenAI')}
+              </a>
+              {isolateLatinPhrases(
+                ', סוכן ממומן רץ רק בקמפיין עם יעד המרות (Conversion); מפרסמים את הסוכן ומפעילים Enable agent chats. פרסום הסוכן לבד לא מתחיל הצגת מודעות. אין חיוב נפרד על שיחה או על הודעה — חלים תנאי החיוב של הקמפיין.'
+              )}
+            </p>
+            <p>
+              ארבעה צעדים קצרים: בניית הסוכן מתוכן האתר, בדיקה וכיוונון תשובות, חיבור לקמפיין המרות,
+              ומדידת לידים והמרות. אפשר לשלב את הקמפיין עם{' '}
+              <Link href="/services/chatgpt-business-hub" className="text-blue-700 underline">
+                הקמת סוכן עסקי ב-ChatGPT
+              </Link>
+              {isolateLatinPhrases(' כחבילה משולבת של סוכן ממומן וסוכן אורגני.')}
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section data-reveal className="bg-gray-50 px-4 py-16">
         <div className="container mx-auto max-w-3xl text-right">
           <h2 className="mb-4 text-3xl font-bold text-gray-900">איך משלמים ל-OpenAI</h2>

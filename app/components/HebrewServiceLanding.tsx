@@ -45,6 +45,7 @@ export type HebrewServiceLandingProps = {
   process: ServiceStep[];
   whyTitle: string;
   whyItems: ServiceCardItem[];
+  beforeFaq?: React.ReactNode;
   faq: readonly ServiceFaqItem[];
   related?: React.ReactNode;
   serviceKey: string;
@@ -178,6 +179,8 @@ export default function HebrewServiceLanding(props: HebrewServiceLandingProps) {
           </div>
         </div>
       </section>
+
+      {props.beforeFaq}
 
       <section data-reveal className="bg-gray-50 px-4 py-16">
         <div className="container mx-auto max-w-3xl">

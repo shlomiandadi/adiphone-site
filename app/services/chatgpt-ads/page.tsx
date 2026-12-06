@@ -59,6 +59,13 @@ const WHAT_WE_DO = [
   },
 ];
 
+const SPONSORED_AGENT_STEPS = [
+  { title: 'בניית הסוכן מתוכן האתר', icon: FaClipboardCheck },
+  { title: 'בדיקה וכיוונון תשובות', icon: FaCog },
+  { title: 'חיבור לקמפיין המרות', icon: FaBullhorn },
+  { title: 'מדידת לידים והמרות', icon: FaChartBar },
+] as const;
+
 const PROCESS = [
   {
     title: 'אפיון וזכאות',
@@ -379,6 +386,66 @@ export default function ChatGptAdsPage() {
                 <p className="text-sm text-gray-600">{isolateLatinPhrases(step.description)}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section data-reveal className="border-y border-blue-100 bg-blue-50 px-4 py-16">
+        <div className="container mx-auto max-w-5xl">
+          <h2 className="mb-8 text-center text-3xl font-bold text-gray-900">
+            {isolateLatinPhrases('סוכן AI ממומן ב-ChatGPT (Sponsored Business Agents)')}
+          </h2>
+          <div className="rounded-xl border-r-4 border-blue-600 bg-white p-6 text-right shadow-sm">
+            <div className="space-y-4 text-lg leading-relaxed text-gray-800">
+              <p>
+                {isolateLatinPhrases(
+                  'סוכן AI ממומן הוא פורמט בקידום ממומן ב-ChatGPT: במודעה זכאית אפשר לבחור Start chat ולשאול על מוצרים או שירותים בתוך ChatGPT, או Visit site לאתר. לפי OpenAI המודעות אינן משפיעות על התשובות האורגניות. זה פרסום סוכן עסקי ב-ChatGPT — Sponsored Agents של OpenAI — שמתאים לעסק שרוצה לידים והמרות מתוך השיחה, לא רק כרטיס מתחת לתשובה.'
+                )}
+              </p>
+              <p>
+                {isolateLatinPhrases(
+                  'הפורמט בהשקה הדרגתית למפרסמים זכאים ב-Ads Manager, בלי רשימת מדינות שפורסמה. Top Webstak מחברת אותו ברגע שהוא נפתח בחשבון שלכם. לפי '
+                )}
+                <a
+                  href="https://help.openai.com/en/articles/20001651-setting-up-a-sponsored-business-agent-in-ads-manager"
+                  className="text-blue-700 underline"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {isolateLatinPhrases('מרכז העזרה של OpenAI')}
+                </a>
+                {isolateLatinPhrases(
+                  ', סוכן ממומן רץ רק בקמפיין עם יעד המרות (Conversion); מפרסמים את הסוכן ומפעילים Enable agent chats. פרסום הסוכן לבד לא מתחיל הצגת מודעות. אין חיוב נפרד על שיחה או על הודעה — חלים תנאי החיוב של הקמפיין.'
+                )}
+              </p>
+            </div>
+          </div>
+          <p className="mb-6 mt-10 text-center text-lg font-semibold text-gray-900">ארבעה צעדים קצרים:</p>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {SPONSORED_AGENT_STEPS.map((step, index) => (
+              <div
+                key={step.title}
+                className="flex h-full min-h-[9.5rem] flex-col items-center rounded-xl bg-white p-4 text-center shadow-sm md:min-h-[11rem] md:p-6"
+              >
+                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-bold text-white">
+                  {index + 1}
+                </div>
+                <step.icon className="mx-auto mb-2 h-6 w-6 text-blue-600" aria-hidden />
+                <h3 className="text-sm font-semibold leading-snug text-gray-900 md:text-lg">{step.title}</h3>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 rounded-xl bg-white p-6 text-center shadow-sm">
+            <p className="text-lg leading-relaxed text-gray-800">אפשר לשלב את הקמפיין עם</p>
+            <Link
+              href="/services/chatgpt-business-hub"
+              className="mx-auto my-3 inline-flex min-h-11 w-full max-w-md items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 sm:w-auto"
+            >
+              הקמת סוכן עסקי ב-{isolateLatinPhrases('ChatGPT')}
+            </Link>
+            <p className="text-balance text-lg leading-relaxed text-gray-800">
+              {isolateLatinPhrases('כחבילה משולבת של סוכן ממומן וסוכן אורגני.')}
+            </p>
           </div>
         </div>
       </section>

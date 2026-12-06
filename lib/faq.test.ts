@@ -19,13 +19,13 @@ import {
 } from './faq.ts';
 
 describe('faq data', () => {
-  test('index lists 21 topics totaling 504 questions', () => {
+  test('index lists 21 topics totaling 506 questions', () => {
     assert.equal(FAQ_TOPICS.length, 21);
     assert.equal(
       FAQ_TOPICS.reduce((sum, topic) => sum + topic.count, 0),
       FAQ_TOTAL
     );
-    assert.equal(FAQ_TOTAL, 504);
+    assert.equal(FAQ_TOTAL, 506);
   });
 
   test('loads a topic file with matching items', () => {

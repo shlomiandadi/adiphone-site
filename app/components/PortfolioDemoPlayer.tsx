@@ -103,12 +103,12 @@ export default function PortfolioDemoPlayer({ demo }: { demo: PortfolioDemo }) {
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg">
             {playing ? (
               <span className="flex h-4 w-4 gap-1" aria-hidden>
-                <span className="h-4 w-1.5 rounded-sm bg-primary" />
-                <span className="h-4 w-1.5 rounded-sm bg-primary" />
+                <span className="h-4 w-1.5 rounded-sm bg-blue-600" />
+                <span className="h-4 w-1.5 rounded-sm bg-blue-600" />
               </span>
             ) : (
               <span
-                className="ml-[-2px] h-0 w-0 border-y-[8px] border-y-transparent border-r-0 border-l-[14px] border-l-primary"
+                className="ml-[-2px] h-0 w-0 border-y-[8px] border-y-transparent border-r-0 border-l-[14px] border-l-blue-600"
                 aria-hidden
               />
             )}

@@ -64,6 +64,14 @@ describe('portfolio demo videos', () => {
     assert.match(sectionSource, /לצפייה באתר החי/);
     assert.match(sectionSource, /target="_blank"/);
     assert.match(sectionSource, /rel="noopener"/);
+    assert.match(sectionSource, /bg-blue-600/);
+    assert.match(sectionSource, /hover:bg-blue-700/);
+    assert.match(sectionSource, /bg-blue-50/);
+    assert.match(sectionSource, /text-blue-700/);
+    assert.doesNotMatch(sectionSource + playerSource, /bg-primary|text-primary|border-l-primary/);
+    assert.match(sectionSource, /max-w-4xl/);
+    assert.match(sectionSource, /pb-24 md:pb-6/);
+    assert.match(sectionSource, /portfolioDemos\.length > 1/);
     assert.doesNotMatch(demosSource + sectionSource + playerSource, noPriceOrVat);
   });
 });

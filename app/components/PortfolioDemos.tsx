@@ -3,9 +3,10 @@ import PortfolioDemoPlayer from './PortfolioDemoPlayer';
 
 export default function PortfolioDemos() {
   const schemas = portfolioDemoVideoObjects();
+  const many = portfolioDemos.length > 1;
 
   return (
-    <section aria-labelledby="portfolio-demos-heading" className="max-w-6xl mx-auto px-4 pt-12 pb-4">
+    <section aria-labelledby="portfolio-demos-heading" className="max-w-6xl mx-auto px-4 pt-12 pb-8">
       {schemas.map((schema) => (
         <script
           key={String(schema.contentUrl)}
@@ -23,13 +24,27 @@ export default function PortfolioDemos() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div
+        className={
+          many ? 'grid grid-cols-1 gap-8 md:grid-cols-2' : 'mx-auto max-w-4xl'
+        }
+      >
         {portfolioDemos.map((demo) => (
           <article
             key={demo.slug}
-            className="flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-lg"
+            className={
+              many
+                ? 'flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-lg'
+                : 'flex flex-col overflow-hidden rounded-lg bg-white shadow-lg lg:flex-row'
+            }
           >
-            <div className="overflow-hidden border-b border-gray-200 bg-gray-100">
+            <div
+              className={
+                many
+                  ? 'overflow-hidden border-b border-gray-200 bg-gray-100'
+                  : 'overflow-hidden border-b border-gray-200 bg-gray-100 lg:w-1/2 lg:border-b-0 lg:border-e'
+              }
+            >
               <div className="flex items-center gap-1.5 px-3 py-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-gray-300" aria-hidden />
                 <span className="h-2.5 w-2.5 rounded-full bg-gray-300" aria-hidden />
@@ -41,13 +56,13 @@ export default function PortfolioDemos() {
               <PortfolioDemoPlayer demo={demo} />
             </div>
 
-            <div className="flex flex-1 flex-col p-6">
+            <div className="flex flex-1 flex-col p-6 pb-24 md:pb-6">
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <h3 className="text-xl font-bold text-gray-900">{demo.business}</h3>
                 <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-600">
                   {demo.industry}
                 </span>
-                <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
                   אתר דמו
                 </span>
               </div>
@@ -66,7 +81,7 @@ export default function PortfolioDemos() {
                 href={demo.liveUrl}
                 target="_blank"
                 rel="noopener"
-                className="mt-auto inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark"
+                className="mt-auto inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
               >
                 לצפייה באתר החי
               </a>

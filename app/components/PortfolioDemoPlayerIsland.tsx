@@ -1,27 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState, type ComponentType } from 'react';
-import type { PortfolioDemo } from '../../lib/portfolioDemos';
+import { portfolioDemoLazyPoster, type PortfolioDemo } from '../../lib/portfolioDemos';
 
 type PlayerProps = { demo: PortfolioDemo };
-
-function lazyPosterUrl(src: string) {
-  const marker = '/image/upload/';
-  const index = src.indexOf(marker);
-  if (index === -1) return src;
-  const prefix = src.slice(0, index + marker.length);
-  const segments = src
-    .slice(index + marker.length)
-    .split('/')
-    .filter(Boolean);
-  while (
-    segments.length > 1 &&
-    /^(f_|q_|c_|w_|h_|g_|e_|fl_|dpr_|if_|ar_|f_auto)/.test(segments[0])
-  ) {
-    segments.shift();
-  }
-  return `${prefix}f_auto/q_auto/c_limit/w_640/${segments.join('/')}`;
-}
 
 export default function PortfolioDemoPlayerIsland({ demo }: PlayerProps) {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -56,7 +38,7 @@ export default function PortfolioDemoPlayerIsland({ demo }: PlayerProps) {
       style={{ aspectRatio: `${demo.width} / ${demo.height}` }}
     >
       <img
-        src={lazyPosterUrl(demo.poster)}
+        src={portfolioDemoLazyPoster(demo.poster)}
         alt=""
         width={640}
         height={360}

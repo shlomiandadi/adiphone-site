@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import ServiceLayout from '../../components/ServiceLayout';
 import GoogleReviews from '../../components/GoogleReviews';
 import LeadFormSection from '../../components/LeadFormSection';
@@ -15,9 +16,10 @@ const PARDES_HANA_LOCAL_PATH = '/services/bniyat-atarim-pardes-hana';
 
 type Props = {
   projects: WebsiteProjectCard[];
+  children?: ReactNode;
 };
 
-export default function WebDevelopmentView({ projects }: Props) {
+export default function WebDevelopmentView({ projects, children }: Props) {
   return (
     <ServiceLayout
       title="בניית אתר תדמית"
@@ -235,6 +237,7 @@ export default function WebDevelopmentView({ projects }: Props) {
             </ul>
           </div>
         </section>
+        {children}
         </>
       )}
       features={[

@@ -52,10 +52,10 @@ export default function PortfolioDemoCard({
         <a
           href={demo.liveUrl}
           target="_blank"
-          rel="noopener"
+          rel="nofollow noopener"
           className="mt-auto inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
         >
-          לצפייה באתר החי
+          לאתר הדמו
         </a>
       </div>
     </article>

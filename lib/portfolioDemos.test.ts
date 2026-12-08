@@ -145,7 +145,7 @@ describe('portfolio demo videos', () => {
 
   test('VideoObject JSON-LD has required fields and no prices', () => {
     const schemas = portfolioDemoVideoObjects();
-    assert.equal(schemas.length, 26);
+    assert.equal(schemas.length, 27);
     assert.equal(schemas[0]['@type'], 'VideoObject');
     assert.equal(schemas[0].thumbnailUrl, portfolioDemos[0].poster);
     assert.equal(schemas[0].contentUrl, portfolioDemos[0].mp4);
@@ -190,9 +190,9 @@ describe('portfolio demo videos', () => {
     assert.doesNotMatch(sectionSource, /md:grid-cols-2/);
     assert.match(cardSource, /pb-24 md:pb-6/);
     assert.doesNotMatch(demosSource + showcaseUi, noPriceOrVat);
-    assert.equal(portfolioDemos.length, 26);
+    assert.equal(portfolioDemos.length, 27);
     assert.equal(featuredPortfolioDemos().length, 3);
-    assert.equal(gridPortfolioDemos().length, 23);
+    assert.equal(gridPortfolioDemos().length, 24);
     assert.match(sectionSource, /PortfolioDemoGridIsland/);
     assert.match(gridIslandSource, /צפו בדמו/);
     assert.match(gridIslandSource, /import\('\.\/PortfolioDemoPlayer'\)/);

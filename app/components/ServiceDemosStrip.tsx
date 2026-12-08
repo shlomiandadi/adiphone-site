@@ -35,7 +35,7 @@ export default function ServiceDemosStrip({
           </h2>
           <p className="mx-auto max-w-2xl text-gray-600">{intro}</p>
         </div>
-        <PortfolioDemoGridIsland demos={demos} enableFilter={false} />
+        <PortfolioDemoGridIsland demos={demos} enableFilter={false} columns={4} />
         <p className="mt-6 text-center text-gray-600">
           <Link href="/portfolio" className="font-medium text-blue-700 underline">
             עוד דמואים בתיק העבודות

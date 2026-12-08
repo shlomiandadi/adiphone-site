@@ -13,9 +13,11 @@ type PlayerProps = { demo: PortfolioDemo };
 export default function PortfolioDemoGridIsland({
   demos,
   enableFilter = true,
+  columns = 3,
 }: {
   demos: PortfolioDemo[];
   enableFilter?: boolean;
+  columns?: 3 | 4;
 }) {
   const [filter, setFilter] = useState<'all' | PortfolioDemoCategory>('all');
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -35,8 +37,13 @@ export default function PortfolioDemoGridIsland({
     }
   }, [Player]);
 
+  const gridClass =
+    columns === 4
+      ? 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4'
+      : 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3';
+
   return (
-    <div>
+    <div className="pb-20 md:pb-0">
       {enableFilter ? (
         <div className="mb-6 flex flex-wrap justify-center gap-2" role="group" aria-label="סינון דמואים לפי סוג">
           {filters.map((item) => {
@@ -60,7 +67,7 @@ export default function PortfolioDemoGridIsland({
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={gridClass}>
         {visible.map((demo) => {
           const isPlaying = activeSlug === demo.slug && Player;
           return (
@@ -108,7 +115,7 @@ export default function PortfolioDemoGridIsland({
                   )}
                 </div>
               </div>
-              <div className="flex flex-1 flex-col p-4 pb-20 md:pb-4">
+              <div className="flex flex-1 flex-col p-4">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <h3 className="text-lg font-bold text-gray-900">{demo.business}</h3>
                   <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-600">

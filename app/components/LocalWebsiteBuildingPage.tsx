@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getSiteUrl, organizationLogo } from '../../lib/seo';
-import { BUSINESS_ALTERNATE_NAMES, buildLocalBusinessJsonLd } from '../../lib/local-business-schema';
+import { BUSINESS_ALTERNATE_NAMES, BUSINESS_NAME, ORGANIZATION_ID, buildLocalBusinessJsonLd } from '../../lib/local-business-schema';
 import { getPublishedPortfolioProjects } from '../../lib/website-projects';
 import { getServiceCta } from '../../lib/service-cta';
 import Hero3D from './hero3d/Hero3D';
@@ -16,7 +16,6 @@ import {
   PHONE_TEL,
   PROVIDER_EMAILS,
   PROVIDER_LOCALITY,
-  PROVIDER_NAME,
   PROVIDER_STREET,
   REGIONAL_PORTFOLIO_INTRO,
   inCity,
@@ -107,7 +106,8 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
     })),
     provider: {
       '@type': 'ProfessionalService',
-      name: PROVIDER_NAME,
+      '@id': ORGANIZATION_ID,
+      name: BUSINESS_NAME,
       alternateName: [...BUSINESS_ALTERNATE_NAMES],
       telephone: '+972-50-9159951',
       email: [...PROVIDER_EMAILS],

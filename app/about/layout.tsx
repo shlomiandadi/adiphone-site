@@ -1,19 +1,17 @@
 import { metadata as aboutMetadata, viewport as aboutViewport } from './metadata';
 import { createSeoAgentGenerateMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
-import { BUSINESS_ALTERNATE_NAMES, BUSINESS_EMAILS } from '../../lib/local-business-schema';
+import { BUSINESS_ALTERNATE_NAMES, BUSINESS_EMAILS, BUSINESS_NAME, ORGANIZATION_ID } from '../../lib/local-business-schema';
 import { GOOGLE_MAPS_REVIEWS_URL } from '../../lib/reviews';
 import { ORGANIZATION_SAME_AS, PERSON_SAME_AS } from '../../lib/social';
 
 export const generateMetadata = createSeoAgentGenerateMetadata('/about', aboutMetadata);
 export const viewport = aboutViewport;
 
-const ORGANIZATION_ID = 'https://adi-phone.co.il/#organization';
-
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': ORGANIZATION_ID,
-  name: 'Top Webstak',
+  name: BUSINESS_NAME,
   alternateName: [...BUSINESS_ALTERNATE_NAMES],
   url: 'https://adi-phone.co.il',
   logo: {

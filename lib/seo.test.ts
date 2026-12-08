@@ -204,6 +204,19 @@ describe('service page meta overrides', () => {
     }
   });
 
+  test('homepage title wins over a stale Neon/CMS row', () => {
+    const row = PAGE_META_OVERRIDES['/'];
+    const stale = 'בניית וקידום אתרים בפרדס חנה-כרכור | Top Webstak – עדי פון';
+    const merged = applyHardcodedPageMetadata('/', {
+      title: { absolute: stale },
+      description: 'old',
+      openGraph: { title: stale, locale: 'he_IL', siteName: 'Top Webstak' },
+    });
+    assert.deepEqual(merged.title, { absolute: row.title });
+    assert.equal(merged.openGraph?.title, row.title);
+    assert.match(row.title, /עדי פון$/);
+  });
+
   test('ppc title and og/twitter titles win over a stale CMS row', () => {
     const row = PAGE_META_OVERRIDES['/services/ppc'];
     const stale =
@@ -269,10 +282,12 @@ describe('service page meta overrides', () => {
 });
 
 describe('completeOpenGraph', () => {
-  test('fills url, type and default image when they are missing', () => {
+  test('fills url, type, siteName and default image when they are missing', () => {
     const merged = completeOpenGraph('/privacy-policy', { title: 'פרטיות' });
     assert.equal(merged.openGraph?.url, 'https://adi-phone.co.il/privacy-policy');
     assert.equal(merged.openGraph?.type, 'website');
+    assert.equal(merged.openGraph?.siteName, 'Top Webstak');
+    assert.equal(merged.openGraph?.locale, 'he_IL');
     const images = merged.openGraph?.images;
     assert.ok(Array.isArray(images) && images.length === 1);
   });

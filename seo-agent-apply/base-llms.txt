@@ -26,7 +26,7 @@
 - [קידום אתרים אורגני (SEO)](https://adi-phone.co.il/services/seo)
 - [קידום ממומן (PPC)](https://adi-phone.co.il/services/ppc)
 - [כרטיס ביקור דיגיטלי](https://adi-phone.co.il/services/digital-business-card)
-- [בניית דף נחיתה](https://adi-phone.co.il/services/landing-pages): דף נחיתה מ-2,500 ₪
+- [בניית דף נחיתה](https://adi-phone.co.il/services/landing-pages)
 - [מערכת CRM מותאמת](https://adi-phone.co.il/services/crm)
 - [קידום אתרים לוקאלי](https://adi-phone.co.il/services/local-seo)
 - [אוטומציה לעסקים](https://adi-phone.co.il/services/automation)
@@ -86,7 +86,5 @@
 - [אתרים לפי תחום עסק](https://adi-phone.co.il/faq/verticals): שאלות ותשובות על אתרים לעורכי דין, קליניקות, רואי חשבון ותחומים נוספים.
 - [בניית אתרים ווורדפרס](https://adi-phone.co.il/faq/web-development): שאלות ותשובות על בניית אתרים ועל אתרי וורדפרס.
 
-## מחירי פתיחה ואזורי שירות
-- דף נחיתה: מ-2,500 ₪
-- אתר תדמית: מ-6,500 ₪
+## אזורי שירות
 - אזורי שירות: פרדס חנה-כרכור, חדרה, קיסריה, זכרון יעקב, חיפה, ובכל הארץ

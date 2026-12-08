@@ -43,7 +43,7 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_API_
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'בניית וקידום אתרים בפרדס חנה-כרכור | Top Webstak – עדי פון',
+    default: 'Top Webstak (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
     template: '%s | Top Webstak',
   },
   description: 'בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI לעסקים. סוכנות דיגיטל מפרדס חנה. ייעוץ חינם: 050-9159951.',

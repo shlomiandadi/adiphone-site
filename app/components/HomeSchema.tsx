@@ -1,5 +1,12 @@
 import { homeFaqItems } from '../data/homeFaq';
-import { BUSINESS_ALTERNATE_NAMES, BUSINESS_EMAILS, BUSINESS_NAME_VARIANT } from '../../lib/local-business-schema';
+import {
+  BUSINESS_ALTERNATE_NAMES,
+  BUSINESS_EMAILS,
+  BUSINESS_NAME,
+  ORGANIZATION_ID,
+  WEBSITE_ALTERNATE_NAMES,
+  WEBSITE_ID,
+} from '../../lib/local-business-schema';
 import { organizationLogo } from '../../lib/seo';
 import { organizationSameAs } from '../../lib/social';
 
@@ -13,37 +20,17 @@ export default function HomeSchema() {
   const schemas = [
     {
       '@context': 'https://schema.org',
-      '@type': 'DigitalMarketingAgency',
-      name: 'Top Webstak בנייה וקידום אתרים',
-      alternateName: [...BUSINESS_ALTERNATE_NAMES],
-      url: siteUrl,
-      logo: organizationLogo(siteUrl),
-      description,
-      sameAs: organizationSameAs(GOOGLE_MAPS_URL),
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'עדי פון תקשורת',
-      alternateName: ['Top Webstak בנייה וקידום אתרים', BUSINESS_NAME_VARIANT],
-      url: siteUrl,
-      logo: organizationLogo(siteUrl),
-      email: [...BUSINESS_EMAILS],
-      description,
-      sameAs: organizationSameAs(GOOGLE_MAPS_URL),
-    },
-    {
-      '@context': 'https://schema.org',
       '@type': 'WebSite',
-      url: siteUrl,
-      name: 'Top Webstak בנייה וקידום אתרים',
-      alternateName: BUSINESS_NAME_VARIANT,
-      description,
+      '@id': WEBSITE_ID,
+      name: BUSINESS_NAME,
+      alternateName: [...WEBSITE_ALTERNATE_NAMES],
+      url: 'https://adi-phone.co.il/',
     },
     {
       '@context': 'https://schema.org',
-      '@type': ['LocalBusiness', 'ProfessionalService'],
-      name: 'Top Webstak בנייה וקידום אתרים',
+      '@type': ['Organization', 'LocalBusiness', 'ProfessionalService', 'DigitalMarketingAgency'],
+      '@id': ORGANIZATION_ID,
+      name: BUSINESS_NAME,
       alternateName: [...BUSINESS_ALTERNATE_NAMES],
       description,
       url: siteUrl,

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { IconType } from 'react-icons';
-import { BUSINESS_ALTERNATE_NAMES, BUSINESS_EMAILS } from '../../lib/local-business-schema';
+import { BUSINESS_ALTERNATE_NAMES, BUSINESS_EMAILS, BUSINESS_NAME, ORGANIZATION_ID } from '../../lib/local-business-schema';
 import { getSiteUrl, organizationLogo } from '../../lib/seo';
 import type { HeroTheme } from './hero3d/types';
 import Hero3D from './hero3d/Hero3D';
@@ -54,7 +54,7 @@ export type HebrewServiceLandingProps = {
 export default function HebrewServiceLanding(props: HebrewServiceLandingProps) {
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}${props.path}`;
-  const organizationId = `${siteUrl}/#organization`;
+  const organizationId = ORGANIZATION_ID;
 
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -66,7 +66,7 @@ export default function HebrewServiceLanding(props: HebrewServiceLandingProps) {
     provider: {
       '@type': 'ProfessionalService',
       '@id': organizationId,
-      name: 'Top Webstak בנייה וקידום אתרים',
+      name: BUSINESS_NAME,
       alternateName: [...BUSINESS_ALTERNATE_NAMES],
       telephone: '+972-50-9159951',
       email: [...BUSINESS_EMAILS],

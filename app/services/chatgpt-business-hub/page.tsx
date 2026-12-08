@@ -14,6 +14,7 @@ import {
   FaWhatsapp,
 } from 'react-icons/fa';
 import { isolateLatinPhrases } from '../../../lib/bidi';
+import { ORGANIZATION_ID } from '../../../lib/local-business-schema';
 import { getSiteUrl } from '../../../lib/seo';
 import Hero3D from '../../components/hero3d/Hero3D';
 import ServiceCtaBanner from '../../components/ServiceCtaBanner';
@@ -122,7 +123,7 @@ const USE_CASES = [
 export default function ChatGptBusinessHubPage() {
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/services/chatgpt-business-hub`;
-  const organizationId = `${siteUrl}/#organization`;
+  const organizationId = ORGANIZATION_ID;
 
   const serviceSchema = {
     '@context': 'https://schema.org',

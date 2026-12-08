@@ -8,21 +8,28 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const schemaSource = readFileSync(join(repoRoot, 'lib/local-business-schema.ts'), 'utf8');
 const homeSource = readFileSync(join(repoRoot, 'app/components/HomeSchema.tsx'), 'utf8');
 
-describe('business JSON-LD alternateName', () => {
-  test('shared names keep Top Webstak as name and add Top WebStack as alternate', () => {
-    assert.match(schemaSource, /export const BUSINESS_NAME = 'Top Webstak בנייה וקידום אתרים'/);
-    assert.match(schemaSource, /export const BUSINESS_NAME_VARIANT = 'Top WebStack'/);
-    assert.match(
-      schemaSource,
-      /export const BUSINESS_ALTERNATE_NAMES = \[BUSINESS_ALTERNATE_NAME, BUSINESS_NAME_VARIANT\]/
-    );
-    assert.match(schemaSource, /alternateName: \[\.\.\.BUSINESS_ALTERNATE_NAMES\]/);
+describe('business JSON-LD brand names', () => {
+  test('shared names keep Top Webstak as name and list spelling variants as alternateName', () => {
+    assert.match(schemaSource, /export const BUSINESS_NAME = 'Top Webstak'/);
+    assert.match(schemaSource, /export const ORGANIZATION_ID = 'https:\/\/adi-phone\.co\.il\/#organization'/);
+    assert.match(schemaSource, /'טופ ווב סטאק'/);
+    assert.match(schemaSource, /'טופ וובסטאק'/);
+    assert.match(schemaSource, /'TopWebStack'/);
+    assert.match(schemaSource, /'Top WebStack'/);
+    assert.match(schemaSource, /'Top Webstack'/);
+    assert.match(schemaSource, /'topwebstack'/);
+    assert.match(schemaSource, /'עדי פון'/);
+    assert.match(schemaSource, /'עדי פון תקשורת'/);
+    assert.match(schemaSource, /'@id': ORGANIZATION_ID/);
   });
 
-  test('homepage WebSite and business graphs include Top WebStack without renaming name', () => {
-    assert.match(homeSource, /name: 'Top Webstak בנייה וקידום אתרים'/);
+  test('homepage WebSite and LocalBusiness graphs use the approved brand names and ids', () => {
+    assert.match(homeSource, /@id': WEBSITE_ID/);
+    assert.match(homeSource, /@id': ORGANIZATION_ID/);
+    assert.match(homeSource, /name: BUSINESS_NAME/);
+    assert.match(homeSource, /alternateName: \[\.\.\.WEBSITE_ALTERNATE_NAMES\]/);
     assert.match(homeSource, /alternateName: \[\.\.\.BUSINESS_ALTERNATE_NAMES\]/);
-    assert.match(homeSource, /alternateName: BUSINESS_NAME_VARIANT/);
-    assert.match(homeSource, /alternateName: \['Top Webstak בנייה וקידום אתרים', BUSINESS_NAME_VARIANT\]/);
+    assert.match(homeSource, /url: 'https:\/\/adi-phone\.co\.il\/'/);
+    assert.doesNotMatch(homeSource, /DigitalMarketingAgency/);
   });
 });

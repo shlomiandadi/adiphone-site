@@ -269,10 +269,11 @@ describe('service page meta overrides', () => {
 });
 
 describe('completeOpenGraph', () => {
-  test('fills url, type and default image when they are missing', () => {
+  test('fills url, type, siteName and default image when they are missing', () => {
     const merged = completeOpenGraph('/privacy-policy', { title: 'פרטיות' });
     assert.equal(merged.openGraph?.url, 'https://adi-phone.co.il/privacy-policy');
     assert.equal(merged.openGraph?.type, 'website');
+    assert.equal(merged.openGraph?.siteName, 'Top Webstak');
     const images = merged.openGraph?.images;
     assert.ok(Array.isArray(images) && images.length === 1);
   });

@@ -9,6 +9,7 @@ import {
   FaShieldAlt,
 } from 'react-icons/fa';
 import { chatgptAdsHeroTitle, isolateLatinPhrases } from '../../../lib/bidi';
+import { ORGANIZATION_ID } from '../../../lib/local-business-schema';
 import { getSiteUrl } from '../../../lib/seo';
 import Hero3D from '../../components/hero3d/Hero3D';
 import ServiceCtaBanner from '../../components/ServiceCtaBanner';
@@ -141,7 +142,7 @@ const MANAGEMENT_PACKAGES = [
 export default function ChatGptAdsPage() {
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/services/chatgpt-ads`;
-  const organizationId = `${siteUrl}/#organization`;
+  const organizationId = ORGANIZATION_ID;
 
   const serviceSchema = {
     '@context': 'https://schema.org',

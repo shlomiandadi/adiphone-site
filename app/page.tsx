@@ -18,9 +18,17 @@ import { createSeoAgentGenerateMetadata, SeoAgentPageExtras } from '@/seo-agent-
 const HomeFAQ = dynamic(() => import('./components/HomeFAQ'));
 const Blog = dynamic(() => import('./components/Blog'));
 
+const HOME_TITLE =
+  'Top Webstak (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון';
+
 const homeMetadata: Metadata = {
+  title: { absolute: HOME_TITLE },
   description:
     'בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI לעסקים. סוכנות דיגיטל מפרדס חנה. ייעוץ חינם: 050-9159951.',
+  openGraph: {
+    title: HOME_TITLE,
+    siteName: 'Top Webstak',
+  },
 };
 
 // Public homepage: ISR so origin HTML is not rebuilt on every Lighthouse/cold hit.

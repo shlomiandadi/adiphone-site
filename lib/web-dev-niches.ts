@@ -3,8 +3,18 @@ export type NicheHeroTheme = 'lawyers' | 'clinics' | 'accountants';
 const AREA_SERVED = ['השרון', 'הצפון', 'IL'];
 const PROVIDER = {
   '@type': 'ProfessionalService',
-  name: 'Top Webstak בנייה וקידום אתרים',
-  alternateName: ['עדי פון תקשורת', 'Top WebStack'],
+  '@id': 'https://adi-phone.co.il/#organization',
+  name: 'Top Webstak',
+  alternateName: [
+    'טופ ווב סטאק',
+    'טופ וובסטאק',
+    'TopWebStack',
+    'Top WebStack',
+    'Top Webstack',
+    'topwebstack',
+    'עדי פון',
+    'עדי פון תקשורת',
+  ],
   url: SITE_URL,
 };
 

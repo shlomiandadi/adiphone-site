@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 const DEFAULT_SITE_URL = 'https://adi-phone.co.il';
 
+export const OG_SITE_NAME = 'Top Webstak';
+
 /** Primary service URLs that own money keywords (avoid blog cannibalization). */
 export const SERVICE_CANONICALS = {
   wordpress: '/services/wordpress',
@@ -429,6 +431,10 @@ export function completeOpenGraph(path: string, meta: Metadata): Metadata {
   if (!('type' in og) || !og.type) {
     (og as { type?: string }).type =
       path === '/' || !path.startsWith('/blog/') ? 'website' : 'article';
+  }
+
+  if (!('siteName' in og) || !og.siteName) {
+    og.siteName = OG_SITE_NAME;
   }
 
   const hasImages = Array.isArray(og.images)

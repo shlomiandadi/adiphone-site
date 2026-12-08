@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BUSINESS_ALTERNATE_NAMES, BUSINESS_EMAILS } from '../../lib/local-business-schema';
+import { BUSINESS_ALTERNATE_NAMES, BUSINESS_EMAILS, BUSINESS_NAME, ORGANIZATION_ID } from '../../lib/local-business-schema';
 import { getSiteUrl, organizationLogo } from '../../lib/seo';
 import Hero3D from '../components/hero3d/Hero3D';
 import LeadFormSection from '../components/LeadFormSection';
@@ -90,7 +90,8 @@ export default function PricingPage() {
     url: pageUrl,
     provider: {
       '@type': 'ProfessionalService',
-      name: 'Top Webstak בנייה וקידום אתרים',
+      '@id': ORGANIZATION_ID,
+      name: BUSINESS_NAME,
       alternateName: [...BUSINESS_ALTERNATE_NAMES],
       telephone: '+972-50-9159951',
       email: [...BUSINESS_EMAILS],

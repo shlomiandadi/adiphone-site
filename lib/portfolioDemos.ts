@@ -359,6 +359,24 @@ export const portfolioDemos: PortfolioDemo[] = [
     'אתר תדמית דמו לחומר, סטודיו קרמיקה ביפו — דוגמת עבודה של Top Webstak.',
     36
   ),
+  demoEntry(
+    'renovate',
+    'brochure',
+    'קו ישר',
+    'שיפוצים ובנייה',
+    'אתר דמו',
+    'אתר תדמית דמו לקו ישר, שיפוצים ובנייה — דוגמת עבודה של Top Webstak.',
+    36
+  ),
+  demoEntry(
+    'insure',
+    'brochure',
+    'כנף',
+    'סוכנות ביטוח',
+    'אתר דמו',
+    'אתר תדמית דמו לכנף, סוכנות ביטוח — דוגמת עבודה של Top Webstak.',
+    36
+  ),
 ];
 
 export function getPortfolioDemo(slug: string): PortfolioDemo | undefined {

@@ -377,6 +377,15 @@ export const portfolioDemos: PortfolioDemo[] = [
     'אתר תדמית דמו לכנף, סוכנות ביטוח — דוגמת עבודה של Top Webstak.',
     36
   ),
+  demoEntry(
+    'hvac',
+    'brochure',
+    'צינה',
+    'מיזוג אוויר',
+    'אתר דמו',
+    'אתר תדמית דמו לצינה, מיזוג אוויר — דוגמת עבודה של Top Webstak.',
+    40
+  ),
 ];
 
 export function getPortfolioDemo(slug: string): PortfolioDemo | undefined {

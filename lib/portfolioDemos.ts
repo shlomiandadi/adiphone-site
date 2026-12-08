@@ -386,6 +386,15 @@ export const portfolioDemos: PortfolioDemo[] = [
     'אתר תדמית דמו לצינה, מיזוג אוויר — דוגמת עבודה של Top Webstak.',
     40
   ),
+  demoEntry(
+    'electric',
+    'brochure',
+    'מתח ישר',
+    'חשמלאי מוסמך',
+    'אתר דמו',
+    'אתר תדמית דמו למתח ישר, חשמלאי מוסמך — דוגמת עבודה של Top Webstak.',
+    34
+  ),
 ];
 
 export function getPortfolioDemo(slug: string): PortfolioDemo | undefined {

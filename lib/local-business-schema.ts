@@ -1,6 +1,6 @@
-import { GOOGLE_MAPS_REVIEWS_URL } from './reviews';
-import { getSiteUrl, organizationLogo } from './seo';
-import { organizationSameAs } from './social';
+import { GOOGLE_MAPS_REVIEWS_URL } from './reviews.ts';
+import { getSiteUrl, organizationLogo } from './seo.ts';
+import { organizationSameAs } from './social.ts';
 
 /** Stable entity id — one Organization / LocalBusiness graph node site-wide. */
 export const ORGANIZATION_ID = 'https://adi-phone.co.il/#organization';
@@ -78,7 +78,7 @@ export function buildLocalBusinessJsonLd(options: BuildOptions = {}) {
 
   return {
     '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'ProfessionalService'],
+    '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
     '@id': ORGANIZATION_ID,
     name: BUSINESS_NAME,
     alternateName: [...BUSINESS_ALTERNATE_NAMES],

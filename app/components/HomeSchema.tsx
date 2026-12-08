@@ -28,7 +28,7 @@ export default function HomeSchema() {
     },
     {
       '@context': 'https://schema.org',
-      '@type': ['LocalBusiness', 'ProfessionalService'],
+      '@type': ['Organization', 'LocalBusiness', 'ProfessionalService', 'DigitalMarketingAgency'],
       '@id': ORGANIZATION_ID,
       name: BUSINESS_NAME,
       alternateName: [...BUSINESS_ALTERNATE_NAMES],

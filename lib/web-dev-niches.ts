@@ -1,20 +1,13 @@
+import { BUSINESS_ALTERNATE_NAMES, BUSINESS_NAME, ORGANIZATION_ID } from './local-business-schema.ts';
+
 const SITE_URL = 'https://adi-phone.co.il';
 export type NicheHeroTheme = 'lawyers' | 'clinics' | 'accountants';
 const AREA_SERVED = ['השרון', 'הצפון', 'IL'];
 const PROVIDER = {
   '@type': 'ProfessionalService',
-  '@id': 'https://adi-phone.co.il/#organization',
-  name: 'Top Webstak',
-  alternateName: [
-    'טופ ווב סטאק',
-    'טופ וובסטאק',
-    'TopWebStack',
-    'Top WebStack',
-    'Top Webstack',
-    'topwebstack',
-    'עדי פון',
-    'עדי פון תקשורת',
-  ],
+  '@id': ORGANIZATION_ID,
+  name: BUSINESS_NAME,
+  alternateName: [...BUSINESS_ALTERNATE_NAMES],
   url: SITE_URL,
 };
 

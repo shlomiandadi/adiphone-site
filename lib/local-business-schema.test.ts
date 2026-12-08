@@ -30,6 +30,9 @@ describe('business JSON-LD brand names', () => {
     assert.match(homeSource, /alternateName: \[\.\.\.WEBSITE_ALTERNATE_NAMES\]/);
     assert.match(homeSource, /alternateName: \[\.\.\.BUSINESS_ALTERNATE_NAMES\]/);
     assert.match(homeSource, /url: 'https:\/\/adi-phone\.co\.il\/'/);
-    assert.doesNotMatch(homeSource, /DigitalMarketingAgency/);
+    assert.match(homeSource, /DigitalMarketingAgency/);
+    assert.match(homeSource, /sameAs: organizationSameAs\(GOOGLE_MAPS_URL\)/);
+    assert.match(homeSource, /logo: organizationLogo\(siteUrl\)/);
+    assert.match(homeSource, /email: \[\.\.\.BUSINESS_EMAILS\]/);
   });
 });

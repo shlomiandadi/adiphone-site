@@ -234,6 +234,11 @@ export function applyBlogCategoryMetadata(slug: string, meta: Metadata): Metadat
  * so a Neon/CMS row cannot put the old description or title back.
  */
 export const PAGE_META_OVERRIDES: Record<string, { title: string; description: string }> = {
+  '/': {
+    title: 'Top Webstak (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
+    description:
+      'בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI לעסקים. סוכנות דיגיטל מפרדס חנה. ייעוץ חינם: 050-9159951.',
+  },
   '/services/seo': {
     title: 'קידום אתרים אורגני לעסקים | Top Webstak',
     description:
@@ -260,7 +265,7 @@ function stampHardcodedMeta(meta: Metadata, title?: string, description?: string
   if (!title && !description) return meta;
   const next: Metadata = { ...meta };
   if (title) {
-    next.title = title.includes(TITLE_BRAND_SUFFIX) ? { absolute: title } : title;
+    next.title = /Top Webstak/i.test(title) ? { absolute: title } : title;
   }
   if (description) {
     next.description = description;
@@ -435,6 +440,15 @@ export function completeOpenGraph(path: string, meta: Metadata): Metadata {
 
   if (!('siteName' in og) || !og.siteName) {
     og.siteName = OG_SITE_NAME;
+  }
+
+  if (!('locale' in og) || !og.locale) {
+    (og as { locale?: string }).locale = 'he_IL';
+  }
+
+  if (!('description' in og) || !og.description) {
+    const desc = typeof meta.description === 'string' ? meta.description : undefined;
+    if (desc) og.description = desc;
   }
 
   const hasImages = Array.isArray(og.images)

@@ -227,7 +227,7 @@ export default async function AeoGeoPage() {
           </p>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {AI_VISIBILITY_REPORT_CARDS.map((item) => (
-              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+              <div key={item.title} className="rounded-xl border border-gray-200 bg-gray-50 p-6 shadow-sm">
                 <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
                 <p className="text-gray-600">{item.description}</p>
               </div>

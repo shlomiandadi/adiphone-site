@@ -45,6 +45,34 @@ const PROCESS = [
   { title: 'מדידה ושיפור', description: 'מעקב אחר התוצאות ועדכון האסטרטגיה בהתאם לנתונים.' },
 ];
 
+const PRICE_FACTORS = [
+  {
+    title: 'תחרותיות התחום',
+    description: 'ככל שיש יותר מתחרים חזקים בגוגל, נדרשת עבודה רחבה ועקבית יותר.',
+  },
+  {
+    title: 'מצב האתר כיום',
+    description: 'אתר איטי, עם בעיות טכניות או בלי עמודי שירות ברורים, דורש עבודת תשתית לפני שמתחילים לצמוח.',
+  },
+  {
+    title: 'היקף האתר ומספר השירותים',
+    description: 'כמה עמודים צריך לשפר או לכתוב, וכמה נושאים צריך לכסות.',
+  },
+  {
+    title: 'אזורי פעילות',
+    description: 'קידום מקומי לעיר אחת שונה מקידום ארצי או מכמה אזורים.',
+  },
+  {
+    title: 'תוכן',
+    description: 'כמות התוכן ואיכותו, כולל מאמרים, מדריכים ותשובות לשאלות של לקוחות.',
+  },
+  {
+    title: 'נראות במנועי AI',
+    description:
+      'האם העבודה כוללת גם התאמה להופעה בתשובות של ChatGPT, Gemini ו-Google AI Overviews.',
+  },
+];
+
 const FAQ = [
   {
     question: 'מה זה קידום אתרים (SEO)?',
@@ -306,6 +334,28 @@ export default async function SeoServicePage() {
             התנועה האורגנית לאתר, מדדי חוויית המשתמש (כולל Core Web Vitals), ובעיקר לפי כמות
             הפניות וההמרות שמגיעות מחיפוש אורגני. אנחנו משתמשים ב-Google Search Console
             וב-Google Analytics, ולא מבטיחים מיקומים או מועדים שאיננו שולטים בהם.
+          </p>
+        </div>
+      </section>
+
+      <section data-reveal className="bg-gray-50 px-4 py-16">
+        <div className="container mx-auto max-w-5xl">
+          <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">כמה עולה קידום אתרים</h2>
+          <p className="mx-auto mb-10 max-w-3xl text-right text-lg leading-relaxed text-gray-700">
+            לקידום אתרים אין מחיר קבוע שמתאים לכל עסק. ההצעה נבנית אחרי ניתוח של האתר ושל המתחרים,
+            ולכן שני עסקים באותו תחום יכולים לקבל הצעות שונות. אלה הגורמים המרכזיים שמשפיעים:
+          </p>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {PRICE_FACTORS.map((item) => (
+              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
+                <p className="text-gray-600">{item.description}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mx-auto mt-10 max-w-3xl text-right text-lg leading-relaxed text-gray-700">
+            אחרי שיחת ייעוץ חינם תקבלו הצעה מותאמת להיקף שלכם, עם סדר עדיפויות ברור: מה עושים קודם
+            ומה אפשר לדחות.
           </p>
         </div>
       </section>

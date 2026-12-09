@@ -5,7 +5,14 @@ import { getPublishedPortfolioProjects } from '../../../lib/website-projects';
 import Hero3D from '../../components/hero3d/Hero3D';
 import ServiceCtaBanner from '../../components/ServiceCtaBanner';
 import FaqTopicMoreLink from '../../components/FaqTopicMoreLink';
-import { AEO_BLOG_HREF, EXAMPLES, FAQ, PROCESS, WHATS_INCLUDED } from './content';
+import {
+  AEO_BLOG_HREF,
+  AI_VISIBILITY_REPORT_CARDS,
+  EXAMPLES,
+  FAQ,
+  PROCESS,
+  WHATS_INCLUDED,
+} from './content';
 
 const PHONE_DISPLAY = '050-9159951';
 const PHONE_TEL = '+972509159951';
@@ -197,6 +204,38 @@ export default async function AeoGeoPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section
+        id="ai-visibility-report"
+        data-reveal
+        className="bg-white px-4 py-16"
+        aria-labelledby="ai-visibility-report-heading"
+      >
+        <div className="container mx-auto max-w-5xl">
+          <h2
+            id="ai-visibility-report-heading"
+            className="mb-4 text-center text-3xl font-bold text-gray-900"
+          >
+            דוח נראות חודשי בתשובות ה-AI של גוגל
+          </h2>
+          <p className="mx-auto mb-10 max-w-3xl text-right text-lg leading-relaxed text-gray-700">
+            כל חודש תקבלו דוח קצר וברור שמראה איך העסק שלכם מופיע בתשובות ה-AI של גוגל.
+            הנתונים מגיעים מהדוחות הרשמיים של Google Search Console, כך שאתם רואים מדידה
+            אמיתית ולא רק בדיקות ידניות.
+          </p>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {AI_VISIBILITY_REPORT_CARDS.map((item) => (
+              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
+                <p className="text-gray-600">{item.description}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-3xl text-right text-sm leading-relaxed text-gray-500">
+            חלק מהנתונים נפתחים בהדרגה על ידי גוגל, והדוח מציג את מה שזמין לאתר שלכם.
+          </p>
         </div>
       </section>
 

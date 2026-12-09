@@ -95,6 +95,38 @@ describe('cleanupBlogHtml', () => {
     assert.match(fallback, /href="\/services\/ai">בינה מלאכותית לעסקים/);
   });
 
+  test('campaign management post injects an aside once before the how-to-choose heading', () => {
+    const heading = '<h2>איך לבחור ניהול קמפיין ממומן</h2>';
+    const html = `<p>פתיחה.</p>${heading}<p>המשך.</p>`;
+    const cleaned = cleanupBlogHtml(html, 'nyhvl-kmpyyn-mmvmn');
+    assert.equal(cleaned.split('data-campaign-mgmt-cta').length - 1, 1);
+    assert.match(
+      cleaned,
+      /data-campaign-mgmt-cta[\s\S]*<h2 class="mb-3 text-2xl font-bold text-gray-900">ניהול קמפיינים<\/h2>/
+    );
+    assert.match(
+      cleaned,
+      /href="\/services\/ppc">ניהול קמפיינים ממומנים<\/a>/
+    );
+    const asideAt = cleaned.indexOf('data-campaign-mgmt-cta');
+    const headingAt = cleaned.indexOf(heading);
+    assert.equal(asideAt !== -1 && asideAt < headingAt, true);
+    assert.match(cleaned, /data-contextual-links="nyhvl-kmpyyn-mmvmn"/);
+
+    const again = cleanupBlogHtml(cleaned, 'nyhvl-kmpyyn-mmvmn');
+    assert.equal(again.split('data-campaign-mgmt-cta').length - 1, 1);
+    assert.equal(again, cleaned);
+  });
+
+  test('campaign management aside is skipped when the how-to-choose heading is missing', () => {
+    const html = '<h2>נושא אחר</h2><p>תוכן על קמפיינים.</p>';
+    const cleaned = cleanupBlogHtml(html, 'nyhvl-kmpyyn-mmvmn');
+    assert.equal(cleaned.includes('data-campaign-mgmt-cta'), false);
+    assert.equal(cleaned.includes('<h2>ניהול קמפיינים</h2>'), false);
+    assert.equal(cleaned.includes('<h2>נושא אחר</h2>'), true);
+    assert.equal(cleaned.includes('<p>תוכן על קמפיינים.</p>'), true);
+  });
+
   test('injects distinct ChatGPT Business Hub anchors on the two AI posts', () => {
     const profile = cleanupBlogHtml('<p>תוכן.</p>', 'chatgpt-business-mvl-profil-chevra');
     const bot = cleanupBlogHtml('<p>תוכן.</p>', 'ai-bot-for-businesses');

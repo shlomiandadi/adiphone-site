@@ -93,6 +93,18 @@ function injectEcommercePostCta(html: string): string {
   return `${ECOMMERCE_POST_CTA}\n${html}`;
 }
 
+const CAMPAIGN_MGMT_POST_SLUG = 'nyhvl-kmpyyn-mmvmn';
+const CAMPAIGN_MGMT_CTA_MARKER = 'data-campaign-mgmt-cta';
+const CAMPAIGN_MGMT_HEADING_RE = /<h2\b[^>]*>\s*איך לבחור ניהול קמפיין ממומן\s*<\/h2>/i;
+const CAMPAIGN_MGMT_CTA = `<aside ${CAMPAIGN_MGMT_CTA_MARKER} class="not-prose my-8 rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6 text-right"><h2 class="mb-3 text-2xl font-bold text-gray-900">ניהול קמפיינים</h2><p class="text-lg leading-relaxed text-gray-800">ניהול קמפיינים ממומנים הוא עבודה שוטפת: הגדרת יעדים, בניית קבוצות מודעות ומילים, מעקב אחרי עלות לפנייה, ובדיקה ושיפור כל שבוע. אם אתם מעדיפים שצוות מקצועי ינהל את זה בשבילכם, ראו את עמוד <a href="/services/ppc">ניהול קמפיינים ממומנים</a> של Top Webstak.</p></aside>`;
+
+function injectCampaignManagementCta(html: string): string {
+  if (html.includes(CAMPAIGN_MGMT_CTA_MARKER)) return html;
+  const match = html.match(CAMPAIGN_MGMT_HEADING_RE);
+  if (!match || match.index === undefined) return html;
+  return `${html.slice(0, match.index)}${CAMPAIGN_MGMT_CTA}\n${html.slice(match.index)}`;
+}
+
 type PhraseLinkRule = {
   phrase: string;
   href: string;
@@ -307,6 +319,10 @@ export function cleanupBlogHtml(html: string, slug?: string): string {
 
   if (slug === ECOMMERCE_POST_SLUG) {
     out = injectEcommercePostCta(out);
+  }
+
+  if (slug === CAMPAIGN_MGMT_POST_SLUG) {
+    out = injectCampaignManagementCta(out);
   }
 
   return injectCodeFaqs(appendContextualLinks(out, slug), slug);

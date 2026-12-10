@@ -44,6 +44,35 @@ describe('cleanupBlogHtml', () => {
     assert.equal(cleanupBlogHtml('<p>תוכן.</p>', 'other-post').includes('/services/aeo-geo'), false);
   });
 
+  test('small-business post injects a WhatsApp CTA once after the cost heading section', () => {
+    const costH2 = '<h2>כמה עולה בניית אתר לעסק קטן</h2>';
+    const nextH2 = '<h2>איך בוחרים סוג אתר</h2>';
+    const html = `<p>פתיחה.</p>${costH2}<p>פירוט עלות.</p>${nextH2}<p>המשך.</p>`;
+    const cleaned = cleanupBlogHtml(html, 'bnyyt-atrym-laskym-ktnym');
+    assert.equal(cleaned.split('data-small-business-wa-cta').length - 1, 1);
+    assert.match(cleaned, /רוצים הצעת מחיר לאתר של העסק\?/);
+    assert.match(cleaned, /דברו איתנו בוואטסאפ/);
+    assert.match(
+      cleaned,
+      /href="https:\/\/wa\.me\/972509159951\?text=שלום%2C%20אשמח%20לקבוע%20שיחת%20ייעוץ%20לבניית%20אתר%20תדמית\."/
+    );
+    assert.match(cleaned, /rel="noopener"/);
+    assert.match(cleaned, /target="_blank"/);
+    assert.match(cleaned, /data-cta="true"/);
+    const waAt = cleaned.indexOf('data-small-business-wa-cta');
+    const costAt = cleaned.indexOf(costH2);
+    const nextAt = cleaned.indexOf(nextH2);
+    assert.equal(waAt !== -1 && costAt !== -1 && nextAt !== -1 && costAt < waAt && waAt < nextAt, true);
+    assert.equal(cleaned.includes('מע״מ') || cleaned.includes('מע"מ'), false);
+
+    const again = cleanupBlogHtml(cleaned, 'bnyyt-atrym-laskym-ktnym');
+    assert.equal(again.split('data-small-business-wa-cta').length - 1, 1);
+
+    const missingHeading = cleanupBlogHtml('<h2>נושא אחר</h2><p>תוכן.</p>', 'bnyyt-atrym-laskym-ktnym');
+    assert.equal(missingHeading.includes('data-small-business-wa-cta'), false);
+    assert.equal(cleanupBlogHtml(html, 'other-post').includes('data-small-business-wa-cta'), false);
+  });
+
   test('shopify slug links the first paragraph and adds an ecommerce CTA', () => {
     const html =
       '<p>הקמת חנות מקוונת היא צעד משמעותי עבור עסקים רבים, ופלטפורמת shopify הפכה לפופולרית.</p><p>פסקה שנייה.</p>';

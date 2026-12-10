@@ -161,7 +161,7 @@ export const BLOG_META_OVERRIDES: Record<
     relatedLabel: 'בניית חנות אינטרנטית',
   },
   'bnyyt-atrym-laskym-ktnym': {
-    metaTitle: 'בניית אתר לעסק קטן: כמה זה עולה ב-2026 | Top Webstak',
+    metaTitle: 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstak',
     metaDesc:
       'בניית אתר לעסק קטן ב-2026: כמה עולה להתחיל, איך בוחרים דף נחיתה או אתר תדמית, ומה לבדוק לפני שמתקדמים. מדריך מעשי מ-Top Webstak.',
     relatedService: SERVICE_CANONICALS.webDevelopment,
@@ -197,6 +197,39 @@ export function stripBrandFromHeading(heading: string): string {
     .replace(/\s*-\s*Top Webstak\s*$/i, '')
     .trim();
   return stripped || heading;
+}
+
+/** On-page H1 / JSON-LD headline: override metaTitle without the brand suffix. */
+export function blogVisibleHeadline(slug: string, fallback: string): string {
+  const title = BLOG_META_OVERRIDES[slug]?.metaTitle?.trim() || fallback;
+  return stripBrandFromHeading(title);
+}
+
+/** Stamp BlogPosting.headline from the same override used for <title> and H1. */
+export function applyBlogHeadlineOverride(json: string, slug: string): string {
+  const headline = BLOG_META_OVERRIDES[slug]?.metaTitle?.trim();
+  if (!json || !headline) return json;
+  const value = stripBrandFromHeading(headline);
+  try {
+    const parsed = JSON.parse(json);
+    const apply = (node: Record<string, unknown>) => {
+      if (node['@type'] === 'BlogPosting' || node['@type'] === 'Article') {
+        node.headline = value;
+      }
+      return node;
+    };
+    if (Array.isArray(parsed)) {
+      return JSON.stringify(
+        parsed.map((item) => (item && typeof item === 'object' ? apply(item as Record<string, unknown>) : item))
+      );
+    }
+    if (parsed && typeof parsed === 'object') {
+      return JSON.stringify(apply(parsed as Record<string, unknown>));
+    }
+  } catch {
+    // keep stored markup when it is not JSON
+  }
+  return json;
 }
 
 export type BlogCategoryMeta = {

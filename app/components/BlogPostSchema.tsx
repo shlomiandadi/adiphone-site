@@ -1,7 +1,7 @@
 import { omitBreadcrumbList } from '../../lib/cms/breadcrumbShared';
 import { mergeCodeFaqsIntoSchema } from '../../lib/code-faq';
 import { buildBlogPostingSchema, withShlomiAuthor } from '../../lib/blogPosting';
-import { resolveBlogOgImage } from '../../lib/seo';
+import { applyBlogHeadlineOverride, resolveBlogOgImage } from '../../lib/seo';
 
 interface BlogPostSchemaProps {
   post: {
@@ -52,6 +52,7 @@ export default function BlogPostSchema({ post }: BlogPostSchemaProps) {
     // keep stored markup when it is not JSON
   }
   json = mergeCodeFaqsIntoSchema(post.slug, json);
+  json = applyBlogHeadlineOverride(json, post.slug);
   if (!json) return null;
 
   return (

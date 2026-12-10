@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import {
   applyBlogCategoryMetadata,
+  applyBlogHeadlineOverride,
   applyHardcodedBlogMetadata,
   applyHardcodedPageMetadata,
   BLOG_CATEGORY_META,
   BLOG_META_OVERRIDES,
+  blogVisibleHeadline,
   completeOpenGraph,
   DEFAULT_OG_IMAGE,
   PAGE_META_OVERRIDES,
@@ -57,7 +59,7 @@ describe('blog meta overrides', () => {
     assert.equal(shopify?.metaTitle, 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak');
     assert.ok((shopify?.metaTitle?.length || 0) <= 60);
     assert.match(shopify?.metaDesc || '', /אתר שופיפיי/);
-    assert.equal(smallBiz?.metaTitle, 'בניית אתר לעסק קטן: כמה זה עולה ב-2026 | Top Webstak');
+    assert.equal(smallBiz?.metaTitle, 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstak');
     const titles = Object.entries(BLOG_META_OVERRIDES)
       .map(([slug, row]) => ({ slug, title: row.metaTitle }))
       .filter((row) => row.title);
@@ -95,9 +97,14 @@ describe('blog meta overrides', () => {
       description: 'old small biz',
     });
     assert.deepEqual(small.title, {
-      absolute: 'בניית אתר לעסק קטן: כמה זה עולה ב-2026 | Top Webstak',
+      absolute: 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstak',
     });
     assert.equal(small.description, BLOG_META_OVERRIDES['bnyyt-atrym-laskym-ktnym'].metaDesc);
+    assert.equal(small.openGraph?.title, BLOG_META_OVERRIDES['bnyyt-atrym-laskym-ktnym'].metaTitle);
+    assert.equal(
+      small.twitter && 'title' in small.twitter ? small.twitter.title : '',
+      BLOG_META_OVERRIDES['bnyyt-atrym-laskym-ktnym'].metaTitle
+    );
   });
 
   test('AI blog title does not compete with the AI service head term', () => {
@@ -144,6 +151,19 @@ describe('stripBrandFromHeading', () => {
     assert.equal(stripBrandFromHeading('אתר שופיפיי בעברית| Top Webstak'), 'אתר שופיפיי בעברית');
     assert.equal(stripBrandFromHeading('מה זה SEO - Top Webstak'), 'מה זה SEO');
     assert.equal(stripBrandFromHeading('בניית אתר לעסק קטן'), 'בניית אתר לעסק קטן');
+  });
+
+  test('small-business H1 and JSON-LD headline carry the plural phrase without the brand', () => {
+    const heading = blogVisibleHeadline('bnyyt-atrym-laskym-ktnym', 'fallback');
+    assert.equal(heading, 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026');
+    assert.match(heading, /בניית אתרים לעסקים קטנים/);
+    assert.equal(heading.includes('Top Webstak'), false);
+
+    const json = applyBlogHeadlineOverride(
+      JSON.stringify({ '@type': 'BlogPosting', headline: 'כותרת מהמסד' }),
+      'bnyyt-atrym-laskym-ktnym'
+    );
+    assert.equal(JSON.parse(json).headline, heading);
   });
 });
 

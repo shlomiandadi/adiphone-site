@@ -182,6 +182,24 @@ const SHOPIFY_CTA_HTML = `<p ${SHOPIFY_CTA_MARKER}><a href="${SHOPIFY_ECOMMERCE_
 const SMALL_BUSINESS_INTRO_MARKER = 'data-small-business-cost-intro';
 const SMALL_BUSINESS_INTRO_HTML = `<p ${SMALL_BUSINESS_INTRO_MARKER}>בניית אתר לעסק קטן מתחילה מהעלות ומהשלב הראשון: אפיון קצר, עמודים ברורים ותוכן אמיתי. דף נחיתה החל מ-2,500 ₪ ואתר תדמית החל מ-6,500 ₪. איך מתחילים? ראו את תהליך <a href="/services/web-development">בניית אתר תדמית לעסקים</a>.</p>`;
 
+const SMALL_BUSINESS_WA_CTA_MARKER = 'data-small-business-wa-cta';
+const SMALL_BUSINESS_WA_HREF =
+  'https://wa.me/972509159951?text=שלום%2C%20אשמח%20לקבוע%20שיחת%20ייעוץ%20לבניית%20אתר%20תדמית.';
+const SMALL_BUSINESS_COST_HEADING_RE = /<h2\b[^>]*>\s*כמה עולה בניית אתר לעסק קטן\s*<\/h2>/i;
+const SMALL_BUSINESS_WA_CTA = `<aside ${SMALL_BUSINESS_WA_CTA_MARKER} class="not-prose my-8 rounded-xl border border-gray-200 bg-gray-50 p-6 text-right" dir="rtl"><p class="mb-2 text-xl font-bold text-gray-900">רוצים הצעת מחיר לאתר של העסק?</p><p class="mb-4 text-lg leading-relaxed text-gray-800">נשמח לשמוע מה אתם צריכים ולבנות יחד אתר תדמית שמתאים לעסק.</p><a href="${SMALL_BUSINESS_WA_HREF}" target="_blank" rel="noopener" data-cta="true" data-cta-location="blog-small-business" class="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-green-600 px-6 py-3 text-center text-lg font-semibold text-white no-underline hover:bg-green-700 sm:w-auto">דברו איתנו בוואטסאפ</a></aside>`;
+
+/** WhatsApp CTA after the cost H2 section on /blog/bnyyt-atrym-laskym-ktnym. */
+function injectSmallBusinessWhatsappCta(html: string): string {
+  if (html.includes(SMALL_BUSINESS_WA_CTA_MARKER)) return html;
+  const match = html.match(SMALL_BUSINESS_COST_HEADING_RE);
+  if (!match || match.index === undefined) return html;
+  const afterHeading = match.index + match[0].length;
+  const rest = html.slice(afterHeading);
+  const nextH2 = rest.search(/<h2\b/i);
+  const insertAt = nextH2 === -1 ? html.length : afterHeading + nextH2;
+  return `${html.slice(0, insertAt)}${SMALL_BUSINESS_WA_CTA}\n${html.slice(insertAt)}`;
+}
+
 /** Informational cost/how-to lead for /blog/bnyyt-atrym-laskym-ktnym (Neon body). */
 function injectSmallBusinessCostIntro(html: string): string {
   if (html.includes(SMALL_BUSINESS_INTRO_MARKER)) return html;
@@ -309,6 +327,7 @@ export function cleanupBlogHtml(html: string, slug?: string): string {
 
   if (slug === 'bnyyt-atrym-laskym-ktnym') {
     out = injectSmallBusinessCostIntro(out);
+    out = injectSmallBusinessWhatsappCta(out);
   }
 
   out = injectPhraseOrFallback(out, slug);

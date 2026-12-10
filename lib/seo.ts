@@ -205,8 +205,11 @@ export function blogVisibleHeadline(slug: string, fallback: string): string {
   return stripBrandFromHeading(title);
 }
 
-/** Stamp BlogPosting.headline from the same override used for <title> and H1. */
+const SMALL_BUSINESS_HEADLINE_SLUG = 'bnyyt-atrym-laskym-ktnym';
+
+/** Stamp BlogPosting.headline for the small-business post only. */
 export function applyBlogHeadlineOverride(json: string, slug: string): string {
+  if (slug !== SMALL_BUSINESS_HEADLINE_SLUG) return json;
   const headline = BLOG_META_OVERRIDES[slug]?.metaTitle?.trim();
   if (!json || !headline) return json;
   const value = stripBrandFromHeading(headline);

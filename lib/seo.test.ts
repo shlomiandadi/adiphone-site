@@ -165,6 +165,14 @@ describe('stripBrandFromHeading', () => {
     );
     assert.equal(JSON.parse(json).headline, heading);
   });
+
+  test('JSON-LD headline override is limited to the small-business slug', () => {
+    const stored = JSON.stringify({ '@type': 'BlogPosting', headline: 'כותרת מהמסד' });
+    for (const slug of ['mh-zh-seo', 'ptrvnvt-bynh-mlakvtyt', 'shopify'] as const) {
+      assert.ok(BLOG_META_OVERRIDES[slug]?.metaTitle);
+      assert.equal(applyBlogHeadlineOverride(stored, slug), stored);
+    }
+  });
 });
 
 describe('blog category meta', () => {

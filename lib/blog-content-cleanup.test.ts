@@ -59,6 +59,9 @@ describe('cleanupBlogHtml', () => {
     assert.match(cleaned, /rel="noopener"/);
     assert.match(cleaned, /target="_blank"/);
     assert.match(cleaned, /data-cta="true"/);
+    assert.match(cleaned, /!text-white/);
+    assert.match(cleaned, /!no-underline/);
+    assert.match(cleaned, /hover:!no-underline/);
     const waAt = cleaned.indexOf('data-small-business-wa-cta');
     const costAt = cleaned.indexOf(costH2);
     const nextAt = cleaned.indexOf(nextH2);

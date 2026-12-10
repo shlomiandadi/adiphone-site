@@ -170,18 +170,6 @@
   force = true
 
 [[redirects]]
-  from = "https://adi-phone.co.il/galaxy-5-screen-replacement/גלסי-5/"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/galaxy-5-screen-replacement/גלסי-5/"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
   from = "https://adi-phone.co.il/galaxy-5-screen-replacement/%D7%92%D7%9C%D7%A1%D7%99-5/"
   to = "/410.html"
   status = 410
@@ -194,18 +182,6 @@
   force = true
 
 [[redirects]]
-  from = "https://adi-phone.co.il/replacing-a-charging-socket/שקע-טעינה-ערוך/"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/replacing-a-charging-socket/שקע-טעינה-ערוך/"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
   from = "https://adi-phone.co.il/replacing-a-charging-socket/%D7%A9%D7%A7%D7%A2-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%A2%D7%A8%D7%95%D7%9A/"
   to = "/410.html"
   status = 410
@@ -213,18 +189,6 @@
 
 [[redirects]]
   from = "https://www.adi-phone.co.il/replacing-a-charging-socket/%D7%A9%D7%A7%D7%A2-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%A2%D7%A8%D7%95%D7%9A/"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://adi-phone.co.il/electronic-components/תמונה-עדי-פון-ערוך/"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/electronic-components/תמונה-עדי-פון-ערוך/"
   to = "/410.html"
   status = 410
   force = true
@@ -338,18 +302,6 @@
   force = true
 
 [[redirects]]
-  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/תמונה-עדי-פון-ערוך.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/תמונה-עדי-פון-ערוך.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
   from = "https://adi-phone.co.il/wp-content/uploads/2019/02/%D7%AA%D7%9E%D7%95%D7%A0%D7%94-%D7%A2%D7%93%D7%99-%D7%A4%D7%95%D7%9F-%D7%A2%D7%A8%D7%95%D7%9A.jpg"
   to = "/410.html"
   status = 410
@@ -357,18 +309,6 @@
 
 [[redirects]]
   from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/%D7%AA%D7%9E%D7%95%D7%A0%D7%94-%D7%A2%D7%93%D7%99-%D7%A4%D7%95%D7%9F-%D7%A2%D7%A8%D7%95%D7%9A.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/שקע-טעינה-ערוך.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/שקע-טעינה-ערוך.jpg"
   to = "/410.html"
   status = 410
   force = true
@@ -386,18 +326,6 @@
   force = true
 
 [[redirects]]
-  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/גלסי-5-257x300.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/גלסי-5-257x300.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
   from = "https://adi-phone.co.il/wp-content/uploads/2019/02/%D7%92%D7%9C%D7%A1%D7%99-5-257x300.jpg"
   to = "/410.html"
   status = 410
@@ -410,18 +338,6 @@
   force = true
 
 [[redirects]]
-  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/גלקסי-7-ערוך-169x300.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/גלקסי-7-ערוך-169x300.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
   from = "https://adi-phone.co.il/wp-content/uploads/2019/02/%D7%92%D7%9C%D7%A7%D7%A1%D7%99-7-%D7%A2%D7%A8%D7%95%D7%9A-169x300.jpg"
   to = "/410.html"
   status = 410
@@ -429,18 +345,6 @@
 
 [[redirects]]
   from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/%D7%92%D7%9C%D7%A7%D7%A1%D7%99-7-%D7%A2%D7%A8%D7%95%D7%9A-169x300.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/תיקון-סמארטפון-ערוך.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/תיקון-סמארטפון-ערוך.jpg"
   to = "/410.html"
   status = 410
   force = true
@@ -470,18 +374,6 @@
   force = true
 
 [[redirects]]
-  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/שקע-טעינה-ערוך-169x300.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/שקע-טעינה-ערוך-169x300.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
   from = "https://adi-phone.co.il/wp-content/uploads/2019/02/%D7%A9%D7%A7%D7%A2-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%A2%D7%A8%D7%95%D7%9A-169x300.jpg"
   to = "/410.html"
   status = 410
@@ -489,18 +381,6 @@
 
 [[redirects]]
   from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/%D7%A9%D7%A7%D7%A2-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%A2%D7%A8%D7%95%D7%9A-169x300.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/גלסי-5.jpg"
-  to = "/410.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/גלסי-5.jpg"
   to = "/410.html"
   status = 410
   force = true
@@ -683,18 +563,6 @@
   from = "https://www.adi-phone.co.il/tag/*"
   to = "/410.html"
   status = 410
-  force = true
-
-[[redirects]]
-  from = "https://adi-phone.co.il/blog/tag/בנייה-וקידום-אתרים-מקצועיים"
-  to = "https://topwebstack.co.il"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/blog/tag/בנייה-וקידום-אתרים-מקצועיים"
-  to = "https://topwebstack.co.il"
-  status = 301
   force = true
 
 [[redirects]]
@@ -1342,18 +1210,6 @@
 [[redirects]]
   from = "https://www.adi-phone.co.il/portfolio/project3"
   to = "https://topwebstack.co.il/portfolio"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "https://adi-phone.co.il/blog/tag/בנייה-וקידום-אתרים-מקצועיים"
-  to = "https://topwebstack.co.il"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "https://www.adi-phone.co.il/blog/tag/בנייה-וקידום-אתרים-מקצועיים"
-  to = "https://topwebstack.co.il"
   status = 301
   force = true
 

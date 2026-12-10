@@ -50,8 +50,8 @@ function pathVariants(rawPath) {
   } catch {
     // keep raw
   }
-  const encoded = encodeURI(decoded);
-  return Array.from(new Set([decoded, encoded]));
+  // Netlify rejects non-ASCII characters in full-URL `from = "https://..."` rules.
+  return [encodeURI(decoded)];
 }
 
 function redirectBlock(from, to, status, force = true) {

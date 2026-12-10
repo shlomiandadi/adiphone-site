@@ -14,10 +14,10 @@ import BlogKeyTakeaways from '../../components/BlogKeyTakeaways';
 import {
   applyHardcodedBlogMetadata,
   BLOG_META_OVERRIDES,
+  blogVisibleHeadline,
   getSiteUrl,
   normalizeCanonicalUrl,
   resolveBlogOgImage,
-  stripBrandFromHeading,
 } from '../../../lib/seo';
 import { cleanupBlogHtml, extractAndStripAioSummary } from '../../../lib/blog-content-cleanup';
 import { enhanceBlogHtml } from '../../../lib/blog-article-enhance';
@@ -54,9 +54,9 @@ export async function generateStaticParams() {
 }
 
 /**
- * On-page H1 is `BLOG_META_OVERRIDES[slug].metaTitle` when set, otherwise Neon
- * `Post.title`. Both can carry a trailing " | Top Webstak"; stripBrandFromHeading
- * sanitizes the rendered H1. <title> still uses metaTitle / Post.metaTitle.
+ * On-page H1 is `blogVisibleHeadline` (override metaTitle when set, otherwise Neon
+ * `Post.title`). Both can carry a trailing " | Top Webstak"; the helper strips it.
+ * <title> still uses metaTitle / Post.metaTitle.
  * Some DB-stored post bodies contain an extra <h1>; demote those to <h2>.
  */
 function demoteContentHeadings(html: string): string {
@@ -354,9 +354,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
               {post.category}
             </span>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              {stripBrandFromHeading(
-                BLOG_META_OVERRIDES[post.slug]?.metaTitle || post.title
-              )}
+              {blogVisibleHeadline(post.slug, post.title)}
             </h1>
             <div className="flex items-center justify-center space-x-4">
               <span>{formatDate(post.createdAt)}</span>

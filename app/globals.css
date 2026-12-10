@@ -1227,3 +1227,10 @@ html.wow-fallback [data-clip-reveal] {
   color: #fff !important;
   text-decoration: none !important;
 }
+
+.blog-post-article [data-small-business-wa-cta] a,
+.blog-post-article [data-small-business-wa-cta] a:hover,
+.blog-post-article [data-small-business-wa-cta] a:focus {
+  color: #fff !important;
+  text-decoration: none !important;
+}

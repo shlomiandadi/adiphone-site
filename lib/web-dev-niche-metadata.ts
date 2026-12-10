@@ -16,7 +16,7 @@ export function buildNicheMetadata(content: WebDevNicheContent): Metadata {
       url: canonical,
       type: 'website',
       locale: 'he_IL',
-      siteName: 'Top Webstak',
+      siteName: 'Top Webstack',
     },
     twitter: {
       card: 'summary_large_image',

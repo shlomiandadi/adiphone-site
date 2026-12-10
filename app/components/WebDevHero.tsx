@@ -96,7 +96,7 @@ export default function WebDevHero({ title, subtitle }: Props) {
                   <span />
                   <span />
                   <span />
-                  <div className="webdev-url">adi-phone.co.il</div>
+                  <div className="webdev-url">topwebstack.co.il</div>
                 </div>
                 <div className="webdev-browser-body">
                   <div className="webdev-ui-hero" />

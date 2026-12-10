@@ -224,7 +224,7 @@ export default function ServicesPage() {
   const hubCatalogSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'השירותים של Top Webstak',
+    name: 'השירותים של Top Webstack',
     itemListElement: SERVICES_HUB_ITEMS.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,

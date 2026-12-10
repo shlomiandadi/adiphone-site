@@ -8,7 +8,7 @@ export default function EcommercePage() {
         slugs={['coffee', 'shop', 'scent', 'kids']}
         headingId="ecommerce-demos-heading"
         heading="דוגמאות"
-        intro="חנויות דמו — דוגמאות עבודה בדיוניות של Top Webstak, לא חנויות אמיתיות. הסרטון נטען רק אחרי לחיצה."
+        intro="חנויות דמו — דוגמאות עבודה בדיוניות של Top Webstack, לא חנויות אמיתיות. הסרטון נטען רק אחרי לחיצה."
       />
     </EcommerceView>
   );

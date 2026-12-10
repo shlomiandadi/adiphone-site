@@ -38,29 +38,29 @@ export const viewport: Viewport = {
   themeColor: '#03173A',
 };
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_API_URL || 'https://adi-phone.co.il';
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_API_URL || 'https://topwebstack.co.il';
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Top Webstak (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
-    template: '%s | Top Webstak',
+    default: 'Top Webstack (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
+    template: '%s | Top Webstack',
   },
   description: 'בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI לעסקים. סוכנות דיגיטל מפרדס חנה. ייעוץ חינם: 050-9159951.',
-  keywords: 'פיתוח אתרים, בניית אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, שיווק דיגיטלי, Top Webstak, עדי פון תקשורת',
+  keywords: 'פיתוח אתרים, בניית אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, שיווק דיגיטלי, Top Webstack, עדי פון תקשורת',
   alternates: {
     canonical: '/',
   },
   openGraph: {
     type: 'website',
     locale: 'he_IL',
-    siteName: 'Top Webstak',
+    siteName: 'Top Webstack',
     images: [
       {
         url: '/images/og-default.png',
         width: 1200,
         height: 630,
-        alt: 'Top Webstak – בניית וקידום אתרים, מבית עדי פון תקשורת',
+        alt: 'Top Webstack – בניית וקידום אתרים',
       },
     ],
   },

@@ -7,8 +7,8 @@ export const AGENCY_PROVIDER = {
   '@id': ORGANIZATION_ID,
   name: BUSINESS_NAME,
   alternateName: [...BUSINESS_ALTERNATE_NAMES],
-  url: 'https://adi-phone.co.il',
-  logo: organizationLogo('https://adi-phone.co.il'),
+  url: 'https://topwebstack.co.il',
+  logo: organizationLogo('https://topwebstack.co.il'),
   telephone: '+972-50-9159951',
   email: [...BUSINESS_EMAILS],
   address: {

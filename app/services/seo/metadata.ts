@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: absoluteUrl('/services/seo'),
     type: 'website',
     locale: 'he_IL',
-    siteName: 'Top Webstak',
+    siteName: 'Top Webstack',
   },
   twitter: {
     card: 'summary_large_image',

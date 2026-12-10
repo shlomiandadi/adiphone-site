@@ -4,20 +4,20 @@ import { absoluteUrl } from '../../lib/seo';
 export const metadata: Metadata = {
   title: 'בדיקת אתר חינם',
   description:
-    'בדיקת אתר חינם תוך 24 שעות מ-Top Webstak: מהירות ומובייל, נראות בגוגל וב-AI, וחסמי המרה ולידים. השאירו כתובת אתר וטלפון.',
+    'בדיקת אתר חינם תוך 24 שעות מ-Top Webstack: מהירות ומובייל, נראות בגוגל וב-AI, וחסמי המרה ולידים. השאירו כתובת אתר וטלפון.',
   keywords:
-    'בדיקת אתר חינם, בדיקת אתר, מהירות אתר, מובייל, נראות בגוגל, AI, המרות, לידים, Top Webstak',
+    'בדיקת אתר חינם, בדיקת אתר, מהירות אתר, מובייל, נראות בגוגל, AI, המרות, לידים, Top Webstack',
   alternates: {
     canonical: absoluteUrl('/check'),
   },
   openGraph: {
-    title: 'בדיקת אתר חינם | Top Webstak',
+    title: 'בדיקת אתר חינם | Top Webstack',
     description:
       'בדיקת אתר חינם תוך 24 שעות: מהירות ומובייל, נראות בגוגל וב-AI, וחסמי המרה ולידים.',
     url: absoluteUrl('/check'),
     type: 'website',
     locale: 'he_IL',
-    siteName: 'Top Webstak',
+    siteName: 'Top Webstack',
   },
 };
 

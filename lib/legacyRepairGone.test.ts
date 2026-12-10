@@ -51,12 +51,26 @@ describe('legacy cellular-repair 410 matcher', () => {
     }
   });
 
+  test('matches new WordPress and legacy 410 patterns without affecting /blog/category or /blog/tag', () => {
+    assert.equal(isLegacyRepairGonePath('/wp-content/uploads/2019/04/mobile.jpg'), true);
+    assert.equal(isLegacyRepairGonePath('/wp-admin/'), true);
+    assert.equal(isLegacyRepairGonePath('/wp-json/wp/v2/posts'), true);
+    assert.equal(isLegacyRepairGonePath('/screen-repair/'), true);
+    assert.equal(isLegacyRepairGonePath('/electronic-components/test'), true);
+    assert.equal(isLegacyRepairGonePath('/feed/'), true);
+    assert.equal(isLegacyRepairGonePath('/category/uncategorized'), true);
+    assert.equal(isLegacyRepairGonePath('/tag/something'), true);
+    assert.equal(isLegacyRepairGonePath('/blog/category/seo'), false);
+    assert.equal(isLegacyRepairGonePath('/blog/tag/seo'), false);
+  });
+
   test('exports the prefixes and markers used by middleware', () => {
-    assert.deepEqual([...LEGACY_REPAIR_PREFIXES], [
-      '/a-cellular-lab-in-haifa',
-      '/galaxy-screen-replacement',
-      '/replacing-a-charging-socket',
-    ]);
+    assert.ok(LEGACY_REPAIR_PREFIXES.includes('/a-cellular-lab-in-haifa'));
+    assert.ok(LEGACY_REPAIR_PREFIXES.includes('/galaxy-screen-replacement'));
+    assert.ok(LEGACY_REPAIR_PREFIXES.includes('/replacing-a-charging-socket'));
+    assert.ok(LEGACY_REPAIR_PREFIXES.includes('/wp-content'));
+    assert.ok(LEGACY_REPAIR_PREFIXES.includes('/screen-repair'));
+    assert.ok(LEGACY_REPAIR_PREFIXES.includes('/feed'));
     assert.deepEqual([...LEGACY_REPAIR_SLUG_MARKERS], [
       'cellular-lab',
       'screen-replacement',
@@ -64,6 +78,6 @@ describe('legacy cellular-repair 410 matcher', () => {
       'battery-replacement',
     ]);
     assert.match(LEGACY_REPAIR_GONE_HTML, /noindex/);
-    assert.match(LEGACY_REPAIR_GONE_HTML, /Top Webstak/);
+    assert.match(LEGACY_REPAIR_GONE_HTML, /Top Webstack/);
   });
 });

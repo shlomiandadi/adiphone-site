@@ -149,7 +149,7 @@ const INLINE_PAGES: Array<{ path: string; meta: Metadata }> = [
     meta: {
       title: 'מדיניות פרטיות | עדי פון תקשורת',
       description:
-        'מדיניות פרטיות של Top Webstak: איזה מידע נאסף באתר, מטרות עיבוד לפי תיקון 13 לחוק הגנת הפרטיות, עוגיות, זכויותיך ופרטי יצירת קשר.',
+        'מדיניות פרטיות של Top Webstack: איזה מידע נאסף באתר, מטרות עיבוד לפי תיקון 13 לחוק הגנת הפרטיות, עוגיות, זכויותיך ופרטי יצירת קשר.',
       alternates: { canonical: '/privacy-policy' },
     },
   },
@@ -165,7 +165,7 @@ const INLINE_PAGES: Array<{ path: string; meta: Metadata }> = [
     meta: {
       title: 'הצהרת נגישות',
       description:
-        'הצהרת נגישות של אתר Top Webstak: כלי הנגישות באתר, ניווט במקלדת, שינוי גופן וניגודיות, והוראות פנייה אם נתקלתם בחסם באתר.',
+        'הצהרת נגישות של אתר Top Webstack: כלי הנגישות באתר, ניווט במקלדת, שינוי גופן וניגודיות, והוראות פנייה אם נתקלתם בחסם באתר.',
       alternates: { canonical: '/accessibility-statement' },
       robots: { index: true, follow: true },
     },

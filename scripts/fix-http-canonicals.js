@@ -20,7 +20,7 @@ async function main() {
 
     let fixed = 0;
     for (const post of posts) {
-      const httpsCanonical = `https://adi-phone.co.il/blog/${post.slug}`;
+      const httpsCanonical = `https://topwebstack.co.il/blog/${post.slug}`;
       if (post.canonicalUrl === httpsCanonical) continue;
       await prisma.post.update({
         where: { id: post.id },

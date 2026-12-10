@@ -231,7 +231,7 @@ describe('portfolio demo videos', () => {
     assert.match(serviceExampleSource, /portfolioDemoVideoObject/);
     assert.match(serviceExampleSource, /PortfolioDemoCard/);
     assert.doesNotMatch(landingExampleSource, noPriceOrVat);
-    assert.match(landingMetaSource, /בניית דף נחיתה לקמפיין \| Top Webstak/);
+    assert.match(landingMetaSource, /בניית דף נחיתה לקמפיין \| Top Webstack/);
     assert.match(landingContentSource, /דף נחיתה מ-2,500/);
     assert.match(landingExampleSource, /ServiceDemosStrip/);
     assert.match(landingExampleSource, /drive/);
@@ -263,7 +263,7 @@ describe('portfolio demo videos', () => {
     assert.match(serviceExampleSource, /PortfolioDemoCard/);
     assert.match(serviceExampleSource, /preload|getPortfolioDemo/);
     assert.doesNotMatch(cardExampleSource + serviceExampleSource, noPriceOrVat);
-    assert.match(cardMetaSource, /כרטיס ביקור דיגיטלי לעסקים \| Top Webstak/);
+    assert.match(cardMetaSource, /כרטיס ביקור דיגיטלי לעסקים \| Top Webstack/);
   });
 });
 

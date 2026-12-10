@@ -5,12 +5,12 @@
  * Usage:
  *   node scripts/compare-live.mjs
  *   COMPARE_BASE=http://localhost:3000 node scripts/compare-live.mjs
- *   LIVE_BASE=https://adi-phone.co.il COMPARE_BASE=https://deploy-preview.example node scripts/compare-live.mjs
+ *   LIVE_BASE=https://topwebstack.co.il COMPARE_BASE=https://deploy-preview.example node scripts/compare-live.mjs
  *
  * With current DB data (cmsEnabled unset/false) the candidate HTML for these
  * paths should match production aside from Next.js build IDs and timestamps.
  */
-const LIVE_BASE = (process.env.LIVE_BASE || 'https://adi-phone.co.il').replace(/\/$/, '');
+const LIVE_BASE = (process.env.LIVE_BASE || 'https://topwebstack.co.il').replace(/\/$/, '');
 const COMPARE_BASE = (process.env.COMPARE_BASE || 'http://localhost:3000').replace(/\/$/, '');
 
 const PATHS = [

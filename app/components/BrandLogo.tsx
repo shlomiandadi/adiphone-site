@@ -12,7 +12,7 @@ export default function BrandLogo({ height = 36, loading = 'eager' }: BrandLogoP
     <span className="brand-lockup" style={{ width, height }}>
       <img
         src="/brand/logo-horizontal-transparent.svg"
-        alt="Top Webstak"
+        alt="Top Webstack"
         width={width}
         height={height}
         className="brand-logo brand-logo--on-dark"
@@ -21,7 +21,7 @@ export default function BrandLogo({ height = 36, loading = 'eager' }: BrandLogoP
       />
       <img
         src="/brand/logo-horizontal-light.svg"
-        alt="Top Webstak"
+        alt="Top Webstack"
         width={width}
         height={height}
         className="brand-logo brand-logo--on-light"

@@ -97,7 +97,7 @@ export default function LandingPagesView() {
           <p>
             דף נחיתה לדוגמא אצלנו:{' '}
             <Link href="/portfolio/topwebstack-landing" className="text-blue-700 underline">
-              דף הנחיתה של Top Webstak
+              דף הנחיתה של Top Webstack
             </Link>
             . לשאלות קצרות בלי הזמנת פרויקט ראו את{' '}
             <Link href="/faq/landing-page" className="text-blue-700 underline">
@@ -139,7 +139,7 @@ export default function LandingPagesView() {
       ]}
       processTitle="תהליך העבודה"
       process={PROCESS}
-      whyTitle="למה Top Webstak"
+      whyTitle="למה Top Webstack"
       whyItems={WHY}
       beforeFaq={<LandingPageDemoExample />}
       faq={FAQ}

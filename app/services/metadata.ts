@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: { absolute: 'שירותי בניית וקידום אתרים לעסקים | Top Webstak' },
-  description: 'שירותי בניית וקידום אתרים לעסקים: פיתוח אתרים, SEO, חנויות אונליין, אפליקציות, עיצוב UI/UX וקמפיינים ממומנים בליווי Top Webstak.',
-  keywords: 'שירותים, פיתוח אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, עיצוב, שיווק דיגיטלי, Top Webstak',
+  title: { absolute: 'שירותי בניית וקידום אתרים לעסקים | Top Webstack' },
+  description: 'שירותי בניית וקידום אתרים לעסקים: פיתוח אתרים, SEO, חנויות אונליין, אפליקציות, עיצוב UI/UX וקמפיינים ממומנים בליווי Top Webstack.',
+  keywords: 'שירותים, פיתוח אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, עיצוב, שיווק דיגיטלי, Top Webstack',
   alternates: {
     canonical: '/services',
   },
   openGraph: {
-    title: 'שירותי בניית וקידום אתרים לעסקים | Top Webstak',
+    title: 'שירותי בניית וקידום אתרים לעסקים | Top Webstack',
     description: 'גלו את כל השירותים הדיגיטליים שלנו: פיתוח אתרים, קידום SEO, בניית חנויות אונליין, פיתוח אפליקציות ועוד.',
     type: 'website',
     locale: 'he_IL',
-    siteName: 'Top Webstak',
+    siteName: 'Top Webstack',
   },
 };
 

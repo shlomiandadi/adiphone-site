@@ -7,7 +7,7 @@ import LegalPageLayout, { LegalSection } from '../components/LegalPageLayout';
 
 const pageMetadata = {
   title: 'מחיקת נתוני משתמש | עדי פון תקשורת',
-  description: 'איך לבקש מחיקה של פרטים אישיים שנאספו בטפסי לידים בפייסבוק ובאינסטגרם או בטפסי האתר של Top Webstak, ומה קורה אחרי שהבקשה מתקבלת אצלנו לטיפול.',
+  description: 'איך לבקש מחיקה של פרטים אישיים שנאספו בטפסי לידים בפייסבוק ובאינסטגרם או בטפסי האתר של Top Webstack, ומה קורה אחרי שהבקשה מתקבלת אצלנו לטיפול.',
   alternates: {
     canonical: '/data-deletion',
   },
@@ -17,7 +17,7 @@ export const generateMetadata = createSeoAgentGenerateMetadata('/data-deletion',
 
 const DELETION_EMAIL = 'shlomiandadi@gmail.com';
 const DELETION_EMAIL_ALT = 'shlomimalfuf1@gmail.com';
-const DELETION_EMAIL_INFO = 'info@adi-phone.co.il';
+const DELETION_EMAIL_INFO = 'info@topwebstack.co.il';
 const DELETION_EMAIL_TOPWEBSTACK = 'info@topwebstack.app';
 const DELETION_EMAIL_SUBJECT = encodeURIComponent('בקשה למחיקת נתונים');
 
@@ -34,7 +34,7 @@ export default function DataDeletion() {
     <LegalPageLayout title="מחיקת נתוני משתמש" lastUpdated="עדכון אחרון: 25.10.2026" toc={TOC}>
         <LegalSection>
           <p>
-            Top Webstak הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות.
+            Top Webstack הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות.
           </p>
         </LegalSection>
 

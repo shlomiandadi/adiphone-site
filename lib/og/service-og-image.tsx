@@ -186,7 +186,7 @@ export async function serviceOgImage(title: string) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <img src={markSrc} width={186} height={48} alt="Top Webstak" />
+          <img src={markSrc} width={186} height={48} alt="Top Webstack" />
           <div
             style={{
               display: 'flex',
@@ -243,7 +243,7 @@ export async function serviceOgImage(title: string) {
               color: '#93c5fd',
             }}
           >
-            adi-phone.co.il
+            topwebstack.co.il
           </div>
         </div>
       </div>

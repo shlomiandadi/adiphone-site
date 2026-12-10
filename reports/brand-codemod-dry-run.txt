@@ -1,0 +1,2123 @@
+# Brand codemod APPLIED
+Files changed: 213
+Lines changed: 530
+
+app/about/metadata.ts:4
+  -   title: { absolute: 'אודות Top Webstak – סוכנות דיגיטל מפרדס חנה | עדי פון' },
+  +   title: { absolute: 'אודות Top Webstack – סוכנות דיגיטל מפרדס חנה | עדי פון' },
+
+app/about/metadata.ts:5
+  -   description: 'למדו על Top Webstak - צוות מומחים עם למעלה מ-15 שנות ניסיון בפיתוח אתרים, קידום SEO ושיווק דיגיטלי. החזון, הערכים והצוות שלנו.',
+  +   description: 'למדו על Top Webstack - צוות מומחים עם למעלה מ-15 שנות ניסיון בפיתוח אתרים, קידום SEO ושיווק דיגיטלי. החזון, הערכים והצוות שלנו.',
+
+app/about/metadata.ts:6
+  -   keywords: 'אודותינו, מי אנחנו, צוות, ניסיון, חזון, ערכים, Top Webstak, עדי פון תקשורת',
+  +   keywords: 'אודותינו, מי אנחנו, צוות, ניסיון, חזון, ערכים, Top Webstack, עדי פון תקשורת',
+
+app/about/metadata.ts:11
+  -     title: 'אודות Top Webstak – סוכנות דיגיטל מפרדס חנה | עדי פון',
+  +     title: 'אודות Top Webstack – סוכנות דיגיטל מפרדס חנה | עדי פון',
+
+app/about/metadata.ts:12
+  -     description: 'למדו על Top Webstak - צוות מומחים עם למעלה מ-15 שנות ניסיון בפיתוח אתרים, קידום SEO ושיווק דיגיטלי.',
+  +     description: 'למדו על Top Webstack - צוות מומחים עם למעלה מ-15 שנות ניסיון בפיתוח אתרים, קידום SEO ושיווק דיגיטלי.',
+
+app/about/metadata.ts:15
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/about/page.tsx:69
+  -         title="אודות Top Webstak | פרדס חנה"
+  +         title="אודות Top Webstack | פרדס חנה"
+
+app/about/page.tsx:174
+  -             מי עומד מאחורי Top Webstak
+  +             מי עומד מאחורי Top Webstack
+
+app/about/page.tsx:177
+  -             Top Webstak היא סוכנות דיגיטל מבית עדי פון תקשורת, הפועלת מפרדס חנה-כרכור
+  +             Top Webstack היא סוכנות דיגיטל, הפועלת מפרדס חנה-כרכור
+
+app/accessibility-statement/page.tsx:9
+  -     'הצהרת נגישות של אתר Top Webstak: כלי הנגישות באתר, ניווט במקלדת, שינוי גופן וניגודיות, והוראות פנייה אם נתקלתם בחסם באתר.',
+  +     'הצהרת נגישות של אתר Top Webstack: כלי הנגישות באתר, ניווט במקלדת, שינוי גופן וניגודיות, והוראות פנייה אם נתקלתם בחסם באתר.',
+
+app/admin/components/cms/SeoPagesAdmin.tsx:52
+  -       hint="ייבוא שומר null בשדות שזהים לברירת המחדל של הקוד (robots/OG). cmsEnabled משנה מטא רק בשדות שמילאתם במפורש לנתיב הזה. בשדה title אפשר לשמור עם או בלי הסיומת « | Top Webstak » — בעמודי תבנית הסיומת תוצג פעם אחת בלבד."
+  +       hint="ייבוא שומר null בשדות שזהים לברירת המחדל של הקוד (robots/OG). cmsEnabled משנה מטא רק בשדות שמילאתם במפורש לנתיב הזה. בשדה title אפשר לשמור עם או בלי הסיומת « | Top Webstack » — בעמודי תבנית הסיומת תוצג פעם אחת בלבד."
+
+app/admin/components/cms/SeoPagesAdmin.tsx:92
+  -           עמודים שמשתמשים בתבנית הכותרת של האתר (%s | Top Webstak) יסירו סיומת « | Top Webstak » לפני ההחלה, כדי שלא תופיע פעמיים. עמודי כותרת absolute נשארים כמו שנשמר.
+  +           עמודים שמשתמשים בתבנית הכותרת של האתר (%s | Top Webstack) יסירו סיומת « | Top Webstack » לפני ההחלה, כדי שלא תופיע פעמיים. עמודי כותרת absolute נשארים כמו שנשמר.
+
+app/admin/login/page.tsx:129
+  -           <p>© 2024 Top Webstak. כל הזכויות שמורות.</p>
+  +           <p>© 2024 Top Webstack. כל הזכויות שמורות.</p>
+
+app/api/seo-agent/webhook/route.ts:96
+  -   return 'Top Webstak';
+  +   return 'Top Webstack';
+
+app/blog/kama-oleh-bniyat-atar-2026/article.ts:7
+  - export const ARTICLE_OG_TITLE = 'כמה עולה בניית אתר ב-2026? | Top Webstak';
+  + export const ARTICLE_OG_TITLE = 'כמה עולה בניית אתר ב-2026? | Top Webstack';
+
+app/blog/kama-oleh-bniyat-atar-2026/article.ts:9
+  -   'טווחי מחירים שקופים לדף נחיתה, אתר תדמית, חנות ומערכת – לפי המחירון של Top Webstak.';
+  +   'טווחי מחירים שקופים לדף נחיתה, אתר תדמית, חנות ומערכת – לפי המחירון של Top Webstack.';
+
+app/blog/kama-oleh-bniyat-atar-2026/metadata.ts:20
+  -   title: { absolute: 'כמה עולה בניית אתר ב-2026? טווחי מחירים | Top Webstak' },
+  +   title: { absolute: 'כמה עולה בניית אתר ב-2026? טווחי מחירים | Top Webstack' },
+
+app/blog/kama-oleh-bniyat-atar-2026/metadata.ts:32
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/blog/kama-oleh-bniyat-atar-2026/page.tsx:27
+  -       'במחירון של Top Webstak אתר תדמית מתחיל מ-6,500 ₪ לעד 6–8 עמודים. המחיר הסופי תלוי בהיקף העמודים, בעיצוב ובתוכן שצריך לכתוב.',
+  +       'במחירון של Top Webstack אתר תדמית מתחיל מ-6,500 ₪ לעד 6–8 עמודים. המחיר הסופי תלוי בהיקף העמודים, בעיצוב ובתוכן שצריך לכתוב.',
+
+app/blog/kama-oleh-bniyat-atar-2026/page.tsx:102
+  -         subtitle="טווחי מחירים שקופים לדף נחיתה, אתר תדמית, חנות ומערכת – לפי המחירון של Top Webstak. בלי מספרים שהמצאנו מעבר למה שכבר מפורסם."
+  +         subtitle="טווחי מחירים שקופים לדף נחיתה, אתר תדמית, חנות ומערכת – לפי המחירון של Top Webstack. בלי מספרים שהמצאנו מעבר למה שכבר מפורסם."
+
+app/blog/metadata.ts:4
+  -   title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak' },
+  +   title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstack' },
+
+app/blog/metadata.ts:5
+  -   description: 'בלוג בניית וקידום אתרים של Top Webstak: מדריכים מעשיים ל-SEO, עיצוב UX/UI, שיווק דיגיטלי וטיפים מהשטח לעסקים שרוצים לצמוח בגוגל.',
+  +   description: 'בלוג בניית וקידום אתרים של Top Webstack: מדריכים מעשיים ל-SEO, עיצוב UX/UI, שיווק דיגיטלי וטיפים מהשטח לעסקים שרוצים לצמוח בגוגל.',
+
+app/blog/metadata.ts:6
+  -   keywords: 'בלוג, בניית אתרים, קידום אתרים, SEO, עיצוב אתרים, UX/UI, דיגיטל, Top Webstak',
+  +   keywords: 'בלוג, בניית אתרים, קידום אתרים, SEO, עיצוב אתרים, UX/UI, דיגיטל, Top Webstack',
+
+app/blog/metadata.ts:7
+  -   authors: [{ name: 'Top Webstak Team' }],
+  +   authors: [{ name: 'Top Webstack Team' }],
+
+app/blog/metadata.ts:12
+  -     title: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak',
+  +     title: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstack',
+
+app/blog/metadata.ts:13
+  -     description: 'בלוג בניית וקידום אתרים של Top Webstak: מדריכים מעשיים ל-SEO, עיצוב UX/UI, שיווק דיגיטלי וטיפים מהשטח לעסקים שרוצים לצמוח בגוגל.',
+  +     description: 'בלוג בניית וקידום אתרים של Top Webstack: מדריכים מעשיים ל-SEO, עיצוב UX/UI, שיווק דיגיטלי וטיפים מהשטח לעסקים שרוצים לצמוח בגוגל.',
+
+app/blog/metadata.ts:21
+  -         alt: 'בלוג Top Webstak',
+  +         alt: 'בלוג Top Webstack',
+
+app/blog/metadata.ts:27
+  -     title: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak',
+  +     title: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstack',
+
+app/blog/metadata.ts:28
+  -     description: 'בלוג בניית וקידום אתרים של Top Webstak: מדריכים מעשיים ל-SEO, עיצוב UX/UI, שיווק דיגיטלי וטיפים מהשטח לעסקים שרוצים לצמוח בגוגל.',
+  +     description: 'בלוג בניית וקידום אתרים של Top Webstack: מדריכים מעשיים ל-SEO, עיצוב UX/UI, שיווק דיגיטלי וטיפים מהשטח לעסקים שרוצים לצמוח בגוגל.',
+
+app/blog/[slug]/page.tsx:58
+  -  * `Post.title`). Both can carry a trailing " | Top Webstak"; the helper strips it.
+  +  * `Post.title`). Both can carry a trailing " | Top Webstack"; the helper strips it.
+
+app/blog/[slug]/page.tsx:217
+  -     return { title: 'פוסט לא נמצא | Top Webstak' };
+  +     return { title: 'פוסט לא נמצא | Top Webstack' };
+
+app/blog/[slug]/page.tsx:223
+  -       title: 'פוסט לא נמצא | Top Webstak',
+  +       title: 'פוסט לא נמצא | Top Webstack',
+
+app/blog/[slug]/page.tsx:239
+  -     title: title.includes(' | Top Webstak') ? { absolute: title } : title,
+  +     title: title.includes(' | Top Webstack') ? { absolute: title } : title,
+
+app/check/metadata.ts:7
+  -     'בדיקת אתר חינם תוך 24 שעות מ-Top Webstak: מהירות ומובייל, נראות בגוגל וב-AI, וחסמי המרה ולידים. השאירו כתובת אתר וטלפון.',
+  +     'בדיקת אתר חינם תוך 24 שעות מ-Top Webstack: מהירות ומובייל, נראות בגוגל וב-AI, וחסמי המרה ולידים. השאירו כתובת אתר וטלפון.',
+
+app/check/metadata.ts:9
+  -     'בדיקת אתר חינם, בדיקת אתר, מהירות אתר, מובייל, נראות בגוגל, AI, המרות, לידים, Top Webstak',
+  +     'בדיקת אתר חינם, בדיקת אתר, מהירות אתר, מובייל, נראות בגוגל, AI, המרות, לידים, Top Webstack',
+
+app/check/metadata.ts:14
+  -     title: 'בדיקת אתר חינם | Top Webstak',
+  +     title: 'בדיקת אתר חינם | Top Webstack',
+
+app/check/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/check/page.tsx:26
+  -           <p className="mb-3 text-sm font-medium tracking-wide text-blue-100">Top Webstak · בדיקת אתר חינם</p>
+  +           <p className="mb-3 text-sm font-medium tracking-wide text-blue-100">Top Webstack · בדיקת אתר חינם</p>
+
+app/components/BlogSchema.tsx:23
+  -     "name": "Top Webstak Blog",
+  +     "name": "Top Webstack Blog",
+
+app/components/BlogSchema.tsx:28
+  -       "name": "Top Webstak",
+  +       "name": "Top Webstack",
+
+app/components/BlogSchema.tsx:29
+  -       "alternateName": ["עדי פון תקשורת", "Top WebStack"],
+  +       "alternateName": ["עדי פון תקשורת", "Top Webstack"],
+
+app/components/BlogSchema.tsx:47
+  -         "name": "Top Webstak",
+  +         "name": "Top Webstack",
+
+app/components/BlogSchema.tsx:48
+  -         "alternateName": ["עדי פון תקשורת", "Top WebStack"],
+  +         "alternateName": ["עדי פון תקשורת", "Top Webstack"],
+
+app/components/BrandLogo.tsx:15
+  -         alt="Top Webstak"
+  +         alt="Top Webstack"
+
+app/components/BrandLogo.tsx:24
+  -         alt="Top Webstak"
+  +         alt="Top Webstack"
+
+app/components/ClientHeader.tsx:527
+  -                 <div className="text-sm font-bold">(מבית עדי פון תקשורת)</div>
+  +                 <div className="text-sm font-bold"></div>
+
+app/components/Footer.tsx:123
+  -           <p>Top Webstak (טופ ווב סטאק)</p>
+  +           <p>Top Webstack (טופ ווב סטאק)</p>
+
+app/components/Hero.tsx:36
+  -               Top Webstak - בנייה וקידום אתרים (מבית עדי פון תקשורת)
+  +               Top Webstack - בנייה וקידום אתרים
+
+app/components/hero3d/Hero3DScene.tsx:97
+  -         <div className="h3d-search-bar">top webstak</div>
+  +         <div className="h3d-search-bar">top webstack</div>
+
+app/components/hero3d/Hero3DScene.tsx:100
+  -             <b>Top Webstak</b>
+  +             <b>Top Webstack</b>
+
+app/components/hero3d/Hero3DScene.tsx:177
+  -         לפי adi-phone.co.il, Top Webstak בונה אתרים מפרדס חנה.
+  +         לפי adi-phone.co.il, Top Webstack בונה אתרים מפרדס חנה.
+
+app/components/HomeFAQ.tsx:17
+  -             תשובות לשאלות הנפוצות ביותר על השירותים שלנו ב-Top Webstak
+  +             תשובות לשאלות הנפוצות ביותר על השירותים שלנו ב-Top Webstack
+
+app/components/LandingPageDemoExample.tsx:17
+  -         intro="עוד דפי נחיתה דמו — עסקים בדיוניים, דוגמת עבודה של Top Webstak. הסרטון נטען רק אחרי לחיצה."
+  +         intro="עוד דפי נחיתה דמו — עסקים בדיוניים, דוגמת עבודה של Top Webstack. הסרטון נטען רק אחרי לחיצה."
+
+app/components/logo3d/HeroLogoMark.tsx:10
+  -           alt="Top Webstak"
+  +           alt="Top Webstack"
+
+app/components/Services.tsx:61
+  -                     alt={`שירות ${service.title} של Top Webstak`}
+  +                     alt={`שירות ${service.title} של Top Webstack`}
+
+app/contact/metadata.ts:4
+  -   title: { absolute: 'צור קשר – הצעת מחיר לבניית אתר | Top Webstak' },
+  +   title: { absolute: 'צור קשר – הצעת מחיר לבניית אתר | Top Webstack' },
+
+app/contact/metadata.ts:6
+  -   keywords: 'צור קשר, פניה, טלפון, אימייל, הצעת מחיר, ייעוץ, Top Webstak',
+  +   keywords: 'צור קשר, פניה, טלפון, אימייל, הצעת מחיר, ייעוץ, Top Webstack',
+
+app/contact/metadata.ts:11
+  -     title: 'צור קשר – הצעת מחיר לבניית אתר | Top Webstak',
+  +     title: 'צור קשר – הצעת מחיר לבניית אתר | Top Webstack',
+
+app/contact/metadata.ts:15
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/contact/page.tsx:30
+  -                 מחפשים שותף לבניית אתר, לקידום בגוגל או לחנות אונליין? Top Webstak, מבית עדי פון תקשורת, יושבת בזמיר 95 בפרדס חנה-כרכור ומלווה עסקים מהאזור ומהארץ. בעמוד הזה אפשר להשאיר פרטים להצעת מחיר, לחייג ישירות או לשלוח הודעת וואטסאפ.
+  +                 מחפשים שותף לבניית אתר, לקידום בגוגל או לחנות אונליין? Top Webstack, יושבת בזמיר 95 בפרדס חנה-כרכור ומלווה עסקים מהאזור ומהארץ. בעמוד הזה אפשר להשאיר פרטים להצעת מחיר, לחייג ישירות או לשלוח הודעת וואטסאפ.
+
+app/data/homeFaq.ts:3
+  -     question: 'מהם השירותים שאתם מציעים ב-Top Webstak?',
+  +     question: 'מהם השירותים שאתם מציעים ב-Top Webstack?',
+
+app/data/homeFaq.ts:5
+  -       'אנו ב-Top Webstak מציעים מגוון רחב של שירותים דיגיטליים, כולל פיתוח אתרים, קידום אתרים (SEO), בניית חנויות אונליין, פיתוח אפליקציות, עיצוב UI/UX ושיווק דיגיטלי מקיף.',
+  +       'אנו ב-Top Webstack מציעים מגוון רחב של שירותים דיגיטליים, כולל פיתוח אתרים, קידום אתרים (SEO), בניית חנויות אונליין, פיתוח אפליקציות, עיצוב UI/UX ושיווק דיגיטלי מקיף.',
+
+app/data-deletion/page.tsx:10
+  -   description: 'איך לבקש מחיקה של פרטים אישיים שנאספו בטפסי לידים בפייסבוק ובאינסטגרם או בטפסי האתר של Top Webstak, ומה קורה אחרי שהבקשה מתקבלת אצלנו לטיפול.',
+  +   description: 'איך לבקש מחיקה של פרטים אישיים שנאספו בטפסי לידים בפייסבוק ובאינסטגרם או בטפסי האתר של Top Webstack, ומה קורה אחרי שהבקשה מתקבלת אצלנו לטיפול.',
+
+app/data-deletion/page.tsx:37
+  -             Top Webstak הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות.
+  +             Top Webstack הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות.
+
+app/faq/page.tsx:25
+  -     title: 'שאלות נפוצות | Top Webstak',
+  +     title: 'שאלות נפוצות | Top Webstack',
+
+app/faq/page.tsx:30
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/faq/[topic]/page.tsx:48
+  -       title: `${data.titleHe} — שאלות נפוצות | Top Webstak`,
+  +       title: `${data.titleHe} — שאלות נפוצות | Top Webstack`,
+
+app/faq/[topic]/page.tsx:53
+  -       siteName: 'Top Webstak',
+  +       siteName: 'Top Webstack',
+
+app/icon.svg:1
+  - <svg xmlns="http://www.w3.org/2000/svg" viewBox="160 124 400 400" width="512" height="512"><title>Top Webstak symbol</title><defs><linearGradient id="stop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6FAFF"/><stop offset=".12" stop-color="#78F2FD"/><stop offset=".42" stop-color="#36E2FB"/><stop offset=".72" stop-color="#22DEFB"/><stop offset=".9" stop-color="#40ECFF"/><stop offset="1" stop-color="#90F9FF"/></linearGradient>
+  + <svg xmlns="http://www.w3.org/2000/svg" viewBox="160 124 400 400" width="512" height="512"><title>Top Webstack symbol</title><defs><linearGradient id="stop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6FAFF"/><stop offset=".12" stop-color="#78F2FD"/><stop offset=".42" stop-color="#36E2FB"/><stop offset=".72" stop-color="#22DEFB"/><stop offset=".9" stop-color="#40ECFF"/><stop offset="1" stop-color="#90F9FF"/></linearGradient>
+
+app/layout.tsx:46
+  -     default: 'Top Webstak (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
+  +     default: 'Top Webstack (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
+
+app/layout.tsx:47
+  -     template: '%s | Top Webstak',
+  +     template: '%s | Top Webstack',
+
+app/layout.tsx:50
+  -   keywords: 'פיתוח אתרים, בניית אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, שיווק דיגיטלי, Top Webstak, עדי פון תקשורת',
+  +   keywords: 'פיתוח אתרים, בניית אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, שיווק דיגיטלי, Top Webstack, עדי פון תקשורת',
+
+app/layout.tsx:57
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/layout.tsx:63
+  -         alt: 'Top Webstak – בניית וקידום אתרים, מבית עדי פון תקשורת',
+  +         alt: 'Top Webstack – בניית וקידום אתרים',
+
+app/manifest.ts:8
+  -     name: 'Top Webstak - בנייה וקידום אתרים',
+  +     name: 'Top Webstack - בנייה וקידום אתרים',
+
+app/manifest.ts:9
+  -     short_name: 'Top Webstak',
+  +     short_name: 'Top Webstack',
+
+app/metadata.ts:4
+  -   'Top Webstak (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון';
+  +   'Top Webstack (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון';
+
+app/metadata.ts:9
+  -   keywords: 'פיתוח אתרים, בניית אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, שיווק דיגיטלי, Top Webstak, עדי פון תקשורת',
+  +   keywords: 'פיתוח אתרים, בניית אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, שיווק דיגיטלי, Top Webstack, עדי פון תקשורת',
+
+app/metadata.ts:15
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/metadata.ts:22
+  -         alt: 'Top Webstak – בניית וקידום אתרים, מבית עדי פון תקשורת',
+  +         alt: 'Top Webstack – בניית וקידום אתרים',
+
+app/opengraph-image.alt.txt:1
+  - Top Webstak – בניית וקידום אתרים, מבית עדי פון תקשורת
+  + Top Webstack – בניית וקידום אתרים
+
+app/page.tsx:23
+  -   'Top Webstak (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון';
+  +   'Top Webstack (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון';
+
+app/page.tsx:35
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/page.tsx:66
+  -           title="בניית וקידום אתרים לעסקים – Top Webstak"
+  +           title="בניית וקידום אתרים לעסקים – Top Webstack"
+
+app/page.tsx:67
+  -           extraHeading="סוכנות דיגיטל מפרדס חנה, מבית עדי פון תקשורת"
+  +           extraHeading="סוכנות דיגיטל מפרדס חנה"
+
+app/portfolio/metadata.ts:4
+  -   title: { absolute: 'תיק עבודות – אתרים וחנויות שבנינו | Top Webstak' },
+  +   title: { absolute: 'תיק עבודות – אתרים וחנויות שבנינו | Top Webstack' },
+
+app/portfolio/metadata.ts:6
+  -   keywords: 'תיק עבודות, פרויקטים, דוגמאות, אתרים, חנויות, אפליקציות, תיק פורטפוליו, Top Webstak',
+  +   keywords: 'תיק עבודות, פרויקטים, דוגמאות, אתרים, חנויות, אפליקציות, תיק פורטפוליו, Top Webstack',
+
+app/portfolio/metadata.ts:11
+  -     title: 'תיק עבודות – אתרים וחנויות שבנינו | Top Webstak',
+  +     title: 'תיק עבודות – אתרים וחנויות שבנינו | Top Webstack',
+
+app/portfolio/metadata.ts:15
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/portfolio/page.tsx:36
+  -         subtitle="עבודות אמיתיות מתיק העבודות של Top Webstak"
+  +         subtitle="עבודות אמיתיות מתיק העבודות של Top Webstack"
+
+app/portfolio/[slug]/page.tsx:119
+  -     `${project.name} – ${type} | תיק עבודות Top Webstak`;
+  +     `${project.name} – ${type} | תיק עבודות Top Webstack`;
+
+app/pricing/metadata.ts:7
+  -     'מחירון בניית אתרים של Top Webstak: דף נחיתה מ-2,500 ₪, אתר תדמית מ-6,500 ₪, חנות מ-12,000 ₪ ומערכת מ-20,000 ₪. מחירים התחלתיים שקופים.',
+  +     'מחירון בניית אתרים של Top Webstack: דף נחיתה מ-2,500 ₪, אתר תדמית מ-6,500 ₪, חנות מ-12,000 ₪ ומערכת מ-20,000 ₪. מחירים התחלתיים שקופים.',
+
+app/pricing/metadata.ts:9
+  -     'מחירון בניית אתרים, כמה עולה לבנות אתר, מחיר בניית אתר, בניית אתר מחיר, Top Webstak',
+  +     'מחירון בניית אתרים, כמה עולה לבנות אתר, מחיר בניית אתר, בניית אתר מחיר, Top Webstack',
+
+app/pricing/metadata.ts:14
+  -     title: 'מחירון בניית אתרים | Top Webstak',
+  +     title: 'מחירון בניית אתרים | Top Webstack',
+
+app/pricing/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/pricing/page.tsx:161
+  -             ב-Top Webstak, מבית עדי פון תקשורת בפרדס חנה, בניית אתר מתחילה במחירים האלה:
+  +             ב-Top Webstack בפרדס חנה, בניית אתר מתחילה במחירים האלה:
+
+app/privacy-policy/page.tsx:8
+  -   description: 'מדיניות פרטיות של Top Webstak: איזה מידע נאסף באתר, מטרות עיבוד לפי תיקון 13 לחוק הגנת הפרטיות, עוגיות, זכויותיך ופרטי יצירת קשר.',
+  +   description: 'מדיניות פרטיות של Top Webstack: איזה מידע נאסף באתר, מטרות עיבוד לפי תיקון 13 לחוק הגנת הפרטיות, עוגיות, זכויותיך ופרטי יצירת קשר.',
+
+app/privacy-policy/page.tsx:45
+  -             Top Webstak הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות.
+  +             Top Webstack הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות.
+
+app/privacy-policy/page.tsx:148
+  -             <li><b>שם העסק (בקר מידע):</b> Top Webstak (שם מסחרי של עדי פון תקשורת)</li>
+  +             <li><b>שם העסק (בקר מידע):</b> Top Webstack (שם מסחרי של עדי פון תקשורת)</li>
+
+app/services/aeo-geo/metadata.ts:5
+  -   title: 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstak',
+  +   title: 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstack',
+
+app/services/aeo-geo/metadata.ts:9
+  -     'AEO, GEO, קידום AEO, מה זה AEO, קידום GEO, קידום במנועי AI, Answer Engine Optimization, Generative Engine Optimization, Top Webstak',
+  +     'AEO, GEO, קידום AEO, מה זה AEO, קידום GEO, קידום במנועי AI, Answer Engine Optimization, Generative Engine Optimization, Top Webstack',
+
+app/services/aeo-geo/metadata.ts:14
+  -     title: 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstak',
+  +     title: 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstack',
+
+app/services/aeo-geo/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/aeo-geo/opengraph-image.tsx:3
+  - export const alt = "קידום במנועי AI | Top Webstak";
+  + export const alt = "קידום במנועי AI | Top Webstack";
+
+app/services/aeo-geo/twitter-image.tsx:3
+  - export const alt = "קידום במנועי AI | Top Webstak";
+  + export const alt = "קידום במנועי AI | Top Webstack";
+
+app/services/ai/metadata.ts:5
+  -   title: 'שירותי בינה מלאכותית (AI) לעסקים | Top Webstak | פתרונות AI מתקדמים',
+  +   title: 'שירותי בינה מלאכותית (AI) לעסקים | Top Webstack | פתרונות AI מתקדמים',
+
+app/services/ai/metadata.ts:6
+  -   description: 'רוצים למנף את הכוח של בינה מלאכותית (AI) בעסק שלכם? Top Webstak מפתחת ומטמיעה פתרונות AI חכמים לאופטימיזציה, הגדלת מכירות ושיפור חווית הלקוח.',
+  +   description: 'רוצים למנף את הכוח של בינה מלאכותית (AI) בעסק שלכם? Top Webstack מפתחת ומטמיעה פתרונות AI חכמים לאופטימיזציה, הגדלת מכירות ושיפור חווית הלקוח.',
+
+app/services/ai/opengraph-image.tsx:3
+  - export const alt = "פתרונות AI | Top Webstak";
+  + export const alt = "פתרונות AI | Top Webstack";
+
+app/services/ai/page.tsx:21
+  -         <p>ב-Top Webstak (מבית עדי פון תקשורת), אנו חיים ונושמים חדשנות. אנו רואים ב-AI לא רק כלי טכנולוגי, אלא מנוע צמיחה אסטרטגי. המומחיות שלנו היא לתרגם את הפוטנציאל העצום של בינה מלאכותית לפתרונות פרקטיים, מותאמים אישית, שמייצרים ערך אמיתי ומדיד לעסק שלך. מדריך מפורט:{' '}
+  +         <p>ב-Top Webstack, אנו חיים ונושמים חדשנות. אנו רואים ב-AI לא רק כלי טכנולוגי, אלא מנוע צמיחה אסטרטגי. המומחיות שלנו היא לתרגם את הפוטנציאל העצום של בינה מלאכותית לפתרונות פרקטיים, מותאמים אישית, שמייצרים ערך אמיתי ומדיד לעסק שלך. מדריך מפורט:{' '}
+
+app/services/ai/page.tsx:58
+  -         <h2><strong>איך נראית הצלחה עם Top Webstak?</strong></h2>
+  +         <h2><strong>איך נראית הצלחה עם Top Webstack?</strong></h2>
+
+app/services/ai/page.tsx:61
+  -         <p><strong>צרו קשר עם מומחי ה-AI של Top Webstak עוד היום, וגלו כיצד בינה מלאכותית יכולה להפוך למנוע הצמיחה החזק ביותר של העסק שלכם.</strong></p>
+  +         <p><strong>צרו קשר עם מומחי ה-AI של Top Webstack עוד היום, וגלו כיצד בינה מלאכותית יכולה להפוך למנוע הצמיחה החזק ביותר של העסק שלכם.</strong></p>
+
+app/services/ai/twitter-image.tsx:3
+  - export const alt = "פתרונות AI | Top Webstak";
+  + export const alt = "פתרונות AI | Top Webstack";
+
+app/services/analytics/metadata.ts:5
+  -   title: 'שירותי אנליטיקס וניתוח נתונים | Top Webstak | קבלת החלטות מבוססות דאטה',
+  +   title: 'שירותי אנליטיקס וניתוח נתונים | Top Webstack | קבלת החלטות מבוססות דאטה',
+
+app/services/analytics/metadata.ts:6
+  -   description: 'הפסיקו לנחש והתחילו למדוד! Top Webstak מספקת שירותי אנליטיקס מתקדמים להבנת קהל היעד, שיפור ביצועים והגדלת ROI. הפכו את הנתונים שלכם לתובנות עסקיות קריטיות.',
+  +   description: 'הפסיקו לנחש והתחילו למדוד! Top Webstack מספקת שירותי אנליטיקס מתקדמים להבנת קהל היעד, שיפור ביצועים והגדלת ROI. הפכו את הנתונים שלכם לתובנות עסקיות קריטיות.',
+
+app/services/analytics/opengraph-image.tsx:3
+  - export const alt = "אנליטיקס ומדידה | Top Webstak";
+  + export const alt = "אנליטיקס ומדידה | Top Webstack";
+
+app/services/analytics/page.tsx:19
+  -         <p>ב-Top Webstáck (מבית עדי פון תקשורת), אנו הופכים את הרעש הזה למוזיקה. אנו מאמינים שאנליטיקס הוא לא רק התקנת קוד של גוגל באתר. אנליטיקס הוא אמנות ואומנות – האמנות לשאול את השאלות הנכונות, והאומנות להשתמש בכלים טכנולוגיים מתקדמים כדי לענות עליהן. המטרה שלנו היא לצייד אתכם במצפן מדויק שמכוון את הספינה העסקית שלכם להצלחה, באמצעות תובנות ברורות וניתנות ליישום.</p>
+  +         <p>ב-Top Webstáck, אנו הופכים את הרעש הזה למוזיקה. אנו מאמינים שאנליטיקס הוא לא רק התקנת קוד של גוגל באתר. אנליטיקס הוא אמנות ואומנות – האמנות לשאול את השאלות הנכונות, והאומנות להשתמש בכלים טכנולוגיים מתקדמים כדי לענות עליהן. המטרה שלנו היא לצייד אתכם במצפן מדויק שמכוון את הספינה העסקית שלכם להצלחה, באמצעות תובנות ברורות וניתנות ליישום.</p>
+
+app/services/analytics/page.tsx:65
+  -         <h2><strong>למה לבחור ב-Top Webstak לניהול האנליטיקס שלכם?</strong></h2>
+  +         <h2><strong>למה לבחור ב-Top Webstack לניהול האנליטיקס שלכם?</strong></h2>
+
+app/services/analytics/page.tsx:68
+  -         <p><strong>צרו קשר עוד היום עם מומחי האנליטיקס של Top Webstak, ובואו נגלה יחד את ההזדמנויות החבויות בתוך הדאטה שלכם.</strong></p>
+  +         <p><strong>צרו קשר עוד היום עם מומחי האנליטיקס של Top Webstack, ובואו נגלה יחד את ההזדמנויות החבויות בתוך הדאטה שלכם.</strong></p>
+
+app/services/analytics/twitter-image.tsx:3
+  - export const alt = "אנליטיקס ומדידה | Top Webstak";
+  + export const alt = "אנליטיקס ומדידה | Top Webstack";
+
+app/services/app-development/opengraph-image.tsx:3
+  - export const alt = "פיתוח אפליקציות | Top Webstak";
+  + export const alt = "פיתוח אפליקציות | Top Webstack";
+
+app/services/app-development/twitter-image.tsx:3
+  - export const alt = "פיתוח אפליקציות | Top Webstak";
+  + export const alt = "פיתוח אפליקציות | Top Webstack";
+
+app/services/automation/metadata.ts:5
+  -   title: "אוטומציה לעסקים ובוט וואטסאפ | Top Webstak",
+  +   title: "אוטומציה לעסקים ובוט וואטסאפ | Top Webstack",
+
+app/services/automation/metadata.ts:7
+  -     "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstak.",
+  +     "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstack.",
+
+app/services/automation/metadata.ts:9
+  -     "אוטומציה לעסקים, אוטומציה עסקית, בוט וואטסאפ, צ׳אט בוט, Top Webstak",
+  +     "אוטומציה לעסקים, אוטומציה עסקית, בוט וואטסאפ, צ׳אט בוט, Top Webstack",
+
+app/services/automation/metadata.ts:14
+  -     title: "אוטומציה לעסקים ובוט וואטסאפ | Top Webstak",
+  +     title: "אוטומציה לעסקים ובוט וואטסאפ | Top Webstack",
+
+app/services/automation/metadata.ts:16
+  -       "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstak.",
+  +       "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstack.",
+
+app/services/automation/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/automation/opengraph-image.tsx:3
+  - export const alt = "אוטומציה לעסקים ובוט וואטסאפ | Top Webstak";
+  + export const alt = "אוטומציה לעסקים ובוט וואטסאפ | Top Webstack";
+
+app/services/automation/twitter-image.tsx:3
+  - export const alt = "אוטומציה לעסקים ובוט וואטסאפ | Top Webstak";
+  + export const alt = "אוטומציה לעסקים ובוט וואטסאפ | Top Webstack";
+
+app/services/automation/View.tsx:79
+  -             נשלחת. זה לא «בינה שמנהלת את החברה». Top Webstak בונה אוטומציה לעסקים סביב תהליך
+  +             נשלחת. זה לא «בינה שמנהלת את החברה». Top Webstack בונה אוטומציה לעסקים סביב תהליך
+
+app/services/automation/View.tsx:134
+  -       whyTitle="למה Top Webstak"
+  +       whyTitle="למה Top Webstack"
+
+app/services/bniyat-atarim-afula/metadata.ts:5
+  -   title: 'בניית אתרים בעפולה ובעמק יזרעאל | Top Webstak',
+  +   title: 'בניית אתרים בעפולה ובעמק יזרעאל | Top Webstack',
+
+app/services/bniyat-atarim-afula/metadata.ts:9
+  -     'בניית אתרים עפולה, בניית אתר בעפולה, אתר לעסק בעמק יזרעאל, Top Webstak',
+  +     'בניית אתרים עפולה, בניית אתר בעפולה, אתר לעסק בעמק יזרעאל, Top Webstack',
+
+app/services/bniyat-atarim-afula/metadata.ts:10
+  -   ogTitle: 'בניית אתרים בעפולה ובעמק יזרעאל | Top Webstak',
+  +   ogTitle: 'בניית אתרים בעפולה ובעמק יזרעאל | Top Webstack',
+
+app/services/bniyat-atarim-afula/opengraph-image.tsx:3
+  - export const alt = "בניית אתרים בעפולה | Top Webstak";
+  + export const alt = "בניית אתרים בעפולה | Top Webstack";
+
+app/services/bniyat-atarim-afula/twitter-image.tsx:3
+  - export const alt = "בניית אתרים בעפולה | Top Webstak";
+  + export const alt = "בניית אתרים בעפולה | Top Webstack";
+
+app/services/bniyat-atarim-binyamina/metadata.ts:5
+  -   title: 'בניית אתרים בבנימינה לעסקים | Top Webstak',
+  +   title: 'בניית אתרים בבנימינה לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-binyamina/metadata.ts:9
+  -     'בניית אתרים בנימינה, בניית אתר בבנימינה, אתר לעסק בבנימינה, גבעת עדה, Top Webstak',
+  +     'בניית אתרים בנימינה, בניית אתר בבנימינה, אתר לעסק בבנימינה, גבעת עדה, Top Webstack',
+
+app/services/bniyat-atarim-binyamina/metadata.ts:10
+  -   ogTitle: 'בניית אתרים בבנימינה לעסקים | Top Webstak',
+  +   ogTitle: 'בניית אתרים בבנימינה לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-binyamina/opengraph-image.tsx:3
+  - export const alt = "בניית אתרים בבנימינה | Top Webstak";
+  + export const alt = "בניית אתרים בבנימינה | Top Webstack";
+
+app/services/bniyat-atarim-binyamina/twitter-image.tsx:3
+  - export const alt = "בניית אתרים בבנימינה | Top Webstak";
+  + export const alt = "בניית אתרים בבנימינה | Top Webstack";
+
+app/services/bniyat-atarim-caesarea/metadata.ts:5
+  -   title: 'בניית אתרים בקיסריה לעסקים | Top Webstak',
+  +   title: 'בניית אתרים בקיסריה לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-caesarea/metadata.ts:9
+  -     'בניית אתרים קיסריה, בניית אתר בקיסריה, אתר לחברה בפארק התעשיות קיסריה, Top Webstak',
+  +     'בניית אתרים קיסריה, בניית אתר בקיסריה, אתר לחברה בפארק התעשיות קיסריה, Top Webstack',
+
+app/services/bniyat-atarim-caesarea/metadata.ts:10
+  -   ogTitle: 'בניית אתרים בקיסריה לעסקים | Top Webstak',
+  +   ogTitle: 'בניית אתרים בקיסריה לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-caesarea/opengraph-image.tsx:3
+  - export const alt = "בניית אתרים בקיסריה | Top Webstak";
+  + export const alt = "בניית אתרים בקיסריה | Top Webstack";
+
+app/services/bniyat-atarim-caesarea/twitter-image.tsx:3
+  - export const alt = "בניית אתרים בקיסריה | Top Webstak";
+  + export const alt = "בניית אתרים בקיסריה | Top Webstack";
+
+app/services/bniyat-atarim-hadera/metadata.ts:5
+  -   title: 'בניית וקידום אתרים בחדרה | Top Webstak',
+  +   title: 'בניית וקידום אתרים בחדרה | Top Webstack',
+
+app/services/bniyat-atarim-hadera/metadata.ts:9
+  -     'בניית אתרים חדרה, בניית אתר בחדרה, בניית אתרים גבעת אולגה, אתר לעסק בחדרה, Top Webstak',
+  +     'בניית אתרים חדרה, בניית אתר בחדרה, בניית אתרים גבעת אולגה, אתר לעסק בחדרה, Top Webstack',
+
+app/services/bniyat-atarim-hadera/metadata.ts:10
+  -   ogTitle: 'בניית וקידום אתרים בחדרה | Top Webstak',
+  +   ogTitle: 'בניית וקידום אתרים בחדרה | Top Webstack',
+
+app/services/bniyat-atarim-hadera/opengraph-image.tsx:3
+  - export const alt = "בניית וקידום אתרים בחדרה | Top Webstak";
+  + export const alt = "בניית וקידום אתרים בחדרה | Top Webstack";
+
+app/services/bniyat-atarim-hadera/twitter-image.tsx:3
+  - export const alt = "בניית וקידום אתרים בחדרה | Top Webstak";
+  + export const alt = "בניית וקידום אתרים בחדרה | Top Webstack";
+
+app/services/bniyat-atarim-haifa/metadata.ts:5
+  -   title: 'בניית וקידום אתרים בחיפה | Top Webstak',
+  +   title: 'בניית וקידום אתרים בחיפה | Top Webstack',
+
+app/services/bniyat-atarim-haifa/metadata.ts:9
+  -     'בניית אתרים חיפה, בניית אתר בחיפה, בניית אתרים קריות, אתר לעסק בחיפה, Top Webstak',
+  +     'בניית אתרים חיפה, בניית אתר בחיפה, בניית אתרים קריות, אתר לעסק בחיפה, Top Webstack',
+
+app/services/bniyat-atarim-haifa/metadata.ts:10
+  -   ogTitle: 'בניית וקידום אתרים בחיפה | Top Webstak',
+  +   ogTitle: 'בניית וקידום אתרים בחיפה | Top Webstack',
+
+app/services/bniyat-atarim-haifa/opengraph-image.tsx:3
+  - export const alt = "בניית וקידום אתרים בחיפה | Top Webstak";
+  + export const alt = "בניית וקידום אתרים בחיפה | Top Webstack";
+
+app/services/bniyat-atarim-haifa/twitter-image.tsx:3
+  - export const alt = "בניית וקידום אתרים בחיפה | Top Webstak";
+  + export const alt = "בניית וקידום אתרים בחיפה | Top Webstack";
+
+app/services/bniyat-atarim-netanya/metadata.ts:5
+  -   title: 'בניית אתרים בנתניה לעסקים | Top Webstak',
+  +   title: 'בניית אתרים בנתניה לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-netanya/metadata.ts:9
+  -     'בניית אתרים נתניה, בניית אתר בנתניה, אתר לעסק בנתניה, בניית אתרים השרון, Top Webstak',
+  +     'בניית אתרים נתניה, בניית אתר בנתניה, אתר לעסק בנתניה, בניית אתרים השרון, Top Webstack',
+
+app/services/bniyat-atarim-netanya/metadata.ts:10
+  -   ogTitle: 'בניית אתרים בנתניה לעסקים | Top Webstak',
+  +   ogTitle: 'בניית אתרים בנתניה לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-netanya/opengraph-image.tsx:3
+  - export const alt = "בניית אתרים בנתניה | Top Webstak";
+  + export const alt = "בניית אתרים בנתניה | Top Webstack";
+
+app/services/bniyat-atarim-netanya/twitter-image.tsx:3
+  - export const alt = "בניית אתרים בנתניה | Top Webstak";
+  + export const alt = "בניית אתרים בנתניה | Top Webstack";
+
+app/services/bniyat-atarim-or-akiva/metadata.ts:5
+  -   title: 'בניית אתרים באור עקיבא לעסקים | Top Webstak',
+  +   title: 'בניית אתרים באור עקיבא לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-or-akiva/metadata.ts:9
+  -     'בניית אתרים אור עקיבא, בניית אתר באור עקיבא, אתר לעסק באור עקיבא, Top Webstak',
+  +     'בניית אתרים אור עקיבא, בניית אתר באור עקיבא, אתר לעסק באור עקיבא, Top Webstack',
+
+app/services/bniyat-atarim-or-akiva/metadata.ts:10
+  -   ogTitle: 'בניית אתרים באור עקיבא לעסקים | Top Webstak',
+  +   ogTitle: 'בניית אתרים באור עקיבא לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-or-akiva/opengraph-image.tsx:3
+  - export const alt = "בניית אתרים באור עקיבא | Top Webstak";
+  + export const alt = "בניית אתרים באור עקיבא | Top Webstack";
+
+app/services/bniyat-atarim-or-akiva/twitter-image.tsx:3
+  - export const alt = "בניית אתרים באור עקיבא | Top Webstak";
+  + export const alt = "בניית אתרים באור עקיבא | Top Webstack";
+
+app/services/bniyat-atarim-pardes-hana/metadata.ts:5
+  -   title: 'בניית אתרים בפרדס חנה לעסקים | Top Webstak',
+  +   title: 'בניית אתרים בפרדס חנה לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-pardes-hana/metadata.ts:9
+  -     'בניית אתרים פרדס חנה, בניית אתרים פרדס חנה כרכור, בניית אתר לעסק פרדס חנה, בניית אתרים חדרה, בניית אתרים קיסריה, Top Webstak',
+  +     'בניית אתרים פרדס חנה, בניית אתרים פרדס חנה כרכור, בניית אתר לעסק פרדס חנה, בניית אתרים חדרה, בניית אתרים קיסריה, Top Webstack',
+
+app/services/bniyat-atarim-pardes-hana/metadata.ts:10
+  -   ogTitle: 'בניית אתרים בפרדס חנה לעסקים | Top Webstak',
+  +   ogTitle: 'בניית אתרים בפרדס חנה לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-pardes-hana/opengraph-image.tsx:3
+  - export const alt = "בניית אתרים בפרדס חנה | Top Webstak";
+  + export const alt = "בניית אתרים בפרדס חנה | Top Webstack";
+
+app/services/bniyat-atarim-pardes-hana/twitter-image.tsx:3
+  - export const alt = "בניית אתרים בפרדס חנה | Top Webstak";
+  + export const alt = "בניית אתרים בפרדס חנה | Top Webstack";
+
+app/services/bniyat-atarim-yokneam/metadata.ts:5
+  -   title: 'בניית אתרים ביוקנעם לחברות ולעסקים | Top Webstak',
+  +   title: 'בניית אתרים ביוקנעם לחברות ולעסקים | Top Webstack',
+
+app/services/bniyat-atarim-yokneam/metadata.ts:9
+  -     'בניית אתרים יוקנעם, בניית אתר ביוקנעם, אתר לחברה ביוקנעם, פארק תעשייה יוקנעם, Top Webstak',
+  +     'בניית אתרים יוקנעם, בניית אתר ביוקנעם, אתר לחברה ביוקנעם, פארק תעשייה יוקנעם, Top Webstack',
+
+app/services/bniyat-atarim-yokneam/metadata.ts:10
+  -   ogTitle: 'בניית אתרים ביוקנעם לחברות ולעסקים | Top Webstak',
+  +   ogTitle: 'בניית אתרים ביוקנעם לחברות ולעסקים | Top Webstack',
+
+app/services/bniyat-atarim-yokneam/opengraph-image.tsx:3
+  - export const alt = "בניית אתרים ביוקנעם | Top Webstak";
+  + export const alt = "בניית אתרים ביוקנעם | Top Webstack";
+
+app/services/bniyat-atarim-yokneam/twitter-image.tsx:3
+  - export const alt = "בניית אתרים ביוקנעם | Top Webstak";
+  + export const alt = "בניית אתרים ביוקנעם | Top Webstack";
+
+app/services/bniyat-atarim-zichron-yaakov/metadata.ts:5
+  -   title: 'בניית אתרים בזכרון יעקב לעסקים | Top Webstak',
+  +   title: 'בניית אתרים בזכרון יעקב לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-zichron-yaakov/metadata.ts:9
+  -     'בניית אתרים זכרון יעקב, בניית אתר בזכרון יעקב, אתר ליקב, אתר למסעדה בזכרון, Top Webstak',
+  +     'בניית אתרים זכרון יעקב, בניית אתר בזכרון יעקב, אתר ליקב, אתר למסעדה בזכרון, Top Webstack',
+
+app/services/bniyat-atarim-zichron-yaakov/metadata.ts:10
+  -   ogTitle: 'בניית אתרים בזכרון יעקב לעסקים | Top Webstak',
+  +   ogTitle: 'בניית אתרים בזכרון יעקב לעסקים | Top Webstack',
+
+app/services/bniyat-atarim-zichron-yaakov/opengraph-image.tsx:3
+  - export const alt = "בניית אתרים בזכרון יעקב | Top Webstak";
+  + export const alt = "בניית אתרים בזכרון יעקב | Top Webstack";
+
+app/services/bniyat-atarim-zichron-yaakov/twitter-image.tsx:3
+  - export const alt = "בניית אתרים בזכרון יעקב | Top Webstak";
+  + export const alt = "בניית אתרים בזכרון יעקב | Top Webstack";
+
+app/services/chatgpt-ads/content.ts:62
+  -       'לפי OpenAI הפורמט בהשקה הדרגתית למפרסמים זכאים ב-Ads Manager. לא פורסמה רשימת מדינות. אין להתחייב שהוא זמין בישראל או בעברית עד שהוא מופיע בחשבון. Top Webstak מחברת אותו ברגע שהוא נפתח בחשבון שלכם.',
+  +       'לפי OpenAI הפורמט בהשקה הדרגתית למפרסמים זכאים ב-Ads Manager. לא פורסמה רשימת מדינות. אין להתחייב שהוא זמין בישראל או בעברית עד שהוא מופיע בחשבון. Top Webstack מחברת אותו ברגע שהוא נפתח בחשבון שלכם.',
+
+app/services/chatgpt-ads/metadata.ts:5
+  -   title: 'פרסום ממומן ב-ChatGPT | Top Webstak',
+  +   title: 'פרסום ממומן ב-ChatGPT | Top Webstack',
+
+app/services/chatgpt-ads/metadata.ts:7
+  -     'פרסום ממומן ב-ChatGPT לעסקים בישראל: הקמת חשבון, מודעות ומדידה ב-Ads Manager. תקציב המדיה ל-OpenAI נפרד מדמי הניהול. Top Webstak אינה קשורה ל-OpenAI.',
+  +     'פרסום ממומן ב-ChatGPT לעסקים בישראל: הקמת חשבון, מודעות ומדידה ב-Ads Manager. תקציב המדיה ל-OpenAI נפרד מדמי הניהול. Top Webstack אינה קשורה ל-OpenAI.',
+
+app/services/chatgpt-ads/metadata.ts:9
+  -     'ChatGPT Ads, פרסום ממומן ב-ChatGPT, פרסום ב-ChatGPT, ChatGPT Ads Manager, מודעות ב-ChatGPT, קמפיין ב-ChatGPT, Top Webstak',
+  +     'ChatGPT Ads, פרסום ממומן ב-ChatGPT, פרסום ב-ChatGPT, ChatGPT Ads Manager, מודעות ב-ChatGPT, קמפיין ב-ChatGPT, Top Webstack',
+
+app/services/chatgpt-ads/metadata.ts:14
+  -     title: 'פרסום ממומן ב-ChatGPT | Top Webstak',
+  +     title: 'פרסום ממומן ב-ChatGPT | Top Webstack',
+
+app/services/chatgpt-ads/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/chatgpt-ads/opengraph-image.tsx:3
+  - export const alt = 'פרסום ממומן ב-ChatGPT לעסקים בישראל | Top Webstak';
+  + export const alt = 'פרסום ממומן ב-ChatGPT לעסקים בישראל | Top Webstack';
+
+app/services/chatgpt-ads/page.tsx:193
+  -             'Top Webstak אינה קשורה ל-OpenAI. מודעה בתשלום אינה המלצה של ChatGPT ואינה משנה את התשובה האורגנית.'
+  +             'Top Webstack אינה קשורה ל-OpenAI. מודעה בתשלום אינה המלצה של ChatGPT ואינה משנה את התשובה האורגנית.'
+
+app/services/chatgpt-ads/page.tsx:213
+  -           <p className="text-sm text-gray-500">Top Webstak אינה קשורה ל-OpenAI.</p>
+  +           <p className="text-sm text-gray-500">Top Webstack אינה קשורה ל-OpenAI.</p>
+
+app/services/chatgpt-ads/page.tsx:408
+  -                   'הפורמט בהשקה הדרגתית למפרסמים זכאים ב-Ads Manager, בלי רשימת מדינות שפורסמה. Top Webstak מחברת אותו ברגע שהוא נפתח בחשבון שלכם. לפי '
+  +                   'הפורמט בהשקה הדרגתית למפרסמים זכאים ב-Ads Manager, בלי רשימת מדינות שפורסמה. Top Webstack מחברת אותו ברגע שהוא נפתח בחשבון שלכם. לפי '
+
+app/services/chatgpt-ads/twitter-image.tsx:3
+  - export const alt = 'פרסום ממומן ב-ChatGPT לעסקים בישראל | Top Webstak';
+  + export const alt = 'פרסום ממומן ב-ChatGPT לעסקים בישראל | Top Webstack';
+
+app/services/chatgpt-business-hub/metadata.ts:5
+  -   title: 'הקמת עסק ב-ChatGPT Business Hub | Top Webstak',
+  +   title: 'הקמת עסק ב-ChatGPT Business Hub | Top Webstack',
+
+app/services/chatgpt-business-hub/metadata.ts:7
+  -     'תביעה, אימות והקמת פרופיל עסקי ב-ChatGPT Business Hub: עדכון פרטים ומעקב אחרי אזכורים וקליקים לאתר ב-Insights. שירות לעסקים בישראל, Top Webstak.',
+  +     'תביעה, אימות והקמת פרופיל עסקי ב-ChatGPT Business Hub: עדכון פרטים ומעקב אחרי אזכורים וקליקים לאתר ב-Insights. שירות לעסקים בישראל, Top Webstack.',
+
+app/services/chatgpt-business-hub/metadata.ts:9
+  -     'ChatGPT Business Hub, פרופיל עסקי ב-ChatGPT, הקמת עסק ב-ChatGPT, ChatGPT לעסקים, Businesses in ChatGPT, Business Hub, Top Webstak',
+  +     'ChatGPT Business Hub, פרופיל עסקי ב-ChatGPT, הקמת עסק ב-ChatGPT, ChatGPT לעסקים, Businesses in ChatGPT, Business Hub, Top Webstack',
+
+app/services/chatgpt-business-hub/metadata.ts:14
+  -     title: 'הקמת עסק ב-ChatGPT Business Hub | Top Webstak',
+  +     title: 'הקמת עסק ב-ChatGPT Business Hub | Top Webstack',
+
+app/services/chatgpt-business-hub/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/chatgpt-business-hub/opengraph-image.tsx:3
+  - export const alt = 'פרופיל עסקי ב-ChatGPT Business Hub | Top Webstak';
+  + export const alt = 'פרופיל עסקי ב-ChatGPT Business Hub | Top Webstack';
+
+app/services/chatgpt-business-hub/page.tsx:192
+  -             ב-Top Webstak, מבית עדי פון תקשורת, אנחנו מלווים את ההקמה ואת הניהול השוטף — כולל אימות,
+  +             ב-Top Webstack, אנחנו מלווים את ההקמה ואת הניהול השוטף — כולל אימות,
+
+app/services/chatgpt-business-hub/page.tsx:199
+  -           <p className="mt-6 text-sm text-gray-500">Top Webstak אינה קשורה ל-OpenAI.</p>
+  +           <p className="mt-6 text-sm text-gray-500">Top Webstack אינה קשורה ל-OpenAI.</p>
+
+app/services/chatgpt-business-hub/page.tsx:284
+  -             כך Top Webstak מתכננים, מחברים, בודקים ומשיקים פרופיל ב-ChatGPT Business Hub ותהליך עבודה
+  +             כך Top Webstack מתכננים, מחברים, בודקים ומשיקים פרופיל ב-ChatGPT Business Hub ותהליך עבודה
+
+app/services/chatgpt-business-hub/twitter-image.tsx:3
+  - export const alt = 'פרופיל עסקי ב-ChatGPT Business Hub | Top Webstak';
+  + export const alt = 'פרופיל עסקי ב-ChatGPT Business Hub | Top Webstack';
+
+app/services/cloud/metadata.ts:5
+  -   title: 'שירותי ענן לעסקים | Top Webstak | פתרונות Cloud, אבטחה ו-DevOps',
+  +   title: 'שירותי ענן לעסקים | Top Webstack | פתרונות Cloud, אבטחה ו-DevOps',
+
+app/services/cloud/metadata.ts:6
+  -   description: 'מעבירים את העסק לענן? Top Webstak מספקת שירותי ענן מלאים: תכנון, הגירה, ניהול ואבטחה ב-AWS, Google Cloud ו-Azure, עם חיסכון בעלויות.',
+  +   description: 'מעבירים את העסק לענן? Top Webstack מספקת שירותי ענן מלאים: תכנון, הגירה, ניהול ואבטחה ב-AWS, Google Cloud ו-Azure, עם חיסכון בעלויות.',
+
+app/services/cloud/opengraph-image.tsx:3
+  - export const alt = "שירותי ענן | Top Webstak";
+  + export const alt = "שירותי ענן | Top Webstack";
+
+app/services/cloud/page.tsx:19
+  -         <p>ב-Top Webstak (מבית עדי פון תקשורת), אנו רואים בענן הרבה יותר מאשר אוסף של שרתים מרוחקים. עבורנו, הענן הוא פילוסופיה המאפשרת לעסקים לחלום בגדול ולפעול מהר. אנו מתמחים בתכנון, הקמה וניהול של סביבות ענן מאובטחות, יעילות וחסכוניות, ומשמשים כמדריכים המנוסים שלכם במסע אל התשתית של המחר.</p>
+  +         <p>ב-Top Webstack, אנו רואים בענן הרבה יותר מאשר אוסף של שרתים מרוחקים. עבורנו, הענן הוא פילוסופיה המאפשרת לעסקים לחלום בגדול ולפעול מהר. אנו מתמחים בתכנון, הקמה וניהול של סביבות ענן מאובטחות, יעילות וחסכוניות, ומשמשים כמדריכים המנוסים שלכם במסע אל התשתית של המחר.</p>
+
+app/services/cloud/page.tsx:31
+  -         <p>המעבר לענן טומן בחובו הזדמנויות אדירות, אך גם מורכבות לא קטנה. אנו ב-Top Webstak מלווים אתכם בכל שלב בתהליך.</p>
+  +         <p>המעבר לענן טומן בחובו הזדמנויות אדירות, אך גם מורכבות לא קטנה. אנו ב-Top Webstack מלווים אתכם בכל שלב בתהליך.</p>
+
+app/services/cloud/page.tsx:60
+  -         <p><strong>צרו קשר עוד היום עם מומחי הענן של Top Webstak. בואו נתכנן יחד את המעבר שלכם לעתיד – עתיד גמיש, מאובטח וחסכוני יותר.</strong></p>
+  +         <p><strong>צרו קשר עוד היום עם מומחי הענן של Top Webstack. בואו נתכנן יחד את המעבר שלכם לעתיד – עתיד גמיש, מאובטח וחסכוני יותר.</strong></p>
+
+app/services/cloud/twitter-image.tsx:3
+  - export const alt = "שירותי ענן | Top Webstak";
+  + export const alt = "שירותי ענן | Top Webstack";
+
+app/services/crm/metadata.ts:5
+  -   title: "מערכת CRM מותאמת לעסק | Top Webstak",
+  +   title: "מערכת CRM מותאמת לעסק | Top Webstack",
+
+app/services/crm/metadata.ts:7
+  -     "מערכת CRM מותאמת לעסק: ניהול לידים ולקוחות לפי התהליך שלכם, לא תוכנת מדף. Top Webstak בונה מערכת ניהול לקוחות מותאמת.",
+  +     "מערכת CRM מותאמת לעסק: ניהול לידים ולקוחות לפי התהליך שלכם, לא תוכנת מדף. Top Webstack בונה מערכת ניהול לקוחות מותאמת.",
+
+app/services/crm/metadata.ts:9
+  -     "מערכת CRM מותאמת לעסק, מערכת ניהול לידים, מערכת ניהול לקוחות, Top Webstak",
+  +     "מערכת CRM מותאמת לעסק, מערכת ניהול לידים, מערכת ניהול לקוחות, Top Webstack",
+
+app/services/crm/metadata.ts:14
+  -     title: "מערכת CRM מותאמת לעסק | Top Webstak",
+  +     title: "מערכת CRM מותאמת לעסק | Top Webstack",
+
+app/services/crm/metadata.ts:16
+  -       "מערכת CRM מותאמת לעסק: ניהול לידים ולקוחות לפי התהליך שלכם, לא תוכנת מדף. Top Webstak בונה מערכת ניהול לקוחות מותאמת.",
+  +       "מערכת CRM מותאמת לעסק: ניהול לידים ולקוחות לפי התהליך שלכם, לא תוכנת מדף. Top Webstack בונה מערכת ניהול לקוחות מותאמת.",
+
+app/services/crm/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/crm/opengraph-image.tsx:3
+  - export const alt = "מערכת CRM מותאמת לעסק | Top Webstak";
+  + export const alt = "מערכת CRM מותאמת לעסק | Top Webstack";
+
+app/services/crm/twitter-image.tsx:3
+  - export const alt = "מערכת CRM מותאמת לעסק | Top Webstak";
+  + export const alt = "מערכת CRM מותאמת לעסק | Top Webstack";
+
+app/services/crm/View.tsx:79
+  -             ואוטומציות שלא תשתמשו בהן, וגובות לפי משתמש. Top Webstak בונה מערכת CRM מותאמת לעסק:
+  +             ואוטומציות שלא תשתמשו בהן, וגובות לפי משתמש. Top Webstack בונה מערכת CRM מותאמת לעסק:
+
+app/services/crm/View.tsx:136
+  -       whyTitle="למה Top Webstak"
+  +       whyTitle="למה Top Webstack"
+
+app/services/digital-business-card/metadata.ts:5
+  -   title: "כרטיס ביקור דיגיטלי לעסקים | Top Webstak",
+  +   title: "כרטיס ביקור דיגיטלי לעסקים | Top Webstack",
+
+app/services/digital-business-card/metadata.ts:7
+  -     "כרטיס ביקור דיגיטלי לעסק: קישור אחד לפרטים, וואטסאפ, ניווט ואתר. Top Webstak בונה כרטיס ברור לנייד, בלי אפליקציה מיותרת.",
+  +     "כרטיס ביקור דיגיטלי לעסק: קישור אחד לפרטים, וואטסאפ, ניווט ואתר. Top Webstack בונה כרטיס ברור לנייד, בלי אפליקציה מיותרת.",
+
+app/services/digital-business-card/metadata.ts:9
+  -     "כרטיס ביקור דיגיטלי, כרטיס ביקור דיגיטלי לעסק, NFC, Top Webstak",
+  +     "כרטיס ביקור דיגיטלי, כרטיס ביקור דיגיטלי לעסק, NFC, Top Webstack",
+
+app/services/digital-business-card/metadata.ts:14
+  -     title: "כרטיס ביקור דיגיטלי לעסקים | Top Webstak",
+  +     title: "כרטיס ביקור דיגיטלי לעסקים | Top Webstack",
+
+app/services/digital-business-card/metadata.ts:16
+  -       "כרטיס ביקור דיגיטלי לעסק: קישור אחד לפרטים, וואטסאפ, ניווט ואתר. Top Webstak בונה כרטיס ברור לנייד, בלי אפליקציה מיותרת.",
+  +       "כרטיס ביקור דיגיטלי לעסק: קישור אחד לפרטים, וואטסאפ, ניווט ואתר. Top Webstack בונה כרטיס ברור לנייד, בלי אפליקציה מיותרת.",
+
+app/services/digital-business-card/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/digital-business-card/opengraph-image.tsx:3
+  - export const alt = "כרטיס ביקור דיגיטלי לעסקים | Top Webstak";
+  + export const alt = "כרטיס ביקור דיגיטלי לעסקים | Top Webstack";
+
+app/services/digital-business-card/twitter-image.tsx:3
+  - export const alt = "כרטיס ביקור דיגיטלי לעסקים | Top Webstak";
+  + export const alt = "כרטיס ביקור דיגיטלי לעסקים | Top Webstack";
+
+app/services/digital-business-card/View.tsx:70
+  -       'Top Webstak בונה גם אתרים, דפי נחיתה ומערכות לידים. הכרטיס יושב באותה שפה, לא ככלי מנותק.',
+  +       'Top Webstack בונה גם אתרים, דפי נחיתה ומערכות לידים. הכרטיס יושב באותה שפה, לא ככלי מנותק.',
+
+app/services/digital-business-card/View.tsx:98
+  -             ב-Top Webstak הכרטיס הוא עמוד מהיר לנייד, לא אפליקציה שצריך להתקין ולא כרטיס NFC חובה.
+  +             ב-Top Webstack הכרטיס הוא עמוד מהיר לנייד, לא אפליקציה שצריך להתקין ולא כרטיס NFC חובה.
+
+app/services/digital-business-card/View.tsx:140
+  -       whyTitle="למה Top Webstak"
+  +       whyTitle="למה Top Webstack"
+
+app/services/ecommerce/EcommerceView.tsx:23
+  -         <p>ב-Top Webstak (מבית עדי פון תקשורת), אנו מבינים שהקמת חנות אונליין מוצלחת היא הרבה יותר מ<a href="https://adi-phone.co.il/services/web-development"><strong>פיתוח אתר</strong></a> יפה. זוהי מלאכת מחשבת המשלבת אסטרטגיה עסקית, <a href="https://adi-phone.co.il/services/ui-design"><strong>עיצוב חווית משתמש (UI/UX)</strong></a> שמניעה לפעולה, טכנולוגיה אמינה, אבטחת מידע בלתי מתפשרת ואסטרטגיית שיווק חכמה. אנו כאן כדי להוביל אתכם בכל שלב במסע, ולהפוך את החזון שלכם לחנות דיגיטלית שמכניסה כסף. דוגמה מהתיק: <a href="/portfolio/oil-cbd"><strong>חנות אונליין לשמני CBD</strong></a>.</p>
+  +         <p>ב-Top Webstack, אנו מבינים שהקמת חנות אונליין מוצלחת היא הרבה יותר מ<a href="https://adi-phone.co.il/services/web-development"><strong>פיתוח אתר</strong></a> יפה. זוהי מלאכת מחשבת המשלבת אסטרטגיה עסקית, <a href="https://adi-phone.co.il/services/ui-design"><strong>עיצוב חווית משתמש (UI/UX)</strong></a> שמניעה לפעולה, טכנולוגיה אמינה, אבטחת מידע בלתי מתפשרת ואסטרטגיית שיווק חכמה. אנו כאן כדי להוביל אתכם בכל שלב במסע, ולהפוך את החזון שלכם לחנות דיגיטלית שמכניסה כסף. דוגמה מהתיק: <a href="/portfolio/oil-cbd"><strong>חנות אונליין לשמני CBD</strong></a>.</p>
+
+app/services/ecommerce/EcommerceView.tsx:38
+  -         <h2><strong>מה הופך חנות אינטרנטית למצליחה? הנוסחה שלנו ב-Top Webstak</strong></h2>
+  +         <h2><strong>מה הופך חנות אינטרנטית למצליחה? הנוסחה שלנו ב-Top Webstack</strong></h2>
+
+app/services/ecommerce/EcommerceView.tsx:72
+  -         <p>כשמקימים או משדרגים חנות ב-Top Webstak, מכינים אותה לקניות של סוכני AI: סכמת Product ו-Offer מלאה, פיד מוצרים עם מחירים ומלאי, והתאמה טכנית ל-checkout של ChatGPT ול-agentic checkout של Google — לפי מה שזמין בפלטפורמה ובספקים. זו מוכנות של החנות, לא הבטחה שהקנייה תופיע ללקוחות.</p>
+  +         <p>כשמקימים או משדרגים חנות ב-Top Webstack, מכינים אותה לקניות של סוכני AI: סכמת Product ו-Offer מלאה, פיד מוצרים עם מחירים ומלאי, והתאמה טכנית ל-checkout של ChatGPT ול-agentic checkout של Google — לפי מה שזמין בפלטפורמה ובספקים. זו מוכנות של החנות, לא הבטחה שהקנייה תופיע ללקוחות.</p>
+
+app/services/ecommerce/EcommerceView.tsx:74
+  -         <h2><strong>למה Top Webstak היא הבחירה הנכונה לחנות האינטרנטית שלכם?</strong></h2>
+  +         <h2><strong>למה Top Webstack היא הבחירה הנכונה לחנות האינטרנטית שלכם?</strong></h2>
+
+app/services/ecommerce/EcommerceView.tsx:77
+  -         <p><strong>צרו קשר עוד היום עם מומחי האיקומרס של Top Webstak, ובואו נבנה יחד חנות אינטרנטית שלא רק מוכרת, אלא בונה מותג.</strong></p>
+  +         <p><strong>צרו קשר עוד היום עם מומחי האיקומרס של Top Webstack, ובואו נבנה יחד חנות אינטרנטית שלא רק מוכרת, אלא בונה מותג.</strong></p>
+
+app/services/ecommerce/metadata.ts:18
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/ecommerce/opengraph-image.tsx:3
+  - export const alt = "חנויות אונליין | Top Webstak";
+  + export const alt = "חנויות אונליין | Top Webstack";
+
+app/services/ecommerce/page.tsx:11
+  -         intro="חנויות דמו — דוגמאות עבודה בדיוניות של Top Webstak, לא חנויות אמיתיות. הסרטון נטען רק אחרי לחיצה."
+  +         intro="חנויות דמו — דוגמאות עבודה בדיוניות של Top Webstack, לא חנויות אמיתיות. הסרטון נטען רק אחרי לחיצה."
+
+app/services/ecommerce/twitter-image.tsx:3
+  - export const alt = "חנויות אונליין | Top Webstak";
+  + export const alt = "חנויות אונליין | Top Webstack";
+
+app/services/landing-pages/content.ts:15
+  -     question: 'מה כולל דף נחיתה אצל Top Webstak?',
+  +     question: 'מה כולל דף נחיתה אצל Top Webstack?',
+
+app/services/landing-pages/content.ts:27
+  -       'כן. בתיק העבודות יש דף נחיתה של Top Webstak עצמה, ואפשר לראות גם דפים לפרויקטים אחרים. המדריך בבלוג נשאר הסבר כללי — העמוד הזה הוא הזמנת השירות.',
+  +       'כן. בתיק העבודות יש דף נחיתה של Top Webstack עצמה, ואפשר לראות גם דפים לפרויקטים אחרים. המדריך בבלוג נשאר הסבר כללי — העמוד הזה הוא הזמנת השירות.',
+
+app/services/landing-pages/metadata.ts:5
+  -   title: "בניית דף נחיתה לקמפיין | Top Webstak",
+  +   title: "בניית דף נחיתה לקמפיין | Top Webstack",
+
+app/services/landing-pages/metadata.ts:7
+  -     "בניית דף נחיתה לקמפיין או לשירות אחד: מסר ברור, טופס, וואטסאפ ומדידה. דף נחיתה מ-2,500 ₪. Top Webstak.",
+  +     "בניית דף נחיתה לקמפיין או לשירות אחד: מסר ברור, טופס, וואטסאפ ומדידה. דף נחיתה מ-2,500 ₪. Top Webstack.",
+
+app/services/landing-pages/metadata.ts:9
+  -     "בניית דף נחיתה, דף נחיתה, דף נחיתה לדוגמא, Top Webstak",
+  +     "בניית דף נחיתה, דף נחיתה, דף נחיתה לדוגמא, Top Webstack",
+
+app/services/landing-pages/metadata.ts:14
+  -     title: "בניית דף נחיתה לקמפיין | Top Webstak",
+  +     title: "בניית דף נחיתה לקמפיין | Top Webstack",
+
+app/services/landing-pages/metadata.ts:16
+  -       "בניית דף נחיתה לקמפיין או לשירות אחד: מסר ברור, טופס, וואטסאפ ומדידה. דף נחיתה מ-2,500 ₪. Top Webstak.",
+  +       "בניית דף נחיתה לקמפיין או לשירות אחד: מסר ברור, טופס, וואטסאפ ומדידה. דף נחיתה מ-2,500 ₪. Top Webstack.",
+
+app/services/landing-pages/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/landing-pages/opengraph-image.tsx:3
+  - export const alt = "בניית דף נחיתה שממיר פניות | Top Webstak";
+  + export const alt = "בניית דף נחיתה שממיר פניות | Top Webstack";
+
+app/services/landing-pages/twitter-image.tsx:3
+  - export const alt = "בניית דף נחיתה שממיר פניות | Top Webstak";
+  + export const alt = "בניית דף נחיתה שממיר פניות | Top Webstack";
+
+app/services/landing-pages/View.tsx:100
+  -               דף הנחיתה של Top Webstak
+  +               דף הנחיתה של Top Webstack
+
+app/services/landing-pages/View.tsx:142
+  -       whyTitle="למה Top Webstak"
+  +       whyTitle="למה Top Webstack"
+
+app/services/local-seo/metadata.ts:5
+  -   title: "קידום אתרים לוקאלי וגוגל ביזנס | Top Webstak",
+  +   title: "קידום אתרים לוקאלי וגוגל ביזנס | Top Webstack",
+
+app/services/local-seo/metadata.ts:7
+  -     "ניהול גוגל ביזנס לעסקים, קידום בגוגל מפות וקידום אתרים לוקאלי. Top Webstak מטפלת בפרופיל, בנתונים ובעמודי אזור.",
+  +     "ניהול גוגל ביזנס לעסקים, קידום בגוגל מפות וקידום אתרים לוקאלי. Top Webstack מטפלת בפרופיל, בנתונים ובעמודי אזור.",
+
+app/services/local-seo/metadata.ts:9
+  -     "ניהול גוגל ביזנס לעסקים, קידום בגוגל מפות, קידום אתרים לוקאלי, Top Webstak",
+  +     "ניהול גוגל ביזנס לעסקים, קידום בגוגל מפות, קידום אתרים לוקאלי, Top Webstack",
+
+app/services/local-seo/metadata.ts:14
+  -     title: "קידום אתרים לוקאלי וגוגל ביזנס | Top Webstak",
+  +     title: "קידום אתרים לוקאלי וגוגל ביזנס | Top Webstack",
+
+app/services/local-seo/metadata.ts:16
+  -       "ניהול גוגל ביזנס לעסקים, קידום בגוגל מפות וקידום אתרים לוקאלי. Top Webstak מטפלת בפרופיל, בנתונים ובעמודי אזור.",
+  +       "ניהול גוגל ביזנס לעסקים, קידום בגוגל מפות וקידום אתרים לוקאלי. Top Webstack מטפלת בפרופיל, בנתונים ובעמודי אזור.",
+
+app/services/local-seo/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/local-seo/opengraph-image.tsx:3
+  - export const alt = "ניהול גוגל ביזנס וקידום בגוגל מפות | Top Webstak";
+  + export const alt = "ניהול גוגל ביזנס וקידום בגוגל מפות | Top Webstack";
+
+app/services/local-seo/twitter-image.tsx:3
+  - export const alt = "ניהול גוגל ביזנס וקידום בגוגל מפות | Top Webstak";
+  + export const alt = "ניהול גוגל ביזנס וקידום בגוגל מפות | Top Webstack";
+
+app/services/local-seo/View.tsx:50
+  -       'Top Webstak יושבת בפרדס חנה ומכירה חיפוש מקומי באזור. יש עמודי בניית אתרים לפי יישוב — לא טקסט מוחלף בשם העיר.',
+  +       'Top Webstack יושבת בפרדס חנה ומכירה חיפוש מקומי באזור. יש עמודי בניית אתרים לפי יישוב — לא טקסט מוחלף בשם העיר.',
+
+app/services/local-seo/View.tsx:130
+  -       whyTitle="למה Top Webstak"
+  +       whyTitle="למה Top Webstack"
+
+app/services/metadata.ts:4
+  -   title: { absolute: 'שירותי בניית וקידום אתרים לעסקים | Top Webstak' },
+  +   title: { absolute: 'שירותי בניית וקידום אתרים לעסקים | Top Webstack' },
+
+app/services/metadata.ts:5
+  -   description: 'שירותי בניית וקידום אתרים לעסקים: פיתוח אתרים, SEO, חנויות אונליין, אפליקציות, עיצוב UI/UX וקמפיינים ממומנים בליווי Top Webstak.',
+  +   description: 'שירותי בניית וקידום אתרים לעסקים: פיתוח אתרים, SEO, חנויות אונליין, אפליקציות, עיצוב UI/UX וקמפיינים ממומנים בליווי Top Webstack.',
+
+app/services/metadata.ts:6
+  -   keywords: 'שירותים, פיתוח אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, עיצוב, שיווק דיגיטלי, Top Webstak',
+  +   keywords: 'שירותים, פיתוח אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, עיצוב, שיווק דיגיטלי, Top Webstack',
+
+app/services/metadata.ts:11
+  -     title: 'שירותי בניית וקידום אתרים לעסקים | Top Webstak',
+  +     title: 'שירותי בניית וקידום אתרים לעסקים | Top Webstack',
+
+app/services/metadata.ts:15
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/mobile-apps/metadata.ts:5
+  -   title: 'פיתוח אפליקציות iOS ואנדרואיד | Top Webstak | הופכים רעיון למציאות',
+  +   title: 'פיתוח אפליקציות iOS ואנדרואיד | Top Webstack | הופכים רעיון למציאות',
+
+app/services/mobile-apps/metadata.ts:6
+  -   description: 'מחפשים חברה לפיתוח אפליקציות? Top Webstak מתמחה בפיתוח אפליקציות נייטיב והיברידיות בהתאמה אישית, משלב האפיון ועד ההשקה בחנויות.',
+  +   description: 'מחפשים חברה לפיתוח אפליקציות? Top Webstack מתמחה בפיתוח אפליקציות נייטיב והיברידיות בהתאמה אישית, משלב האפיון ועד ההשקה בחנויות.',
+
+app/services/mobile-apps/opengraph-image.tsx:3
+  - export const alt = "פיתוח אפליקציות | Top Webstak";
+  + export const alt = "פיתוח אפליקציות | Top Webstack";
+
+app/services/mobile-apps/page.tsx:22
+  -         <p>ב-Top Webstak (מבית עדי פון תקשורת), אנו מבינים שאפליקציה מוצלחת היא תוצאה של שילוב מנצח בין אסטרטגיה עסקית חדה, חווית משתמש ממכרת וטכנולוגיה חזקה ואמינה. אנו לא רק כותבים קוד; אנו שותפים מלאים למסע שלכם, משלב הרעיון המבריק הראשון ועד שהאפליקציה שלכם כובשת את חנויות האפליקציות ומייצרת תוצאות.</p>
+  +         <p>ב-Top Webstack, אנו מבינים שאפליקציה מוצלחת היא תוצאה של שילוב מנצח בין אסטרטגיה עסקית חדה, חווית משתמש ממכרת וטכנולוגיה חזקה ואמינה. אנו לא רק כותבים קוד; אנו שותפים מלאים למסע שלכם, משלב הרעיון המבריק הראשון ועד שהאפליקציה שלכם כובשת את חנויות האפליקציות ומייצרת תוצאות.</p>
+
+app/services/mobile-apps/page.tsx:64
+  -         <p><strong>בואו נדבר. צוות המומחים של Top Webstak ישמח לשמוע את החזון שלכם ולהפוך אותו יחד למציאות מצליחה בכף ידם של מיליוני משתמשים.</strong></p>
+  +         <p><strong>בואו נדבר. צוות המומחים של Top Webstack ישמח לשמוע את החזון שלכם ולהפוך אותו יחד למציאות מצליחה בכף ידם של מיליוני משתמשים.</strong></p>
+
+app/services/mobile-apps/twitter-image.tsx:3
+  - export const alt = "פיתוח אפליקציות | Top Webstak";
+  + export const alt = "פיתוח אפליקציות | Top Webstack";
+
+app/services/organic-seo/opengraph-image.tsx:3
+  - export const alt = "קידום אורגני | Top Webstak";
+  + export const alt = "קידום אורגני | Top Webstack";
+
+app/services/organic-seo/twitter-image.tsx:3
+  - export const alt = "קידום אורגני | Top Webstak";
+  + export const alt = "קידום אורגני | Top Webstack";
+
+app/services/page.tsx:227
+  -     name: 'השירותים של Top Webstak',
+  +     name: 'השירותים של Top Webstack',
+
+app/services/paid-promotion/opengraph-image.tsx:3
+  - export const alt = "קידום ממומן | Top Webstak";
+  + export const alt = "קידום ממומן | Top Webstack";
+
+app/services/paid-promotion/twitter-image.tsx:3
+  - export const alt = "קידום ממומן | Top Webstak";
+  + export const alt = "קידום ממומן | Top Webstack";
+
+app/services/ppc/meta-ads/metadata.ts:5
+  -   title: "פרסום בפייסבוק ובאינסטגרם | Top Webstak",
+  +   title: "פרסום בפייסבוק ובאינסטגרם | Top Webstack",
+
+app/services/ppc/meta-ads/metadata.ts:7
+  -     "פרסום בפייסבוק, פרסום באינסטגרם וניהול קמפיין בפייסבוק: קהלים, קריאייטיב ומעקב המרות. החשבון נשאר אצלכם. Top Webstak.",
+  +     "פרסום בפייסבוק, פרסום באינסטגרם וניהול קמפיין בפייסבוק: קהלים, קריאייטיב ומעקב המרות. החשבון נשאר אצלכם. Top Webstack.",
+
+app/services/ppc/meta-ads/metadata.ts:9
+  -     "פרסום בפייסבוק, פרסום באינסטגרם, ניהול קמפיין בפייסבוק, Top Webstak",
+  +     "פרסום בפייסבוק, פרסום באינסטגרם, ניהול קמפיין בפייסבוק, Top Webstack",
+
+app/services/ppc/meta-ads/metadata.ts:14
+  -     title: "פרסום בפייסבוק ובאינסטגרם | Top Webstak",
+  +     title: "פרסום בפייסבוק ובאינסטגרם | Top Webstack",
+
+app/services/ppc/meta-ads/metadata.ts:16
+  -       "פרסום בפייסבוק, פרסום באינסטגרם וניהול קמפיין בפייסבוק: קהלים, קריאייטיב ומעקב המרות. החשבון נשאר אצלכם. Top Webstak.",
+  +       "פרסום בפייסבוק, פרסום באינסטגרם וניהול קמפיין בפייסבוק: קהלים, קריאייטיב ומעקב המרות. החשבון נשאר אצלכם. Top Webstack.",
+
+app/services/ppc/meta-ads/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/ppc/meta-ads/opengraph-image.tsx:3
+  - export const alt = "פרסום בפייסבוק ובאינסטגרם | Top Webstak";
+  + export const alt = "פרסום בפייסבוק ובאינסטגרם | Top Webstack";
+
+app/services/ppc/meta-ads/twitter-image.tsx:3
+  - export const alt = "פרסום בפייסבוק ובאינסטגרם | Top Webstak";
+  + export const alt = "פרסום בפייסבוק ובאינסטגרם | Top Webstack";
+
+app/services/ppc/meta-ads/View.tsx:135
+  -       whyTitle="למה Top Webstak"
+  +       whyTitle="למה Top Webstack"
+
+app/services/ppc/metadata.ts:18
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/ppc/opengraph-image.tsx:3
+  - export const alt = "קידום ממומן | Top Webstak";
+  + export const alt = "קידום ממומן | Top Webstack";
+
+app/services/ppc/page.tsx:81
+  -       'בדקו שהחשבונות נשארים בבעלות העסק, שהדיווח שקוף, שאין חוזה נעילה ארוך, שיש מעקב המרות אמיתי, שיש ניסיון בתחום שלכם, ומי בפועל מנהל את החשבון. ב-Top Webstak, שם מסחרי של עדי פון תקשורת, אלה התנאים שאנחנו עובדים לפיהם.',
+  +       'בדקו שהחשבונות נשארים בבעלות העסק, שהדיווח שקוף, שאין חוזה נעילה ארוך, שיש מעקב המרות אמיתי, שיש ניסיון בתחום שלכם, ומי בפועל מנהל את החשבון. ב-Top Webstack, שם מסחרי של עדי פון תקשורת, אלה התנאים שאנחנו עובדים לפיהם.',
+
+app/services/ppc/page.tsx:301
+  -             חיפוש &quot;חברה לקידום ממומן&quot; מחזיר הרבה הבטחות דומות. ב-Top Webstak, שם
+  +             חיפוש &quot;חברה לקידום ממומן&quot; מחזיר הרבה הבטחות דומות. ב-Top Webstack, שם
+
+app/services/ppc/tiktok-ads/metadata.ts:5
+  -   title: "פרסום בטיקטוק לעסקים | Top Webstak",
+  +   title: "פרסום בטיקטוק לעסקים | Top Webstack",
+
+app/services/ppc/tiktok-ads/metadata.ts:7
+  -     "פרסום בטיקטוק וקידום ממומן בטיקטוק: פורמטים קצרים, פיקסל ומדידת פניות. ערוץ נפרד מגוגל וממטא. Top Webstak.",
+  +     "פרסום בטיקטוק וקידום ממומן בטיקטוק: פורמטים קצרים, פיקסל ומדידת פניות. ערוץ נפרד מגוגל וממטא. Top Webstack.",
+
+app/services/ppc/tiktok-ads/metadata.ts:9
+  -     "פרסום בטיקטוק, קידום ממומן בטיקטוק, Top Webstak",
+  +     "פרסום בטיקטוק, קידום ממומן בטיקטוק, Top Webstack",
+
+app/services/ppc/tiktok-ads/metadata.ts:14
+  -     title: "פרסום בטיקטוק לעסקים | Top Webstak",
+  +     title: "פרסום בטיקטוק לעסקים | Top Webstack",
+
+app/services/ppc/tiktok-ads/metadata.ts:16
+  -       "פרסום בטיקטוק וקידום ממומן בטיקטוק: פורמטים קצרים, פיקסל ומדידת פניות. ערוץ נפרד מגוגל וממטא. Top Webstak.",
+  +       "פרסום בטיקטוק וקידום ממומן בטיקטוק: פורמטים קצרים, פיקסל ומדידת פניות. ערוץ נפרד מגוגל וממטא. Top Webstack.",
+
+app/services/ppc/tiktok-ads/metadata.ts:20
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/ppc/tiktok-ads/opengraph-image.tsx:3
+  - export const alt = "פרסום בטיקטוק וקידום ממומן בטיקטוק | Top Webstak";
+  + export const alt = "פרסום בטיקטוק וקידום ממומן בטיקטוק | Top Webstack";
+
+app/services/ppc/tiktok-ads/twitter-image.tsx:3
+  - export const alt = "פרסום בטיקטוק וקידום ממומן בטיקטוק | Top Webstak";
+  + export const alt = "פרסום בטיקטוק וקידום ממומן בטיקטוק | Top Webstack";
+
+app/services/ppc/tiktok-ads/View.tsx:78
+  -             קמפיין פייסבוק. Top Webstak מנהלת קידום ממומן בטיקטוק כשזה מתאים לקהל ולחומר — ומפנה
+  +             קמפיין פייסבוק. Top Webstack מנהלת קידום ממומן בטיקטוק כשזה מתאים לקהל ולחומר — ומפנה
+
+app/services/ppc/tiktok-ads/View.tsx:139
+  -       whyTitle="למה Top Webstak"
+  +       whyTitle="למה Top Webstack"
+
+app/services/ppc/twitter-image.tsx:3
+  - export const alt = "קידום ממומן | Top Webstak";
+  + export const alt = "קידום ממומן | Top Webstack";
+
+app/services/seo/metadata.ts:18
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/seo/opengraph-image.tsx:3
+  - export const alt = "קידום אתרים | Top Webstak";
+  + export const alt = "קידום אתרים | Top Webstack";
+
+app/services/seo/page.tsx:98
+  -     question: 'מה כולל קידום אורגני אצל Top Webstak?',
+  +     question: 'מה כולל קידום אורגני אצל Top Webstack?',
+
+app/services/seo/page.tsx:171
+  -               Top Webstak היא חברה לקידום אתרים שעובדת עם עסקים על שירותי SEO מקצועיים — מחקר,
+  +               Top Webstack היא חברה לקידום אתרים שעובדת עם עסקים על שירותי SEO מקצועיים — מחקר,
+
+app/services/seo/page.tsx:265
+  -             Top Webstak עובדת מפרדס חנה עם עסקים בצפון, בשרון ובמרכז: מחקר מקומי, נוכחות בגוגל
+  +             Top Webstack עובדת מפרדס חנה עם עסקים בצפון, בשרון ובמרכז: מחקר מקומי, נוכחות בגוגל
+
+app/services/seo/twitter-image.tsx:3
+  - export const alt = "קידום אתרים | Top Webstak";
+  + export const alt = "קידום אתרים | Top Webstack";
+
+app/services/software/metadata.ts:5
+  -   title: 'פתרונות תוכנה לעסקים | Top Webstak | ייעוץ, אינטגרציה והתאמה אישית',
+  +   title: 'פתרונות תוכנה לעסקים | Top Webstack | ייעוץ, אינטגרציה והתאמה אישית',
+
+app/services/software/metadata.ts:6
+  -   description: 'מחפשים פתרון תוכנה שיפתור בעיה עסקית? Top Webstak מתמחה באפיון, ייעוץ ובחירת פתרונות תוכנה, אינטגרציה בין מערכות וחיבורן לעסק שלכם.',
+  +   description: 'מחפשים פתרון תוכנה שיפתור בעיה עסקית? Top Webstack מתמחה באפיון, ייעוץ ובחירת פתרונות תוכנה, אינטגרציה בין מערכות וחיבורן לעסק שלכם.',
+
+app/services/software/opengraph-image.tsx:3
+  - export const alt = "פתרונות תוכנה | Top Webstak";
+  + export const alt = "פתרונות תוכנה | Top Webstack";
+
+app/services/software/page.tsx:24
+  -         <p>ב-Top Webstak (מבית עדי פון תקשורת), אנו ניגשים לעולם התוכנה מהכיוון ההפוך. אנחנו לא מתחילים מהטכנולוגיה, אנחנו מתחילים מהאתגר העסקי שלכם. אנו מתמחים בלהקשיב, לאפיין ולתכנן פתרונות תוכנה הוליסטיים. בין אם הפתרון הוא התאמה של מערכת קיימת, אינטגרציה בין שתי מערכות או <a href="https://adi-phone.co.il/services/software-development"><strong>פיתוח תוכנה ייעודי</strong></a> מאפס, המטרה שלנו אחת: לספק לכם פתרון שעובד בצורה חלקה, חוסך לכם כסף ומעניק לכם יתרון תחרותי.</p>
+  +         <p>ב-Top Webstack, אנו ניגשים לעולם התוכנה מהכיוון ההפוך. אנחנו לא מתחילים מהטכנולוגיה, אנחנו מתחילים מהאתגר העסקי שלכם. אנו מתמחים בלהקשיב, לאפיין ולתכנן פתרונות תוכנה הוליסטיים. בין אם הפתרון הוא התאמה של מערכת קיימת, אינטגרציה בין שתי מערכות או <a href="https://adi-phone.co.il/services/software-development"><strong>פיתוח תוכנה ייעודי</strong></a> מאפס, המטרה שלנו אחת: לספק לכם פתרון שעובד בצורה חלקה, חוסך לכם כסף ומעניק לכם יתרון תחרותי.</p>
+
+app/services/software/page.tsx:52
+  -         <p><strong>צרו קשר עוד היום עם יועצי התוכנה של Top Webstak. בואו נדבר על הבעיות העסקיות שלכם, ואנחנו נמצא את הפתרון הטכנולוגי שיתאים לכם כמו כפפה ליד.</strong></p>
+  +         <p><strong>צרו קשר עוד היום עם יועצי התוכנה של Top Webstack. בואו נדבר על הבעיות העסקיות שלכם, ואנחנו נמצא את הפתרון הטכנולוגי שיתאים לכם כמו כפפה ליד.</strong></p>
+
+app/services/software/twitter-image.tsx:3
+  - export const alt = "פתרונות תוכנה | Top Webstak";
+  + export const alt = "פתרונות תוכנה | Top Webstack";
+
+app/services/software-development/metadata.ts:5
+  -   title: 'פיתוח תוכנה בהתאמה אישית | Top Webstak | בניית מערכות Web ו-Desktop',
+  +   title: 'פיתוח תוכנה בהתאמה אישית | Top Webstack | בניית מערכות Web ו-Desktop',
+
+app/services/software-development/metadata.ts:6
+  -   description: 'כאשר תוכנת מדף לא מספיקה, אנחנו בונים לכם פתרון ייעודי. Top Webstak מתמחה בפיתוח תוכנה (Software Development) מאפס, המותאם 100% לצרכים של העסק שלכם.',
+  +   description: 'כאשר תוכנת מדף לא מספיקה, אנחנו בונים לכם פתרון ייעודי. Top Webstack מתמחה בפיתוח תוכנה (Software Development) מאפס, המותאם 100% לצרכים של העסק שלכם.',
+
+app/services/software-development/opengraph-image.tsx:3
+  - export const alt = "פיתוח תוכנה | Top Webstak";
+  + export const alt = "פיתוח תוכנה | Top Webstack";
+
+app/services/software-development/page.tsx:59
+  -           <p>ב-Top Webstak, אנו צוות של ארכיטקטים ומהנדסי תוכנה שחיים ונושמים קוד. לאחר שבשלב <a href="https://adi-phone.co.il/services/software-development"><strong>פתרונות התוכנה</strong></a> הגענו יחד למסקנה שהדרך הנכונה היא בנייה ייעודית, אנחנו נכנסים לפעולה. אנו לוקחים את האפיון העסקי המדויק שלכם ומתרגמים אותו למערכת תוכנה חזקה, יעילה, סקיילבילית ומאובטחת שתשרת אתכם לשנים רבות.</p>
+  +           <p>ב-Top Webstack, אנו צוות של ארכיטקטים ומהנדסי תוכנה שחיים ונושמים קוד. לאחר שבשלב <a href="https://adi-phone.co.il/services/software-development"><strong>פתרונות התוכנה</strong></a> הגענו יחד למסקנה שהדרך הנכונה היא בנייה ייעודית, אנחנו נכנסים לפעולה. אנו לוקחים את האפיון העסקי המדויק שלכם ומתרגמים אותו למערכת תוכנה חזקה, יעילה, סקיילבילית ומאובטחת שתשרת אתכם לשנים רבות.</p>
+
+app/services/software-development/page.tsx:88
+  -           <h2><strong>שילוב עם היכולות הנוספות של Top Webstak</strong></h2>
+  +           <h2><strong>שילוב עם היכולות הנוספות של Top Webstack</strong></h2>
+
+app/services/software-development/page.tsx:97
+  -           <p><strong>יש לכם צורך ייחודי ששום תוכנת מדף לא פותרת? דברו איתנו. המהנדסים של Top Webstak מוכנים לאתגר.</strong></p>
+  +           <p><strong>יש לכם צורך ייחודי ששום תוכנת מדף לא פותרת? דברו איתנו. המהנדסים של Top Webstack מוכנים לאתגר.</strong></p>
+
+app/services/software-development/twitter-image.tsx:3
+  - export const alt = "פיתוח תוכנה | Top Webstak";
+  + export const alt = "פיתוח תוכנה | Top Webstack";
+
+app/services/ui-design/metadata.ts:5
+  -   title: 'עיצוב UI/UX | Top Webstak | עיצוב חווית משתמש שמניעה להמרה',
+  +   title: 'עיצוב UI/UX | Top Webstack | עיצוב חווית משתמש שמניעה להמרה',
+
+app/services/ui-design/metadata.ts:6
+  -   description: 'עיצוב UI/UX הוא המדע והאמנות שמאחורי מוצר דיגיטלי מצליח. Top Webstak מתמחה בעיצוב ממשקים אינטואיטיביים וחווית משתמש שמעלה את שביעות הרצון ומגדילה המרות.',
+  +   description: 'עיצוב UI/UX הוא המדע והאמנות שמאחורי מוצר דיגיטלי מצליח. Top Webstack מתמחה בעיצוב ממשקים אינטואיטיביים וחווית משתמש שמעלה את שביעות הרצון ומגדילה המרות.',
+
+app/services/ui-design/opengraph-image.tsx:3
+  - export const alt = "עיצוב UI/UX | Top Webstak";
+  + export const alt = "עיצוב UI/UX | Top Webstack";
+
+app/services/ui-design/page.tsx:19
+  -         <p>ב-Top Webstak (מבית עדי פון תקשורת), אנו מאמינים שעיצוב מעולה הוא השקעה עם החזר ברור. הוא מפחית תסכול, בונה אמון, מגדיל מכירות ומייצר נאמנות. אנחנו לא רק מעצבים מסכים; אנחנו מהנדסים חוויות אנושיות בעולם הדיגיטלי.</p>
+  +         <p>ב-Top Webstack, אנו מאמינים שעיצוב מעולה הוא השקעה עם החזר ברור. הוא מפחית תסכול, בונה אמון, מגדיל מכירות ומייצר נאמנות. אנחנו לא רק מעצבים מסכים; אנחנו מהנדסים חוויות אנושיות בעולם הדיגיטלי.</p>
+
+app/services/ui-design/page.tsx:51
+  -         <p><strong>רוצים ליצור מוצר שהלקוחות שלכם לא יפסיקו לדבר עליו? בואו נדבר. צוות המעצבים של Top Webstak כאן כדי להפוך את החזון שלכם למציאות יפהפייה ופונקציונלית.</strong></p>
+  +         <p><strong>רוצים ליצור מוצר שהלקוחות שלכם לא יפסיקו לדבר עליו? בואו נדבר. צוות המעצבים של Top Webstack כאן כדי להפוך את החזון שלכם למציאות יפהפייה ופונקציונלית.</strong></p>
+
+app/services/ui-design/twitter-image.tsx:3
+  - export const alt = "עיצוב UI/UX | Top Webstak";
+  + export const alt = "עיצוב UI/UX | Top Webstack";
+
+app/services/web-development/metadata.ts:18
+  -     siteName: 'Top Webstak',
+  +     siteName: 'Top Webstack',
+
+app/services/web-development/opengraph-image.tsx:3
+  - export const alt = "בניית אתרים ואתרי תדמית | Top Webstak";
+  + export const alt = "בניית אתרים ואתרי תדמית | Top Webstack";
+
+app/services/web-development/page.tsx:13
+  -         intro="אתרי תדמית דמו — דוגמאות עבודה בדיוניות של Top Webstak, לא לקוחות אמיתיים. הסרטון נטען רק אחרי לחיצה."
+  +         intro="אתרי תדמית דמו — דוגמאות עבודה בדיוניות של Top Webstack, לא לקוחות אמיתיים. הסרטון נטען רק אחרי לחיצה."
+
+app/services/web-development/twitter-image.tsx:3
+  - export const alt = "בניית אתרים ואתרי תדמית | Top Webstak";
+  + export const alt = "בניית אתרים ואתרי תדמית | Top Webstack";
+
+app/services/web-development/WebDevelopmentView.tsx:93
+  -           <p>ב-Top Webstak, אנו ניגשים לכל פרויקט של בניית אתר כאל בניית נכס דיגיטלי אסטרטגי. אנו משלבים <a href="/services/ui-design"><strong>עיצוב UI/UX</strong></a> מרהיב עם הנדסה טכנולוגית בלתי מתפשרת, כדי ליצור אתרים שהם לא רק יפים למראה, אלא מהווים מכונה עסקית משומנת היטב.</p>
+  +           <p>ב-Top Webstack, אנו ניגשים לכל פרויקט של בניית אתר כאל בניית נכס דיגיטלי אסטרטגי. אנו משלבים <a href="/services/ui-design"><strong>עיצוב UI/UX</strong></a> מרהיב עם הנדסה טכנולוגית בלתי מתפשרת, כדי ליצור אתרים שהם לא רק יפים למראה, אלא מהווים מכונה עסקית משומנת היטב.</p>
+
+app/services/web-development/WebDevelopmentView.tsx:149
+  -           <p><strong>בין אם אתם צריכים לרענן אתר קיים או לבנות נוכחות דיגיטלית מאפס, צוות המפתחים של Top Webstak כאן כדי לבנות לכם אתר שתהיו גאים בו, והכי חשוב – אתר שעובד בשבילכם.</strong></p>
+  +           <p><strong>בין אם אתם צריכים לרענן אתר קיים או לבנות נוכחות דיגיטלית מאפס, צוות המפתחים של Top Webstack כאן כדי לבנות לכם אתר שתהיו גאים בו, והכי חשוב – אתר שעובד בשבילכם.</strong></p>
+
+app/services/web-development/WebDevelopmentView.tsx:306
+  -             'אתר תדמיתי במחירון של Top Webstak מתחיל מ-6,500 ₪ לעד 6–8 עמודים. המחיר הסופי נקבע אחרי שיחת אפיון לפי היקף העמודים והתוכן. פירוט החבילות במחירון בניית אתרים.',
+  +             'אתר תדמיתי במחירון של Top Webstack מתחיל מ-6,500 ₪ לעד 6–8 עמודים. המחיר הסופי נקבע אחרי שיחת אפיון לפי היקף העמודים והתוכן. פירוט החבילות במחירון בניית אתרים.',
+
+app/services/wordpress/metadata.ts:5
+  -   title: 'פיתוח אתרי וורדפרס | Top Webstak | מומחים לבניית אתרי WordPress',
+  +   title: 'פיתוח אתרי וורדפרס | Top Webstack | מומחים לבניית אתרי WordPress',
+
+app/services/wordpress/metadata.ts:7
+  -     'מחפשים מומחי וורדפרס? Top Webstak מתמחה בבניית אתרי וורדפרס מותאמים אישית, מהירים ומאובטחים. פתרון גמיש וחזק לאתרי תדמית, בלוגים וחנויות.',
+  +     'מחפשים מומחי וורדפרס? Top Webstack מתמחה בבניית אתרי וורדפרס מותאמים אישית, מהירים ומאובטחים. פתרון גמיש וחזק לאתרי תדמית, בלוגים וחנויות.',
+
+app/services/wordpress/opengraph-image.tsx:3
+  - export const alt = "בניית אתרי וורדפרס | Top Webstak";
+  + export const alt = "בניית אתרי וורדפרס | Top Webstack";
+
+app/services/wordpress/page.tsx:20
+  -         <p>קל מאוד להקים אתר וורדפרס "בסדר", אך קשה מאוד לבנות אתר וורדפרס <em>מצוין</em>. אתר מהיר, מאובטח, ייחודי וקל לתחזוקה. ב-Top Webstak, אנו לא רק "משתמשים" בוורדפרס. אנו מומחי וורדפרס. אנו מכירים את הליבה שלה לעומק ויודעים כיצד לרתום את העוצמה שלה ולבנות עבורכם אתר שעובד "לפי הספר" – בלי קיצורי דרך, בלי תבניות כבדות ובלי פשרות על איכות.</p>
+  +         <p>קל מאוד להקים אתר וורדפרס "בסדר", אך קשה מאוד לבנות אתר וורדפרס <em>מצוין</em>. אתר מהיר, מאובטח, ייחודי וקל לתחזוקה. ב-Top Webstack, אנו לא רק "משתמשים" בוורדפרס. אנו מומחי וורדפרס. אנו מכירים את הליבה שלה לעומק ויודעים כיצד לרתום את העוצמה שלה ולבנות עבורכם אתר שעובד "לפי הספר" – בלי קיצורי דרך, בלי תבניות כבדות ובלי פשרות על איכות.</p>
+
+app/services/wordpress/page.tsx:29
+  -         <h2><strong>הגישה של Top Webstak: איך בונים אתר וורדפרס מקצועי באמת</strong></h2>
+  +         <h2><strong>הגישה של Top Webstack: איך בונים אתר וורדפרס מקצועי באמת</strong></h2>
+
+app/services/wordpress/twitter-image.tsx:3
+  - export const alt = "בניית אתרי וורדפרס | Top Webstak";
+  + export const alt = "בניית אתרי וורדפרס | Top Webstack";
+
+app/terms/page.tsx:8
+  -   'תנאי השימוש באתר Top Webstak מבית עדי פון תקשורת: כללי שימוש בשירותי בניית אתרים, קידום אורגני ופרסום ממומן, ומה חשוב לדעת לפני פנייה או הזמנת שירות.';
+  +   'תנאי השימוש באתר Top Webstack: כללי שימוש בשירותי בניית אתרים, קידום אורגני ופרסום ממומן, ומה חשוב לדעת לפני פנייה או הזמנת שירות.';
+
+app/terms/page.tsx:42
+  -             Top Webstak הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות. שירות Top Webstak כולל בניית אתרים, קידום אתרים (SEO) וניהול וקידום ברשתות חברתיות. תנאים אלה חלים על השימוש באתר adi-phone.co.il ועל השירותים הניתנים במסגרתו.
+  +             Top Webstack הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות. שירות Top Webstack כולל בניית אתרים, קידום אתרים (SEO) וניהול וקידום ברשתות חברתיות. תנאים אלה חלים על השימוש באתר adi-phone.co.il ועל השירותים הניתנים במסגרתו.
+
+app/twitter-image.alt.txt:1
+  - Top Webstak – בניית וקידום אתרים, מבית עדי פון תקשורת
+  + Top Webstack – בניית וקידום אתרים
+
+data/faq/automation.json:5
+  -   "metaDescriptionHe": "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים. סוכני AI נשארים בעמוד פתרונות הבינה המלאכותית של Top Webstak.",
+  +   "metaDescriptionHe": "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים. סוכני AI נשארים בעמוד פתרונות הבינה המלאכותית של Top Webstack.",
+
+data/faq/chatgpt-ads.json:95
+  -       "answer": "לפי OpenAI הפורמט בהשקה הדרגתית למפרסמים זכאים ב-Ads Manager. לא פורסמה רשימת מדינות. אין להתחייב שהוא זמין בישראל או בעברית עד שהוא מופיע בחשבון. Top Webstak מחברת אותו ברגע שהוא נפתח בחשבון שלכם."
+  +       "answer": "לפי OpenAI הפורמט בהשקה הדרגתית למפרסמים זכאים ב-Ads Manager. לא פורסמה רשימת מדינות. אין להתחייב שהוא זמין בישראל או בעברית עד שהוא מופיע בחשבון. Top Webstack מחברת אותו ברגע שהוא נפתח בחשבון שלכם."
+
+data/faq/chatgpt-business-hub.json:104
+  -       "question": "Top Webstak קשורה ל-OpenAI?",
+  +       "question": "Top Webstack קשורה ל-OpenAI?",
+
+data/faq/chatgpt-business-hub.json:105
+  -       "answer": "לא. Top Webstak אינה קשורה ל-OpenAI. אנחנו מלווים עסקים בהקמה ובניהול של הפרופיל."
+  +       "answer": "לא. Top Webstack אינה קשורה ל-OpenAI. אנחנו מלווים עסקים בהקמה ובניהול של הפרופיל."
+
+data/faq/general.json:4
+  -   "descriptionHe": "שאלות ותשובות על Top Webstak, יצירת קשר ואמון בעסק.",
+  +   "descriptionHe": "שאלות ותשובות על Top Webstack, יצירת קשר ואמון בעסק.",
+
+data/faq/general.json:5
+  -   "metaDescriptionHe": "מי זה Top Webstak, מה הקשר לעדי פון תקשורת, ואיפה המשרד. גם טלפון, וואטסאפ, שעות פעילות, ושיחת ייעוץ בחינם — תשובות על אמון ויצירת קשר.",
+  +   "metaDescriptionHe": "מי זה Top Webstack, מה הקשר לעדי פון תקשורת, ואיפה המשרד. גם טלפון, וואטסאפ, שעות פעילות, ושיחת ייעוץ בחינם — תשובות על אמון ויצירת קשר.",
+
+data/faq/general.json:9
+  -       "question": "מי זה Top Webstak ומה אתם עושים?",
+  +       "question": "מי זה Top Webstack ומה אתם עושים?",
+
+data/faq/general.json:10
+  -       "answer": "Top Webstak היא סוכנות דיגיטל מבית עדי פון תקשורת, שיושבת בפרדס חנה-כרכור. השירותים: בניית אתרים וחנויות, קידום אורגני (SEO), קידום במנועי AI (AEO/GEO), קמפיינים ממומנים, פתרונות AI ובוטים, פיתוח אפליקציות ומערכות, עיצוב UI/UX, אנליטיקס וענן."
+  +       "answer": "Top Webstack היא סוכנות דיגיטל, שיושבת בפרדס חנה-כרכור. השירותים: בניית אתרים וחנויות, קידום אורגני (SEO), קידום במנועי AI (AEO/GEO), קמפיינים ממומנים, פתרונות AI ובוטים, פיתוח אפליקציות ומערכות, עיצוב UI/UX, אנליטיקס וענן."
+
+data/faq/general.json:14
+  -       "question": "Top Webstak ועדי פון תקשורת זה אותו עסק?",
+  +       "question": "Top Webstack ועדי פון תקשורת זה אותו עסק?",
+
+data/faq/general.json:15
+  -       "answer": "כן. Top Webstak הוא שם מסחרי של עדי פון תקשורת. לכן תראו את שני השמות באתר, בחשבוניות ובפרופילים."
+  +       "answer": "כן. Top Webstack הוא שם מסחרי של עדי פון תקשורת. לכן תראו את שני השמות באתר, בחשבוניות ובפרופילים."
+
+data/faq/general.json:19
+  -       "question": "מי עומד מאחורי Top Webstak?",
+  +       "question": "מי עומד מאחורי Top Webstack?",
+
+data/faq/general.json:115
+  -       "answer": "לפי עמוד יצירת הקשר: השם המשפטי הוא מלפוף עדי, השם המסחרי הוא עדי פון תקשורת, ו-Top Webstak הוא שם מסחרי שלו. הכתובת היא זמיר 95, פרדס חנה-כרכור."
+  +       "answer": "לפי עמוד יצירת הקשר: השם המשפטי הוא מלפוף עדי, השם המסחרי הוא עדי פון תקשורת, ו-Top Webstack הוא שם מסחרי שלו. הכתובת היא זמיר 95, פרדס חנה-כרכור."
+
+data/faq/pricing.json:30
+  -       "answer": "לא. בניית האתר היא תשלום חד-פעמי לפי ההצעה. אחסון מנוהל (50–150 ₪ לחודש), תחזוקה בסיסית (250 ₪ לחודש) ותחזוקה מורחבת (500 ₪ לחודש) הם שירותים נפרדים שבוחרים אם רוצים. קידום SEO/GEO חודשי ניתן לפי הצעת מחיר. כל המחירים סופיים, כי Top Webstak הוא עוסק פטור."
+  +       "answer": "לא. בניית האתר היא תשלום חד-פעמי לפי ההצעה. אחסון מנוהל (50–150 ₪ לחודש), תחזוקה בסיסית (250 ₪ לחודש) ותחזוקה מורחבת (500 ₪ לחודש) הם שירותים נפרדים שבוחרים אם רוצים. קידום SEO/GEO חודשי ניתן לפי הצעת מחיר. כל המחירים סופיים, כי Top Webstack הוא עוסק פטור."
+
+data/faq/seo.json:130
+  -       "answer": "כן. לשם כך פיתחנו את Top Webstak SEO, מערכת בעברית למחקר מילות מפתח, כתיבת מאמרים, AEO ומעקב דירוגים, עם חיבור לוורדפרס ול-Search Console."
+  +       "answer": "כן. לשם כך פיתחנו את Top Webstack SEO, מערכת בעברית למחקר מילות מפתח, כתיבת מאמרים, AEO ומעקב דירוגים, עם חיבור לוורדפרס ול-Search Console."
+
+data/faq/ui-software-analytics-cloud.json:70
+  -       "answer": "כן. דוגמה לכך היא Top Webstak SEO, מערכת SaaS מלאה שבנינו, מהממשק ועד האינטגרציות והתשלומים."
+  +       "answer": "כן. דוגמה לכך היא Top Webstack SEO, מערכת SaaS מלאה שבנינו, מהממשק ועד האינטגרציות והתשלומים."
+
+data/faq/web-development.json:190
+  -       "answer": "כן. בתיק העבודות יש את TopWebStack, אתר תלת-ממדי אינטראקטיבי שבו הגולש נע בתוך סצנות WebGL חיות ב-Three.js. פרויקט כזה מתומחר לפי אפיון."
+  +       "answer": "כן. בתיק העבודות יש את Top Webstack, אתר תלת-ממדי אינטראקטיבי שבו הגולש נע בתוך סצנות WebGL חיות ב-Three.js. פרויקט כזה מתומחר לפי אפיון."
+
+lib/blog-article-enhance.test.ts:7
+  - <p>צרו קשר עם Top Webstak לייעוץ מקצועי.</p>
+  + <p>צרו קשר עם Top Webstack לייעוץ מקצועי.</p>
+
+lib/blog-article-enhance.test.ts:27
+  -     assert.match(result.html, /צרו קשר עם Top Webstak לייעוץ מקצועי/);
+  +     assert.match(result.html, /צרו קשר עם Top Webstack לייעוץ מקצועי/);
+
+lib/blog-content-cleanup.ts:6
+  - const PRACTICAL_AI_INTRO = `<p>ב-Top Webstak אנחנו מיישמים בינה מלאכותית בעסק ככלים שעובדים באתר ובשיווק: צ׳אטבוט שמענה פניות, מערכת לידים, ו<a href="/services/aeo-geo">קידום במנועי AI</a> כדי שהעסק יופיע בתשובות של ChatGPT ו-Gemini. המדריך הזה מתאר איך לבחור ולהטמיע פתרונות כאלה, בלי הסבר אנציקלופדי על מדעי המחשב.</p>`;
+  + const PRACTICAL_AI_INTRO = `<p>ב-Top Webstack אנחנו מיישמים בינה מלאכותית בעסק ככלים שעובדים באתר ובשיווק: צ׳אטבוט שמענה פניות, מערכת לידים, ו<a href="/services/aeo-geo">קידום במנועי AI</a> כדי שהעסק יופיע בתשובות של ChatGPT ו-Gemini. המדריך הזה מתאר איך לבחור ולהטמיע פתרונות כאלה, בלי הסבר אנציקלופדי על מדעי המחשב.</p>`;
+
+lib/blog-content-cleanup.ts:63
+  -     html: `<p data-chatgpt-hub-link="chatgpt-business-mvl-profil-chevra">אחרי שמבינים את המסלולים, השלב הבא הוא <a href="/services/chatgpt-business-hub">לתבוע ולנהל את כרטיס החברה ב-ChatGPT</a> מול הצוות של Top Webstak.</p>`,
+  +     html: `<p data-chatgpt-hub-link="chatgpt-business-mvl-profil-chevra">אחרי שמבינים את המסלולים, השלב הבא הוא <a href="/services/chatgpt-business-hub">לתבוע ולנהל את כרטיס החברה ב-ChatGPT</a> מול הצוות של Top Webstack.</p>`,
+
+lib/blog-content-cleanup.ts:99
+  - const CAMPAIGN_MGMT_CTA = `<aside ${CAMPAIGN_MGMT_CTA_MARKER} class="not-prose my-8 rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6 text-right"><h2 class="mb-3 text-2xl font-bold text-gray-900">ניהול קמפיינים</h2><p class="text-lg leading-relaxed text-gray-800">ניהול קמפיינים ממומנים הוא עבודה שוטפת: הגדרת יעדים, בניית קבוצות מודעות ומילים, מעקב אחרי עלות לפנייה, ובדיקה ושיפור כל שבוע. אם אתם מעדיפים שצוות מקצועי ינהל את זה בשבילכם, ראו את עמוד <a href="/services/ppc">ניהול קמפיינים ממומנים</a> של Top Webstak.</p></aside>`;
+  + const CAMPAIGN_MGMT_CTA = `<aside ${CAMPAIGN_MGMT_CTA_MARKER} class="not-prose my-8 rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6 text-right"><h2 class="mb-3 text-2xl font-bold text-gray-900">ניהול קמפיינים</h2><p class="text-lg leading-relaxed text-gray-800">ניהול קמפיינים ממומנים הוא עבודה שוטפת: הגדרת יעדים, בניית קבוצות מודעות ומילים, מעקב אחרי עלות לפנייה, ובדיקה ושיפור כל שבוע. אם אתם מעדיפים שצוות מקצועי ינהל את זה בשבילכם, ראו את עמוד <a href="/services/ppc">ניהול קמפיינים ממומנים</a> של Top Webstack.</p></aside>`;
+
+lib/blogPosting.ts:27
+  -     name: 'Top Webstak',
+  +     name: 'Top Webstack',
+
+lib/blogPosting.ts:28
+  -     alternateName: ['עדי פון תקשורת', 'Top WebStack'],
+  +     alternateName: ['עדי פון תקשורת', 'Top Webstack'],
+
+lib/blogPosting.ts:57
+  -       name: 'Top Webstak',
+  +       name: 'Top Webstack',
+
+lib/blogPosting.ts:58
+  -       alternateName: ['עדי פון תקשורת', 'Top WebStack'],
+  +       alternateName: ['עדי פון תקשורת', 'Top Webstack'],
+
+lib/cms/footerData.ts:25
+  - export const FOOTER_BRAND_NAME = 'Top Webstak - בנייה וקידום אתרים (מבית עדי פון תקשורת)';
+  + export const FOOTER_BRAND_NAME = 'Top Webstack - בנייה וקידום אתרים';
+
+lib/cms/footerData.ts:28
+  -   'Top Webstak - בנייה וקידום אתרים (מבית עדי פון תקשורת). כל הזכויות שמורות.';
+  +   'Top Webstack - בנייה וקידום אתרים. כל הזכויות שמורות.';
+
+lib/cms/footerData.ts:153
+  - export const BUSINESS_TRADEMARK_NOTE = 'Top Webstak הוא שם מסחרי של עדי פון תקשורת.';
+  + export const BUSINESS_TRADEMARK_NOTE = 'Top Webstack הוא שם מסחרי של עדי פון תקשורת.';
+
+lib/cms/liveSeo.ts:152
+  -         'מדיניות פרטיות של Top Webstak: איזה מידע נאסף באתר, מטרות עיבוד לפי תיקון 13 לחוק הגנת הפרטיות, עוגיות, זכויותיך ופרטי יצירת קשר.',
+  +         'מדיניות פרטיות של Top Webstack: איזה מידע נאסף באתר, מטרות עיבוד לפי תיקון 13 לחוק הגנת הפרטיות, עוגיות, זכויותיך ופרטי יצירת קשר.',
+
+lib/cms/liveSeo.ts:168
+  -         'הצהרת נגישות של אתר Top Webstak: כלי הנגישות באתר, ניווט במקלדת, שינוי גופן וניגודיות, והוראות פנייה אם נתקלתם בחסם באתר.',
+  +         'הצהרת נגישות של אתר Top Webstack: כלי הנגישות באתר, ניווט במקלדת, שינוי גופן וניגודיות, והוראות פנייה אם נתקלתם בחסם באתר.',
+
+lib/cms/seoMerge.test.ts:14
+  -     assert.equal(stripTitleTemplateSuffix('קידום אתרים | Top Webstak'), 'קידום אתרים');
+  +     assert.equal(stripTitleTemplateSuffix('קידום אתרים | Top Webstack'), 'קידום אתרים');
+
+lib/cms/seoMerge.test.ts:17
+  -       stripTitleTemplateSuffix('קידום אתרים | Top Webstak | Top Webstak'),
+  +       stripTitleTemplateSuffix('קידום אתרים | Top Webstack | Top Webstack'),
+
+lib/cms/seoMerge.test.ts:26
+  -     assert.equal(usesTitleTemplate({ title: { absolute: 'אודות | Top Webstak' } }), false);
+  +     assert.equal(usesTitleTemplate({ title: { absolute: 'אודות | Top Webstack' } }), false);
+
+lib/cms/seoMerge.test.ts:27
+  -     assert.equal(usesTitleTemplate({ title: 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstak' }), false);
+  +     assert.equal(usesTitleTemplate({ title: 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstack' }), false);
+
+lib/cms/seoMerge.test.ts:32
+  -     const applied = applyCmsTitle(base, 'קידום אתרים | Top Webstak');
+  +     const applied = applyCmsTitle(base, 'קידום אתרים | Top Webstack');
+
+lib/cms/seoMerge.test.ts:38
+  -     const cms = 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstak';
+  +     const cms = 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstack';
+
+lib/cms/seoMerge.test.ts:47
+  -     const cms = 'בניית אתרים | Top Webstak | פיתוח אתרי תדמית, קטלוג ומערכות Web';
+  +     const cms = 'בניית אתרים | Top Webstack | פיתוח אתרי תדמית, קטלוג ומערכות Web';
+
+lib/cms/seoMerge.test.ts:58
+  -     const applied = applyCmsTitle(base, 'מחירון בניית אתרים | Top Webstak');
+  +     const applied = applyCmsTitle(base, 'מחירון בניית אתרים | Top Webstack');
+
+lib/cms/seoMerge.test.ts:65
+  -     const applied = applyCmsTitle(base, 'הצהרת נגישות | Top Webstak');
+  +     const applied = applyCmsTitle(base, 'הצהרת נגישות | Top Webstack');
+
+lib/cms/seoMerge.test.ts:76
+  -     const base: Metadata = { title: { default: 'בית', template: '%s | Top Webstak' } };
+  +     const base: Metadata = { title: { default: 'בית', template: '%s | Top Webstack' } };
+
+lib/cms/seoMerge.test.ts:77
+  -     const applied = applyCmsTitle(base, 'בית | Top Webstak');
+  +     const applied = applyCmsTitle(base, 'בית | Top Webstack');
+
+lib/cms/seoMerge.test.ts:78
+  -     assert.deepEqual(applied, { default: 'בית', template: '%s | Top Webstak' });
+  +     assert.deepEqual(applied, { default: 'בית', template: '%s | Top Webstack' });
+
+lib/cms/seoMerge.test.ts:83
+  -     const base: Metadata = { title: { absolute: 'אודות Top Webstak | עדי פון' } };
+  +     const base: Metadata = { title: { absolute: 'אודות Top Webstack | עדי פון' } };
+
+lib/cms/seoMerge.test.ts:84
+  -     const applied = applyCmsTitle(base, 'אודות Top Webstak | Top Webstak');
+  +     const applied = applyCmsTitle(base, 'אודות Top Webstack | Top Webstack');
+
+lib/cms/seoMerge.test.ts:85
+  -     assert.deepEqual(applied, { absolute: 'אודות Top Webstak | Top Webstak' });
+  +     assert.deepEqual(applied, { absolute: 'אודות Top Webstack | Top Webstack' });
+
+lib/cms/seoMerge.test.ts:90
+  -     const withSuffix = applyCmsTitle(base, 'קידום אתרים | Top Webstak');
+  +     const withSuffix = applyCmsTitle(base, 'קידום אתרים | Top Webstack');
+
+lib/cms/seoMerge.test.ts:103
+  -       alt: 'Top Webstak – בניית וקידום אתרים',
+  +       alt: 'Top Webstack – בניית וקידום אתרים',
+
+lib/cms/seoMerge.test.ts:129
+  -         siteName: 'Top Webstak',
+  +         siteName: 'Top Webstack',
+
+lib/cms/seoMerge.test.ts:140
+  -       siteName: 'Top Webstak',
+  +       siteName: 'Top Webstack',
+
+lib/cms/seoMerge.ts:5
+  - /** Root layout title.template is `%s | Top Webstak`. */
+  + /** Root layout title.template is `%s | Top Webstack`. */
+
+lib/cms/seoMerge.ts:6
+  - export const TITLE_TEMPLATE_SUFFIX = ' | Top Webstak';
+  + export const TITLE_TEMPLATE_SUFFIX = ' | Top Webstack';
+
+lib/cms/seoMerge.ts:79
+  -  * True only when the root `%s | Top Webstak` template will append the suffix.
+  +  * True only when the root `%s | Top Webstack` template will append the suffix.
+
+lib/cms/seoMerge.ts:80
+  -  * `{ absolute }` titles and string titles that already include ` | Top Webstak`
+  +  * `{ absolute }` titles and string titles that already include ` | Top Webstack`
+
+lib/cms/seoMerge.ts:96
+  -  * Templated pages: strip a trailing ` | Top Webstak` so the root template adds it once.
+  +  * Templated pages: strip a trailing ` | Top Webstack` so the root template adds it once.
+
+lib/emailService.ts:7
+  -   return `<div style="text-align:right;margin:0 0 16px;"><img src="${src}" width="72" height="72" alt="Top Webstak" style="display:inline-block;border:0;outline:none;text-decoration:none;" /></div>`;
+  +   return `<div style="text-align:right;margin:0 0 16px;"><img src="${src}" width="72" height="72" alt="Top Webstack" style="display:inline-block;border:0;outline:none;text-decoration:none;" /></div>`;
+
+lib/legacyRepairGone.test.ts:67
+  -     assert.match(LEGACY_REPAIR_GONE_HTML, /Top Webstak/);
+  +     assert.match(LEGACY_REPAIR_GONE_HTML, /Top Webstack/);
+
+lib/legacyRepairGone.ts:77
+  -   <title>העמוד הוסר | Top Webstak</title>
+  +   <title>העמוד הוסר | Top Webstack</title>
+
+lib/legacyRepairGone.ts:85
+  -         Top Webstak היא סוכנות לבניית וקידום אתרים. תכני המעבדה הסלולרית מהאתר הקודם הוסרו לצמיתות.
+  +         Top Webstack היא סוכנות לבניית וקידום אתרים. תכני המעבדה הסלולרית מהאתר הקודם הוסרו לצמיתות.
+
+lib/local-business-schema.test.ts:12
+  -   test('shared names keep Top Webstak as name and list spelling variants as alternateName', () => {
+  +   test('shared names keep Top Webstack as name and list spelling variants as alternateName', () => {
+
+lib/local-business-schema.test.ts:13
+  -     assert.match(schemaSource, /export const BUSINESS_NAME = 'Top Webstak'/);
+  +     assert.match(schemaSource, /export const BUSINESS_NAME = 'Top Webstack'/);
+
+lib/local-business-schema.test.ts:17
+  -     assert.match(schemaSource, /'TopWebStack'/);
+  +     assert.match(schemaSource, /'Top Webstack'/);
+
+lib/local-business-schema.test.ts:18
+  -     assert.match(schemaSource, /'Top WebStack'/);
+  +     assert.match(schemaSource, /'Top Webstack'/);
+
+lib/local-business-schema.ts:9
+  - export const BUSINESS_NAME = 'Top Webstak';
+  + export const BUSINESS_NAME = 'Top Webstack';
+
+lib/local-business-schema.ts:11
+  - /** Structured-data spelling variant; visible brand remains Top Webstak. */
+  + /** Structured-data spelling variant; visible brand remains Top Webstack. */
+
+lib/local-website-building.ts:6
+  - export const PROVIDER_NAME = 'Top Webstak בנייה וקידום אתרים';
+  + export const PROVIDER_NAME = 'Top Webstack בנייה וקידום אתרים';
+
+lib/local-website-building.ts:221
+  -       siteName: 'Top Webstak',
+  +       siteName: 'Top Webstack',
+
+lib/og/service-og-image.tsx:189
+  -           <img src={markSrc} width={186} height={48} alt="Top Webstak" />
+  +           <img src={markSrc} width={186} height={48} alt="Top Webstack" />
+
+lib/portfolioDemos.test.ts:234
+  -     assert.match(landingMetaSource, /בניית דף נחיתה לקמפיין \| Top Webstak/);
+  +     assert.match(landingMetaSource, /בניית דף נחיתה לקמפיין \| Top Webstack/);
+
+lib/portfolioDemos.test.ts:266
+  -     assert.match(cardMetaSource, /כרטיס ביקור דיגיטלי לעסקים \| Top Webstak/);
+  +     assert.match(cardMetaSource, /כרטיס ביקור דיגיטלי לעסקים \| Top Webstack/);
+
+lib/portfolioDemos.ts:105
+  -       'אחיזה הוא דף נחיתה דמו לאולם בולדרינג בדיוני בתל אביב. המסר אחד — שיעור ניסיון לקבוצה קטנה — עם טופס לידים שאינו שולח מידע, ועם מצלמה שעולה על קיר טיפוס אמיתי לאורך שלבי ההרשמה. העסק, הכתובת והטלפון הם דוגמה בלבד, והאתר עוצב ונבנה ע״י Top Webstak.',
+  +       'אחיזה הוא דף נחיתה דמו לאולם בולדרינג בדיוני בתל אביב. המסר אחד — שיעור ניסיון לקבוצה קטנה — עם טופס לידים שאינו שולח מידע, ועם מצלמה שעולה על קיר טיפוס אמיתי לאורך שלבי ההרשמה. העסק, הכתובת והטלפון הם דוגמה בלבד, והאתר עוצב ונבנה ע״י Top Webstack.',
+
+lib/portfolioDemos.ts:129
+  -       'כרטיס ביקור דיגיטלי דמו למעצבת התאורה מאיה אור מסטודיו אור בתל אביב. במרכז עומד כרטיס תלת־ממדי שאפשר להטות ולהפוך, עם קוד QR לשמירת איש קשר, רציף פעולות לשיחה וואטסאפ ומייל, וגלריית עבודות שנפתחת לתצוגה. הדמות, הכתובת והטלפון בדיוניים, והאתר עוצב ונבנה ע״י Top Webstak.',
+  +       'כרטיס ביקור דיגיטלי דמו למעצבת התאורה מאיה אור מסטודיו אור בתל אביב. במרכז עומד כרטיס תלת־ממדי שאפשר להטות ולהפוך, עם קוד QR לשמירת איש קשר, רציף פעולות לשיחה וואטסאפ ומייל, וגלריית עבודות שנפתחת לתצוגה. הדמות, הכתובת והטלפון בדיוניים, והאתר עוצב ונבנה ע״י Top Webstack.',
+
+lib/portfolioDemos.ts:152
+  -     'אתר תדמית דמו למרפאת ברוש, מרפאת שיניים בדיונית — דוגמת עבודה של Top Webstak.',
+  +     'אתר תדמית דמו למרפאת ברוש, מרפאת שיניים בדיונית — דוגמת עבודה של Top Webstack.',
+
+lib/portfolioDemos.ts:170
+  -     'אתר תדמית דמו לסטודיו מישור לאדריכלות ועיצוב פנים, שנבנה כדוגמת עבודה ב-Top Webstak.',
+  +     'אתר תדמית דמו לסטודיו מישור לאדריכלות ועיצוב פנים, שנבנה כדוגמת עבודה ב-Top Webstack.',
+
+lib/portfolioDemos.ts:197
+  -     'אתר תדמית דמו למקום, קליניקה לפסיכותרפיה — דוגמת עבודה של Top Webstak.',
+  +     'אתר תדמית דמו למקום, קליניקה לפסיכותרפיה — דוגמת עבודה של Top Webstack.',
+
+lib/portfolioDemos.ts:224
+  -     'חנות אונליין דמו לנוגה — קטלוג דמו שנבנה כדוגמת עבודה ב-Top Webstak.',
+  +     'חנות אונליין דמו לנוגה — קטלוג דמו שנבנה כדוגמת עבודה ב-Top Webstack.',
+
+lib/portfolioDemos.ts:278
+  -     'דף נחיתה דמו לקומה, ייעוץ משכנתאות עצמאי — דוגמת עבודה של Top Webstak.',
+  +     'דף נחיתה דמו לקומה, ייעוץ משכנתאות עצמאי — דוגמת עבודה של Top Webstack.',
+
+lib/portfolioDemos.ts:332
+  -     'דף נחיתה דמו לטון, סטודיו לפסנתר בירושלים — דוגמת עבודה של Top Webstak.',
+  +     'דף נחיתה דמו לטון, סטודיו לפסנתר בירושלים — דוגמת עבודה של Top Webstack.',
+
+lib/portfolioDemos.ts:350
+  -     'אתר תדמית דמו לגיר, יקב בוטיק — דוגמת עבודה שנבנתה ב-Top Webstak.',
+  +     'אתר תדמית דמו לגיר, יקב בוטיק — דוגמת עבודה שנבנתה ב-Top Webstack.',
+
+lib/portfolioDemos.ts:359
+  -     'אתר תדמית דמו לחומר, סטודיו קרמיקה ביפו — דוגמת עבודה של Top Webstak.',
+  +     'אתר תדמית דמו לחומר, סטודיו קרמיקה ביפו — דוגמת עבודה של Top Webstack.',
+
+lib/portfolioDemos.ts:368
+  -     'אתר תדמית דמו לקו ישר, שיפוצים ובנייה — דוגמת עבודה של Top Webstak.',
+  +     'אתר תדמית דמו לקו ישר, שיפוצים ובנייה — דוגמת עבודה של Top Webstack.',
+
+lib/portfolioDemos.ts:377
+  -     'אתר תדמית דמו לכנף, סוכנות ביטוח — דוגמת עבודה של Top Webstak.',
+  +     'אתר תדמית דמו לכנף, סוכנות ביטוח — דוגמת עבודה של Top Webstack.',
+
+lib/portfolioDemos.ts:386
+  -     'אתר תדמית דמו לצינה, מיזוג אוויר — דוגמת עבודה של Top Webstak.',
+  +     'אתר תדמית דמו לצינה, מיזוג אוויר — דוגמת עבודה של Top Webstack.',
+
+lib/portfolioDemos.ts:395
+  -     'אתר תדמית דמו למתח ישר, חשמלאי מוסמך — דוגמת עבודה של Top Webstak.',
+  +     'אתר תדמית דמו למתח ישר, חשמלאי מוסמך — דוגמת עבודה של Top Webstack.',
+
+lib/seo.test.ts:59
+  -     assert.equal(shopify?.metaTitle, 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak');
+  +     assert.equal(shopify?.metaTitle, 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack');
+
+lib/seo.test.ts:62
+  -     assert.equal(smallBiz?.metaTitle, 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstak');
+  +     assert.equal(smallBiz?.metaTitle, 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstack');
+
+lib/seo.test.ts:79
+  -       title: { absolute: 'שופיפיי בעברית: יתרונות, חסרונות ומחיר חנות Shopify | Top Webstak' },
+  +       title: { absolute: 'שופיפיי בעברית: יתרונות, חסרונות ומחיר חנות Shopify | Top Webstack' },
+
+lib/seo.test.ts:85
+  -       absolute: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak',
+  +       absolute: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack',
+
+lib/seo.test.ts:100
+  -       absolute: 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstak',
+  +       absolute: 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstack',
+
+lib/seo.test.ts:112
+  -     assert.equal(row.metaTitle, 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstak');
+  +     assert.equal(row.metaTitle, 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstack');
+
+lib/seo.test.ts:116
+  -       title: { absolute: 'בינה מלאכותית לעסקים: מדריך מעשי ליישום ב-2026 | Top Webstak' },
+  +       title: { absolute: 'בינה מלאכותית לעסקים: מדריך מעשי ליישום ב-2026 | Top Webstack' },
+
+lib/seo.test.ts:125
+  -     assert.equal(row.metaTitle, 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstak');
+  +     assert.equal(row.metaTitle, 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstack');
+
+lib/seo.test.ts:148
+  -       stripBrandFromHeading('פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstak'),
+  +       stripBrandFromHeading('פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstack'),
+
+lib/seo.test.ts:151
+  -     assert.equal(stripBrandFromHeading('אתר שופיפיי בעברית| Top Webstak'), 'אתר שופיפיי בעברית');
+  +     assert.equal(stripBrandFromHeading('אתר שופיפיי בעברית| Top Webstack'), 'אתר שופיפיי בעברית');
+
+lib/seo.test.ts:152
+  -     assert.equal(stripBrandFromHeading('מה זה SEO - Top Webstak'), 'מה זה SEO');
+  +     assert.equal(stripBrandFromHeading('מה זה SEO - Top Webstack'), 'מה זה SEO');
+
+lib/seo.test.ts:160
+  -     assert.equal(heading.includes('Top Webstak'), false);
+  +     assert.equal(heading.includes('Top Webstack'), false);
+
+lib/seo.test.ts:183
+  -     assert.match(row.title, /\| Top Webstak$/);
+  +     assert.match(row.title, /\| Top Webstack$/);
+
+lib/seo.test.ts:197
+  -       title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak' },
+  +       title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstack' },
+
+lib/seo.test.ts:198
+  -       description: 'בלוג בניית וקידום אתרים של Top Webstak: מדריכים מעשיים ל-SEO.',
+  +       description: 'בלוג בניית וקידום אתרים של Top Webstack: מדריכים מעשיים ל-SEO.',
+
+lib/seo.test.ts:206
+  -       title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak' },
+  +       title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstack' },
+
+lib/seo.test.ts:212
+  -       absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak',
+  +       absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstack',
+
+lib/seo.test.ts:229
+  -       assert.match(row.title, /\| Top Webstak$/);
+  +       assert.match(row.title, /\| Top Webstack$/);
+
+lib/seo.test.ts:237
+  -     const stale = 'בניית וקידום אתרים בפרדס חנה-כרכור | Top Webstak – עדי פון';
+  +     const stale = 'בניית וקידום אתרים בפרדס חנה-כרכור | Top Webstack – עדי פון';
+
+lib/seo.test.ts:241
+  -       openGraph: { title: stale, locale: 'he_IL', siteName: 'Top Webstak' },
+  +       openGraph: { title: stale, locale: 'he_IL', siteName: 'Top Webstack' },
+
+lib/seo.test.ts:251
+  -       'שירותי קידום ממומן (PPC) | Top Webstak | קמפיינים מנצחים בגוגל';
+  +       'שירותי קידום ממומן (PPC) | Top Webstack | קמפיינים מנצחים בגוגל';
+
+lib/seo.test.ts:262
+  -     assert.match(row.title, /\| Top Webstak$/);
+  +     assert.match(row.title, /\| Top Webstack$/);
+
+lib/seo.test.ts:269
+  -       title: { absolute: 'בניית אתר תדמית לעסקים | בהתאמה אישית | Top Webstak' },
+  +       title: { absolute: 'בניית אתר תדמית לעסקים | בהתאמה אישית | Top Webstack' },
+
+lib/seo.test.ts:271
+  -         'זקוקים לאתר תדמית מקצועי? אנו ב-Top Webstak מתמחים בבניית אתרים בהתאמה אישית לעסקים, המעוצבים בקפידה ומותאמים לצרכים הייחודיים שלכם. צרו קשר עוד היום!',
+  +         'זקוקים לאתר תדמית מקצועי? אנו ב-Top Webstack מתמחים בבניית אתרים בהתאמה אישית לעסקים, המעוצבים בקפידה ומותאמים לצרכים הייחודיים שלכם. צרו קשר עוד היום!',
+
+lib/seo.test.ts:288
+  -       title: { absolute: 'בניית אתרים בחיפה לעסקים | Top Webstak' },
+  +       title: { absolute: 'בניית אתרים בחיפה לעסקים | Top Webstack' },
+
+lib/seo.test.ts:291
+  -         title: 'בניית אתרים בחיפה לעסקים | Top Webstak',
+  +         title: 'בניית אתרים בחיפה לעסקים | Top Webstack',
+
+lib/seo.test.ts:296
+  -         title: 'בניית אתרים בחיפה לעסקים | Top Webstak',
+  +         title: 'בניית אתרים בחיפה לעסקים | Top Webstack',
+
+lib/seo.test.ts:317
+  -     assert.equal(merged.openGraph?.siteName, 'Top Webstak');
+  +     assert.equal(merged.openGraph?.siteName, 'Top Webstack');
+
+lib/seo.ts:4
+  - export const OG_SITE_NAME = 'Top Webstak';
+  + export const OG_SITE_NAME = 'Top Webstack';
+
+lib/seo.ts:25
+  -   alt: 'Top Webstak – בניית וקידום אתרים, מבית עדי פון תקשורת',
+  +   alt: 'Top Webstack – בניית וקידום אתרים',
+
+lib/seo.ts:119
+  -     metaTitle: 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstak',
+  +     metaTitle: 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstack',
+
+lib/seo.ts:121
+  -       'מדריך מעשי ליישום בינה מלאכותית בעסק: צ׳אטבוט, לידים וקידום במנועי AI. איך בוחרים פתרון ומתחילים בליווי Top Webstak.',
+  +       'מדריך מעשי ליישום בינה מלאכותית בעסק: צ׳אטבוט, לידים וקידום במנועי AI. איך בוחרים פתרון ומתחילים בליווי Top Webstack.',
+
+lib/seo.ts:126
+  -     metaTitle: 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstak',
+  +     metaTitle: 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstack',
+
+lib/seo.ts:128
+  -       'SEO למתחילים: מה זה קידום אתרים, איך גוגל קורא את האתר, ומה לבדוק לפני שמשלמים על קידום. קבלו ייעוץ חינם מ-Top Webstak ונצא לדרך ברורה, בלי ז׳רגון מיותר.',
+  +       'SEO למתחילים: מה זה קידום אתרים, איך גוגל קורא את האתר, ומה לבדוק לפני שמשלמים על קידום. קבלו ייעוץ חינם מ-Top Webstack ונצא לדרך ברורה, בלי ז׳רגון מיותר.',
+
+lib/seo.ts:153
+  -     metaTitle: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak',
+  +     metaTitle: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack',
+
+lib/seo.ts:155
+  -       'אתר שופיפיי בעברית: כמה עולה חנות Shopify, מה היתרונות והחסרונות, ומתי זה מתאים לעסק. קבלו ייעוץ חינם מ-Top Webstak ונקים לכם חנות שמוכרת.',
+  +       'אתר שופיפיי בעברית: כמה עולה חנות Shopify, מה היתרונות והחסרונות, ומתי זה מתאים לעסק. קבלו ייעוץ חינם מ-Top Webstack ונקים לכם חנות שמוכרת.',
+
+lib/seo.ts:164
+  -     metaTitle: 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstak',
+  +     metaTitle: 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstack',
+
+lib/seo.ts:166
+  -       'בניית אתר לעסק קטן ב-2026: כמה עולה להתחיל, איך בוחרים דף נחיתה או אתר תדמית, ומה לבדוק לפני שמתקדמים. מדריך מעשי מ-Top Webstak.',
+  +       'בניית אתר לעסק קטן ב-2026: כמה עולה להתחיל, איך בוחרים דף נחיתה או אתר תדמית, ומה לבדוק לפני שמתקדמים. מדריך מעשי מ-Top Webstack.',
+
+lib/seo.ts:188
+  - const TITLE_BRAND_SUFFIX = ' | Top Webstak';
+  + const TITLE_BRAND_SUFFIX = ' | Top Webstack';
+
+lib/seo.ts:196
+  -     .replace(/\s*\|\s*Top Webstak\s*$/i, '')
+  +     .replace(/\s*\|\s*Top Webstack\s*$/i, '')
+
+lib/seo.ts:197
+  -     .replace(/\s*-\s*Top Webstak\s*$/i, '')
+  +     .replace(/\s*-\s*Top Webstack\s*$/i, '')
+
+lib/seo.ts:249
+  -     title: 'מדריכי בניית אתרים ופיתוח אתרים לעסק | Top Webstak',
+  +     title: 'מדריכי בניית אתרים ופיתוח אתרים לעסק | Top Webstack',
+
+lib/seo.ts:251
+  -       'מדריכים בעברית על בניית אתרים ופיתוח אתרים: תכנון אתר תדמית, בחירת פלטפורמה ושיפור אתר קיים. קראו את המדריכים והמשיכו לשירות בניית אתרים של Top Webstak.',
+  +       'מדריכים בעברית על בניית אתרים ופיתוח אתרים: תכנון אתר תדמית, בחירת פלטפורמה ושיפור אתר קיים. קראו את המדריכים והמשיכו לשירות בניית אתרים של Top Webstack.',
+
+lib/seo.ts:274
+  -     title: 'Top Webstak (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
+  +     title: 'Top Webstack (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
+
+lib/seo.ts:279
+  -     title: 'קידום אתרים אורגני לעסקים | Top Webstak',
+  +     title: 'קידום אתרים אורגני לעסקים | Top Webstack',
+
+lib/seo.ts:281
+  -       'קידום אתרים אורגני לעסקים: מחקר מילות מפתח, תוכן ושיפור טכני שמביאים פניות מגוגל. קבלו ייעוץ חינם מ-Top Webstak ונבנה תוכנית שמתאימה לעסק שלכם.',
+  +       'קידום אתרים אורגני לעסקים: מחקר מילות מפתח, תוכן ושיפור טכני שמביאים פניות מגוגל. קבלו ייעוץ חינם מ-Top Webstack ונבנה תוכנית שמתאימה לעסק שלכם.',
+
+lib/seo.ts:284
+  -     title: 'בניית אתר תדמית לעסקים | Top Webstak',
+  +     title: 'בניית אתר תדמית לעסקים | Top Webstack',
+
+lib/seo.ts:286
+  -       'בניית אתר תדמית לעסק: אתר מותאם, מהיר ונוח בנייד, שמסביר את השירות ומביא פניות. קבלו ייעוץ חינם מ-Top Webstak. אתר תדמית מ-6,500 ₪. נתחיל בשיחה קצרה.',
+  +       'בניית אתר תדמית לעסק: אתר מותאם, מהיר ונוח בנייד, שמסביר את השירות ומביא פניות. קבלו ייעוץ חינם מ-Top Webstack. אתר תדמית מ-6,500 ₪. נתחיל בשיחה קצרה.',
+
+lib/seo.ts:289
+  -     title: 'בניית חנות אינטרנטית לעסק | Top Webstak',
+  +     title: 'בניית חנות אינטרנטית לעסק | Top Webstack',
+
+lib/seo.ts:291
+  -       'בניית חנות אינטרנטית לעסק: קטלוג, סליקה ישראלית ומשלוחים, עם ניהול שקל לעדכן מהנייד. קבלו ייעוץ חינם מ-Top Webstak ונקים חנות שמוכרת, בלי מערכת מיותרת.',
+  +       'בניית חנות אינטרנטית לעסק: קטלוג, סליקה ישראלית ומשלוחים, עם ניהול שקל לעדכן מהנייד. קבלו ייעוץ חינם מ-Top Webstack ונקים חנות שמוכרת, בלי מערכת מיותרת.',
+
+lib/seo.ts:294
+  -     title: 'שירותי קידום ממומן (PPC) – קמפיינים בגוגל | Top Webstak',
+  +     title: 'שירותי קידום ממומן (PPC) – קמפיינים בגוגל | Top Webstack',
+
+lib/seo.ts:296
+  -       'רוצים לקוחות כאן ועכשיו? Top Webstak מתמחה בניהול קמפיינים של קידום ממומן (PPC) בגוגל, פייסבוק ואינסטגרם. מקסום ROI והבאת לידים איכותיים.',
+  +       'רוצים לקוחות כאן ועכשיו? Top Webstack מתמחה בניהול קמפיינים של קידום ממומן (PPC) בגוגל, פייסבוק ואינסטגרם. מקסום ROI והבאת לידים איכותיים.',
+
+lib/seo.ts:304
+  -     next.title = /Top Webstak/i.test(title) ? { absolute: title } : title;
+  +     next.title = /Top Webstack/i.test(title) ? { absolute: title } : title;
+
+lib/seo.ts:332
+  -  * does not append `| Top Webstak` again.
+  +  * does not append `| Top Webstack` again.
+
+lib/seo.ts:406
+  - /** Square brand symbol served at /logo.png (the approved Top Webstak mark). */
+  + /** Square brand symbol served at /logo.png (the approved Top Webstack mark). */
+
+lib/strip-title-phone.test.ts:8
+  -       stripPhoneFromTitle('בניית אתרים בחיפה לעסקים | Top Webstak – 050-9159951'),
+  +       stripPhoneFromTitle('בניית אתרים בחיפה לעסקים | Top Webstack – 050-9159951'),
+
+lib/strip-title-phone.test.ts:9
+  -       'בניית אתרים בחיפה לעסקים | Top Webstak'
+  +       'בניית אתרים בחיפה לעסקים | Top Webstack'
+
+lib/strip-title-phone.test.ts:15
+  -       stripPhoneFromTitle('בניית אתרים באור עקיבא לעסקים | Top Webstak - 050-9159951'),
+  +       stripPhoneFromTitle('בניית אתרים באור עקיבא לעסקים | Top Webstack - 050-9159951'),
+
+lib/strip-title-phone.test.ts:16
+  -       'בניית אתרים באור עקיבא לעסקים | Top Webstak'
+  +       'בניית אתרים באור עקיבא לעסקים | Top Webstack'
+
+lib/strip-title-phone.test.ts:24
+  -       title: { absolute: 'בניית אתרים בחיפה לעסקים | Top Webstak – 050-9159951' },
+  +       title: { absolute: 'בניית אתרים בחיפה לעסקים | Top Webstack – 050-9159951' },
+
+lib/strip-title-phone.test.ts:26
+  -       openGraph: { title: 'בניית אתרים בחיפה לעסקים | Top Webstak – 050-9159951' },
+  +       openGraph: { title: 'בניית אתרים בחיפה לעסקים | Top Webstack – 050-9159951' },
+
+lib/strip-title-phone.test.ts:27
+  -       twitter: { title: 'בניית אתרים בחיפה לעסקים | Top Webstak – 050-9159951' },
+  +       twitter: { title: 'בניית אתרים בחיפה לעסקים | Top Webstack – 050-9159951' },
+
+lib/strip-title-phone.test.ts:29
+  -     assert.deepEqual(cleaned.title, { absolute: 'בניית אתרים בחיפה לעסקים | Top Webstak' });
+  +     assert.deepEqual(cleaned.title, { absolute: 'בניית אתרים בחיפה לעסקים | Top Webstack' });
+
+lib/strip-title-phone.test.ts:33
+  -       'בניית אתרים בחיפה לעסקים | Top Webstak'
+  +       'בניית אתרים בחיפה לעסקים | Top Webstack'
+
+lib/strip-title-phone.test.ts:37
+  -       'בניית אתרים בחיפה לעסקים | Top Webstak'
+  +       'בניית אתרים בחיפה לעסקים | Top Webstack'
+
+lib/web-dev-niche-metadata.ts:19
+  -       siteName: 'Top Webstak',
+  +       siteName: 'Top Webstack',
+
+lib/web-dev-niches.ts:18
+  - export const LEGAL_TRADE_NAME = 'Top Webstak, שם מסחרי של עדי פון תקשורת';
+  + export const LEGAL_TRADE_NAME = 'Top Webstack, שם מסחרי של עדי פון תקשורת';
+
+lib/web-dev-niches.ts:73
+  -   metaTitle: 'בניית אתר לעורך דין ולמשרדי עורכי דין | Top Webstak',
+  +   metaTitle: 'בניית אתר לעורך דין ולמשרדי עורכי דין | Top Webstack',
+
+lib/web-dev-niches.ts:221
+  -   metaTitle: 'בניית אתר לקליניקה, לפיזיותרפיסט ולמטפל | Top Webstak',
+  +   metaTitle: 'בניית אתר לקליניקה, לפיזיותרפיסט ולמטפל | Top Webstack',
+
+lib/web-dev-niches.ts:364
+  -   metaTitle: 'בניית אתר לרואה חשבון ולהנהלת חשבונות | Top Webstak',
+  +   metaTitle: 'בניית אתר לרואה חשבון ולהנהלת חשבונות | Top Webstack',
+
+public/brand/logo-full-dark.svg:1
+  - <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720"><title>Top Webstak</title><defs><radialGradient id="bg" cx=".5" cy=".47" r=".75"><stop offset="0" stop-color="#03173A"/><stop offset=".6" stop-color="#020F2E"/><stop offset="1" stop-color="#010A26"/></radialGradient><radialGradient id="halo" cx=".5" cy=".43" r=".36"><stop offset="0" stop-color="#0B4C8C" stop-opacity=".3"/><stop offset=".6" stop-color="#06306A" stop-opacity=".25"/><stop offset="1" stop-color="#03173A" stop-opacity="0"/></radialGradient><linearGradient id="ftop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6FAFF"/><stop offset=".12" stop-color="#78F2FD"/><stop offset=".42" stop-color="#36E2FB"/><stop offset=".72" stop-color="#22DEFB"/><stop offset=".9" stop-color="#40ECFF"/><stop offset="1" stop-color="#90F9FF"/></linearGradient>
+  + <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720"><title>Top Webstack</title><defs><radialGradient id="bg" cx=".5" cy=".47" r=".75"><stop offset="0" stop-color="#03173A"/><stop offset=".6" stop-color="#020F2E"/><stop offset="1" stop-color="#010A26"/></radialGradient><radialGradient id="halo" cx=".5" cy=".43" r=".36"><stop offset="0" stop-color="#0B4C8C" stop-opacity=".3"/><stop offset=".6" stop-color="#06306A" stop-opacity=".25"/><stop offset="1" stop-color="#03173A" stop-opacity="0"/></radialGradient><linearGradient id="ftop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6FAFF"/><stop offset=".12" stop-color="#78F2FD"/><stop offset=".42" stop-color="#36E2FB"/><stop offset=".72" stop-color="#22DEFB"/><stop offset=".9" stop-color="#40ECFF"/><stop offset="1" stop-color="#90F9FF"/></linearGradient>
+
+public/brand/logo-horizontal-light.svg:1
+  - <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" width="1440" height="360"><title>Top Webstak</title><defs><linearGradient id="ltop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6FAFF"/><stop offset=".12" stop-color="#78F2FD"/><stop offset=".42" stop-color="#36E2FB"/><stop offset=".72" stop-color="#22DEFB"/><stop offset=".9" stop-color="#40ECFF"/><stop offset="1" stop-color="#90F9FF"/></linearGradient>
+  + <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" width="1440" height="360"><title>Top Webstack</title><defs><linearGradient id="ltop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6FAFF"/><stop offset=".12" stop-color="#78F2FD"/><stop offset=".42" stop-color="#36E2FB"/><stop offset=".72" stop-color="#22DEFB"/><stop offset=".9" stop-color="#40ECFF"/><stop offset="1" stop-color="#90F9FF"/></linearGradient>
+
+public/brand/logo-horizontal-transparent.svg:1
+  - <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" width="1440" height="360"><title>Top Webstak</title><defs><linearGradient id="htop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6FAFF"/><stop offset=".12" stop-color="#78F2FD"/><stop offset=".42" stop-color="#36E2FB"/><stop offset=".72" stop-color="#22DEFB"/><stop offset=".9" stop-color="#40ECFF"/><stop offset="1" stop-color="#90F9FF"/></linearGradient>
+  + <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" width="1440" height="360"><title>Top Webstack</title><defs><linearGradient id="htop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6FAFF"/><stop offset=".12" stop-color="#78F2FD"/><stop offset=".42" stop-color="#36E2FB"/><stop offset=".72" stop-color="#22DEFB"/><stop offset=".9" stop-color="#40ECFF"/><stop offset="1" stop-color="#90F9FF"/></linearGradient>
+
+public/brand/logo-symbol.svg:1
+  - <svg xmlns="http://www.w3.org/2000/svg" viewBox="160 124 400 400" width="512" height="512"><title>Top Webstak symbol</title><defs><linearGradient id="stop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6FAFF"/><stop offset=".12" stop-color="#78F2FD"/><stop offset=".42" stop-color="#36E2FB"/><stop offset=".72" stop-color="#22DEFB"/><stop offset=".9" stop-color="#40ECFF"/><stop offset="1" stop-color="#90F9FF"/></linearGradient>
+  + <svg xmlns="http://www.w3.org/2000/svg" viewBox="160 124 400 400" width="512" height="512"><title>Top Webstack symbol</title><defs><linearGradient id="stop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6FAFF"/><stop offset=".12" stop-color="#78F2FD"/><stop offset=".42" stop-color="#36E2FB"/><stop offset=".72" stop-color="#22DEFB"/><stop offset=".9" stop-color="#40ECFF"/><stop offset="1" stop-color="#90F9FF"/></linearGradient>
+
+public/llms-full.txt:1
+  - # Top Webstak (מבית עדי פון תקשורת) — מידע מורחב
+  + # Top Webstack — מידע מורחב
+
+public/llms-full.txt:6
+  - Top Webstak היא סוכנות דיגיטל מבית עדי פון תקשורת, הממוקמת בזמיר 95, פרדס חנה-כרכור.
+  + Top Webstack היא סוכנות דיגיטל, הממוקמת בזמיר 95, פרדס חנה-כרכור.
+
+public/llms-full.txt:40
+  - - מי אנחנו, יצירת קשר ואמון: שאלות ותשובות על Top Webstak, יצירת קשר ואמון בעסק. https://adi-phone.co.il/faq/general
+  + - מי אנחנו, יצירת קשר ואמון: שאלות ותשובות על Top Webstack, יצירת קשר ואמון בעסק. https://adi-phone.co.il/faq/general
+
+public/llms.txt:1
+  - # Top Webstak (מבית עדי פון תקשורת)
+  + # Top Webstack
+
+public/llms.txt:7
+  - - שם: Top Webstak (מבית עדי פון תקשורת)
+  + - שם: Top Webstack
+
+public/llms.txt:72
+  - - [מי אנחנו, יצירת קשר ואמון](https://adi-phone.co.il/faq/general): שאלות ותשובות על Top Webstak, יצירת קשר ואמון בעסק.
+  + - [מי אנחנו, יצירת קשר ואמון](https://adi-phone.co.il/faq/general): שאלות ותשובות על Top Webstack, יצירת קשר ואמון בעסק.
+
+scripts/verify-seo-agent-titles.mjs:17
+  -   '/services/ecommerce': 'בניית חנות אינטרנטית לעסקים | Top Webstak',
+  +   '/services/ecommerce': 'בניית חנות אינטרנטית לעסקים | Top Webstack',
+
+scripts/verify-seo-agent-titles.mjs:18
+  -   '/services/analytics': 'אנליטיקס וניתוח נתונים לעסקים | Top Webstak',
+  +   '/services/analytics': 'אנליטיקס וניתוח נתונים לעסקים | Top Webstack',
+
+scripts/verify-seo-agent-titles.mjs:19
+  -   '/services/software-development': 'פיתוח תוכנה בהתאמה אישית | Top Webstak',
+  +   '/services/software-development': 'פיתוח תוכנה בהתאמה אישית | Top Webstack',
+
+scripts/verify-seo-agent-titles.mjs:20
+  -   '/services/ai': 'בינה מלאכותית (AI) לעסקים | Top Webstak',
+  +   '/services/ai': 'בינה מלאכותית (AI) לעסקים | Top Webstack',
+
+scripts/verify-seo-agent-titles.mjs:37
+  -   const doubled = (title.match(/ \| Top Webstak/g) || []).length > 1;
+  +   const doubled = (title.match(/ \| Top Webstack/g) || []).length > 1;
+
+seo-agent-apply/base-llms.ts:2
+  - export const BASE_LLMS_TXT = "# Top Webstak (מבית עדי פון תקשורת)\n\n> סוכנות דיגיטל מפרדס חנה-כרכור לבניית וקידום אתרים לעסקים קטנים ובינוניים בישראל.\n> בניית אתרים, קידום אורגני (SEO), קידום ממומן (PPC), קידום במנועי AI (AEO/GEO), חנויות אונליין, אפליקציות, עיצוב UI/UX, אנליטיקס, ענן ופתרונות AI.\n\nפרטי העסק:\n- שם: Top Webstak (מבית עדי פון תקשורת)\n- כתובת: זמיר 95, פרדס חנה-כרכור, ישראל\n- טלפון: +972-50-9159951\n- דוא\"ל: adiphoneseo@gmail.com, info@adi-phone.co.il, info@topwebstack.app\n- אזורי שירות: פרדס חנה-כרכור, חדרה, קיסריה, זכרון יעקב, בנימינה, אור עקיבא, נתניה, יוקנעם, עפולה, השרון, חיפה והקריות, הצפון (ובפריסה ארצית מרחוק)\n- שפה: עברית\n\n## עמודי מפתח\n- [דף הבית](https://adi-phone.co.il/): סקירת השירותים והעסק\n- [אודות](https://adi-phone.co.il/about): מי אנחנו\n- [צור קשר](https://adi-phone.co.il/contact): טלפון, דוא\"ל וטופס פנייה\n- [בלוג](https://adi-phone.co.il/blog): מדריכים וטיפים בנושאי דיגיטל\n- [כמה עולה בניית אתר ב-2026](https://adi-phone.co.il/blog/kama-oleh-bniyat-atar-2026): טווחי מחירים לדף נחיתה, אתר תדמית, חנות ומערכת\n- [מחירון בניית אתרים](https://adi-phone.co.il/pricing): מחירי פתיחה שקופים\n\n## שירותים\n- [בניית אתרים](https://adi-phone.co.il/services/web-development): אתרי תדמית, קטלוג ומערכות Web — מחירים, תהליך ודוגמאות\n- [בניית אתרי וורדפרס](https://adi-phone.co.il/services/wordpress)\n- [חנויות אונליין (איקומרס)](https://adi-phone.co.il/services/ecommerce)\n- [קידום אתרים אורגני (SEO)](https://adi-phone.co.il/services/seo)\n- [קידום ממומן (PPC)](https://adi-phone.co.il/services/ppc)\n- [כרטיס ביקור דיגיטלי](https://adi-phone.co.il/services/digital-business-card)\n- [בניית דף נחיתה](https://adi-phone.co.il/services/landing-pages)\n- [מערכת CRM מותאמת](https://adi-phone.co.il/services/crm)\n- [קידום אתרים לוקאלי](https://adi-phone.co.il/services/local-seo)\n- [אוטומציה לעסקים](https://adi-phone.co.il/services/automation)\n- [פרסום בפייסבוק ובאינסטגרם](https://adi-phone.co.il/services/ppc/meta-ads)\n- [פרסום בטיקטוק](https://adi-phone.co.il/services/ppc/tiktok-ads)\n- [קידום במנועי AI – AEO ו-GEO](https://adi-phone.co.il/services/aeo-geo)\n- [עסק ב-ChatGPT Business Hub](https://adi-phone.co.il/services/chatgpt-business-hub): תביעת פרופיל, אימות וניהול Insights\n- [פרסום ממומן ב-ChatGPT](https://adi-phone.co.il/services/chatgpt-ads): הקמת חשבון Ads Manager, מודעות וניהול קמפיינים\n- [פיתוח אפליקציות](https://adi-phone.co.il/services/mobile-apps)\n- [עיצוב UI/UX](https://adi-phone.co.il/services/ui-design)\n- [אנליטיקס וניתוח נתונים](https://adi-phone.co.il/services/analytics)\n- [פתרונות AI](https://adi-phone.co.il/services/ai)\n- [פיתוח תוכנה בהתאמה אישית](https://adi-phone.co.il/services/software-development)\n- [שירותי ענן](https://adi-phone.co.il/services/cloud)\n\n## עמודי שירות מקומיים\n- [בניית אתרים בפרדס חנה](https://adi-phone.co.il/services/bniyat-atarim-pardes-hana)\n- [בניית אתרים בחדרה](https://adi-phone.co.il/services/bniyat-atarim-hadera)\n- [בניית אתרים בקיסריה](https://adi-phone.co.il/services/bniyat-atarim-caesarea)\n- [בניית אתרים בזכרון יעקב](https://adi-phone.co.il/services/bniyat-atarim-zichron-yaakov)\n- [בניית אתרים בחיפה](https://adi-phone.co.il/services/bniyat-atarim-haifa)\n- [בניית אתרים בנתניה](https://adi-phone.co.il/services/bniyat-atarim-netanya)\n- [בניית אתרים באור עקיבא](https://adi-phone.co.il/services/bniyat-atarim-or-akiva)\n- [בניית אתרים בבנימינה](https://adi-phone.co.il/services/bniyat-atarim-binyamina)\n- [בניית אתרים ביוקנעם](https://adi-phone.co.il/services/bniyat-atarim-yokneam)\n- [בניית אתרים בעפולה](https://adi-phone.co.il/services/bniyat-atarim-afula)\n\n## אתרים לפי תחום\n- [בניית אתר לעורך דין ולמשרדי עורכי דין](https://adi-phone.co.il/services/web-development/lawyers)\n- [בניית אתר לקליניקה ולמטפלים](https://adi-phone.co.il/services/web-development/clinics)\n- [בניית אתר לרואה חשבון ולהנהלת חשבונות](https://adi-phone.co.il/services/web-development/accountants)\n\n## שאלות נפוצות\n- [שאלות נפוצות](https://adi-phone.co.il/faq): מרכז שאלות ותשובות על בניית אתרים, קידום אורגני, ממומן, AI, מחירים, אחסון ואמון\n- [קידום במנועי AI (AEO/GEO)](https://adi-phone.co.il/faq/aeo-geo): שאלות ותשובות על קידום ב-ChatGPT, ב-Gemini ובמנועי AI (AEO/GEO).\n- [בינה מלאכותית ובוטים](https://adi-phone.co.il/faq/ai-bots): שאלות ותשובות על בוטים, אוטומציה ופתרונות AI לעסקים.\n- [אוטומציה לעסקים](https://adi-phone.co.il/faq/automation): שאלות ותשובות על אוטומציה עסקית, בוט וואטסאפ וצ׳אט בוט.\n- [מערכת CRM מותאמת לעסק](https://adi-phone.co.il/faq/crm): שאלות ותשובות על מערכת ניהול לידים ולקוחות מותאמת.\n- [כרטיס ביקור דיגיטלי](https://adi-phone.co.il/faq/digital-business-card): שאלות ותשובות על כרטיס ביקור דיגיטלי לעסק.\n- [פרסום ממומן ב-ChatGPT](https://adi-phone.co.il/faq/chatgpt-ads): שאלות ותשובות על פרסום ממומן וקמפיינים ב-ChatGPT Ads.\n- [פרופיל עסקי ב-ChatGPT (Business Hub)](https://adi-phone.co.il/faq/chatgpt-business-hub): שאלות ותשובות על פרופיל עסקי ב-ChatGPT Business Hub.\n- [חנות אינטרנטית](https://adi-phone.co.il/faq/ecommerce): שאלות ותשובות על בניית חנות אונליין וסחר אלקטרוני.\n- [מי אנחנו, יצירת קשר ואמון](https://adi-phone.co.il/faq/general): שאלות ותשובות על Top Webstak, יצירת קשר ואמון בעסק.\n- [מילון מונחים](https://adi-phone.co.il/faq/glossary): הסברים קצרים למונחים נפוצים באתרים, בקידום ובשיווק דיגיטלי.\n- [דף נחיתה](https://adi-phone.co.il/faq/landing-page): שאלות ותשובות על בניית דפי נחיתה שממירים פניות.\n- [בניית אתרים לפי אזור](https://adi-phone.co.il/faq/local-areas): שאלות ותשובות על בניית אתרים באזורי השרון, חיפה והסביבה.\n- [קידום מקומי וגוגל העסק שלי](https://adi-phone.co.il/faq/local-seo): שאלות ותשובות על קידום מקומי ופרופיל העסק בגוגל.\n- [פיתוח אפליקציות](https://adi-phone.co.il/faq/mobile-apps): שאלות ותשובות על פיתוח אפליקציות לנייד ולעסקים.\n- [חששות, התנגדויות והשוואות](https://adi-phone.co.il/faq/objections): תשובות לחששות נפוצים ולהשוואות מול אפשרויות אחרות.\n- [בעלות, דומיין, אחסון, אבטחה, נגישות ופרטיות](https://adi-phone.co.il/faq/ownership-hosting-security): שאלות ותשובות על בעלות באתר, דומיין, אחסון, אבטחה, נגישות ופרטיות.\n- [קמפיינים ממומנים: גוגל, פייסבוק ואינסטגרם](https://adi-phone.co.il/faq/ppc): שאלות ותשובות על פרסום ממומן בגוגל, בפייסבוק ובאינסטגרם.\n- [מחירים ועלויות](https://adi-phone.co.il/faq/pricing): שאלות ותשובות על מחירי בניית אתרים, תחזוקה ושירותים נלווים.\n- [אפליקציית Sentry Guard לרכב](https://adi-phone.co.il/faq/sentry-guard): שאלות ותשובות על אפליקציית Sentry Guard לרכב.\n- [קידום אתרים אורגני (SEO)](https://adi-phone.co.il/faq/seo): שאלות ותשובות על קידום אתרים אורגני בגוגל (SEO).\n- [סושיאל ורשתות חברתיות](https://adi-phone.co.il/faq/social): שאלות ותשובות על ניהול וקידום ברשתות חברתיות.\n- [עיצוב UI/UX, פיתוח מערכות, אנליטיקס וענן](https://adi-phone.co.il/faq/ui-software-analytics-cloud): שאלות ותשובות על עיצוב ממשק, פיתוח מערכות, אנליטיקס ושירותי ענן.\n- [אתרים לפי תחום עסק](https://adi-phone.co.il/faq/verticals): שאלות ותשובות על אתרים לעורכי דין, קליניקות, רואי חשבון ותחומים נוספים.\n- [בניית אתרים ווורדפרס](https://adi-phone.co.il/faq/web-development): שאלות ותשובות על בניית אתרים ועל אתרי וורדפרס.\n\n## אזורי שירות\n- אזורי שירות: פרדס חנה-כרכור, חדרה, קיסריה, זכרון יעקב, חיפה, ובכל הארץ\n";
+  + export const BASE_LLMS_TXT = "# Top Webstack\n\n> סוכנות דיגיטל מפרדס חנה-כרכור לבניית וקידום אתרים לעסקים קטנים ובינוניים בישראל.\n> בניית אתרים, קידום אורגני (SEO), קידום ממומן (PPC), קידום במנועי AI (AEO/GEO), חנויות אונליין, אפליקציות, עיצוב UI/UX, אנליטיקס, ענן ופתרונות AI.\n\nפרטי העסק:\n- שם: Top Webstack\n- כתובת: זמיר 95, פרדס חנה-כרכור, ישראל\n- טלפון: +972-50-9159951\n- דוא\"ל: adiphoneseo@gmail.com, info@adi-phone.co.il, info@topwebstack.app\n- אזורי שירות: פרדס חנה-כרכור, חדרה, קיסריה, זכרון יעקב, בנימינה, אור עקיבא, נתניה, יוקנעם, עפולה, השרון, חיפה והקריות, הצפון (ובפריסה ארצית מרחוק)\n- שפה: עברית\n\n## עמודי מפתח\n- [דף הבית](https://adi-phone.co.il/): סקירת השירותים והעסק\n- [אודות](https://adi-phone.co.il/about): מי אנחנו\n- [צור קשר](https://adi-phone.co.il/contact): טלפון, דוא\"ל וטופס פנייה\n- [בלוג](https://adi-phone.co.il/blog): מדריכים וטיפים בנושאי דיגיטל\n- [כמה עולה בניית אתר ב-2026](https://adi-phone.co.il/blog/kama-oleh-bniyat-atar-2026): טווחי מחירים לדף נחיתה, אתר תדמית, חנות ומערכת\n- [מחירון בניית אתרים](https://adi-phone.co.il/pricing): מחירי פתיחה שקופים\n\n## שירותים\n- [בניית אתרים](https://adi-phone.co.il/services/web-development): אתרי תדמית, קטלוג ומערכות Web — מחירים, תהליך ודוגמאות\n- [בניית אתרי וורדפרס](https://adi-phone.co.il/services/wordpress)\n- [חנויות אונליין (איקומרס)](https://adi-phone.co.il/services/ecommerce)\n- [קידום אתרים אורגני (SEO)](https://adi-phone.co.il/services/seo)\n- [קידום ממומן (PPC)](https://adi-phone.co.il/services/ppc)\n- [כרטיס ביקור דיגיטלי](https://adi-phone.co.il/services/digital-business-card)\n- [בניית דף נחיתה](https://adi-phone.co.il/services/landing-pages)\n- [מערכת CRM מותאמת](https://adi-phone.co.il/services/crm)\n- [קידום אתרים לוקאלי](https://adi-phone.co.il/services/local-seo)\n- [אוטומציה לעסקים](https://adi-phone.co.il/services/automation)\n- [פרסום בפייסבוק ובאינסטגרם](https://adi-phone.co.il/services/ppc/meta-ads)\n- [פרסום בטיקטוק](https://adi-phone.co.il/services/ppc/tiktok-ads)\n- [קידום במנועי AI – AEO ו-GEO](https://adi-phone.co.il/services/aeo-geo)\n- [עסק ב-ChatGPT Business Hub](https://adi-phone.co.il/services/chatgpt-business-hub): תביעת פרופיל, אימות וניהול Insights\n- [פרסום ממומן ב-ChatGPT](https://adi-phone.co.il/services/chatgpt-ads): הקמת חשבון Ads Manager, מודעות וניהול קמפיינים\n- [פיתוח אפליקציות](https://adi-phone.co.il/services/mobile-apps)\n- [עיצוב UI/UX](https://adi-phone.co.il/services/ui-design)\n- [אנליטיקס וניתוח נתונים](https://adi-phone.co.il/services/analytics)\n- [פתרונות AI](https://adi-phone.co.il/services/ai)\n- [פיתוח תוכנה בהתאמה אישית](https://adi-phone.co.il/services/software-development)\n- [שירותי ענן](https://adi-phone.co.il/services/cloud)\n\n## עמודי שירות מקומיים\n- [בניית אתרים בפרדס חנה](https://adi-phone.co.il/services/bniyat-atarim-pardes-hana)\n- [בניית אתרים בחדרה](https://adi-phone.co.il/services/bniyat-atarim-hadera)\n- [בניית אתרים בקיסריה](https://adi-phone.co.il/services/bniyat-atarim-caesarea)\n- [בניית אתרים בזכרון יעקב](https://adi-phone.co.il/services/bniyat-atarim-zichron-yaakov)\n- [בניית אתרים בחיפה](https://adi-phone.co.il/services/bniyat-atarim-haifa)\n- [בניית אתרים בנתניה](https://adi-phone.co.il/services/bniyat-atarim-netanya)\n- [בניית אתרים באור עקיבא](https://adi-phone.co.il/services/bniyat-atarim-or-akiva)\n- [בניית אתרים בבנימינה](https://adi-phone.co.il/services/bniyat-atarim-binyamina)\n- [בניית אתרים ביוקנעם](https://adi-phone.co.il/services/bniyat-atarim-yokneam)\n- [בניית אתרים בעפולה](https://adi-phone.co.il/services/bniyat-atarim-afula)\n\n## אתרים לפי תחום\n- [בניית אתר לעורך דין ולמשרדי עורכי דין](https://adi-phone.co.il/services/web-development/lawyers)\n- [בניית אתר לקליניקה ולמטפלים](https://adi-phone.co.il/services/web-development/clinics)\n- [בניית אתר לרואה חשבון ולהנהלת חשבונות](https://adi-phone.co.il/services/web-development/accountants)\n\n## שאלות נפוצות\n- [שאלות נפוצות](https://adi-phone.co.il/faq): מרכז שאלות ותשובות על בניית אתרים, קידום אורגני, ממומן, AI, מחירים, אחסון ואמון\n- [קידום במנועי AI (AEO/GEO)](https://adi-phone.co.il/faq/aeo-geo): שאלות ותשובות על קידום ב-ChatGPT, ב-Gemini ובמנועי AI (AEO/GEO).\n- [בינה מלאכותית ובוטים](https://adi-phone.co.il/faq/ai-bots): שאלות ותשובות על בוטים, אוטומציה ופתרונות AI לעסקים.\n- [אוטומציה לעסקים](https://adi-phone.co.il/faq/automation): שאלות ותשובות על אוטומציה עסקית, בוט וואטסאפ וצ׳אט בוט.\n- [מערכת CRM מותאמת לעסק](https://adi-phone.co.il/faq/crm): שאלות ותשובות על מערכת ניהול לידים ולקוחות מותאמת.\n- [כרטיס ביקור דיגיטלי](https://adi-phone.co.il/faq/digital-business-card): שאלות ותשובות על כרטיס ביקור דיגיטלי לעסק.\n- [פרסום ממומן ב-ChatGPT](https://adi-phone.co.il/faq/chatgpt-ads): שאלות ותשובות על פרסום ממומן וקמפיינים ב-ChatGPT Ads.\n- [פרופיל עסקי ב-ChatGPT (Business Hub)](https://adi-phone.co.il/faq/chatgpt-business-hub): שאלות ותשובות על פרופיל עסקי ב-ChatGPT Business Hub.\n- [חנות אינטרנטית](https://adi-phone.co.il/faq/ecommerce): שאלות ותשובות על בניית חנות אונליין וסחר אלקטרוני.\n- [מי אנחנו, יצירת קשר ואמון](https://adi-phone.co.il/faq/general): שאלות ותשובות על Top Webstack, יצירת קשר ואמון בעסק.\n- [מילון מונחים](https://adi-phone.co.il/faq/glossary): הסברים קצרים למונחים נפוצים באתרים, בקידום ובשיווק דיגיטלי.\n- [דף נחיתה](https://adi-phone.co.il/faq/landing-page): שאלות ותשובות על בניית דפי נחיתה שממירים פניות.\n- [בניית אתרים לפי אזור](https://adi-phone.co.il/faq/local-areas): שאלות ותשובות על בניית אתרים באזורי השרון, חיפה והסביבה.\n- [קידום מקומי וגוגל העסק שלי](https://adi-phone.co.il/faq/local-seo): שאלות ותשובות על קידום מקומי ופרופיל העסק בגוגל.\n- [פיתוח אפליקציות](https://adi-phone.co.il/faq/mobile-apps): שאלות ותשובות על פיתוח אפליקציות לנייד ולעסקים.\n- [חששות, התנגדויות והשוואות](https://adi-phone.co.il/faq/objections): תשובות לחששות נפוצים ולהשוואות מול אפשרויות אחרות.\n- [בעלות, דומיין, אחסון, אבטחה, נגישות ופרטיות](https://adi-phone.co.il/faq/ownership-hosting-security): שאלות ותשובות על בעלות באתר, דומיין, אחסון, אבטחה, נגישות ופרטיות.\n- [קמפיינים ממומנים: גוגל, פייסבוק ואינסטגרם](https://adi-phone.co.il/faq/ppc): שאלות ותשובות על פרסום ממומן בגוגל, בפייסבוק ובאינסטגרם.\n- [מחירים ועלויות](https://adi-phone.co.il/faq/pricing): שאלות ותשובות על מחירי בניית אתרים, תחזוקה ושירותים נלווים.\n- [אפליקציית Sentry Guard לרכב](https://adi-phone.co.il/faq/sentry-guard): שאלות ותשובות על אפליקציית Sentry Guard לרכב.\n- [קידום אתרים אורגני (SEO)](https://adi-phone.co.il/faq/seo): שאלות ותשובות על קידום אתרים אורגני בגוגל (SEO).\n- [סושיאל ורשתות חברתיות](https://adi-phone.co.il/faq/social): שאלות ותשובות על ניהול וקידום ברשתות חברתיות.\n- [עיצוב UI/UX, פיתוח מערכות, אנליטיקס וענן](https://adi-phone.co.il/faq/ui-software-analytics-cloud): שאלות ותשובות על עיצוב ממשק, פיתוח מערכות, אנליטיקס ושירותי ענן.\n- [אתרים לפי תחום עסק](https://adi-phone.co.il/faq/verticals): שאלות ותשובות על אתרים לעורכי דין, קליניקות, רואי חשבון ותחומים נוספים.\n- [בניית אתרים ווורדפרס](https://adi-phone.co.il/faq/web-development): שאלות ותשובות על בניית אתרים ועל אתרי וורדפרס.\n\n## אזורי שירות\n- אזורי שירות: פרדס חנה-כרכור, חדרה, קיסריה, זכרון יעקב, חיפה, ובכל הארץ\n";
+
+seo-agent-apply/base-llms.txt:1
+  - # Top Webstak (מבית עדי פון תקשורת)
+  + # Top Webstack
+
+seo-agent-apply/base-llms.txt:7
+  - - שם: Top Webstak (מבית עדי פון תקשורת)
+  + - שם: Top Webstack
+
+seo-agent-apply/base-llms.txt:72
+  - - [מי אנחנו, יצירת קשר ואמון](https://adi-phone.co.il/faq/general): שאלות ותשובות על Top Webstak, יצירת קשר ואמון בעסק.
+  + - [מי אנחנו, יצירת קשר ואמון](https://adi-phone.co.il/faq/general): שאלות ותשובות על Top Webstack, יצירת קשר ואמון בעסק.
+
+seo-agent-apply/merge-metadata.ts:31
+  -     (typeof meta.title === 'string' ? meta.title : 'Top Webstak');
+  +     (typeof meta.title === 'string' ? meta.title : 'Top Webstack');
+
+seo-agent-apply/metadata.test.ts:9
+  - const SUFFIX = ' | Top Webstak';
+  + const SUFFIX = ' | Top Webstack';
+
+seo-agent-apply/metadata.test.ts:13
+  -   '/services/ecommerce': 'בניית חנות אינטרנטית לעסקים | Top Webstak',
+  +   '/services/ecommerce': 'בניית חנות אינטרנטית לעסקים | Top Webstack',
+
+seo-agent-apply/metadata.test.ts:14
+  -   '/services/analytics': 'אנליטיקס וניתוח נתונים לעסקים | Top Webstak',
+  +   '/services/analytics': 'אנליטיקס וניתוח נתונים לעסקים | Top Webstack',
+
+seo-agent-apply/metadata.test.ts:15
+  -   '/services/software-development': 'פיתוח תוכנה בהתאמה אישית | Top Webstak',
+  +   '/services/software-development': 'פיתוח תוכנה בהתאמה אישית | Top Webstack',
+
+seo-agent-apply/metadata.test.ts:16
+  -   '/services/ai': 'בינה מלאכותית (AI) לעסקים | Top Webstak',
+  +   '/services/ai': 'בינה מלאכותית (AI) לעסקים | Top Webstack',
+
+seo-agent-apply/metadata.test.ts:22
+  -     title: 'בניית חנות אינטרנטית לעסקים | Top Webstak | פתרונות מסחר מתקדמים',
+  +     title: 'בניית חנות אינטרנטית לעסקים | Top Webstack | פתרונות מסחר מתקדמים',
+
+seo-agent-apply/metadata.test.ts:27
+  -     title: 'שירותי אנליטיקס וניתוח נתונים | Top Webstak | קבלת החלטות מבוססות דאטה',
+  +     title: 'שירותי אנליטיקס וניתוח נתונים | Top Webstack | קבלת החלטות מבוססות דאטה',
+
+seo-agent-apply/metadata.test.ts:32
+  -     title: 'פיתוח תוכנה בהתאמה אישית | Top Webstak | בניית מערכות Web ו-Desktop',
+  +     title: 'פיתוח תוכנה בהתאמה אישית | Top Webstack | בניית מערכות Web ו-Desktop',
+
+seo-agent-apply/metadata.test.ts:37
+  -     title: 'שירותי בינה מלאכותית (AI) לעסקים | Top Webstak | פתרונות AI מתקדמים',
+  +     title: 'שירותי בינה מלאכותית (AI) לעסקים | Top Webstack | פתרונות AI מתקדמים',
+
+seo-agent-apply/metadata.test.ts:87
+  -       { title: 'מחירון חדש | Top Webstak', description: 'חדש' }
+  +       { title: 'מחירון חדש | Top Webstack', description: 'חדש' }
+
+seo-agent-apply/metadata.test.ts:90
+  -     assert.equal(rendered, 'מחירון חדש | Top Webstak');
+  +     assert.equal(rendered, 'מחירון חדש | Top Webstack');
+
+seo-agent-apply/metadata.test.ts:122
+  -       metaTitle: 'כותרת מעודכנת | Top Webstak',
+  +       metaTitle: 'כותרת מעודכנת | Top Webstack',
+
+seo-agent-apply/metadata.test.ts:124
+  -     assert.equal(second.state.pages['/blog/x'].title, 'כותרת מעודכנת | Top Webstak');
+  +     assert.equal(second.state.pages['/blog/x'].title, 'כותרת מעודכנת | Top Webstack');
+
+seo-agent-apply/override.ts:35
+  -  * Root layout title.template is `%s | Top Webstak`.
+  +  * Root layout title.template is `%s | Top Webstack`.
+
+seo-agent-apply/override.ts:40
+  -  * as `{ absolute }` so `| Top Webstak` is not appended again.
+  +  * as `{ absolute }` so `| Top Webstack` is not appended again.

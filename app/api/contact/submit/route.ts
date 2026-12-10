@@ -37,7 +37,7 @@ const sendCustomerEmail = async (data: {
   }
 
   return resend.emails.send({
-    from: 'AdiPhone <noreply@adi-phone.co.il>',
+    from: 'Top Webstack <noreply@adi-phone.co.il>',
     to: data.email,
     replyTo: 'shlomiandadi@gmail.com',
     subject: 'תודה שפנית אלינו - עדי פון תקשורת',
@@ -78,7 +78,7 @@ const sendAdminEmail = async (data: {
   }
 
   return resend.emails.send({
-    from: 'AdiPhone <noreply@adi-phone.co.il>',
+    from: 'Top Webstack <noreply@adi-phone.co.il>',
     to: 'shlomiandadi@gmail.com',
     replyTo: data.email && data.email !== LEAD_PLACEHOLDER_EMAIL ? data.email : 'shlomiandadi@gmail.com',
     subject: 'פנייה חדשה - טופס יצירת קשר',

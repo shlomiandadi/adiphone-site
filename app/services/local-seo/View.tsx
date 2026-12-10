@@ -47,7 +47,7 @@ const WHY = [
   {
     title: 'עובדים מהשרון והצפון',
     description:
-      'Top Webstak יושבת בפרדס חנה ומכירה חיפוש מקומי באזור. יש עמודי בניית אתרים לפי יישוב — לא טקסט מוחלף בשם העיר.',
+      'Top Webstack יושבת בפרדס חנה ומכירה חיפוש מקומי באזור. יש עמודי בניית אתרים לפי יישוב — לא טקסט מוחלף בשם העיר.',
     icon: FaMapMarkerAlt,
   },
   {
@@ -127,7 +127,7 @@ export default function LocalSeoView() {
       ]}
       processTitle="תהליך העבודה"
       process={PROCESS}
-      whyTitle="למה Top Webstak"
+      whyTitle="למה Top Webstack"
       whyItems={WHY}
       faq={FAQ}
       serviceKey="local-seo"

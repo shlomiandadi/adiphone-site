@@ -116,7 +116,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const type = inferProjectType(project);
   const title =
     (project.metaTitle && project.metaTitle.trim()) ||
-    `${project.name} – ${type} | תיק עבודות Top Webstak`;
+    `${project.name} – ${type} | תיק עבודות Top Webstack`;
   return mergeSeoAgentMetadata(`/portfolio/${project.slug}`, {
     title: { absolute: title },
     description,

@@ -5,12 +5,12 @@
 [build.environment]
   NEXT_TELEMETRY_DISABLED = "1"
   NODE_VERSION = "20"
-  NEXT_PUBLIC_API_URL = "https://adi-phone.co.il"
+  NEXT_PUBLIC_API_URL = "https://topwebstack.co.il"
   EMAIL_HOST = "smtp.gmail.com"
   EMAIL_PORT = "587"
   EMAIL_USER = "shlomiandadi@gmail.com"
   ADMIN_EMAIL = "shlomiandadi@gmail.com"
-  NEXT_PUBLIC_SITE_URL = "https://adi-phone.co.il"
+  NEXT_PUBLIC_SITE_URL = "https://topwebstack.co.il"
   NPM_FLAGS = "--legacy-peer-deps"
   # EMAIL_PASS and ADMIN_PASSWORD must be set in the Netlify UI. Never commit them.
 
@@ -56,7 +56,7 @@
     # Ahrefs, Cloudinary, Unsplash, Google Maps, self-hosted Heebo, Netlify).
     # YouTube/Vimeo are not embedded. Not enforcing — safe for /api and /admin.
     Content-Security-Policy = "upgrade-insecure-requests"
-    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.gstatic.com https://connect.facebook.net https://analytics.ahrefs.com https://tag.netlify.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com https://www.gstatic.com; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.google.com https://www.google.co.il https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.facebook.com https://connect.facebook.net https://*.facebook.com https://res.cloudinary.com https://images.unsplash.com https://analytics.ahrefs.com https://seo-agent-tools.netlify.app https://app.netlify.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://www.facebook.com https://connect.facebook.net https://graph.facebook.com https://*.facebook.com https://analytics.ahrefs.com https://res.cloudinary.com https://images.unsplash.com https://*.netlify.app https://*.netlify.com https://app.netlify.com https://tag.netlify.com https://adi-phone.co.il https://www.adi-phone.co.il https://seo.adi-phone.co.il https://leads.adi-phone.co.il https://wa.me https://api.whatsapp.com; frame-src 'self' https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.google.com/maps https://td.doubleclick.net https://rd.doubleclick.net https://www.facebook.com https://bid.g.doubleclick.net https://app.netlify.com https://tag.netlify.com; worker-src 'self' blob:; media-src 'self' https://res.cloudinary.com blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com https://wa.me; frame-ancestors 'none'"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.gstatic.com https://connect.facebook.net https://analytics.ahrefs.com https://tag.netlify.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com https://www.gstatic.com; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.google.com https://www.google.co.il https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.facebook.com https://connect.facebook.net https://*.facebook.com https://res.cloudinary.com https://images.unsplash.com https://analytics.ahrefs.com https://seo-agent-tools.netlify.app https://app.netlify.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://www.facebook.com https://connect.facebook.net https://graph.facebook.com https://*.facebook.com https://analytics.ahrefs.com https://res.cloudinary.com https://images.unsplash.com https://*.netlify.app https://*.netlify.com https://app.netlify.com https://tag.netlify.com https://topwebstack.co.il https://www.topwebstack.co.il https://adi-phone.co.il https://www.adi-phone.co.il https://seo.adi-phone.co.il https://leads.adi-phone.co.il https://wa.me https://api.whatsapp.com; frame-src 'self' https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.google.com/maps https://td.doubleclick.net https://rd.doubleclick.net https://www.facebook.com https://bid.g.doubleclick.net https://app.netlify.com https://tag.netlify.com; worker-src 'self' blob:; media-src 'self' https://res.cloudinary.com blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com https://wa.me; frame-ancestors 'none'"
     Access-Control-Allow-Origin = "*"
     Access-Control-Allow-Methods = "GET, POST, PUT, DELETE, OPTIONS"
     Access-Control-Allow-Headers = "X-Requested-With, Content-Type, Authorization"
@@ -109,6 +109,1333 @@
     Cache-Control = "public, max-age=31536000, immutable"
     Netlify-CDN-Cache-Control = "public, max-age=31536000, immutable, durable"
     Netlify-Vary = "query"
+
+# BEGIN domain-move (auto-generated from domain-move-map.csv; do not edit manually)
+
+[[redirects]]
+  from = "https://adi-phone.co.il/sitemap.xml"
+  to = "/sitemap.xml"
+  status = 200
+
+[[redirects]]
+  from = "https://adi-phone.co.il/robots.txt"
+  to = "/robots.txt"
+  status = 200
+
+[[redirects]]
+  from = "https://adi-phone.co.il/api/seo-agent/webhook"
+  to = "/api/seo-agent/webhook"
+  status = 200
+
+[[redirects]]
+  from = "https://adi-phone.co.il/api/contact"
+  to = "/api/contact"
+  status = 200
+
+[[redirects]]
+  from = "https://adi-phone.co.il/api/contact/submit"
+  to = "/api/contact/submit"
+  status = 200
+
+[[redirects]]
+  from = "https://adi-phone.co.il/api/newsletter"
+  to = "/api/newsletter"
+  status = 200
+
+[[redirects]]
+  from = "https://adi-phone.co.il/api/chatbot"
+  to = "/api/chatbot"
+  status = 200
+
+[[redirects]]
+  from = "https://adi-phone.co.il/3922d73ad9b882e1ec99f938655295f3.txt"
+  to = "/3922d73ad9b882e1ec99f938655295f3.txt"
+  status = 200
+
+[[redirects]]
+  from = "https://adi-phone.co.il/.well-known/*"
+  to = "/.well-known/:splat"
+  status = 200
+
+[[redirects]]
+  from = "https://adi-phone.co.il/a-cellular-lab-in-hadera/telephone/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/a-cellular-lab-in-hadera/telephone/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/galaxy-5-screen-replacement/גלסי-5/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/galaxy-5-screen-replacement/גלסי-5/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/galaxy-5-screen-replacement/%D7%92%D7%9C%D7%A1%D7%99-5/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/galaxy-5-screen-replacement/%D7%92%D7%9C%D7%A1%D7%99-5/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/replacing-a-charging-socket/שקע-טעינה-ערוך/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/replacing-a-charging-socket/שקע-טעינה-ערוך/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/replacing-a-charging-socket/%D7%A9%D7%A7%D7%A2-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%A2%D7%A8%D7%95%D7%9A/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/replacing-a-charging-socket/%D7%A9%D7%A7%D7%A2-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%A2%D7%A8%D7%95%D7%9A/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/electronic-components/תמונה-עדי-פון-ערוך/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/electronic-components/תמונה-עדי-פון-ערוך/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/electronic-components/%D7%AA%D7%9E%D7%95%D7%A0%D7%94-%D7%A2%D7%93%D7%99-%D7%A4%D7%95%D7%9F-%D7%A2%D7%A8%D7%95%D7%9A/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/electronic-components/%D7%AA%D7%9E%D7%95%D7%A0%D7%94-%D7%A2%D7%93%D7%99-%D7%A4%D7%95%D7%9F-%D7%A2%D7%A8%D7%95%D7%9A/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/a-cellular-lab-in-haifa/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/a-cellular-lab-in-haifa/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/a-cellular-lab-in-hadera/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/a-cellular-lab-in-hadera/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/galaxy-screen-replacement/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/galaxy-screen-replacement/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/screen-repair/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/screen-repair/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/feed/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/feed/"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-login.php"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-login.php"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/xmlrpc.php"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/xmlrpc.php"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/04/mobile.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/04/mobile.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/תמונה-עדי-פון-ערוך.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/תמונה-עדי-פון-ערוך.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/%D7%AA%D7%9E%D7%95%D7%A0%D7%94-%D7%A2%D7%93%D7%99-%D7%A4%D7%95%D7%9F-%D7%A2%D7%A8%D7%95%D7%9A.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/%D7%AA%D7%9E%D7%95%D7%A0%D7%94-%D7%A2%D7%93%D7%99-%D7%A4%D7%95%D7%9F-%D7%A2%D7%A8%D7%95%D7%9A.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/שקע-טעינה-ערוך.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/שקע-טעינה-ערוך.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/%D7%A9%D7%A7%D7%A2-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%A2%D7%A8%D7%95%D7%9A.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/%D7%A9%D7%A7%D7%A2-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%A2%D7%A8%D7%95%D7%9A.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/גלסי-5-257x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/גלסי-5-257x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/%D7%92%D7%9C%D7%A1%D7%99-5-257x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/%D7%92%D7%9C%D7%A1%D7%99-5-257x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/גלקסי-7-ערוך-169x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/גלקסי-7-ערוך-169x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/%D7%92%D7%9C%D7%A7%D7%A1%D7%99-7-%D7%A2%D7%A8%D7%95%D7%9A-169x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/%D7%92%D7%9C%D7%A7%D7%A1%D7%99-7-%D7%A2%D7%A8%D7%95%D7%9A-169x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/תיקון-סמארטפון-ערוך.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/תיקון-סמארטפון-ערוך.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/%D7%AA%D7%99%D7%A7%D7%95%D7%9F-%D7%A1%D7%9E%D7%90%D7%A8%D7%98%D7%A4%D7%95%D7%9F-%D7%A2%D7%A8%D7%95%D7%9A.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/%D7%AA%D7%99%D7%A7%D7%95%D7%9F-%D7%A1%D7%9E%D7%90%D7%A8%D7%98%D7%A4%D7%95%D7%9F-%D7%A2%D7%A8%D7%95%D7%9A.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/04/PardesHannaKarkur.svg.png"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/04/PardesHannaKarkur.svg.png"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/שקע-טעינה-ערוך-169x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/שקע-טעינה-ערוך-169x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/%D7%A9%D7%A7%D7%A2-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%A2%D7%A8%D7%95%D7%9A-169x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/%D7%A9%D7%A7%D7%A2-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%A2%D7%A8%D7%95%D7%9A-169x300.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/גלסי-5.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/גלסי-5.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/%D7%92%D7%9C%D7%A1%D7%99-5.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/%D7%92%D7%9C%D7%A1%D7%99-5.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/04/telephone.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/04/telephone.jpg"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/uploads/2019/02/phone.png"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/uploads/2019/02/phone.png"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-content/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-content/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-admin/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-admin/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-includes/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-includes/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/wp-json/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/wp-json/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/a-cellular-lab-in-*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/a-cellular-lab-in-*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/galaxy-*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/galaxy-*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/replacing-a-charging-socket*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/replacing-a-charging-socket*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/screen-repair*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/screen-repair*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/electronic-components*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/electronic-components*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/feed*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/feed*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/category/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/category/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/tag/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/tag/*"
+  to = "/410.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/tag/בנייה-וקידום-אתרים-מקצועיים"
+  to = "https://topwebstack.co.il"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/tag/בנייה-וקידום-אתרים-מקצועיים"
+  to = "https://topwebstack.co.il"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/tag/%D7%91%D7%A0%D7%99%D7%99%D7%94-%D7%95%D7%A7%D7%99%D7%93%D7%95%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%9D-%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%99%D7%9D"
+  to = "https://topwebstack.co.il"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/tag/%D7%91%D7%A0%D7%99%D7%99%D7%94-%D7%95%D7%A7%D7%99%D7%93%D7%95%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%9D-%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%99%D7%9D"
+  to = "https://topwebstack.co.il"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/services/organic-seo"
+  to = "https://topwebstack.co.il/services/seo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/services/organic-seo"
+  to = "https://topwebstack.co.il/services/seo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/services/paid-promotion"
+  to = "https://topwebstack.co.il/services/ppc"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/services/paid-promotion"
+  to = "https://topwebstack.co.il/services/ppc"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/services/app-development"
+  to = "https://topwebstack.co.il/services/mobile-apps"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/services/app-development"
+  to = "https://topwebstack.co.il/services/mobile-apps"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/services/software"
+  to = "https://topwebstack.co.il/services/software-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/services/software"
+  to = "https://topwebstack.co.il/services/software-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/nyhvl-kmpyynym-mmvmnym"
+  to = "https://topwebstack.co.il/blog/nyhvl-kmpyyn-mmvmn"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/nyhvl-kmpyynym-mmvmnym"
+  to = "https://topwebstack.co.il/blog/nyhvl-kmpyyn-mmvmn"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/aeo"
+  to = "https://topwebstack.co.il/blog/What-is-AEO-Answer-Engine-Optimization-and-Why-Does-It-Change"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/aeo"
+  to = "https://topwebstack.co.il/blog/What-is-AEO-Answer-Engine-Optimization-and-Why-Does-It-Change"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/bnyyt-atrym-prds-chnh"
+  to = "https://topwebstack.co.il/services/bniyat-atarim-pardes-hana"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/bnyyt-atrym-prds-chnh"
+  to = "https://topwebstack.co.il/services/bniyat-atarim-pardes-hana"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/bnyyt-atr-ayntrnt-chyph"
+  to = "https://topwebstack.co.il/services/bniyat-atarim-haifa"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/bnyyt-atr-ayntrnt-chyph"
+  to = "https://topwebstack.co.il/services/bniyat-atarim-haifa"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/building-websites-for-businesses"
+  to = "https://topwebstack.co.il/blog/bnyyt-atrym-laskym-ktnym"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/building-websites-for-businesses"
+  to = "https://topwebstack.co.il/blog/bnyyt-atrym-laskym-ktnym"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/kmpyynym-mmvmnym"
+  to = "https://topwebstack.co.il/blog/nyhvl-kmpyyn-mmvmn"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/kmpyynym-mmvmnym"
+  to = "https://topwebstack.co.il/blog/nyhvl-kmpyyn-mmvmn"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/kydvm-mmvmn-ppc"
+  to = "https://topwebstack.co.il/services/ppc"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/kydvm-mmvmn-ppc"
+  to = "https://topwebstack.co.il/services/ppc"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/top-webstack"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/top-webstack"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/kyshvrym-mhyrym"
+  to = "https://topwebstack.co.il/blog/mh-zh-kydvm-avrgny"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/kyshvrym-mhyrym"
+  to = "https://topwebstack.co.il/blog/mh-zh-kydvm-avrgny"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/ptrvnvt-ai-mtkdmym"
+  to = "https://topwebstack.co.il/blog/ptrvnvt-bynh-mlakvtyt"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/ptrvnvt-ai-mtkdmym"
+  to = "https://topwebstack.co.il/blog/ptrvnvt-bynh-mlakvtyt"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/thlyk-habvdh-shlnv"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/thlyk-habvdh-shlnv"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/ady-pvn-tkshvrt"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/ady-pvn-tkshvrt"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/mvknym-lhtchyl"
+  to = "https://topwebstack.co.il/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/mvknym-lhtchyl"
+  to = "https://topwebstack.co.il/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/htknvlvgyvt-shlnv"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/htknvlvgyvt-shlnv"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/hchzvn-shlnv"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/hchzvn-shlnv"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/shyrvty-ann"
+  to = "https://topwebstack.co.il/services/cloud"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/shyrvty-ann"
+  to = "https://topwebstack.co.il/services/cloud"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/avdvt-hchbrh"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/avdvt-hchbrh"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/bnyyh-vkydvm-atrym-mktsvayym"
+  to = "https://topwebstack.co.il/services/web-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/bnyyh-vkydvm-atrym-mktsvayym"
+  to = "https://topwebstack.co.il/services/web-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/hshyrvtym-shlnv"
+  to = "https://topwebstack.co.il/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/hshyrvtym-shlnv"
+  to = "https://topwebstack.co.il/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/ai-laskym-ktnym"
+  to = "https://topwebstack.co.il/blog/ptrvnvt-bynh-mlakvtyt"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/ai-laskym-ktnym"
+  to = "https://topwebstack.co.il/blog/ptrvnvt-bynh-mlakvtyt"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/kydvm-atrym-laskym-ktnym"
+  to = "https://topwebstack.co.il/blog/mh-zh-kydvm-avrgny"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/kydvm-atrym-laskym-ktnym"
+  to = "https://topwebstack.co.il/blog/mh-zh-kydvm-avrgny"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/pytvch-aplyktsyvt"
+  to = "https://topwebstack.co.il/services/mobile-apps"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/pytvch-aplyktsyvt"
+  to = "https://topwebstack.co.il/services/mobile-apps"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/ptrvnvt-mschr-mtkdmym"
+  to = "https://topwebstack.co.il/services/ecommerce"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/ptrvnvt-mschr-mtkdmym"
+  to = "https://topwebstack.co.il/services/ecommerce"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/hytrvnvt-shlnv"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/hytrvnvt-shlnv"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/anlytyks-vmdydh"
+  to = "https://topwebstack.co.il/services/analytics"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/anlytyks-vmdydh"
+  to = "https://topwebstack.co.il/services/analytics"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/htsvvt-shlnv"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/htsvvt-shlnv"
+  to = "https://topwebstack.co.il/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/3-hvravt-shymvsh"
+  to = "https://topwebstack.co.il/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/3-hvravt-shymvsh"
+  to = "https://topwebstack.co.il/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/bnyyt-atry-vvrdprs"
+  to = "https://topwebstack.co.il/services/wordpress"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/bnyyt-atry-vvrdprs"
+  to = "https://topwebstack.co.il/services/wordpress"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/kydvm-atrym"
+  to = "https://topwebstack.co.il/services/seo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/kydvm-atrym"
+  to = "https://topwebstack.co.il/services/seo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/3-mkvrvt-hmyda"
+  to = "https://topwebstack.co.il/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/3-mkvrvt-hmyda"
+  to = "https://topwebstack.co.il/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/hprvyktym-shlnv"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/hprvyktym-shlnv"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/kblt-hchltvt-mbvssvt-dath"
+  to = "https://topwebstack.co.il/services/analytics"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/kblt-hchltvt-mbvssvt-dath"
+  to = "https://topwebstack.co.il/services/analytics"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/atrym-vprvyktym-mvtslchym"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/atrym-vprvyktym-mvtslchym"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/tknvn-hgyrh-n"
+  to = "https://topwebstack.co.il/services/web-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/tknvn-hgyrh-n"
+  to = "https://topwebstack.co.il/services/web-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/hvpkym-rayvn-lmtsyavt"
+  to = "https://topwebstack.co.il/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/hvpkym-rayvn-lmtsyavt"
+  to = "https://topwebstack.co.il/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/bnyyt-atrym-ktnym"
+  to = "https://topwebstack.co.il/blog/bnyyt-atrym-laskym-ktnym"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/bnyyt-atrym-ktnym"
+  to = "https://topwebstack.co.il/blog/bnyyt-atrym-laskym-ktnym"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/svknvt-kydvm-atrym"
+  to = "https://topwebstack.co.il/services/seo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/svknvt-kydvm-atrym"
+  to = "https://topwebstack.co.il/services/seo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/kydvm-atrym-bmnvay-chypvsh"
+  to = "https://topwebstack.co.il/blog/mh-zh-kydvm-avrgny"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/kydvm-atrym-bmnvay-chypvsh"
+  to = "https://topwebstack.co.il/blog/mh-zh-kydvm-avrgny"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/kydvm-atrym-avrgny"
+  to = "https://topwebstack.co.il/blog/mh-zh-kydvm-avrgny"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/kydvm-atrym-avrgny"
+  to = "https://topwebstack.co.il/blog/mh-zh-kydvm-avrgny"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/seo-tips-google-ranking-guide"
+  to = "https://topwebstack.co.il/blog/mh-zh-kydvm-avrgny"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/seo-tips-google-ranking-guide"
+  to = "https://topwebstack.co.il/blog/mh-zh-kydvm-avrgny"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/pytvch-aplyktsyvt-laskym"
+  to = "https://topwebstack.co.il/blog/pytvch-aplyktsyvt-hrbh-yvtr-mkvd"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/pytvch-aplyktsyvt-laskym"
+  to = "https://topwebstack.co.il/blog/pytvch-aplyktsyvt-hrbh-yvtr-mkvd"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/shyrvty-ann-laskym"
+  to = "https://topwebstack.co.il/blog/ptrvnvt-bann"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/shyrvty-ann-laskym"
+  to = "https://topwebstack.co.il/blog/ptrvnvt-bann"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/shyvvk-dygytly-laskym"
+  to = "https://topwebstack.co.il/blog/shyvvk-dygytly-ai"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/shyvvk-dygytly-laskym"
+  to = "https://topwebstack.co.il/blog/shyvvk-dygytly-ai"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/tyk-abvdvt"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/tyk-abvdvt"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/ptrvnvt-cloud-abtchh-v-devops"
+  to = "https://topwebstack.co.il/services/cloud"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/ptrvnvt-cloud-abtchh-v-devops"
+  to = "https://topwebstack.co.il/services/cloud"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/pytvch-atrym-seo-shyvvk-dygytly"
+  to = "https://topwebstack.co.il/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/pytvch-atrym-seo-shyvvk-dygytly"
+  to = "https://topwebstack.co.il/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/portfolio/project1"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/portfolio/project1"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/portfolio/project2"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/portfolio/project2"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/portfolio/project3"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/portfolio/project3"
+  to = "https://topwebstack.co.il/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/tag/בנייה-וקידום-אתרים-מקצועיים"
+  to = "https://topwebstack.co.il"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/tag/בנייה-וקידום-אתרים-מקצועיים"
+  to = "https://topwebstack.co.il"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/blog/tag/%D7%91%D7%A0%D7%99%D7%99%D7%94-%D7%95%D7%A7%D7%99%D7%93%D7%95%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%9D-%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%99%D7%9D"
+  to = "https://topwebstack.co.il"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/blog/tag/%D7%91%D7%A0%D7%99%D7%99%D7%94-%D7%95%D7%A7%D7%99%D7%93%D7%95%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%9D-%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%99%D7%9D"
+  to = "https://topwebstack.co.il"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/services/website-tadmit"
+  to = "https://topwebstack.co.il/services/web-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/services/website-tadmit"
+  to = "https://topwebstack.co.il/services/web-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/services/website-tadmit/"
+  to = "https://topwebstack.co.il/services/web-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/services/website-tadmit/"
+  to = "https://topwebstack.co.il/services/web-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://adi-phone.co.il/*"
+  to = "https://topwebstack.co.il/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://adi-phone.co.il/*"
+  to = "https://topwebstack.co.il/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.adi-phone.co.il/*"
+  to = "https://topwebstack.co.il/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.adi-phone.co.il/*"
+  to = "https://topwebstack.co.il/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.topwebstack.co.il/*"
+  to = "https://topwebstack.co.il/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.topwebstack.co.il/*"
+  to = "https://topwebstack.co.il/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://topwebstack.co.il/*"
+  to = "https://topwebstack.co.il/:splat"
+  status = 301
+  force = true
+
+# END domain-move
 
 [[redirects]]
   from = "http://*"

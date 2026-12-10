@@ -56,10 +56,10 @@ describe('blog meta overrides', () => {
   test('shopify and small-business titles are unique, branded, and within ~60 chars', () => {
     const shopify = BLOG_META_OVERRIDES.shopify;
     const smallBiz = BLOG_META_OVERRIDES['bnyyt-atrym-laskym-ktnym'];
-    assert.equal(shopify?.metaTitle, 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak');
+    assert.equal(shopify?.metaTitle, 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack');
     assert.ok((shopify?.metaTitle?.length || 0) <= 60);
     assert.match(shopify?.metaDesc || '', /אתר שופיפיי/);
-    assert.equal(smallBiz?.metaTitle, 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstak');
+    assert.equal(smallBiz?.metaTitle, 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstack');
     const titles = Object.entries(BLOG_META_OVERRIDES)
       .map(([slug, row]) => ({ slug, title: row.metaTitle }))
       .filter((row) => row.title);
@@ -76,13 +76,13 @@ describe('blog meta overrides', () => {
 
   test('hardcoded blog metadata wins over CMS/seo-agent titles after merge', () => {
     const shopify = applyHardcodedBlogMetadata('shopify', {
-      title: { absolute: 'שופיפיי בעברית: יתרונות, חסרונות ומחיר חנות Shopify | Top Webstak' },
+      title: { absolute: 'שופיפיי בעברית: יתרונות, חסרונות ומחיר חנות Shopify | Top Webstack' },
       description: 'old shopify desc',
       openGraph: { title: 'old og', description: 'old og desc' },
       twitter: { title: 'old tw', description: 'old tw desc' },
     });
     assert.deepEqual(shopify.title, {
-      absolute: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak',
+      absolute: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack',
     });
     assert.equal(
       shopify.description,
@@ -97,7 +97,7 @@ describe('blog meta overrides', () => {
       description: 'old small biz',
     });
     assert.deepEqual(small.title, {
-      absolute: 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstak',
+      absolute: 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstack',
     });
     assert.equal(small.description, BLOG_META_OVERRIDES['bnyyt-atrym-laskym-ktnym'].metaDesc);
     assert.equal(small.openGraph?.title, BLOG_META_OVERRIDES['bnyyt-atrym-laskym-ktnym'].metaTitle);
@@ -109,11 +109,11 @@ describe('blog meta overrides', () => {
 
   test('AI blog title does not compete with the AI service head term', () => {
     const row = BLOG_META_OVERRIDES['ptrvnvt-bynh-mlakvtyt'];
-    assert.equal(row.metaTitle, 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstak');
+    assert.equal(row.metaTitle, 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstack');
     assert.ok((row.metaTitle?.length || 0) <= 60);
     assert.equal(row.metaTitle?.includes('בינה מלאכותית לעסקים'), false);
     const merged = applyHardcodedBlogMetadata('ptrvnvt-bynh-mlakvtyt', {
-      title: { absolute: 'בינה מלאכותית לעסקים: מדריך מעשי ליישום ב-2026 | Top Webstak' },
+      title: { absolute: 'בינה מלאכותית לעסקים: מדריך מעשי ליישום ב-2026 | Top Webstack' },
       description: 'old ai blog',
     });
     assert.deepEqual(merged.title, { absolute: row.metaTitle });
@@ -122,7 +122,7 @@ describe('blog meta overrides', () => {
 
   test('mh-zh-seo title is re-applied after the seo-agent title', () => {
     const row = BLOG_META_OVERRIDES['mh-zh-seo'];
-    assert.equal(row.metaTitle, 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstak');
+    assert.equal(row.metaTitle, 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstack');
     assert.ok((row.metaTitle?.length || 0) <= 60);
     assert.match(row.metaTitle || '', /^SEO למתחילים/);
     assert.ok((row.metaDesc?.length || 0) >= 120);
@@ -145,11 +145,11 @@ describe('blog meta overrides', () => {
 describe('stripBrandFromHeading', () => {
   test('drops trailing brand from blog H1 sources without touching inner titles', () => {
     assert.equal(
-      stripBrandFromHeading('פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstak'),
+      stripBrandFromHeading('פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstack'),
       'פתרונות בינה מלאכותית: מדריך מעשי לעסק'
     );
-    assert.equal(stripBrandFromHeading('אתר שופיפיי בעברית| Top Webstak'), 'אתר שופיפיי בעברית');
-    assert.equal(stripBrandFromHeading('מה זה SEO - Top Webstak'), 'מה זה SEO');
+    assert.equal(stripBrandFromHeading('אתר שופיפיי בעברית| Top Webstack'), 'אתר שופיפיי בעברית');
+    assert.equal(stripBrandFromHeading('מה זה SEO - Top Webstack'), 'מה זה SEO');
     assert.equal(stripBrandFromHeading('בניית אתר לעסק קטן'), 'בניית אתר לעסק קטן');
   });
 
@@ -157,7 +157,7 @@ describe('stripBrandFromHeading', () => {
     const heading = blogVisibleHeadline('bnyyt-atrym-laskym-ktnym', 'fallback');
     assert.equal(heading, 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026');
     assert.match(heading, /בניית אתרים לעסקים קטנים/);
-    assert.equal(heading.includes('Top Webstak'), false);
+    assert.equal(heading.includes('Top Webstack'), false);
 
     const json = applyBlogHeadlineOverride(
       JSON.stringify({ '@type': 'BlogPosting', headline: 'כותרת מהמסד' }),
@@ -180,7 +180,7 @@ describe('blog category meta', () => {
     const row = BLOG_CATEGORY_META['web-development'];
     assert.ok(row);
     assert.ok(row.title.length >= 50 && row.title.length <= 60, `title is ${row.title.length}`);
-    assert.match(row.title, /\| Top Webstak$/);
+    assert.match(row.title, /\| Top Webstack$/);
     assert.match(row.title, /בניית אתרים/);
     assert.match(row.title, /פיתוח אתרים/);
     assert.ok(row.description.length >= 140 && row.description.length <= 155, `desc is ${row.description.length}`);
@@ -194,22 +194,22 @@ describe('blog category meta', () => {
 
   test('category metadata sets a self canonical and unique title vs /blog', () => {
     const merged = applyBlogCategoryMetadata('web-development', {
-      title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak' },
-      description: 'בלוג בניית וקידום אתרים של Top Webstak: מדריכים מעשיים ל-SEO.',
+      title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstack' },
+      description: 'בלוג בניית וקידום אתרים של Top Webstack: מדריכים מעשיים ל-SEO.',
       alternates: { canonical: '/blog' },
     });
     assert.deepEqual(merged.title, { absolute: BLOG_CATEGORY_META['web-development'].title });
     assert.equal(merged.description, BLOG_CATEGORY_META['web-development'].description);
-    assert.equal(merged.alternates?.canonical, 'https://adi-phone.co.il/blog/category/web-development');
+    assert.equal(merged.alternates?.canonical, 'https://topwebstack.co.il/blog/category/web-development');
 
     const other = applyBlogCategoryMetadata('seo', {
-      title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak' },
+      title: { absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstack' },
       description: 'shared',
       alternates: { canonical: '/blog' },
     });
-    assert.equal(other.alternates?.canonical, 'https://adi-phone.co.il/blog/category/seo');
+    assert.equal(other.alternates?.canonical, 'https://topwebstack.co.il/blog/category/seo');
     assert.deepEqual(other.title, {
-      absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstak',
+      absolute: 'בלוג בניית וקידום אתרים – מדריכים וטיפים | Top Webstack',
     });
   });
 });
@@ -226,7 +226,7 @@ describe('service page meta overrides', () => {
       assert.ok(row, path);
       assert.ok(row.title.length <= 60, `${path} title is ${row.title.length} chars`);
       assert.ok(row.title.startsWith(start), row.title);
-      assert.match(row.title, /\| Top Webstak$/);
+      assert.match(row.title, /\| Top Webstack$/);
       assert.ok(row.description.length >= 120 && row.description.length <= 170, `${path} description is ${row.description.length}`);
       assert.match(row.description, /ייעוץ חינם/);
     }
@@ -234,11 +234,11 @@ describe('service page meta overrides', () => {
 
   test('homepage title wins over a stale Neon/CMS row', () => {
     const row = PAGE_META_OVERRIDES['/'];
-    const stale = 'בניית וקידום אתרים בפרדס חנה-כרכור | Top Webstak – עדי פון';
+    const stale = 'בניית וקידום אתרים בפרדס חנה-כרכור | Top Webstack – עדי פון';
     const merged = applyHardcodedPageMetadata('/', {
       title: { absolute: stale },
       description: 'old',
-      openGraph: { title: stale, locale: 'he_IL', siteName: 'Top Webstak' },
+      openGraph: { title: stale, locale: 'he_IL', siteName: 'Top Webstack' },
     });
     assert.deepEqual(merged.title, { absolute: row.title });
     assert.equal(merged.openGraph?.title, row.title);
@@ -248,7 +248,7 @@ describe('service page meta overrides', () => {
   test('ppc title and og/twitter titles win over a stale CMS row', () => {
     const row = PAGE_META_OVERRIDES['/services/ppc'];
     const stale =
-      'שירותי קידום ממומן (PPC) | Top Webstak | קמפיינים מנצחים בגוגל';
+      'שירותי קידום ממומן (PPC) | Top Webstack | קמפיינים מנצחים בגוגל';
     const merged = applyHardcodedPageMetadata('/services/ppc', {
       title: { absolute: stale },
       description: row.description,
@@ -259,16 +259,16 @@ describe('service page meta overrides', () => {
     assert.equal(merged.description, row.description);
     assert.equal(merged.openGraph?.title, row.title);
     assert.equal(merged.twitter?.title, row.title);
-    assert.match(row.title, /\| Top Webstak$/);
+    assert.match(row.title, /\| Top Webstack$/);
     assert.ok(row.title.length <= 60, `ppc title is ${row.title.length} chars`);
   });
 
   test('web-development description and self canonical win over the CMS row', () => {
     const row = PAGE_META_OVERRIDES['/services/web-development'];
     const merged = applyHardcodedPageMetadata('/services/web-development', {
-      title: { absolute: 'בניית אתר תדמית לעסקים | בהתאמה אישית | Top Webstak' },
+      title: { absolute: 'בניית אתר תדמית לעסקים | בהתאמה אישית | Top Webstack' },
       description:
-        'זקוקים לאתר תדמית מקצועי? אנו ב-Top Webstak מתמחים בבניית אתרים בהתאמה אישית לעסקים, המעוצבים בקפידה ומותאמים לצרכים הייחודיים שלכם. צרו קשר עוד היום!',
+        'זקוקים לאתר תדמית מקצועי? אנו ב-Top Webstack מתמחים בבניית אתרים בהתאמה אישית לעסקים, המעוצבים בקפידה ומותאמים לצרכים הייחודיים שלכם. צרו קשר עוד היום!',
       alternates: { canonical: 'https://adi-phone.co.il/' },
       openGraph: {
         title: 'old',
@@ -278,22 +278,22 @@ describe('service page meta overrides', () => {
     });
     assert.deepEqual(merged.title, { absolute: row.title });
     assert.equal(merged.description, row.description);
-    assert.equal(merged.alternates?.canonical, 'https://adi-phone.co.il/services/web-development');
-    assert.equal(merged.openGraph?.url, 'https://adi-phone.co.il/services/web-development');
+    assert.equal(merged.alternates?.canonical, 'https://topwebstack.co.il/services/web-development');
+    assert.equal(merged.openGraph?.url, 'https://topwebstack.co.il/services/web-development');
     assert.equal(merged.openGraph?.description, row.description);
   });
 
   test('local code description is restored after a CMS overwrite', () => {
     const code = {
-      title: { absolute: 'בניית אתרים בחיפה לעסקים | Top Webstak' },
+      title: { absolute: 'בניית אתרים בחיפה לעסקים | Top Webstack' },
       description: 'בניית אתרים בחיפה, בהדר, בכרמל, בקריות ובמפרץ. אתר שמסביר את השירות.',
       openGraph: {
-        title: 'בניית אתרים בחיפה לעסקים | Top Webstak',
+        title: 'בניית אתרים בחיפה לעסקים | Top Webstack',
         description: 'אתרים לעסקים בחיפה, בקריות ובמטרופולין.',
         url: 'https://adi-phone.co.il/services/bniyat-atarim-haifa',
       },
       twitter: {
-        title: 'בניית אתרים בחיפה לעסקים | Top Webstak',
+        title: 'בניית אתרים בחיפה לעסקים | Top Webstack',
         description: 'אתרים לעסקים בחיפה, בקריות ובמטרופולין.',
       },
     };
@@ -303,7 +303,7 @@ describe('service page meta overrides', () => {
       alternates: { canonical: 'https://example.com/old' },
     });
     assert.equal(merged.description, code.description);
-    assert.equal(merged.alternates?.canonical, 'https://adi-phone.co.il/services/bniyat-atarim-haifa');
+    assert.equal(merged.alternates?.canonical, 'https://topwebstack.co.il/services/bniyat-atarim-haifa');
     assert.equal(merged.openGraph?.description, 'אתרים לעסקים בחיפה, בקריות ובמטרופולין.');
     assert.equal(merged.description?.includes('אתרי תדמית'), false);
   });
@@ -312,9 +312,9 @@ describe('service page meta overrides', () => {
 describe('completeOpenGraph', () => {
   test('fills url, type, siteName and default image when they are missing', () => {
     const merged = completeOpenGraph('/privacy-policy', { title: 'פרטיות' });
-    assert.equal(merged.openGraph?.url, 'https://adi-phone.co.il/privacy-policy');
+    assert.equal(merged.openGraph?.url, 'https://topwebstack.co.il/privacy-policy');
     assert.equal(merged.openGraph?.type, 'website');
-    assert.equal(merged.openGraph?.siteName, 'Top Webstak');
+    assert.equal(merged.openGraph?.siteName, 'Top Webstack');
     assert.equal(merged.openGraph?.locale, 'he_IL');
     const images = merged.openGraph?.images;
     assert.ok(Array.isArray(images) && images.length === 1);
@@ -322,21 +322,21 @@ describe('completeOpenGraph', () => {
 
   test('replaces a homepage og:url inherited on an inner page', () => {
     const merged = completeOpenGraph('/terms', {
-      openGraph: { url: 'https://adi-phone.co.il', title: 'תנאים' },
+      openGraph: { url: 'https://topwebstack.co.il', title: 'תנאים' },
     });
-    assert.equal(merged.openGraph?.url, 'https://adi-phone.co.il/terms');
+    assert.equal(merged.openGraph?.url, 'https://topwebstack.co.il/terms');
     assert.equal(merged.openGraph?.title, 'תנאים');
   });
 
   test('keeps a correct existing url and images', () => {
     const merged = completeOpenGraph('/services/seo', {
       openGraph: {
-        url: 'https://adi-phone.co.il/services/seo',
+        url: 'https://topwebstack.co.il/services/seo',
         type: 'website',
         images: [{ url: '/services/seo/opengraph-image' }],
       },
     });
-    assert.equal(merged.openGraph?.url, 'https://adi-phone.co.il/services/seo');
+    assert.equal(merged.openGraph?.url, 'https://topwebstack.co.il/services/seo');
     assert.deepEqual(merged.openGraph?.images, [{ url: '/services/seo/opengraph-image' }]);
   });
 });

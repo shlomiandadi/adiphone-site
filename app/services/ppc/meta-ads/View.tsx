@@ -132,7 +132,7 @@ export default function MetaAdsView() {
       ]}
       processTitle="תהליך העבודה"
       process={PROCESS}
-      whyTitle="למה Top Webstak"
+      whyTitle="למה Top Webstack"
       whyItems={WHY}
       faq={FAQ}
       serviceKey="meta-ads"

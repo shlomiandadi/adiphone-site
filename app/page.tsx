@@ -20,7 +20,7 @@ const HomeFAQ = dynamic(() => import('./components/HomeFAQ'));
 const Blog = dynamic(() => import('./components/Blog'));
 
 const HOME_TITLE =
-  'Top Webstak (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון';
+  'Top Webstack (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון';
 const HOME_DESCRIPTION =
   'בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI לעסקים. סוכנות דיגיטל מפרדס חנה. ייעוץ חינם: 050-9159951.';
 
@@ -32,8 +32,8 @@ const homeMetadata: Metadata = {
     description: HOME_DESCRIPTION,
     type: 'website',
     locale: 'he_IL',
-    siteName: 'Top Webstak',
-    url: 'https://adi-phone.co.il',
+    siteName: 'Top Webstack',
+    url: 'https://topwebstack.co.il',
     images: [
       {
         url: DEFAULT_OG_IMAGE.url,
@@ -63,8 +63,8 @@ export default function Home() {
         <Hero3D
           theme="home"
           mark={<HeroLogoMark />}
-          title="בניית וקידום אתרים לעסקים – Top Webstak"
-          extraHeading="סוכנות דיגיטל מפרדס חנה, מבית עדי פון תקשורת"
+          title="בניית וקידום אתרים לעסקים – Top Webstack"
+          extraHeading="סוכנות דיגיטל מפרדס חנה"
           priceLine="דף נחיתה מ-2,500 ₪ · אתר תדמית מ-6,500 ₪ · מענה תוך שעתיים"
           subtitle="אנחנו מספקים לעסקים בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI"
           ctas={[{ href: '/contact', label: 'צור קשר' }]}

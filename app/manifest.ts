@@ -5,8 +5,8 @@ const description =
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Top Webstak - בנייה וקידום אתרים',
-    short_name: 'Top Webstak',
+    name: 'Top Webstack - בנייה וקידום אתרים',
+    short_name: 'Top Webstack',
     description,
     start_url: '/',
     scope: '/',

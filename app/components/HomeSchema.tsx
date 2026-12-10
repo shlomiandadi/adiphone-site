@@ -10,7 +10,7 @@ import {
 import { organizationLogo } from '../../lib/seo';
 import { organizationSameAs } from '../../lib/social';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://adi-phone.co.il';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://topwebstack.co.il';
 const GOOGLE_MAPS_URL =
   'https://www.google.com/maps/place/Top+webStak/@32.465799,34.952319,17z/data=!3m1!4b1!4m6!3m5!1s0x67bf58e7efcb5b51:0x3e583bedf92e1661!8m2!3d32.465799!4d34.952319!16s%2Fg%2F11thcjf6qd';
 const description =
@@ -24,7 +24,7 @@ export default function HomeSchema() {
       '@id': WEBSITE_ID,
       name: BUSINESS_NAME,
       alternateName: [...WEBSITE_ALTERNATE_NAMES],
-      url: 'https://adi-phone.co.il/',
+      url: 'https://topwebstack.co.il/',
     },
     {
       '@context': 'https://schema.org',
@@ -53,7 +53,7 @@ export default function HomeSchema() {
         addressCountry: 'IL',
       },
       hasMap: GOOGLE_MAPS_URL,
-      sameAs: organizationSameAs(GOOGLE_MAPS_URL),
+      sameAs: organizationSameAs(GOOGLE_MAPS_URL, 'https://adi-phone.co.il'),
       areaServed: [
         'פרדס חנה-כרכור',
         'חדרה',

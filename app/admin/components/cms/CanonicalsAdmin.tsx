@@ -17,7 +17,7 @@ export default function CanonicalsAdmin() {
   );
   const [draft, setDraft] = useState<Partial<Row>>({
     pageSlug: '/',
-    canonicalUrl: 'https://adi-phone.co.il/',
+    canonicalUrl: 'https://topwebstack.co.il/',
     isActive: true,
     cmsEnabled: false,
   });

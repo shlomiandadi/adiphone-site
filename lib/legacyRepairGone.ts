@@ -2,9 +2,23 @@
 
 export const LEGACY_REPAIR_PREFIXES = [
   '/a-cellular-lab-in-haifa',
+  '/a-cellular-lab-in-hadera',
   '/galaxy-screen-replacement',
+  '/galaxy-5-screen-replacement',
   '/replacing-a-charging-socket',
+  '/screen-repair',
+  '/electronic-components',
+  '/feed',
+  '/wp-content',
+  '/wp-admin',
+  '/wp-includes',
+  '/wp-json',
+  '/wp-login.php',
+  '/xmlrpc.php',
 ] as const;
+
+/** Root-only legacy WordPress taxonomy paths that must return 410 Gone. */
+export const LEGACY_ROOT_ONLY_PREFIXES = ['/category', '/tag'] as const;
 
 /** Repair slugs that only existed as top-level paths on the old site. */
 export const LEGACY_REPAIR_SLUG_MARKERS = [
@@ -63,6 +77,12 @@ export function isLegacyRepairGonePath(pathname: string): boolean {
     }
   }
 
+  for (const prefix of LEGACY_ROOT_ONLY_PREFIXES) {
+    if (path === prefix || path.startsWith(`${prefix}/`)) {
+      return true;
+    }
+  }
+
   return segments.some((segment) =>
     LEGACY_REPAIR_SLUG_MARKERS.some((marker) => segment.includes(marker))
   );
@@ -74,7 +94,7 @@ export const LEGACY_REPAIR_GONE_HTML = `<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>העמוד הוסר | Top Webstak</title>
+  <title>העמוד הוסר | Top Webstack</title>
 </head>
 <body style="margin:0;font-family:system-ui,sans-serif;background:#f9fafb;color:#111827;">
   <main style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;text-align:center;">
@@ -82,7 +102,7 @@ export const LEGACY_REPAIR_GONE_HTML = `<!DOCTYPE html>
       <p style="font-size:0.875rem;letter-spacing:0.04em;color:#6b7280;">410 Gone</p>
       <h1 style="font-size:1.75rem;margin:0.75rem 0;">העמוד הזה כבר לא קיים</h1>
       <p style="line-height:1.7;color:#4b5563;">
-        Top Webstak היא סוכנות לבניית וקידום אתרים. תכני המעבדה הסלולרית מהאתר הקודם הוסרו לצמיתות.
+        Top Webstack היא סוכנות לבניית וקידום אתרים. תכני המעבדה הסלולרית מהאתר הקודם הוסרו לצמיתות.
       </p>
       <p style="margin-top:1.5rem;">
         <a href="/" style="color:#1d4ed8;">חזרה לעמוד הבית</a>

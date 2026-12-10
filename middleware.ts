@@ -5,6 +5,28 @@ import { lookupAliasDestination } from './lib/blogAliasMap';
 import { applySeoAgentRedirects } from './seo-agent-apply/middleware';
 import { isLegacyRepairGonePath, LEGACY_REPAIR_GONE_HTML } from './lib/legacyRepairGone';
 
+const PRIMARY_ORIGIN = 'https://topwebstack.co.il';
+const OLD_HOSTS = new Set(['adi-phone.co.il', 'www.adi-phone.co.il']);
+const OLD_HOST_EXEMPT_EXACT = new Set([
+  '/sitemap.xml',
+  '/robots.txt',
+  '/api/seo-agent/webhook',
+  '/api/contact',
+  '/api/contact/submit',
+  '/api/newsletter',
+  '/api/chatbot',
+  '/3922d73ad9b882e1ec99f938655295f3.txt',
+]);
+
+function isOldHostExemptPath(pathname: string): boolean {
+  return OLD_HOST_EXEMPT_EXACT.has(pathname) || pathname.startsWith('/.well-known/');
+}
+
+function normalizedHost(request: NextRequest): string {
+  const raw = request.headers.get('x-forwarded-host') || request.headers.get('host') || request.nextUrl.hostname;
+  return raw.trim().toLowerCase().split(':')[0];
+}
+
 export async function middleware(request: NextRequest) {
   if (isLegacyRepairGonePath(request.nextUrl.pathname)) {
     return new NextResponse(LEGACY_REPAIR_GONE_HTML, {
@@ -16,7 +38,23 @@ export async function middleware(request: NextRequest) {
     });
   }
 
+  const host = normalizedHost(request);
   const retiredTagTo = retiredHomeTagRedirectPath(request.nextUrl.pathname);
+  const aliasTo = lookupAliasDestination(request.nextUrl.pathname);
+  const tagRedirectPath = blogTagSpaceRedirectPath(request.nextUrl.pathname);
+
+  if (OLD_HOSTS.has(host) && !isOldHostExemptPath(request.nextUrl.pathname)) {
+    const targetPath = retiredTagTo || aliasTo || tagRedirectPath || request.nextUrl.pathname;
+    const search = retiredTagTo ? '' : request.nextUrl.search;
+    return NextResponse.redirect(`${PRIMARY_ORIGIN}${targetPath}${search}`, 301);
+  }
+
+  if (host === 'www.topwebstack.co.il') {
+    const targetPath = retiredTagTo || aliasTo || tagRedirectPath || request.nextUrl.pathname;
+    const search = retiredTagTo ? '' : request.nextUrl.search;
+    return NextResponse.redirect(`${PRIMARY_ORIGIN}${targetPath}${search}`, 301);
+  }
+
   if (retiredTagTo) {
     const destination = request.nextUrl.clone();
     destination.pathname = retiredTagTo;
@@ -24,14 +62,12 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(destination, 301);
   }
 
-  const aliasTo = lookupAliasDestination(request.nextUrl.pathname);
   if (aliasTo) {
     const destination = request.nextUrl.clone();
     destination.pathname = aliasTo;
     return NextResponse.redirect(destination, 301);
   }
 
-  const tagRedirectPath = blogTagSpaceRedirectPath(request.nextUrl.pathname);
   if (tagRedirectPath) {
     const destination = request.nextUrl.clone();
     destination.pathname = tagRedirectPath;

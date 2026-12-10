@@ -58,7 +58,7 @@ export default function Services() {
                 <div className="relative w-full pt-[66.67%]">
                   <Image
                     src={service.image}
-                    alt={`שירות ${service.title} של Top Webstak`}
+                    alt={`שירות ${service.title} של Top Webstack`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover"

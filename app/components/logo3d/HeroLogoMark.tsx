@@ -7,7 +7,7 @@ export default function HeroLogoMark() {
       <Link href="/" prefetch={false} className="hero-logo3d-link">
         <img
           src="/brand/logo-horizontal-transparent.svg"
-          alt="Top Webstak"
+          alt="Top Webstack"
           width={1440}
           height={360}
           className="hero-logo3d-static"

@@ -14,7 +14,7 @@ export default function LandingPageDemoExample() {
         slugs={['drive', 'pilates', 'mortgage', 'aligners']}
         headingId="landing-more-demos-heading"
         heading="דוגמאות"
-        intro="עוד דפי נחיתה דמו — עסקים בדיוניים, דוגמת עבודה של Top Webstak. הסרטון נטען רק אחרי לחיצה."
+        intro="עוד דפי נחיתה דמו — עסקים בדיוניים, דוגמת עבודה של Top Webstack. הסרטון נטען רק אחרי לחיצה."
       />
     </>
   );

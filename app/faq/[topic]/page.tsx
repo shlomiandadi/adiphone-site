@@ -36,7 +36,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
     return { title: 'שאלות נפוצות' };
   }
   const data = requireFaqTopic(slug);
-  const path = `https://adi-phone.co.il/faq/${data.topic}`;
+  const path = `https://topwebstack.co.il/faq/${data.topic}`;
   const description = faqMetaDescription(data);
   return {
     title: `${data.titleHe} — שאלות נפוצות`,
@@ -45,12 +45,12 @@ export function generateMetadata({ params }: PageProps): Metadata {
       canonical: path,
     },
     openGraph: {
-      title: `${data.titleHe} — שאלות נפוצות | Top Webstak`,
+      title: `${data.titleHe} — שאלות נפוצות | Top Webstack`,
       description,
       url: path,
       type: 'website',
       locale: 'he_IL',
-      siteName: 'Top Webstak',
+      siteName: 'Top Webstack',
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {

@@ -22,10 +22,10 @@ export type FooterView = {
   columns: FooterColumnView[];
 };
 
-export const FOOTER_BRAND_NAME = 'Top Webstak - בנייה וקידום אתרים (מבית עדי פון תקשורת)';
+export const FOOTER_BRAND_NAME = 'Top Webstack - בנייה וקידום אתרים';
 export const FOOTER_DESCRIPTION = 'פתרונות דיגיטל מתקדמים לעסקים. בניית אתרים, קידום אתרים ופיתוח אפליקציות.';
 export const FOOTER_COPYRIGHT_SUFFIX =
-  'Top Webstak - בנייה וקידום אתרים (מבית עדי פון תקשורת). כל הזכויות שמורות.';
+  'Top Webstack - בנייה וקידום אתרים. כל הזכויות שמורות.';
 
 export const FOOTER_QUICK_LINKS: FooterLinkView[] = [
   { title: 'דף הבית', url: '/' },
@@ -84,7 +84,7 @@ export const FOOTER_AREA_LINKS: FooterLinkView[] = [
 export const FOOTER_CONTACT_LINKS: FooterLinkView[] = [
   { title: '0509159951', url: 'tel:0509159951', icon: 'phone' },
   { title: 'adiphoneseo@gmail.com', url: 'mailto:adiphoneseo@gmail.com', icon: 'envelope' },
-  { title: 'info@adi-phone.co.il', url: 'mailto:info@adi-phone.co.il', icon: 'envelope' },
+  { title: 'info@topwebstack.co.il', url: 'mailto:info@topwebstack.co.il', icon: 'envelope' },
   { title: 'info@topwebstack.app', url: 'mailto:info@topwebstack.app', icon: 'envelope' },
   { title: 'זמיר 95, פרדס חנה', url: '', icon: 'map-marker' },
   ...PUBLISHED_SOCIAL_NAV_LINKS.map((link) => ({
@@ -150,7 +150,7 @@ export const BUSINESS_ADDRESS = 'זמיר 95, פרדס חנה-כרכור';
 export const BUSINESS_PHONE_DISPLAY = '050-9159951';
 export const BUSINESS_PHONE_HREF =
   FOOTER_CONTACT_LINKS.find((link) => link.icon === 'phone')?.url || 'tel:0509159951';
-export const BUSINESS_TRADEMARK_NOTE = 'Top Webstak הוא שם מסחרי של עדי פון תקשורת.';
+export const BUSINESS_TRADEMARK_NOTE = 'Top Webstack הוא שם מסחרי של עדי פון תקשורת.';
 
 export const FOOTER_COLUMNS: FooterColumnView[] = [
   { title: 'קישורים מהירים', kind: 'links', links: FOOTER_QUICK_LINKS },

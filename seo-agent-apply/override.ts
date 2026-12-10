@@ -32,12 +32,12 @@ export function hasPageOverride(override: SeoAgentPageOverride | null | undefine
 }
 
 /**
- * Root layout title.template is `%s | Top Webstak`.
+ * Root layout title.template is `%s | Top Webstack`.
  * Service pages under `/services` also sit under a parent title that is `{ absolute }`,
  * which clears that template. `applyCmsTitle` covers both:
  * templated pages strip one trailing suffix so the template adds it once;
  * pages whose own title is already a full document title keep the stored string
- * as `{ absolute }` so `| Top Webstak` is not appended again.
+ * as `{ absolute }` so `| Top Webstack` is not appended again.
  */
 export function applySeoAgentOverride(
   base: Metadata,

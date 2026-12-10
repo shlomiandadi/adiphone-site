@@ -20,14 +20,14 @@ export default function BlogSchema({ posts }: BlogSchemaProps) {
   const blogSchema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": "Top Webstak Blog",
+    "name": "Top Webstack Blog",
     "description": "בלוג מקצועי עם טיפים, מדריכים ועדכונים מהעולם הדיגיטלי",
-    "url": "https://adi-phone.co.il/blog",
+    "url": "https://topwebstack.co.il/blog",
     "publisher": {
       "@type": "Organization",
-      "name": "Top Webstak",
-      "alternateName": ["עדי פון תקשורת", "Top WebStack"],
-      "url": "https://adi-phone.co.il",
+      "name": "Top Webstack",
+      "alternateName": ["עדי פון תקשורת", "Top Webstack"],
+      "url": "https://topwebstack.co.il",
       "logo": organizationLogo(),
       "sameAs": [...ORGANIZATION_SAME_AS]
     },
@@ -44,18 +44,18 @@ export default function BlogSchema({ posts }: BlogSchemaProps) {
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Top Webstak",
-        "alternateName": ["עדי פון תקשורת", "Top WebStack"],
-        "url": "https://adi-phone.co.il",
+        "name": "Top Webstack",
+        "alternateName": ["עדי פון תקשורת", "Top Webstack"],
+        "url": "https://topwebstack.co.il",
         "logo": organizationLogo(),
         "sameAs": [...ORGANIZATION_SAME_AS]
       },
       "datePublished": post.createdAt,
       "dateModified": post.updatedAt,
-      "url": `https://adi-phone.co.il/blog/${post.slug}`,
+      "url": `https://topwebstack.co.il/blog/${post.slug}`,
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": `https://adi-phone.co.il/blog/${post.slug}`
+        "@id": `https://topwebstack.co.il/blog/${post.slug}`
       }
     }))
   };

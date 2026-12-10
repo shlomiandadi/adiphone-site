@@ -3,12 +3,12 @@ import { getSiteUrl, organizationLogo } from './seo.ts';
 import { organizationSameAs } from './social.ts';
 
 /** Stable entity id — one Organization / LocalBusiness graph node site-wide. */
-export const ORGANIZATION_ID = 'https://adi-phone.co.il/#organization';
-export const WEBSITE_ID = 'https://adi-phone.co.il/#website';
+export const ORGANIZATION_ID = 'https://topwebstack.co.il/#organization';
+export const WEBSITE_ID = 'https://topwebstack.co.il/#website';
 
-export const BUSINESS_NAME = 'Top Webstak';
+export const BUSINESS_NAME = 'Top Webstack';
 export const BUSINESS_ALTERNATE_NAME = 'עדי פון תקשורת';
-/** Structured-data spelling variant; visible brand remains Top Webstak. */
+/** Structured-data spelling variant; visible brand remains Top Webstack. */
 export const BUSINESS_NAME_VARIANT = 'Top WebStack';
 export const BUSINESS_ALTERNATE_NAMES = [
   'טופ ווב סטאק',
@@ -30,7 +30,7 @@ export const WEBSITE_ALTERNATE_NAMES = [
 ] as const;
 export const BUSINESS_PHONE = '+972-50-9159951';
 export const BUSINESS_EMAIL = 'adiphoneseo@gmail.com';
-export const BUSINESS_EMAIL_INFO = 'info@adi-phone.co.il';
+export const BUSINESS_EMAIL_INFO = 'info@topwebstack.co.il';
 export const BUSINESS_EMAIL_TOPWEBSTACK = 'info@topwebstack.app';
 export const BUSINESS_EMAILS = [BUSINESS_EMAIL, BUSINESS_EMAIL_INFO, BUSINESS_EMAIL_TOPWEBSTACK] as const;
 export const BUSINESS_STREET = 'זמיר 95';
@@ -102,7 +102,7 @@ export function buildLocalBusinessJsonLd(options: BuildOptions = {}) {
       addressCountry: 'IL',
     },
     hasMap: GOOGLE_MAPS_REVIEWS_URL,
-    sameAs: organizationSameAs(GOOGLE_MAPS_REVIEWS_URL),
+    sameAs: organizationSameAs(GOOGLE_MAPS_REVIEWS_URL, 'https://adi-phone.co.il'),
     areaServed: areas.map((name) => ({
       '@type': name === 'השרון' || name === 'הצפון' || name === 'חיפה והקריות' ? 'AdministrativeArea' : 'City',
       name,

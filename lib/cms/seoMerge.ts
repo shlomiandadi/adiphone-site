@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 
 const DEFAULT_ROBOTS = 'index, follow';
 
-/** Root layout title.template is `%s | Top Webstak`. */
-export const TITLE_TEMPLATE_SUFFIX = ' | Top Webstak';
+/** Root layout title.template is `%s | Top Webstack`. */
+export const TITLE_TEMPLATE_SUFFIX = ' | Top Webstack';
 
 export function nonEmpty(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
@@ -76,8 +76,8 @@ export function stripTitleTemplateSuffix(title: string): string {
 }
 
 /**
- * True only when the root `%s | Top Webstak` template will append the suffix.
- * `{ absolute }` titles and string titles that already include ` | Top Webstak`
+ * True only when the root `%s | Top Webstack` template will append the suffix.
+ * `{ absolute }` titles and string titles that already include ` | Top Webstack`
  * are complete document titles — do not strip or re-template them.
  */
 export function usesTitleTemplate(base: Metadata): boolean {
@@ -93,7 +93,7 @@ export function usesTitleTemplate(base: Metadata): boolean {
 
 /**
  * Apply a CMS title so either stored form renders once.
- * Templated pages: strip a trailing ` | Top Webstak` so the root template adds it once.
+ * Templated pages: strip a trailing ` | Top Webstack` so the root template adds it once.
  * Absolute pages: apply the CMS title exactly as stored (`{ absolute }`).
  */
 export function applyCmsTitle(base: Metadata, cmsTitle: string): Metadata['title'] {

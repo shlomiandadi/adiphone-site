@@ -21,4 +21,4 @@ export function defaultLeadMessage(serviceLabel: string): string {
   return `פנייה חדשה בנושא: ${serviceLabel}`;
 }
 
-export const LEAD_PLACEHOLDER_EMAIL = 'lead@adi-phone.co.il';
+export const LEAD_PLACEHOLDER_EMAIL = 'lead@topwebstack.co.il';

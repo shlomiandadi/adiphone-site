@@ -93,7 +93,7 @@ function resolveAuthorName(article: SeoAgentArticle): string {
     return byline.replace(/^מאת\s+/i, '').trim() || byline;
   }
 
-  return 'Top Webstak';
+  return 'Top Webstack';
 }
 
 async function getDefaultCategoryId(): Promise<string | null> {
@@ -166,7 +166,7 @@ async function saveArticle(article: SeoAgentArticle) {
     ogImage: article.ogImage?.trim() || null,
     published,
     authorName: resolveAuthorName(article),
-    authorEmail: 'info@adi-phone.co.il',
+    authorEmail: 'info@topwebstack.co.il',
     categoryId,
   };
 

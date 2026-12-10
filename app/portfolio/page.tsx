@@ -33,7 +33,7 @@ export default async function PortfolioPage() {
       <Hero3D
         theme="portfolio"
         title="הפרויקטים שלנו"
-        subtitle="עבודות אמיתיות מתיק העבודות של Top Webstak"
+        subtitle="עבודות אמיתיות מתיק העבודות של Top Webstack"
         align="center"
         ctas={[{ href: '/contact', label: 'דברו איתנו על הפרויקט הבא' }]}
       />

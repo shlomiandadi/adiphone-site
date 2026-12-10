@@ -19,15 +19,15 @@ export const metadata: Metadata = {
   title: 'שאלות נפוצות על בניית אתרים, SEO וקידום דיגיטלי',
   description: FAQ_HUB_META_DESCRIPTION,
   alternates: {
-    canonical: 'https://adi-phone.co.il/faq',
+    canonical: 'https://topwebstack.co.il/faq',
   },
   openGraph: {
-    title: 'שאלות נפוצות | Top Webstak',
+    title: 'שאלות נפוצות | Top Webstack',
     description: FAQ_HUB_META_DESCRIPTION,
-    url: 'https://adi-phone.co.il/faq',
+    url: 'https://topwebstack.co.il/faq',
     type: 'website',
     locale: 'he_IL',
-    siteName: 'Top Webstak',
+    siteName: 'Top Webstack',
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {

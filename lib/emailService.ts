@@ -4,7 +4,7 @@ import { formatAttributionEmailHtml, normalizeAttribution } from './tracking';
 
 export function brandLogoEmailHtml() {
   const src = `${getSiteUrl()}/brand/logo-symbol-96.png`;
-  return `<div style="text-align:right;margin:0 0 16px;"><img src="${src}" width="72" height="72" alt="Top Webstak" style="display:inline-block;border:0;outline:none;text-decoration:none;" /></div>`;
+  return `<div style="text-align:right;margin:0 0 16px;"><img src="${src}" width="72" height="72" alt="Top Webstack" style="display:inline-block;border:0;outline:none;text-decoration:none;" /></div>`;
 }
 
 // Only create Resend instance if API key is available
@@ -16,7 +16,7 @@ export async function sendContactEmail(data: any) {
   }
 
   const mailOptions = {
-    from: 'AdiPhone <noreply@adi-phone.co.il>',
+    from: 'Top Webstack <noreply@adi-phone.co.il>',
     to: process.env.ADMIN_EMAIL || 'shlomiandadi@gmail.com',
     subject: 'טופס יצירת קשר חדש',
     html: `
@@ -50,7 +50,7 @@ export async function sendThankYouEmail(email: string, name: string) {
   }
 
   const mailOptions = {
-    from: 'AdiPhone <noreply@adi-phone.co.il>',
+    from: 'Top Webstack <noreply@adi-phone.co.il>',
     to: email,
     replyTo: 'shlomiandadi@gmail.com',
     subject: 'תודה על פנייתך',
@@ -59,7 +59,7 @@ export async function sendThankYouEmail(email: string, name: string) {
         ${brandLogoEmailHtml()}
         <h2>שלום ${name},</h2>
         <p>תודה על פנייתך. נחזור אליך בהקדם האפשרי.</p>
-        <p>בברכה,<br>צוות עדי פון תקשורת</p>
+        <p>בברכה,<br>צוות Top Webstack</p>
       </div>
     `
   };

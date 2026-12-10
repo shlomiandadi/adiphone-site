@@ -11,10 +11,10 @@ import {
 
 describe('CMS title suffix', () => {
   test('stripTitleTemplateSuffix removes a trailing template suffix', () => {
-    assert.equal(stripTitleTemplateSuffix('קידום אתרים | Top Webstak'), 'קידום אתרים');
+    assert.equal(stripTitleTemplateSuffix('קידום אתרים | Top Webstack'), 'קידום אתרים');
     assert.equal(stripTitleTemplateSuffix('קידום אתרים'), 'קידום אתרים');
     assert.equal(
-      stripTitleTemplateSuffix('קידום אתרים | Top Webstak | Top Webstak'),
+      stripTitleTemplateSuffix('קידום אתרים | Top Webstack | Top Webstack'),
       'קידום אתרים'
     );
   });
@@ -23,19 +23,19 @@ describe('CMS title suffix', () => {
     assert.equal(usesTitleTemplate({ title: 'קידום אתרים' }), true);
     assert.equal(usesTitleTemplate({ title: { default: 'בית' } as Metadata['title'] }), true);
     assert.equal(usesTitleTemplate({}), true);
-    assert.equal(usesTitleTemplate({ title: { absolute: 'אודות | Top Webstak' } }), false);
-    assert.equal(usesTitleTemplate({ title: 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstak' }), false);
+    assert.equal(usesTitleTemplate({ title: { absolute: 'אודות | Top Webstack' } }), false);
+    assert.equal(usesTitleTemplate({ title: 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstack' }), false);
   });
 
   test('templated page: stored title with trailing suffix applies once (no double suffix)', () => {
     const base: Metadata = { title: 'קידום אתרים' };
-    const applied = applyCmsTitle(base, 'קידום אתרים | Top Webstak');
+    const applied = applyCmsTitle(base, 'קידום אתרים | Top Webstack');
     assert.equal(applied, 'קידום אתרים');
     assert.equal(typeof applied, 'string');
   });
 
   test('/services/aeo-geo: absolute title keeps the stored suffix', () => {
-    const cms = 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstak';
+    const cms = 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstack';
     const base: Metadata = { title: cms };
     assert.equal(usesTitleTemplate(base), false);
     const applied = applyCmsTitle(base, cms);
@@ -44,7 +44,7 @@ describe('CMS title suffix', () => {
   });
 
   test('/services/web-development: absolute title keeps the stored suffix', () => {
-    const cms = 'בניית אתרים | Top Webstak | פיתוח אתרי תדמית, קטלוג ומערכות Web';
+    const cms = 'בניית אתרים | Top Webstack | פיתוח אתרי תדמית, קטלוג ומערכות Web';
     const base: Metadata = { title: cms };
     assert.equal(usesTitleTemplate(base), false);
     const applied = applyCmsTitle(base, cms);
@@ -55,14 +55,14 @@ describe('CMS title suffix', () => {
   test('/pricing: templated title strips suffix so it appears once', () => {
     const base: Metadata = { title: 'מחירון בניית אתרים' };
     assert.equal(usesTitleTemplate(base), true);
-    const applied = applyCmsTitle(base, 'מחירון בניית אתרים | Top Webstak');
+    const applied = applyCmsTitle(base, 'מחירון בניית אתרים | Top Webstack');
     assert.equal(applied, 'מחירון בניית אתרים');
   });
 
   test('/accessibility-statement: templated title strips suffix so it appears once', () => {
     const base: Metadata = { title: 'הצהרת נגישות' };
     assert.equal(usesTitleTemplate(base), true);
-    const applied = applyCmsTitle(base, 'הצהרת נגישות | Top Webstak');
+    const applied = applyCmsTitle(base, 'הצהרת נגישות | Top Webstack');
     assert.equal(applied, 'הצהרת נגישות');
   });
 
@@ -73,21 +73,21 @@ describe('CMS title suffix', () => {
   });
 
   test('templated {default} title strips the suffix then writes default', () => {
-    const base: Metadata = { title: { default: 'בית', template: '%s | Top Webstak' } };
-    const applied = applyCmsTitle(base, 'בית | Top Webstak');
-    assert.deepEqual(applied, { default: 'בית', template: '%s | Top Webstak' });
+    const base: Metadata = { title: { default: 'בית', template: '%s | Top Webstack' } };
+    const applied = applyCmsTitle(base, 'בית | Top Webstack');
+    assert.deepEqual(applied, { default: 'בית', template: '%s | Top Webstack' });
     assert.equal(metadataTitle({ title: applied }), metadataTitle(base));
   });
 
   test('absolute title keeps the stored string, including a suffix', () => {
-    const base: Metadata = { title: { absolute: 'אודות Top Webstak | עדי פון' } };
-    const applied = applyCmsTitle(base, 'אודות Top Webstak | Top Webstak');
-    assert.deepEqual(applied, { absolute: 'אודות Top Webstak | Top Webstak' });
+    const base: Metadata = { title: { absolute: 'אודות Top Webstack | עדי פון' } };
+    const applied = applyCmsTitle(base, 'אודות Top Webstack | Top Webstack');
+    assert.deepEqual(applied, { absolute: 'אודות Top Webstack | Top Webstack' });
   });
 
   test('same title stored with or without suffix does not rewrite a templated page', () => {
     const base: Metadata = { title: 'קידום אתרים' };
-    const withSuffix = applyCmsTitle(base, 'קידום אתרים | Top Webstak');
+    const withSuffix = applyCmsTitle(base, 'קידום אתרים | Top Webstack');
     const without = applyCmsTitle(base, 'קידום אתרים');
     assert.equal(metadataTitle({ title: withSuffix }), metadataTitle(base));
     assert.equal(metadataTitle({ title: without }), metadataTitle(base));
@@ -100,7 +100,7 @@ describe('mergeOpenGraph', () => {
       url: '/images/og-default.png',
       width: 1200,
       height: 630,
-      alt: 'Top Webstak – בניית וקידום אתרים',
+      alt: 'Top Webstack – בניית וקידום אתרים',
     },
   ];
 
@@ -126,7 +126,7 @@ describe('mergeOpenGraph', () => {
         description: 'Page desc',
         type: 'website',
         locale: 'he_IL',
-        siteName: 'Top Webstak',
+        siteName: 'Top Webstack',
         url: 'https://adi-phone.co.il/services/seo',
         images: pageImages,
       },
@@ -137,7 +137,7 @@ describe('mergeOpenGraph', () => {
       description: 'Page desc',
       type: 'website',
       locale: 'he_IL',
-      siteName: 'Top Webstak',
+      siteName: 'Top Webstack',
       url: 'https://adi-phone.co.il/services/seo',
       images: pageImages,
     });

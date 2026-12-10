@@ -3,8 +3,19 @@ import type { NextRequest } from 'next/server';
 import { blogTagSpaceRedirectPath, retiredHomeTagRedirectPath } from './lib/blogTagUrl';
 import { lookupAliasDestination } from './lib/blogAliasMap';
 import { applySeoAgentRedirects } from './seo-agent-apply/middleware';
+import { isLegacyRepairGonePath, LEGACY_REPAIR_GONE_HTML } from './lib/legacyRepairGone';
 
 export async function middleware(request: NextRequest) {
+  if (isLegacyRepairGonePath(request.nextUrl.pathname)) {
+    return new NextResponse(LEGACY_REPAIR_GONE_HTML, {
+      status: 410,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    });
+  }
+
   const retiredTagTo = retiredHomeTagRedirectPath(request.nextUrl.pathname);
   if (retiredTagTo) {
     const destination = request.nextUrl.clone();

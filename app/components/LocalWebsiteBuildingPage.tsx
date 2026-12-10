@@ -84,7 +84,7 @@ function HighlightedParagraph({ text, className = '' }: { text: string; classNam
 export default async function LocalWebsiteBuildingPage({ content }: Props) {
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}${content.path}`;
-  const h1 = `בניית אתרים ${inCity(content.cityName)}`;
+  const h1 = content.h1 || `בניית אתרים ${inCity(content.cityName)}`;
   const localCta = getServiceCta('local');
   const tadmitLabels = tadmitLinkLabels(content.path);
   const projects = await getPublishedPortfolioProjects('websites', 3);
@@ -410,6 +410,37 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
           section={content.extraSection}
           muted={(content.extraSections?.length ?? 0) % 2 === 1}
         />
+      )}
+
+      {content.localSeoSection && (
+        <section data-reveal className="bg-white px-4 py-16">
+          <div className="container mx-auto max-w-5xl text-right">
+            <h2 className="mb-4 text-3xl font-bold text-gray-900">{content.localSeoSection.title}</h2>
+            <p className="mb-10 text-lg leading-relaxed text-gray-700">{content.localSeoSection.intro}</p>
+            <div className="grid gap-6 md:grid-cols-3">
+              {content.localSeoSection.cards.map((card) => (
+                <div
+                  key={card.title}
+                  className="rounded-xl border border-gray-200 bg-gray-50 p-6 shadow-sm"
+                >
+                  <h3 className="mb-2 text-xl font-semibold text-gray-900">{card.title}</h3>
+                  <p className="text-gray-600">{card.description}</p>
+                </div>
+              ))}
+            </div>
+            {content.localSeoSection.links.length > 0 && (
+              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+                {content.localSeoSection.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-lg font-semibold text-blue-700 underline">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
       )}
 
       <section data-reveal className="px-4 py-16">

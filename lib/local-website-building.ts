@@ -82,6 +82,15 @@ export type LocalCityContent = {
     paragraphs: string[];
     links: { href: string; label: string }[];
   };
+  /** Optional page H1; defaults to «בניית אתרים ב{עיר}». */
+  h1?: string;
+  /** Local SEO explainer placed before FAQ. */
+  localSeoSection?: {
+    title: string;
+    intro: string;
+    cards: { title: string; description: string }[];
+    links: { href: string; label: string }[];
+  };
   /** Additional H2 blocks, used only when a city page needs more than one extra section. */
   extraSections?: {
     title: string;

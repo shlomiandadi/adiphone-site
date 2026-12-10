@@ -48,6 +48,17 @@ describe('fallbackBreadcrumbItems', () => {
     ]);
   });
 
+  test('Haifa and Hadera city pages use בניית וקידום in the last crumb', () => {
+    assert.equal(
+      fallbackBreadcrumbItems('/services/bniyat-atarim-haifa').at(-1)?.title,
+      'בניית וקידום אתרים בחיפה'
+    );
+    assert.equal(
+      fallbackBreadcrumbItems('/services/bniyat-atarim-hadera').at(-1)?.title,
+      'בניית וקידום אתרים בחדרה'
+    );
+  });
+
   test('aeo-geo uses the Hebrew service name', () => {
     assert.deepEqual(fallbackBreadcrumbItems('/services/aeo-geo'), [
       { url: '/services', title: 'שירותים', isActive: false },

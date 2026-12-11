@@ -38,7 +38,7 @@ export async function PUT(request: NextRequest) {
       allowPaths,
       disallowPaths,
       crawlDelay: Number(body.crawlDelay || 0),
-      sitemapUrl: body.sitemapUrl ? String(body.sitemapUrl) : 'https://adi-phone.co.il/sitemap.xml',
+      sitemapUrl: body.sitemapUrl ? String(body.sitemapUrl) : 'https://topwebstack.co.il/sitemap.xml',
       isActive: Boolean(body.isActive),
       cmsEnabled: Boolean(body.cmsEnabled),
     };

@@ -28,7 +28,7 @@ function withVersionedServiceOgImage(path: string, meta: Metadata): Metadata {
       'title' in meta.openGraph &&
       typeof meta.openGraph.title === 'string' &&
       meta.openGraph.title) ||
-    (typeof meta.title === 'string' ? meta.title : 'Top Webstak');
+    (typeof meta.title === 'string' ? meta.title : 'Top Webstack');
 
   const openGraph =
     meta.openGraph && typeof meta.openGraph === 'object' ? { ...meta.openGraph } : {};

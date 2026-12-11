@@ -67,12 +67,12 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const resolvedEmail = email && email !== 'lead@adi-phone.co.il' ? email : 'lead@adi-phone.co.il';
+    const resolvedEmail = email && email !== 'lead@topwebstack.co.il' ? email : 'lead@topwebstack.co.il';
     const resolvedMessage = message?.trim() || `פנייה חדשה בנושא: ${service || 'כללי'}`;
 
     // Validate email format only when a real address was provided
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (resolvedEmail !== 'lead@adi-phone.co.il' && !emailRegex.test(resolvedEmail)) {
+    if (resolvedEmail !== 'lead@topwebstack.co.il' && !emailRegex.test(resolvedEmail)) {
       console.log('Invalid email format:', email);
       return new Response(JSON.stringify({ error: 'Invalid email format' }), {
         status: 400,

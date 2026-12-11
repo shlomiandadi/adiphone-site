@@ -24,7 +24,7 @@ SEO_AGENT_BLOBS_TOKEN
 Webhook URL:
 
 ```
-https://adi-phone.co.il/api/seo-agent/webhook
+https://topwebstack.co.il/api/seo-agent/webhook
 ```
 
 ## What it applies

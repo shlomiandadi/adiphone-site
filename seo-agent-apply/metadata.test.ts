@@ -6,35 +6,35 @@ import { isSeoAgentProtectedPath, normalizeSeoAgentPath } from './paths.ts';
 import { reduceSeoAgentState, revalidatePlan } from './reduce.ts';
 import type { SeoAgentStoreState } from './types.ts';
 
-const SUFFIX = ' | Top Webstak';
+const SUFFIX = ' | Top Webstack';
 const TEMPLATE = `%s${SUFFIX}`;
 
 const EXPECTED = {
-  '/services/ecommerce': 'בניית חנות אינטרנטית לעסקים | Top Webstak',
-  '/services/analytics': 'אנליטיקס וניתוח נתונים לעסקים | Top Webstak',
-  '/services/software-development': 'פיתוח תוכנה בהתאמה אישית | Top Webstak',
-  '/services/ai': 'בינה מלאכותית (AI) לעסקים | Top Webstak',
+  '/services/ecommerce': 'בניית חנות אינטרנטית לעסקים | Top Webstack',
+  '/services/analytics': 'אנליטיקס וניתוח נתונים לעסקים | Top Webstack',
+  '/services/software-development': 'פיתוח תוכנה בהתאמה אישית | Top Webstack',
+  '/services/ai': 'בינה מלאכותית (AI) לעסקים | Top Webstack',
 } as const;
 
 /** Current hardcoded titles. These are what the live pages render when no override applies. */
 const HARDCODED: Record<keyof typeof EXPECTED, Metadata> = {
   '/services/ecommerce': {
-    title: 'בניית חנות אינטרנטית לעסקים | Top Webstak | פתרונות מסחר מתקדמים',
+    title: 'בניית חנות אינטרנטית לעסקים | Top Webstack | פתרונות מסחר מתקדמים',
     description: 'רוצים למכור אונליין?',
     alternates: { canonical: 'https://adi-phone.co.il/services/ecommerce' },
   },
   '/services/analytics': {
-    title: 'שירותי אנליטיקס וניתוח נתונים | Top Webstak | קבלת החלטות מבוססות דאטה',
+    title: 'שירותי אנליטיקס וניתוח נתונים | Top Webstack | קבלת החלטות מבוססות דאטה',
     description: 'הפסיקו לנחש והתחילו למדוד!',
     alternates: { canonical: 'https://adi-phone.co.il/services/analytics' },
   },
   '/services/software-development': {
-    title: 'פיתוח תוכנה בהתאמה אישית | Top Webstak | בניית מערכות Web ו-Desktop',
+    title: 'פיתוח תוכנה בהתאמה אישית | Top Webstack | בניית מערכות Web ו-Desktop',
     description: 'כאשר תוכנת מדף לא מספיקה',
     alternates: { canonical: 'https://adi-phone.co.il/services/software-development' },
   },
   '/services/ai': {
-    title: 'שירותי בינה מלאכותית (AI) לעסקים | Top Webstak | פתרונות AI מתקדמים',
+    title: 'שירותי בינה מלאכותית (AI) לעסקים | Top Webstack | פתרונות AI מתקדמים',
     description: 'רוצים למנף את הכוח של בינה מלאכותית',
     alternates: { canonical: 'https://adi-phone.co.il/services/ai' },
   },
@@ -84,10 +84,10 @@ describe('seo-agent service titles', () => {
   test('templated pages strip a stored suffix so the root template adds it once', () => {
     const merged = applySeoAgentOverride(
       { title: 'מחירון בניית אתרים', description: 'ישן' },
-      { title: 'מחירון חדש | Top Webstak', description: 'חדש' }
+      { title: 'מחירון חדש | Top Webstack', description: 'חדש' }
     );
     const rendered = resolveTitle(merged.title, TEMPLATE);
-    assert.equal(rendered, 'מחירון חדש | Top Webstak');
+    assert.equal(rendered, 'מחירון חדש | Top Webstack');
     assert.equal(suffixCount(rendered), 1);
     assert.equal(merged.description, 'חדש');
   });
@@ -119,9 +119,9 @@ describe('seo-agent apply reducer', () => {
 
     const second = reduceSeoAgentState(first.state, {
       path: '/blog/x',
-      metaTitle: 'כותרת מעודכנת | Top Webstak',
+      metaTitle: 'כותרת מעודכנת | Top Webstack',
     });
-    assert.equal(second.state.pages['/blog/x'].title, 'כותרת מעודכנת | Top Webstak');
+    assert.equal(second.state.pages['/blog/x'].title, 'כותרת מעודכנת | Top Webstack');
     assert.equal(second.state.pages['/blog/x'].description, 'תיאור בלוג');
   });
 

@@ -67,7 +67,7 @@ const WHY = [
   {
     title: 'חלק ממערכת דיגיטלית',
     description:
-      'Top Webstak בונה גם אתרים, דפי נחיתה ומערכות לידים. הכרטיס יושב באותה שפה, לא ככלי מנותק.',
+      'Top Webstack בונה גם אתרים, דפי נחיתה ומערכות לידים. הכרטיס יושב באותה שפה, לא ככלי מנותק.',
     icon: FaAddressCard,
   },
 ];
@@ -95,7 +95,7 @@ export default function DigitalBusinessCardView() {
             בירידים, בפגישות מכירה, אצל בעלי מקצוע שמגיעים לשטח, ובצוות שיש לו כמה אנשי קשר.
           </p>
           <p>
-            ב-Top Webstak הכרטיס הוא עמוד מהיר לנייד, לא אפליקציה שצריך להתקין ולא כרטיס NFC חובה.
+            ב-Top Webstack הכרטיס הוא עמוד מהיר לנייד, לא אפליקציה שצריך להתקין ולא כרטיס NFC חובה.
             אם כבר יש לכם חומרה או כרטיס מודפס, אפשר להדפיס עליו את ה-QR שלנו. אם אין אתר — אפשר
             להתחיל מהכרטיס ולהוסיף אחר כך{' '}
             <Link href="/services/web-development" className="text-blue-700 underline">
@@ -137,7 +137,7 @@ export default function DigitalBusinessCardView() {
       ]}
       processTitle="תהליך העבודה"
       process={PROCESS}
-      whyTitle="למה Top Webstak"
+      whyTitle="למה Top Webstack"
       whyItems={WHY}
       beforeFaq={<DigitalBusinessCardDemoExample />}
       faq={FAQ}

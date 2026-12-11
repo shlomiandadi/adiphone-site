@@ -42,7 +42,7 @@ describe('web development niche pages', () => {
     };
     const schemaItem = faqPage.mainEntity.find((item) => item.name === priceFaq.question);
     assert.ok(schemaItem);
-    assert.match(schemaItem.acceptedAnswer.text, /מחירון בניית אתרים \(https:\/\/adi-phone\.co\.il\/pricing\)/);
+    assert.match(schemaItem.acceptedAnswer.text, /מחירון בניית אתרים \(https:\/\/topwebstack\.co\.il\/pricing\)/);
     assert.equal(schemaItem.acceptedAnswer.text.includes('<a'), false);
   });
 });

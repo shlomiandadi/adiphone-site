@@ -11,7 +11,7 @@ export default function Metadata({
   description = 'Adi Phone מספקת שירותי פיתוח אפליקציות, פיתוח אתרים, שירותי SEO ושירותי שיווק דיגיטלי. צוות מקצועי עם ניסיון רב בתעשייה.',
   canonicalUrl 
 }: MetadataProps) {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://adi-phone.co.il';
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://topwebstack.co.il';
   const fullCanonicalUrl = canonicalUrl ? `${baseUrl}${canonicalUrl}` : baseUrl;
 
   return (

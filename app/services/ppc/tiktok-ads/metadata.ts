@@ -2,22 +2,22 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '../../../../lib/seo';
 
 export const metadata: Metadata = {
-  title: "פרסום בטיקטוק לעסקים | Top Webstak",
+  title: "פרסום בטיקטוק לעסקים | Top Webstack",
   description:
-    "פרסום בטיקטוק וקידום ממומן בטיקטוק: פורמטים קצרים, פיקסל ומדידת פניות. ערוץ נפרד מגוגל וממטא. Top Webstak.",
+    "פרסום בטיקטוק וקידום ממומן בטיקטוק: פורמטים קצרים, פיקסל ומדידת פניות. ערוץ נפרד מגוגל וממטא. Top Webstack.",
   keywords:
-    "פרסום בטיקטוק, קידום ממומן בטיקטוק, Top Webstak",
+    "פרסום בטיקטוק, קידום ממומן בטיקטוק, Top Webstack",
   alternates: {
     canonical: absoluteUrl("/services/ppc/tiktok-ads"),
   },
   openGraph: {
-    title: "פרסום בטיקטוק לעסקים | Top Webstak",
+    title: "פרסום בטיקטוק לעסקים | Top Webstack",
     description:
-      "פרסום בטיקטוק וקידום ממומן בטיקטוק: פורמטים קצרים, פיקסל ומדידת פניות. ערוץ נפרד מגוגל וממטא. Top Webstak.",
+      "פרסום בטיקטוק וקידום ממומן בטיקטוק: פורמטים קצרים, פיקסל ומדידת פניות. ערוץ נפרד מגוגל וממטא. Top Webstack.",
     url: absoluteUrl("/services/ppc/tiktok-ads"),
     type: 'website',
     locale: 'he_IL',
-    siteName: 'Top Webstak',
+    siteName: 'Top Webstack',
   },
 };
 

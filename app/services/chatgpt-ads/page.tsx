@@ -190,7 +190,7 @@ export default function ChatGptAdsPage() {
       >
         <p className="mt-4 max-w-2xl text-center text-sm text-white/85">
           {isolateLatinPhrases(
-            'Top Webstak אינה קשורה ל-OpenAI. מודעה בתשלום אינה המלצה של ChatGPT ואינה משנה את התשובה האורגנית.'
+            'Top Webstack אינה קשורה ל-OpenAI. מודעה בתשלום אינה המלצה של ChatGPT ואינה משנה את התשובה האורגנית.'
           )}
         </p>
       </Hero3D>
@@ -210,7 +210,7 @@ export default function ChatGptAdsPage() {
             </Link>
             . שלושת השירותים משלימים זה את זה — אבל הם לא אותו מוצר.
           </p>
-          <p className="text-sm text-gray-500">Top Webstak אינה קשורה ל-OpenAI.</p>
+          <p className="text-sm text-gray-500">Top Webstack אינה קשורה ל-OpenAI.</p>
         </div>
       </section>
 
@@ -405,7 +405,7 @@ export default function ChatGptAdsPage() {
               </p>
               <p>
                 {isolateLatinPhrases(
-                  'הפורמט בהשקה הדרגתית למפרסמים זכאים ב-Ads Manager, בלי רשימת מדינות שפורסמה. Top Webstak מחברת אותו ברגע שהוא נפתח בחשבון שלכם. לפי '
+                  'הפורמט בהשקה הדרגתית למפרסמים זכאים ב-Ads Manager, בלי רשימת מדינות שפורסמה. Top Webstack מחברת אותו ברגע שהוא נפתח בחשבון שלכם. לפי '
                 )}
                 <a
                   href="https://help.openai.com/en/articles/20001651-setting-up-a-sponsored-business-agent-in-ads-manager"

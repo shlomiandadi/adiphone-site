@@ -17,7 +17,7 @@ const image = {
 };
 
 export const metadata: Metadata = {
-  title: { absolute: 'כמה עולה בניית אתר ב-2026? טווחי מחירים | Top Webstak' },
+  title: { absolute: 'כמה עולה בניית אתר ב-2026? טווחי מחירים | Top Webstack' },
   description: ARTICLE_DESCRIPTION,
   keywords: 'כמה עולה בניית אתר, מחיר בניית אתר 2026, מחירון אתרים, אתר תדמית מחיר, דף נחיתה מחיר',
   alternates: {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     url: absoluteUrl(ARTICLE_PATH),
     type: 'article',
     locale: 'he_IL',
-    siteName: 'Top Webstak',
+    siteName: 'Top Webstack',
     images: [image],
   },
   twitter: {

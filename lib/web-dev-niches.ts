@@ -1,6 +1,6 @@
 import { BUSINESS_ALTERNATE_NAMES, BUSINESS_NAME, ORGANIZATION_ID } from './local-business-schema.ts';
 
-const SITE_URL = 'https://adi-phone.co.il';
+const SITE_URL = 'https://topwebstack.co.il';
 export type NicheHeroTheme = 'lawyers' | 'clinics' | 'accountants';
 const AREA_SERVED = ['השרון', 'הצפון', 'IL'];
 const PROVIDER = {
@@ -15,7 +15,7 @@ function pageUrl(path: string): string {
   return `${SITE_URL}${path}`;
 }
 
-export const LEGAL_TRADE_NAME = 'Top Webstak, שם מסחרי של עדי פון תקשורת';
+export const LEGAL_TRADE_NAME = 'Top Webstack, שם מסחרי של עדי פון תקשורת';
 
 export type NicheFaq = { question: string; answer: string };
 export type NicheCard = { title: string; description: string };
@@ -70,7 +70,7 @@ export const LAWYERS_NICHE: WebDevNicheContent = {
   slug: 'lawyers',
   path: '/services/web-development/lawyers',
   theme: 'lawyers',
-  metaTitle: 'בניית אתר לעורך דין ולמשרדי עורכי דין | Top Webstak',
+  metaTitle: 'בניית אתר לעורך דין ולמשרדי עורכי דין | Top Webstack',
   metaDescription:
     'בניית אתר למשרד עורכי דין: עמודי תחומי עיסוק, טופס פנייה קצר והתאמה לנייד. התוכן המקצועי באתר צריך לעבור סקירה מול כללי לשכת עורכי הדין.',
   h1: 'בניית אתר לעורך דין ולמשרדי עורכי דין',
@@ -218,7 +218,7 @@ export const CLINICS_NICHE: WebDevNicheContent = {
   slug: 'clinics',
   path: '/services/web-development/clinics',
   theme: 'clinics',
-  metaTitle: 'בניית אתר לקליניקה, לפיזיותרפיסט ולמטפל | Top Webstak',
+  metaTitle: 'בניית אתר לקליניקה, לפיזיותרפיסט ולמטפל | Top Webstack',
   metaDescription:
     'אתר לקליניקה, לפיזיותרפיסט או למטפל: קביעת תור, טפסים שמכבדים פרטיות, פרופיל עסק בגוגל וקידום מקומי. שיחת אפיון ללא התחייבות.',
   h1: 'בניית אתר לקליניקה ולמטפלים',
@@ -361,7 +361,7 @@ export const ACCOUNTANTS_NICHE: WebDevNicheContent = {
   slug: 'accountants',
   path: '/services/web-development/accountants',
   theme: 'accountants',
-  metaTitle: 'בניית אתר לרואה חשבון ולהנהלת חשבונות | Top Webstak',
+  metaTitle: 'בניית אתר לרואה חשבון ולהנהלת חשבונות | Top Webstack',
   metaDescription:
     'בניית אתר לרואה חשבון ולמשרד הנהלת חשבונות: עמודי שירות, טופס פנייה קצר, התאמה לנייד וחיבור לפרופיל העסק בגוגל. שיחת אפיון ללא התחייבות.',
   h1: 'בניית אתר לרואה חשבון ולהנהלת חשבונות',
@@ -493,7 +493,7 @@ export const WEB_DEV_NICHES = [LAWYERS_NICHE, CLINICS_NICHE, ACCOUNTANTS_NICHE] 
 
 function faqAnswerPlainText(answer: string): string {
   return answer
-    .replace(/<a href="(\/[^"]+)">([^<]+)<\/a>/g, (_, href, label) => `${label} (https://adi-phone.co.il${href})`)
+    .replace(/<a href="(\/[^"]+)">([^<]+)<\/a>/g, (_, href, label) => `${label} (https://topwebstack.co.il${href})`)
     .replace(/<[^>]+>/g, '');
 }
 

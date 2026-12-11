@@ -76,7 +76,7 @@ export default function AutomationView() {
         <>
           <p>
             אוטומציה עסקית מחליפה פעולה חוזרת: ליד מטופס מגיע לוואטסאפ, סטטוס מתעדכן, תזכורת
-            נשלחת. זה לא «בינה שמנהלת את החברה». Top Webstak בונה אוטומציה לעסקים סביב תהליך
+            נשלחת. זה לא «בינה שמנהלת את החברה». Top Webstack בונה אוטומציה לעסקים סביב תהליך
             אחד ברור, עם כללי מענה שאפשר להסביר לעובד חדש בלי קסם.
           </p>
           <p>
@@ -131,7 +131,7 @@ export default function AutomationView() {
       ]}
       processTitle="תהליך העבודה"
       process={PROCESS}
-      whyTitle="למה Top Webstak"
+      whyTitle="למה Top Webstack"
       whyItems={WHY}
       faq={FAQ}
       serviceKey="automation"

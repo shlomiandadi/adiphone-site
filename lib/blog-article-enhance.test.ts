@@ -4,7 +4,7 @@ import { enhanceBlogHtml } from './blog-article-enhance.ts';
 
 const CTA = `<a href="https://adi-phone.co.il/contact" class="article-cta">
 <h3>רוצים לדעת עוד?</h3>
-<p>צרו קשר עם Top Webstak לייעוץ מקצועי.</p>
+<p>צרו קשר עם Top Webstack לייעוץ מקצועי.</p>
 </a>`;
 
 const SAMPLE = `<div class="seo-agent-article" dir="rtl">
@@ -24,7 +24,7 @@ ${CTA}
 describe('enhanceBlogHtml', () => {
   test('keeps the article CTA sentence and does not wrap existing FAQ details', () => {
     const result = enhanceBlogHtml(SAMPLE);
-    assert.match(result.html, /צרו קשר עם Top Webstak לייעוץ מקצועי/);
+    assert.match(result.html, /צרו קשר עם Top Webstack לייעוץ מקצועי/);
     assert.match(result.html, /class="article-cta"/);
     assert.equal(result.html.includes('blog-faq-item'), false);
     assert.equal(result.html.includes('<details class="blog-faq-item">'), false);

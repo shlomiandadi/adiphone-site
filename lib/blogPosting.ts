@@ -1,6 +1,6 @@
 import { ORGANIZATION_SAME_AS, PERSON_SAME_AS, SOCIAL_LINKEDIN } from './social.ts';
 
-const DEFAULT_SITE_URL = 'https://adi-phone.co.il';
+const DEFAULT_SITE_URL = 'https://topwebstack.co.il';
 
 /** Same default as getSiteUrl(), kept local so this module has no relative imports. */
 function siteUrl(): string {
@@ -24,8 +24,8 @@ export const BLOG_AUTHOR = {
   sameAs: [...PERSON_SAME_AS],
   worksFor: {
     '@type': 'Organization' as const,
-    name: 'Top Webstak',
-    alternateName: ['עדי פון תקשורת', 'Top WebStack'],
+    name: 'Top Webstack',
+    alternateName: ['עדי פון תקשורת', 'Top Webstack'],
   },
 };
 
@@ -54,8 +54,8 @@ export function buildBlogPostingSchema(post: BlogPostingInput) {
     author: BLOG_AUTHOR,
     publisher: {
       '@type': 'Organization',
-      name: 'Top Webstak',
-      alternateName: ['עדי פון תקשורת', 'Top WebStack'],
+      name: 'Top Webstack',
+      alternateName: ['עדי פון תקשורת', 'Top Webstack'],
       url: base,
       logo: publisherLogo(base),
       sameAs: [...ORGANIZATION_SAME_AS],

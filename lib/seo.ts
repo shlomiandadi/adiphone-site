@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-const DEFAULT_SITE_URL = 'https://adi-phone.co.il';
+const DEFAULT_SITE_URL = 'https://topwebstack.co.il';
 
-export const OG_SITE_NAME = 'Top Webstak';
+export const OG_SITE_NAME = 'Top Webstack';
 
 /** Primary service URLs that own money keywords (avoid blog cannibalization). */
 export const SERVICE_CANONICALS = {
@@ -22,7 +22,7 @@ export const DEFAULT_OG_IMAGE = {
   url: '/images/og-default.png',
   width: 1200,
   height: 630,
-  alt: 'Top Webstak – בניית וקידום אתרים, מבית עדי פון תקשורת',
+  alt: 'Top Webstack – בניית וקידום אתרים',
 } as const;
 
 type BlogOgImagePost = {
@@ -116,16 +116,16 @@ export const BLOG_META_OVERRIDES: Record<
     relatedLabel: 'שירות ניהול קמפיינים ממומנים',
   },
   'ptrvnvt-bynh-mlakvtyt': {
-    metaTitle: 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstak',
+    metaTitle: 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstack',
     metaDesc:
-      'מדריך מעשי ליישום בינה מלאכותית בעסק: צ׳אטבוט, לידים וקידום במנועי AI. איך בוחרים פתרון ומתחילים בליווי Top Webstak.',
+      'מדריך מעשי ליישום בינה מלאכותית בעסק: צ׳אטבוט, לידים וקידום במנועי AI. איך בוחרים פתרון ומתחילים בליווי Top Webstack.',
     relatedService: SERVICE_CANONICALS.ai,
     relatedLabel: 'שירות פתרונות AI לעסקים',
   },
   'mh-zh-seo': {
-    metaTitle: 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstak',
+    metaTitle: 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstack',
     metaDesc:
-      'SEO למתחילים: מה זה קידום אתרים, איך גוגל קורא את האתר, ומה לבדוק לפני שמשלמים על קידום. קבלו ייעוץ חינם מ-Top Webstak ונצא לדרך ברורה, בלי ז׳רגון מיותר.',
+      'SEO למתחילים: מה זה קידום אתרים, איך גוגל קורא את האתר, ומה לבדוק לפני שמשלמים על קידום. קבלו ייעוץ חינם מ-Top Webstack ונצא לדרך ברורה, בלי ז׳רגון מיותר.',
     relatedService: SERVICE_CANONICALS.aeoGeo,
     relatedLabel: 'קידום במנועי AI (AEO ו-GEO)',
   },
@@ -150,9 +150,9 @@ export const BLOG_META_OVERRIDES: Record<
     relatedLabel: 'הקמת אתר תדמית',
   },
   shopify: {
-    metaTitle: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstak',
+    metaTitle: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack',
     metaDesc:
-      'אתר שופיפיי בעברית: כמה עולה חנות Shopify, מה היתרונות והחסרונות, ומתי זה מתאים לעסק. קבלו ייעוץ חינם מ-Top Webstak ונקים לכם חנות שמוכרת.',
+      'אתר שופיפיי בעברית: כמה עולה חנות Shopify, מה היתרונות והחסרונות, ומתי זה מתאים לעסק. קבלו ייעוץ חינם מ-Top Webstack ונקים לכם חנות שמוכרת.',
     relatedService: '/services/ecommerce',
     relatedLabel: 'הקמת חנות אונליין',
   },
@@ -161,9 +161,9 @@ export const BLOG_META_OVERRIDES: Record<
     relatedLabel: 'בניית חנות אינטרנטית',
   },
   'bnyyt-atrym-laskym-ktnym': {
-    metaTitle: 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstak',
+    metaTitle: 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstack',
     metaDesc:
-      'בניית אתר לעסק קטן ב-2026: כמה עולה להתחיל, איך בוחרים דף נחיתה או אתר תדמית, ומה לבדוק לפני שמתקדמים. מדריך מעשי מ-Top Webstak.',
+      'בניית אתר לעסק קטן ב-2026: כמה עולה להתחיל, איך בוחרים דף נחיתה או אתר תדמית, ומה לבדוק לפני שמתקדמים. מדריך מעשי מ-Top Webstack.',
     relatedService: SERVICE_CANONICALS.webDevelopment,
     relatedLabel: 'בניית אתר תדמית לעסק',
   },
@@ -185,7 +185,7 @@ export const BLOG_META_OVERRIDES: Record<
   },
 };
 
-const TITLE_BRAND_SUFFIX = ' | Top Webstak';
+const TITLE_BRAND_SUFFIX = ' | Top Webstack';
 
 /**
  * Visible H1 only: drop a trailing brand suffix that belongs in <title>, not on-page H1.
@@ -193,8 +193,8 @@ const TITLE_BRAND_SUFFIX = ' | Top Webstak';
  */
 export function stripBrandFromHeading(heading: string): string {
   const stripped = heading
-    .replace(/\s*\|\s*Top Webstak\s*$/i, '')
-    .replace(/\s*-\s*Top Webstak\s*$/i, '')
+    .replace(/\s*\|\s*Top Webstack\s*$/i, '')
+    .replace(/\s*-\s*Top Webstack\s*$/i, '')
     .trim();
   return stripped || heading;
 }
@@ -246,9 +246,9 @@ export type BlogCategoryMeta = {
 /** Code-level category SEO (Neon category rows are not unique vs /blog). */
 export const BLOG_CATEGORY_META: Record<string, BlogCategoryMeta> = {
   'web-development': {
-    title: 'מדריכי בניית אתרים ופיתוח אתרים לעסק | Top Webstak',
+    title: 'מדריכי בניית אתרים ופיתוח אתרים לעסק | Top Webstack',
     description:
-      'מדריכים בעברית על בניית אתרים ופיתוח אתרים: תכנון אתר תדמית, בחירת פלטפורמה ושיפור אתר קיים. קראו את המדריכים והמשיכו לשירות בניית אתרים של Top Webstak.',
+      'מדריכים בעברית על בניית אתרים ופיתוח אתרים: תכנון אתר תדמית, בחירת פלטפורמה ושיפור אתר קיים. קראו את המדריכים והמשיכו לשירות בניית אתרים של Top Webstack.',
     intro:
       'בקטגוריה הזו תמצאו מדריכים על בניית אתרים ופיתוח אתרים לעסקים: איך מתכננים אתר תדמית, מה לבדוק לפני בחירת פלטפורמה, ואיך משפרים אתר קיים. המאמרים מתמקדים בתהליך, בתוכן ובחוויית משתמש. אם אתם מוכנים להקים אתר, המשיכו לעמוד',
     introHref: '/services/web-development',
@@ -271,29 +271,29 @@ export function applyBlogCategoryMetadata(slug: string, meta: Metadata): Metadat
  */
 export const PAGE_META_OVERRIDES: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Top Webstak (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
+    title: 'Top Webstack (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
     description:
       'בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI לעסקים. סוכנות דיגיטל מפרדס חנה. ייעוץ חינם: 050-9159951.',
   },
   '/services/seo': {
-    title: 'קידום אתרים אורגני לעסקים | Top Webstak',
+    title: 'קידום אתרים אורגני לעסקים | Top Webstack',
     description:
-      'קידום אתרים אורגני לעסקים: מחקר מילות מפתח, תוכן ושיפור טכני שמביאים פניות מגוגל. קבלו ייעוץ חינם מ-Top Webstak ונבנה תוכנית שמתאימה לעסק שלכם.',
+      'קידום אתרים אורגני לעסקים: מחקר מילות מפתח, תוכן ושיפור טכני שמביאים פניות מגוגל. קבלו ייעוץ חינם מ-Top Webstack ונבנה תוכנית שמתאימה לעסק שלכם.',
   },
   '/services/web-development': {
-    title: 'בניית אתר תדמית לעסקים | Top Webstak',
+    title: 'בניית אתר תדמית לעסקים | Top Webstack',
     description:
-      'בניית אתר תדמית לעסק: אתר מותאם, מהיר ונוח בנייד, שמסביר את השירות ומביא פניות. קבלו ייעוץ חינם מ-Top Webstak. אתר תדמית מ-6,500 ₪. נתחיל בשיחה קצרה.',
+      'בניית אתר תדמית לעסק: אתר מותאם, מהיר ונוח בנייד, שמסביר את השירות ומביא פניות. קבלו ייעוץ חינם מ-Top Webstack. אתר תדמית מ-6,500 ₪. נתחיל בשיחה קצרה.',
   },
   '/services/ecommerce': {
-    title: 'בניית חנות אינטרנטית לעסק | Top Webstak',
+    title: 'בניית חנות אינטרנטית לעסק | Top Webstack',
     description:
-      'בניית חנות אינטרנטית לעסק: קטלוג, סליקה ישראלית ומשלוחים, עם ניהול שקל לעדכן מהנייד. קבלו ייעוץ חינם מ-Top Webstak ונקים חנות שמוכרת, בלי מערכת מיותרת.',
+      'בניית חנות אינטרנטית לעסק: קטלוג, סליקה ישראלית ומשלוחים, עם ניהול שקל לעדכן מהנייד. קבלו ייעוץ חינם מ-Top Webstack ונקים חנות שמוכרת, בלי מערכת מיותרת.',
   },
   '/services/ppc': {
-    title: 'שירותי קידום ממומן (PPC) – קמפיינים בגוגל | Top Webstak',
+    title: 'שירותי קידום ממומן (PPC) – קמפיינים בגוגל | Top Webstack',
     description:
-      'רוצים לקוחות כאן ועכשיו? Top Webstak מתמחה בניהול קמפיינים של קידום ממומן (PPC) בגוגל, פייסבוק ואינסטגרם. מקסום ROI והבאת לידים איכותיים.',
+      'רוצים לקוחות כאן ועכשיו? Top Webstack מתמחה בניהול קמפיינים של קידום ממומן (PPC) בגוגל, פייסבוק ואינסטגרם. מקסום ROI והבאת לידים איכותיים.',
   },
 };
 
@@ -301,7 +301,7 @@ function stampHardcodedMeta(meta: Metadata, title?: string, description?: string
   if (!title && !description) return meta;
   const next: Metadata = { ...meta };
   if (title) {
-    next.title = /Top Webstak/i.test(title) ? { absolute: title } : title;
+    next.title = /Top Webstack/i.test(title) ? { absolute: title } : title;
   }
   if (description) {
     next.description = description;
@@ -329,7 +329,7 @@ function stampHardcodedMeta(meta: Metadata, title?: string, description?: string
  * Those stores currently overwrite generateMetadata, which is why Neon/CMS titles
  * were still rendering on /blog/shopify and /blog/bnyyt-atrym-laskym-ktnym.
  * Titles that already include the brand are `{ absolute }` so the root template
- * does not append `| Top Webstak` again.
+ * does not append `| Top Webstack` again.
  */
 export function applyHardcodedBlogMetadata(slug: string, meta: Metadata): Metadata {
   const override = BLOG_META_OVERRIDES[slug];
@@ -403,7 +403,7 @@ export function getSiteUrl(): string {
   return raw.replace(/\/$/, '').replace(/^http:\/\//i, 'https://');
 }
 
-/** Square brand symbol served at /logo.png (the approved Top Webstak mark). */
+/** Square brand symbol served at /logo.png (the approved Top Webstack mark). */
 export function organizationLogo(siteUrl = getSiteUrl()) {
   return {
     '@type': 'ImageObject' as const,
@@ -433,6 +433,8 @@ export function normalizeCanonicalUrl(
     url.protocol = 'https:';
     url.hash = '';
     if (
+      url.hostname === 'topwebstack.co.il' ||
+      url.hostname === 'www.topwebstack.co.il' ||
       url.hostname === 'adi-phone.co.il' ||
       url.hostname === 'www.adi-phone.co.il' ||
       url.hostname === 'localhost'

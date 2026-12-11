@@ -189,14 +189,14 @@ export default function ChatGptBusinessHubPage() {
             בוואטסאפ. זה שכבה שמנהלת איך העסק מוצג בתוך ChatGPT, לצד הערוצים שכבר עובדים אצלכם.
           </p>
           <p className="text-lg leading-relaxed text-gray-700">
-            ב-Top Webstak, מבית עדי פון תקשורת, אנחנו מלווים את ההקמה ואת הניהול השוטף — כולל אימות,
+            ב-Top Webstack, אנחנו מלווים את ההקמה ואת הניהול השוטף — כולל אימות,
             כתיבת הפרופיל, בדיקות בעברית וחיבור ל
             <Link href="/services/aeo-geo" className="text-blue-700 underline">
               אופטימיזציה של האתר לתשובות AI
             </Link>
             . השירות מיועד לעסק עם אתר, לא למי שמחפש קיצור דרך בלי נוכחות דיגיטלית.
           </p>
-          <p className="mt-6 text-sm text-gray-500">Top Webstak אינה קשורה ל-OpenAI.</p>
+          <p className="mt-6 text-sm text-gray-500">Top Webstack אינה קשורה ל-OpenAI.</p>
         </div>
       </section>
 
@@ -281,7 +281,7 @@ export default function ChatGptBusinessHubPage() {
         <div className="container mx-auto max-w-5xl">
           <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">שלבי הקמה</h2>
           <p className="mx-auto mb-10 max-w-3xl text-center text-lg text-gray-700">
-            כך Top Webstak מתכננים, מחברים, בודקים ומשיקים פרופיל ב-ChatGPT Business Hub ותהליך עבודה
+            כך Top Webstack מתכננים, מחברים, בודקים ומשיקים פרופיל ב-ChatGPT Business Hub ותהליך עבודה
             מתאים לעסק בישראל. כל שלב תלוי בזכאות ובאישור של OpenAI; לא מתחילים תביעה לפני בדיקה.
           </p>
           <ol className="mx-auto max-w-3xl space-y-6">

@@ -524,7 +524,7 @@ export default function ClientHeader({ items }: { items?: NavigationItem[] | nul
               <div className="min-w-0 text-blue-600 leading-tight">
                 <BrandLogo height={32} />
                 <div className="mt-1 text-sm font-bold">בנייה וקידום אתרים</div>
-                <div className="text-sm font-bold">(מבית עדי פון תקשורת)</div>
+                <div className="text-sm font-bold"></div>
               </div>
               <button
                 ref={closeButtonRef}

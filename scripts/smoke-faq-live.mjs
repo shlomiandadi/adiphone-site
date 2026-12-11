@@ -3,7 +3,7 @@
  * Post-deploy smoke test for /faq and every FAQ topic URL.
  * Fails if any FAQ_FILE_SLUGS path returns 404 or the site 404 title.
  *
- *   FAQ_BASE_URL=https://adi-phone.co.il node scripts/smoke-faq-live.mjs
+ *   FAQ_BASE_URL=https://topwebstack.co.il node scripts/smoke-faq-live.mjs
  *
  * Not wired into CI: it needs a live deploy and would fail PRs before merge.
  */
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const index = JSON.parse(readFileSync(join(root, 'data/faq/index.json'), 'utf8'));
 const slugs = index.topics.map((topic) => topic.topic);
-const base = (process.env.FAQ_BASE_URL || 'https://adi-phone.co.il').replace(/\/$/, '');
+const base = (process.env.FAQ_BASE_URL || 'https://topwebstack.co.il').replace(/\/$/, '');
 
 async function check(path) {
   const url = `${base}${path}`;

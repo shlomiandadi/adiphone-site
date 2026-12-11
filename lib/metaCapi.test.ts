@@ -263,7 +263,7 @@ test('post reads cookies and headers into one Lead and skips closed gates', asyn
     headers,
     eventId: ` ${EVENT_ID} `,
     bodyConsent: { marketing: true, analytics: false },
-    email: 'lead@adi-phone.co.il',
+    email: 'lead@topwebstack.co.il',
     phone: '0509159951',
     name: 'עדי',
     token: 'server-token',

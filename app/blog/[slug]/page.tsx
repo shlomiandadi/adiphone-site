@@ -55,7 +55,7 @@ export async function generateStaticParams() {
 
 /**
  * On-page H1 is `blogVisibleHeadline` (override metaTitle when set, otherwise Neon
- * `Post.title`). Both can carry a trailing " | Top Webstak"; the helper strips it.
+ * `Post.title`). Both can carry a trailing " | Top Webstack"; the helper strips it.
  * <title> still uses metaTitle / Post.metaTitle.
  * Some DB-stored post bodies contain an extra <h1>; demote those to <h2>.
  */
@@ -214,13 +214,13 @@ async function getBlogPost(slug: string) {
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   if (isRedirectedBlogSlug(params.slug)) {
-    return { title: 'פוסט לא נמצא | Top Webstak' };
+    return { title: 'פוסט לא נמצא | Top Webstack' };
   }
   const post = await getBlogPost(params.slug);
   
   if (!post) {
     return {
-      title: 'פוסט לא נמצא | Top Webstak',
+      title: 'פוסט לא נמצא | Top Webstack',
       description: 'הפוסט שחיפשת לא נמצא',
     };
   }
@@ -236,7 +236,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 
   const ogImage = resolveBlogOgImage(post);
   const metadata = await mergeSeoAgentMetadata(`/blog/${post.slug}`, {
-    title: title.includes(' | Top Webstak') ? { absolute: title } : title,
+    title: title.includes(' | Top Webstack') ? { absolute: title } : title,
     description,
     keywords: post.tags?.join(', '),
     authors: [{ name: post.authorName }],

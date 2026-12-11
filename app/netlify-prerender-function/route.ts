@@ -22,7 +22,7 @@ export const dynamic = 'force-dynamic';
 const BROWSER_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 
-const STATIC_ALLOWED_HOSTS = new Set(['adi-phone.co.il', 'www.adi-phone.co.il']);
+const STATIC_ALLOWED_HOSTS = new Set(['topwebstack.co.il', 'topwebstack.co.il']);
 
 function hostnameOf(value: string): string {
   return value.split(',')[0].trim().split(':')[0].toLowerCase();

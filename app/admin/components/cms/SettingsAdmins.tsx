@@ -46,7 +46,7 @@ export function RobotsSettingsAdmin() {
     ...(allow.split('\n').filter(Boolean).map((p) => `Allow: ${p}`)),
     ...(disallow.split('\n').filter(Boolean).map((p) => `Disallow: ${p}`)),
     merged.crawlDelay ? `Crawl-delay: ${merged.crawlDelay}` : '',
-    `Sitemap: ${merged.sitemapUrl || 'https://adi-phone.co.il/sitemap.xml'}`,
+    `Sitemap: ${merged.sitemapUrl || 'https://topwebstack.co.il/sitemap.xml'}`,
   ]
     .filter(Boolean)
     .join('\n');

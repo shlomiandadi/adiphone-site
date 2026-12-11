@@ -23,7 +23,7 @@ export default function WebsiteCheckPage() {
     <div className="min-h-screen bg-white text-gray-900" dir="rtl" lang="he">
       <section className="bg-gradient-to-b from-[#03173A] to-[#02336E] px-4 pb-12 pt-10 text-white sm:pt-14">
         <div className="container mx-auto max-w-xl text-center">
-          <p className="mb-3 text-sm font-medium tracking-wide text-blue-100">Top Webstak · בדיקת אתר חינם</p>
+          <p className="mb-3 text-sm font-medium tracking-wide text-blue-100">Top Webstack · בדיקת אתר חינם</p>
           <h1 className="text-2xl font-black leading-snug sm:text-3xl">
             בדיקת אתר חינם תוך 24 שעות — 3 תקלות שמונעות ממך לידים
           </h1>

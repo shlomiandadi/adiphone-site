@@ -9,13 +9,13 @@ const schemaSource = readFileSync(join(repoRoot, 'lib/local-business-schema.ts')
 const homeSource = readFileSync(join(repoRoot, 'app/components/HomeSchema.tsx'), 'utf8');
 
 describe('business JSON-LD brand names', () => {
-  test('shared names keep Top Webstak as name and list spelling variants as alternateName', () => {
-    assert.match(schemaSource, /export const BUSINESS_NAME = 'Top Webstak'/);
-    assert.match(schemaSource, /export const ORGANIZATION_ID = 'https:\/\/adi-phone\.co\.il\/#organization'/);
+  test('shared names keep Top Webstack as name and list spelling variants as alternateName', () => {
+    assert.match(schemaSource, /export const BUSINESS_NAME = 'Top Webstack'/);
+    assert.match(schemaSource, /export const ORGANIZATION_ID = 'https:\/\/topwebstack\.co\.il\/#organization'/);
     assert.match(schemaSource, /'טופ ווב סטאק'/);
     assert.match(schemaSource, /'טופ וובסטאק'/);
-    assert.match(schemaSource, /'TopWebStack'/);
-    assert.match(schemaSource, /'Top WebStack'/);
+    assert.match(schemaSource, /'Top Webstack'/);
+    assert.match(schemaSource, /'Top Webstack'/);
     assert.match(schemaSource, /'Top Webstack'/);
     assert.match(schemaSource, /'topwebstack'/);
     assert.match(schemaSource, /'עדי פון'/);
@@ -29,9 +29,9 @@ describe('business JSON-LD brand names', () => {
     assert.match(homeSource, /name: BUSINESS_NAME/);
     assert.match(homeSource, /alternateName: \[\.\.\.WEBSITE_ALTERNATE_NAMES\]/);
     assert.match(homeSource, /alternateName: \[\.\.\.BUSINESS_ALTERNATE_NAMES\]/);
-    assert.match(homeSource, /url: 'https:\/\/adi-phone\.co\.il\/'/);
+    assert.match(homeSource, /url: 'https:\/\/topwebstack\.co\.il\/'/);
     assert.match(homeSource, /DigitalMarketingAgency/);
-    assert.match(homeSource, /sameAs: organizationSameAs\(GOOGLE_MAPS_URL\)/);
+    assert.match(homeSource, /sameAs: organizationSameAs\(GOOGLE_MAPS_URL, 'https:\/\/adi-phone\.co\.il'\)/);
     assert.match(homeSource, /logo: organizationLogo\(siteUrl\)/);
     assert.match(homeSource, /email: \[\.\.\.BUSINESS_EMAILS\]/);
   });

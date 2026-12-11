@@ -4,7 +4,12 @@ export const AHREFS_ANALYTICS_SRC = 'https://analytics.ahrefs.com/analytics.js';
 export const META_LEAD_STATE_KEY = 'tw_meta_lead_v1';
 
 const CONSENT_COOKIE_NAME = 'cookie_consent_v1';
-const PRODUCTION_HOSTS = new Set(['adi-phone.co.il', 'www.adi-phone.co.il']);
+const PRODUCTION_HOSTS = new Set([
+  'topwebstack.co.il',
+  'www.topwebstack.co.il',
+  'adi-phone.co.il',
+  'www.adi-phone.co.il',
+]);
 
 export type ConsentFlags = {
   /** categories.analytics — Consent Mode analytics_storage */

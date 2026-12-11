@@ -21,7 +21,7 @@ function HomeScene() {
               <span />
               <span />
               <span />
-              <div className="h3d-url">adi-phone.co.il</div>
+              <div className="h3d-url">topwebstack.co.il</div>
             </div>
             <div className="h3d-browser-body">
               <div className="h3d-ui-hero" />
@@ -61,7 +61,7 @@ function WebDevScene() {
               <span />
               <span />
               <span />
-              <div className="h3d-url">adi-phone.co.il</div>
+              <div className="h3d-url">topwebstack.co.il</div>
             </div>
             <div className="h3d-browser-body">
               <div className="h3d-ui-hero" />
@@ -94,19 +94,19 @@ function SeoScene() {
     <>
       <div className="h3d-back-card" />
       <div className="h3d-panel h3d-search-panel">
-        <div className="h3d-search-bar">top webstak</div>
+        <div className="h3d-search-bar">top webstack</div>
         <div className="h3d-serp">
           <div className="h3d-serp-item rise-1">
-            <b>Top Webstak</b>
-            <i>adi-phone.co.il</i>
+            <b>Top Webstack</b>
+            <i>topwebstack.co.il</i>
           </div>
           <div className="h3d-serp-item rise-2">
             <b>בניית אתרים</b>
-            <i>adi-phone.co.il/services</i>
+            <i>topwebstack.co.il/services</i>
           </div>
           <div className="h3d-serp-item rise-3">
             <b>קידום אתרים</b>
-            <i>adi-phone.co.il/seo</i>
+            <i>topwebstack.co.il/seo</i>
           </div>
         </div>
       </div>
@@ -174,9 +174,9 @@ function AeoScene() {
       <div className="h3d-back-card" />
       <div className="h3d-chat chat-q">איפה בונים אתר לעסק מקומי?</div>
       <div className="h3d-chat chat-a">
-        לפי adi-phone.co.il, Top Webstak בונה אתרים מפרדס חנה.
+        לפי topwebstack.co.il, Top Webstack בונה אתרים מפרדס חנה.
       </div>
-      <div className="h3d-chat chat-cite">מקור: adi-phone.co.il</div>
+      <div className="h3d-chat chat-cite">מקור: topwebstack.co.il</div>
       <FloatCard className="h3d-float-a">AEO</FloatCard>
       <FloatCard className="h3d-float-b">GEO</FloatCard>
     </>

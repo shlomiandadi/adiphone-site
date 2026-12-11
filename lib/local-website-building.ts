@@ -3,9 +3,9 @@ import { absoluteUrl } from './seo';
 
 export const PHONE_DISPLAY = '050-9159951';
 export const PHONE_TEL = '+972509159951';
-export const PROVIDER_NAME = 'Top Webstak בנייה וקידום אתרים';
+export const PROVIDER_NAME = 'Top Webstack בנייה וקידום אתרים';
 export const PROVIDER_EMAIL = 'adiphoneseo@gmail.com';
-export const PROVIDER_EMAIL_INFO = 'info@adi-phone.co.il';
+export const PROVIDER_EMAIL_INFO = 'info@topwebstack.co.il';
 export const PROVIDER_EMAIL_TOPWEBSTACK = 'info@topwebstack.app';
 export const PROVIDER_EMAILS = [PROVIDER_EMAIL, PROVIDER_EMAIL_INFO, PROVIDER_EMAIL_TOPWEBSTACK] as const;
 export const PROVIDER_STREET = 'זמיר 95';
@@ -218,7 +218,7 @@ export function buildLocalCityMetadata({
       url: canonical,
       type: 'website',
       locale: 'he_IL',
-      siteName: 'Top Webstak',
+      siteName: 'Top Webstack',
     },
     twitter: {
       title: socialTitle,

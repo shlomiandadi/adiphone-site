@@ -5,7 +5,7 @@ import { completeOpenGraph } from '@/lib/seo';
 import LegalPageLayout, { LegalSection } from '../components/LegalPageLayout';
 
 const TERMS_META_DESCRIPTION =
-  'תנאי השימוש באתר Top Webstak מבית עדי פון תקשורת: כללי שימוש בשירותי בניית אתרים, קידום אורגני ופרסום ממומן, ומה חשוב לדעת לפני פנייה או הזמנת שירות.';
+  'תנאי השימוש באתר Top Webstack: כללי שימוש בשירותי בניית אתרים, קידום אורגני ופרסום ממומן, ומה חשוב לדעת לפני פנייה או הזמנת שירות.';
 
 export const metadata: Metadata = completeOpenGraph('/terms', {
   title: 'תנאי שימוש | עדי פון תקשורת',
@@ -17,7 +17,7 @@ export const metadata: Metadata = completeOpenGraph('/terms', {
 
 const CONTACT_EMAIL = 'shlomiandadi@gmail.com';
 const CONTACT_EMAIL_ALT = 'shlomimalfuf1@gmail.com';
-const CONTACT_EMAIL_INFO = 'info@adi-phone.co.il';
+const CONTACT_EMAIL_INFO = 'info@topwebstack.co.il';
 const CONTACT_EMAIL_TOPWEBSTACK = 'info@topwebstack.app';
 const CONTACT_EMAIL_SUBJECT = encodeURIComponent('פנייה בנושא תנאי שימוש');
 
@@ -39,7 +39,7 @@ export default function TermsOfUse() {
     <LegalPageLayout title="תנאי שימוש" lastUpdated="עדכון אחרון: 25.10.2026" toc={TOC}>
         <LegalSection id="about" heading="1. אודות השירות">
           <p>
-            Top Webstak הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות. שירות Top Webstak כולל בניית אתרים, קידום אתרים (SEO) וניהול וקידום ברשתות חברתיות. תנאים אלה חלים על השימוש באתר adi-phone.co.il ועל השירותים הניתנים במסגרתו.
+            Top Webstack הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות. שירות Top Webstack כולל בניית אתרים, קידום אתרים (SEO) וניהול וקידום ברשתות חברתיות. תנאים אלה חלים על השימוש באתר topwebstack.co.il ועל השירותים הניתנים במסגרתו.
           </p>
         </LegalSection>
 

@@ -2,22 +2,22 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '../../../lib/seo';
 
 export const metadata: Metadata = {
-  title: "אוטומציה לעסקים ובוט וואטסאפ | Top Webstak",
+  title: "אוטומציה לעסקים ובוט וואטסאפ | Top Webstack",
   description:
-    "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstak.",
+    "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstack.",
   keywords:
-    "אוטומציה לעסקים, אוטומציה עסקית, בוט וואטסאפ, צ׳אט בוט, Top Webstak",
+    "אוטומציה לעסקים, אוטומציה עסקית, בוט וואטסאפ, צ׳אט בוט, Top Webstack",
   alternates: {
     canonical: absoluteUrl("/services/automation"),
   },
   openGraph: {
-    title: "אוטומציה לעסקים ובוט וואטסאפ | Top Webstak",
+    title: "אוטומציה לעסקים ובוט וואטסאפ | Top Webstack",
     description:
-      "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstak.",
+      "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstack.",
     url: absoluteUrl("/services/automation"),
     type: 'website',
     locale: 'he_IL',
-    siteName: 'Top Webstak',
+    siteName: 'Top Webstack',
   },
 };
 

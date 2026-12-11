@@ -158,7 +158,7 @@ export default function PricingPage() {
         <div className="container mx-auto max-w-3xl text-right">
           <h2 className="mb-4 text-3xl font-bold text-gray-900">כמה עולה לבנות אתר?</h2>
           <p className="mb-4 text-lg leading-relaxed text-gray-700">
-            ב-Top Webstak, מבית עדי פון תקשורת בפרדס חנה, בניית אתר מתחילה במחירים האלה:
+            ב-Top Webstack בפרדס חנה, בניית אתר מתחילה במחירים האלה:
           </p>
           <ul className="mb-6 list-disc space-y-2 pr-6 text-lg text-gray-800">
             <li>

@@ -75,7 +75,7 @@ export default function TiktokAdsView() {
         <>
           <p>
             פרסום בטיקטוק הוא מודעות בתוך פיד הווידאו, עם כללי פורמט ומדידה משלו. זה לא העתק של
-            קמפיין פייסבוק. Top Webstak מנהלת קידום ממומן בטיקטוק כשזה מתאים לקהל ולחומר — ומפנה
+            קמפיין פייסבוק. Top Webstack מנהלת קידום ממומן בטיקטוק כשזה מתאים לקהל ולחומר — ומפנה
             לערוץ אחר כשזה לא.
           </p>
           <p>
@@ -136,7 +136,7 @@ export default function TiktokAdsView() {
       ]}
       processTitle="תהליך העבודה"
       process={PROCESS}
-      whyTitle="למה Top Webstak"
+      whyTitle="למה Top Webstack"
       whyItems={WHY}
       faq={FAQ}
       serviceKey="tiktok-ads"

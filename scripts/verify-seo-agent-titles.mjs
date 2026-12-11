@@ -2,22 +2,22 @@
  * After deploy, confirm the four service pages render the seo-agent titles once.
  *
  *   node scripts/verify-seo-agent-titles.mjs
- *   node scripts/verify-seo-agent-titles.mjs https://adi-phone.co.il
+ *   node scripts/verify-seo-agent-titles.mjs https://topwebstack.co.il
  *
  * The webhook stores overrides in Neon. A GET to /api/seo-agent/webhook imports
  * any older Netlify Blobs payload and revalidates the layout paths. Run that
  * once if these titles are still the hardcoded ones right after the first deploy:
  *
- *   curl -sS https://adi-phone.co.il/api/seo-agent/webhook
+ *   curl -sS https://topwebstack.co.il/api/seo-agent/webhook
  */
 
-const origin = (process.argv[2] || 'https://adi-phone.co.il').replace(/\/$/, '');
+const origin = (process.argv[2] || 'https://topwebstack.co.il').replace(/\/$/, '');
 
 const expected = {
-  '/services/ecommerce': 'בניית חנות אינטרנטית לעסקים | Top Webstak',
-  '/services/analytics': 'אנליטיקס וניתוח נתונים לעסקים | Top Webstak',
-  '/services/software-development': 'פיתוח תוכנה בהתאמה אישית | Top Webstak',
-  '/services/ai': 'בינה מלאכותית (AI) לעסקים | Top Webstak',
+  '/services/ecommerce': 'בניית חנות אינטרנטית לעסקים | Top Webstack',
+  '/services/analytics': 'אנליטיקס וניתוח נתונים לעסקים | Top Webstack',
+  '/services/software-development': 'פיתוח תוכנה בהתאמה אישית | Top Webstack',
+  '/services/ai': 'בינה מלאכותית (AI) לעסקים | Top Webstack',
 };
 
 function titleOf(html) {
@@ -34,7 +34,7 @@ for (const [path, want] of Object.entries(expected)) {
   });
   const html = await response.text();
   const title = titleOf(html);
-  const doubled = (title.match(/ \| Top Webstak/g) || []).length > 1;
+  const doubled = (title.match(/ \| Top Webstack/g) || []).length > 1;
   const date = response.headers.get('x-nextjs-date') || '';
   const ok = response.ok && title === want && !doubled;
   if (!ok) failed += 1;

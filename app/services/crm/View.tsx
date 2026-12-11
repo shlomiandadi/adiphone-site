@@ -76,7 +76,7 @@ export default function CrmView() {
         <>
           <p>
             מערכת ניהול לקוחות אמורה לשקף איך אתם מוכרים בפועל. תוכנות SaaS מביאות מאות שדות
-            ואוטומציות שלא תשתמשו בהן, וגובות לפי משתמש. Top Webstak בונה מערכת CRM מותאמת לעסק:
+            ואוטומציות שלא תשתמשו בהן, וגובות לפי משתמש. Top Webstack בונה מערכת CRM מותאמת לעסק:
             צינור לידים, כרטיס לקוח, והרשאות — לפי מה שסיכמנו בכתב, לא לפי תבנית עולמית.
           </p>
           <p>
@@ -133,7 +133,7 @@ export default function CrmView() {
       ]}
       processTitle="תהליך העבודה"
       process={PROCESS}
-      whyTitle="למה Top Webstak"
+      whyTitle="למה Top Webstack"
       whyItems={WHY}
       faq={FAQ}
       serviceKey="crm"

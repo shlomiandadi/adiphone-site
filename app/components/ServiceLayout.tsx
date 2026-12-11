@@ -200,7 +200,7 @@ export default function ServiceLayout({
       return;
     }
     let cancelled = false;
-    fetch('https://adi-phone.co.il/api/portfolio2')
+    fetch('/api/portfolio2')
       .then((res) => (res.ok ? res.json() : []))
       .then((rows: PublishedProject[]) => {
         if (cancelled || !Array.isArray(rows)) return;

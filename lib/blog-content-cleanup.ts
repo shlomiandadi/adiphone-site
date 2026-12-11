@@ -3,7 +3,7 @@ import { injectCodeFaqs } from './code-faq.ts';
 const GENERIC_AI_INTRO =
   /<p>\s*בינה מלאכותית \(AI\) היא ענף במדעי המחשב[\s\S]*?<\/p>/i;
 
-const PRACTICAL_AI_INTRO = `<p>ב-Top Webstak אנחנו מיישמים בינה מלאכותית בעסק ככלים שעובדים באתר ובשיווק: צ׳אטבוט שמענה פניות, מערכת לידים, ו<a href="/services/aeo-geo">קידום במנועי AI</a> כדי שהעסק יופיע בתשובות של ChatGPT ו-Gemini. המדריך הזה מתאר איך לבחור ולהטמיע פתרונות כאלה, בלי הסבר אנציקלופדי על מדעי המחשב.</p>`;
+const PRACTICAL_AI_INTRO = `<p>ב-Top Webstack אנחנו מיישמים בינה מלאכותית בעסק ככלים שעובדים באתר ובשיווק: צ׳אטבוט שמענה פניות, מערכת לידים, ו<a href="/services/aeo-geo">קידום במנועי AI</a> כדי שהעסק יופיע בתשובות של ChatGPT ו-Gemini. המדריך הזה מתאר איך לבחור ולהטמיע פתרונות כאלה, בלי הסבר אנציקלופדי על מדעי המחשב.</p>`;
 
 const CONTEXTUAL_INTERNAL_LINKS: Record<string, { marker: string; html: string }> = {
   'mh-zh-seo': {
@@ -60,7 +60,7 @@ const CONTEXTUAL_INTERNAL_LINKS: Record<string, { marker: string; html: string }
   },
   'chatgpt-business-mvl-profil-chevra': {
     marker: 'data-chatgpt-hub-link="chatgpt-business-mvl-profil-chevra"',
-    html: `<p data-chatgpt-hub-link="chatgpt-business-mvl-profil-chevra">אחרי שמבינים את המסלולים, השלב הבא הוא <a href="/services/chatgpt-business-hub">לתבוע ולנהל את כרטיס החברה ב-ChatGPT</a> מול הצוות של Top Webstak.</p>`,
+    html: `<p data-chatgpt-hub-link="chatgpt-business-mvl-profil-chevra">אחרי שמבינים את המסלולים, השלב הבא הוא <a href="/services/chatgpt-business-hub">לתבוע ולנהל את כרטיס החברה ב-ChatGPT</a> מול הצוות של Top Webstack.</p>`,
   },
   'ai-bot-for-businesses': {
     marker: 'data-chatgpt-hub-link="ai-bot-for-businesses"',
@@ -96,7 +96,7 @@ function injectEcommercePostCta(html: string): string {
 const CAMPAIGN_MGMT_POST_SLUG = 'nyhvl-kmpyyn-mmvmn';
 const CAMPAIGN_MGMT_CTA_MARKER = 'data-campaign-mgmt-cta';
 const CAMPAIGN_MGMT_HEADING_RE = /<h2\b[^>]*>\s*איך לבחור ניהול קמפיין ממומן\s*<\/h2>/i;
-const CAMPAIGN_MGMT_CTA = `<aside ${CAMPAIGN_MGMT_CTA_MARKER} class="not-prose my-8 rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6 text-right"><h2 class="mb-3 text-2xl font-bold text-gray-900">ניהול קמפיינים</h2><p class="text-lg leading-relaxed text-gray-800">ניהול קמפיינים ממומנים הוא עבודה שוטפת: הגדרת יעדים, בניית קבוצות מודעות ומילים, מעקב אחרי עלות לפנייה, ובדיקה ושיפור כל שבוע. אם אתם מעדיפים שצוות מקצועי ינהל את זה בשבילכם, ראו את עמוד <a href="/services/ppc">ניהול קמפיינים ממומנים</a> של Top Webstak.</p></aside>`;
+const CAMPAIGN_MGMT_CTA = `<aside ${CAMPAIGN_MGMT_CTA_MARKER} class="not-prose my-8 rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6 text-right"><h2 class="mb-3 text-2xl font-bold text-gray-900">ניהול קמפיינים</h2><p class="text-lg leading-relaxed text-gray-800">ניהול קמפיינים ממומנים הוא עבודה שוטפת: הגדרת יעדים, בניית קבוצות מודעות ומילים, מעקב אחרי עלות לפנייה, ובדיקה ושיפור כל שבוע. אם אתם מעדיפים שצוות מקצועי ינהל את זה בשבילכם, ראו את עמוד <a href="/services/ppc">ניהול קמפיינים ממומנים</a> של Top Webstack.</p></aside>`;
 
 function injectCampaignManagementCta(html: string): string {
   if (html.includes(CAMPAIGN_MGMT_CTA_MARKER)) return html;

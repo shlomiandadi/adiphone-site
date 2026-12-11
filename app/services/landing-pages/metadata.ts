@@ -2,22 +2,22 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '../../../lib/seo';
 
 export const metadata: Metadata = {
-  title: "בניית דף נחיתה לקמפיין | Top Webstak",
+  title: "בניית דף נחיתה לקמפיין | Top Webstack",
   description:
-    "בניית דף נחיתה לקמפיין או לשירות אחד: מסר ברור, טופס, וואטסאפ ומדידה. דף נחיתה מ-2,500 ₪. Top Webstak.",
+    "בניית דף נחיתה לקמפיין או לשירות אחד: מסר ברור, טופס, וואטסאפ ומדידה. דף נחיתה מ-2,500 ₪. Top Webstack.",
   keywords:
-    "בניית דף נחיתה, דף נחיתה, דף נחיתה לדוגמא, Top Webstak",
+    "בניית דף נחיתה, דף נחיתה, דף נחיתה לדוגמא, Top Webstack",
   alternates: {
     canonical: absoluteUrl("/services/landing-pages"),
   },
   openGraph: {
-    title: "בניית דף נחיתה לקמפיין | Top Webstak",
+    title: "בניית דף נחיתה לקמפיין | Top Webstack",
     description:
-      "בניית דף נחיתה לקמפיין או לשירות אחד: מסר ברור, טופס, וואטסאפ ומדידה. דף נחיתה מ-2,500 ₪. Top Webstak.",
+      "בניית דף נחיתה לקמפיין או לשירות אחד: מסר ברור, טופס, וואטסאפ ומדידה. דף נחיתה מ-2,500 ₪. Top Webstack.",
     url: absoluteUrl("/services/landing-pages"),
     type: 'website',
     locale: 'he_IL',
-    siteName: 'Top Webstak',
+    siteName: 'Top Webstack',
   },
 };
 

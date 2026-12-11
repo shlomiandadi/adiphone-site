@@ -66,7 +66,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white dark:bg-gray-900">
       <Hero3D
         theme="about"
-        title="אודות Top Webstak | פרדס חנה"
+        title="אודות Top Webstack | פרדס חנה"
         subtitle="מובילים את המהפכה הדיגיטלית כבר למעלה מ-15 שנה"
         align="center"
         ctas={[
@@ -171,10 +171,10 @@ export default function AboutPage() {
       <section data-reveal className="bg-white px-4 py-16 dark:bg-gray-900">
         <div className="container mx-auto max-w-3xl text-right">
           <h2 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white">
-            מי עומד מאחורי Top Webstak
+            מי עומד מאחורי Top Webstack
           </h2>
           <p className="mb-6 text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-            Top Webstak היא סוכנות דיגיטל מבית עדי פון תקשורת, הפועלת מפרדס חנה-כרכור
+            Top Webstack היא סוכנות דיגיטל, הפועלת מפרדס חנה-כרכור
             (זמיר 95) ונותנת שירות לעסקים באזור ובפריסה ארצית מרחוק.
             {/* TODO(owner): הוסיפו כאן ביוגרפיה קצרה של הצוות (עדי פון, שלומי): שמות מלאים, תפקידים ושנות ניסיון בפועל — עובדות בלבד, ללא המצאות. */}
           </p>

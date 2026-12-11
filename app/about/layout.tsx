@@ -13,10 +13,10 @@ const organizationSchema = {
   '@id': ORGANIZATION_ID,
   name: BUSINESS_NAME,
   alternateName: [...BUSINESS_ALTERNATE_NAMES],
-  url: 'https://adi-phone.co.il',
+  url: 'https://topwebstack.co.il',
   logo: {
     '@type': 'ImageObject',
-    url: 'https://adi-phone.co.il/logo.png',
+    url: 'https://topwebstack.co.il/logo.png',
     width: 1024,
     height: 1024,
   },

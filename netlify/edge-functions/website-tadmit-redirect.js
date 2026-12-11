@@ -4,9 +4,19 @@
  * and Next then 308s that slash away. An edge function runs first and can point
  * both variants at the exact canonical path.
  */
+const CANONICAL_ORIGINS = new Set([
+  'adi-phone.co.il',
+  'www.adi-phone.co.il',
+  'topwebstack.co.il',
+  'www.topwebstack.co.il',
+]);
+
 export default function websiteTadmitRedirect(request) {
   const incoming = new URL(request.url);
-  const target = new URL('/services/web-development', incoming.origin);
+  const targetOrigin = CANONICAL_ORIGINS.has(incoming.hostname.toLowerCase())
+    ? 'https://topwebstack.co.il'
+    : incoming.origin;
+  const target = new URL('/services/web-development', targetOrigin);
   target.search = incoming.search;
   const response = Response.redirect(target.toString(), 301);
   const headers = new Headers(response.headers);

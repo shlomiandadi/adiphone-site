@@ -47,7 +47,7 @@ describe('website-tadmit consolidation redirects', () => {
         assert.equal(response.headers.get('x-tadmit-redirect'), 'edge');
         assert.equal(
           response.headers.get('location'),
-          'https://adi-phone.co.il/services/web-development?utm=old'
+          'https://topwebstack.co.il/services/web-development?utm=old'
         );
       }
     } finally {

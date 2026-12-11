@@ -72,7 +72,7 @@ export default async function AeoGeoPage() {
 
       <Hero3D
         theme="aeo-geo"
-        title="קידום במנועי AI – AEO ו-GEO"
+        title="קידום GEO ו-AEO – הופעה בתשובות AI"
         subtitle="יותר ויותר לקוחות מקבלים תשובות ישירות ממנועי AI כמו ChatGPT, Google AI Overviews ו-Perplexity. אנחנו עוזרים לעסק שלכם להופיע בתשובות האלה."
         align="center"
         ctas={[

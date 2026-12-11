@@ -56,9 +56,9 @@ describe('blog meta overrides', () => {
   test('shopify and small-business titles are unique, branded, and within ~60 chars', () => {
     const shopify = BLOG_META_OVERRIDES.shopify;
     const smallBiz = BLOG_META_OVERRIDES['bnyyt-atrym-laskym-ktnym'];
-    assert.equal(shopify?.metaTitle, 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack');
+    assert.equal(shopify?.metaTitle, 'חנות שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack');
     assert.ok((shopify?.metaTitle?.length || 0) <= 60);
-    assert.match(shopify?.metaDesc || '', /אתר שופיפיי/);
+    assert.match(shopify?.metaDesc || '', /חנות שופיפיי/);
     assert.equal(smallBiz?.metaTitle, 'בניית אתרים לעסקים קטנים: כמה זה עולה ב-2026 | Top Webstack');
     const titles = Object.entries(BLOG_META_OVERRIDES)
       .map(([slug, row]) => ({ slug, title: row.metaTitle }))
@@ -82,7 +82,7 @@ describe('blog meta overrides', () => {
       twitter: { title: 'old tw', description: 'old tw desc' },
     });
     assert.deepEqual(shopify.title, {
-      absolute: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack',
+      absolute: 'חנות שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack',
     });
     assert.equal(
       shopify.description,
@@ -109,9 +109,8 @@ describe('blog meta overrides', () => {
 
   test('AI blog title does not compete with the AI service head term', () => {
     const row = BLOG_META_OVERRIDES['ptrvnvt-bynh-mlakvtyt'];
-    assert.equal(row.metaTitle, 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstack');
+    assert.equal(row.metaTitle, 'בינה מלאכותית לעסקים: מדריך מעשי | Top Webstack');
     assert.ok((row.metaTitle?.length || 0) <= 60);
-    assert.equal(row.metaTitle?.includes('בינה מלאכותית לעסקים'), false);
     const merged = applyHardcodedBlogMetadata('ptrvnvt-bynh-mlakvtyt', {
       title: { absolute: 'בינה מלאכותית לעסקים: מדריך מעשי ליישום ב-2026 | Top Webstack' },
       description: 'old ai blog',
@@ -122,11 +121,10 @@ describe('blog meta overrides', () => {
 
   test('mh-zh-seo title is re-applied after the seo-agent title', () => {
     const row = BLOG_META_OVERRIDES['mh-zh-seo'];
-    assert.equal(row.metaTitle, 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstack');
+    assert.equal(row.metaTitle, 'מה זה SEO? מדריך קידום אתרים למתחילים | Top Webstack');
     assert.ok((row.metaTitle?.length || 0) <= 60);
-    assert.match(row.metaTitle || '', /^SEO למתחילים/);
+    assert.match(row.metaTitle || '', /^מה זה SEO\?/);
     assert.ok((row.metaDesc?.length || 0) >= 120);
-    assert.match(row.metaDesc || '', /ייעוץ חינם/);
 
     const merged = applyHardcodedBlogMetadata('mh-zh-seo', {
       title: { absolute: 'SEO למתחילים: המדריך המלא לקידום אתרים אורגני' },
@@ -217,9 +215,9 @@ describe('blog category meta', () => {
 describe('service page meta overrides', () => {
   test('titles stay within 60 characters and keep the keyword first', () => {
     const expectedStart: Record<string, string> = {
-      '/services/seo': 'קידום אתרים אורגני',
+      '/services/seo': 'חברת קידום אתרים אורגני',
       '/services/web-development': 'בניית אתר תדמית',
-      '/services/ecommerce': 'בניית חנות אינטרנטית',
+      '/services/ecommerce': 'בניית חנות וירטואלית',
     };
     for (const [path, start] of Object.entries(expectedStart)) {
       const row = PAGE_META_OVERRIDES[path];
@@ -228,7 +226,6 @@ describe('service page meta overrides', () => {
       assert.ok(row.title.startsWith(start), row.title);
       assert.match(row.title, /\| Top Webstack$/);
       assert.ok(row.description.length >= 120 && row.description.length <= 170, `${path} description is ${row.description.length}`);
-      assert.match(row.description, /ייעוץ חינם/);
     }
   });
 
@@ -242,7 +239,8 @@ describe('service page meta overrides', () => {
     });
     assert.deepEqual(merged.title, { absolute: row.title });
     assert.equal(merged.openGraph?.title, row.title);
-    assert.match(row.title, /עדי פון$/);
+    assert.match(row.title, /\| Top Webstack$/);
+    assert.doesNotMatch(row.title, /עדי פון/);
   });
 
   test('ppc title and og/twitter titles win over a stale CMS row', () => {

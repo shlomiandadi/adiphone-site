@@ -6,9 +6,9 @@ import { injectCodeFaqs, mergeCodeFaqsIntoSchema, plainFaqText } from './code-fa
 describe('code FAQs', () => {
   test('organic, small-business and shopify posts gain visible questions once', () => {
     const organic = cleanupBlogHtml('<p>גוף.</p><div class="faq-section"></div>', 'mh-zh-kydvm-avrgny');
-    assert.match(organic, /מה זה קידום אורגני בקצרה/);
+    assert.match(organic, /מה זה קידום אורגני\?/);
     assert.match(organic, /href="\/services\/seo"/);
-    assert.equal(cleanupBlogHtml(organic, 'mh-zh-kydvm-avrgny').split('data-code-faq').length - 1, 2);
+    assert.equal(cleanupBlogHtml(organic, 'mh-zh-kydvm-avrgny').split('data-code-faq').length - 1, 3);
 
     const small = cleanupBlogHtml('<div class="faq-section"></div>', 'bnyyt-atrym-laskym-ktnym');
     assert.match(small, /בניית אתרים לעסקים קטנים מתחילה/);
@@ -17,7 +17,7 @@ describe('code FAQs', () => {
     assert.match(small, /href="\/services\/web-development">בניית אתר תדמית</);
 
     const shopify = cleanupBlogHtml('<p>גוף.</p>', 'shopify');
-    assert.match(shopify, /מתי אתר שופיפיי מתאים יותר/);
+    assert.match(shopify, /האם שופיפיי תומך בעברית ובסליקה ישראלית/);
     assert.match(shopify, /href="\/services\/ecommerce"/);
     assert.match(shopify, /<h2>שאלות נפוצות<\/h2>/);
   });
@@ -35,13 +35,13 @@ describe('code FAQs', () => {
     });
     const once = JSON.parse(mergeCodeFaqsIntoSchema('mh-zh-kydvm-avrgny', stored));
     const faq = once['@graph'].find((node: { '@type'?: string }) => node['@type'] === 'FAQPage');
-    assert.equal(faq.mainEntity.length, 3);
-    assert.equal(faq.mainEntity.filter((item: { name: string }) => item.name === 'מה זה קידום אורגני בקצרה?').length, 1);
+    assert.equal(faq.mainEntity.length, 4);
+    assert.equal(faq.mainEntity.filter((item: { name: string }) => item.name === 'מה זה קידום אורגני?').length, 1);
     assert.equal(plainFaqText(faq.mainEntity[1].acceptedAnswer.text).includes('<'), false);
 
     const twice = JSON.parse(mergeCodeFaqsIntoSchema('mh-zh-kydvm-avrgny', JSON.stringify(once)));
     const faqAgain = twice['@graph'].find((node: { '@type'?: string }) => node['@type'] === 'FAQPage');
-    assert.equal(faqAgain.mainEntity.length, 3);
+    assert.equal(faqAgain.mainEntity.length, 4);
   });
 
   test('a post without schema markup gets one FAQPage', () => {

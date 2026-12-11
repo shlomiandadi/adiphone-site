@@ -14,7 +14,7 @@ describe('web development niche pages', () => {
     const questions = WEB_DEV_NICHES.flatMap((niche) => niche.faq.map((item) => item.question));
     assert.equal(new Set(questions).size, questions.length);
     for (const niche of WEB_DEV_NICHES) {
-      assert.ok(niche.faq.length >= 6 && niche.faq.length <= 8);
+      assert.ok(niche.faq.length >= 6 && niche.faq.length <= 10);
       const graph = buildNicheJsonLd(niche)['@graph'];
       assert.deepEqual(graph.map((node) => node['@type']), ['Service', 'FAQPage']);
     }

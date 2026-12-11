@@ -42,11 +42,11 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_API_
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Top Webstack (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
+    default: 'בניית אתרים וקידום אורגני (SEO/AEO/GEO) לעסקים | Top Webstack',
     template: '%s | Top Webstack',
   },
   description: 'בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI לעסקים. סוכנות דיגיטל מפרדס חנה. ייעוץ חינם: 050-9159951.',
-  keywords: 'פיתוח אתרים, בניית אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, שיווק דיגיטלי, Top Webstack, עדי פון תקשורת',
+  keywords: 'פיתוח אתרים, בניית אתרים, קידום אתרים, SEO, AEO, GEO, בניית חנויות, אפליקציות, שיווק דיגיטלי, Top Webstack',
   alternates: {
     canonical: '/',
   },

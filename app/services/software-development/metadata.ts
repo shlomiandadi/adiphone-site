@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '../../../lib/seo';
 
 export const metadata: Metadata = {
-  title: 'פיתוח תוכנה בהתאמה אישית | Top Webstack | בניית מערכות Web ו-Desktop',
-  description: 'כאשר תוכנת מדף לא מספיקה, אנחנו בונים לכם פתרון ייעודי. Top Webstack מתמחה בפיתוח תוכנה (Software Development) מאפס, המותאם 100% לצרכים של העסק שלכם.',
+  title: { absolute: 'פיתוח תוכנה ומערכות Web בהתאמה אישית | Top Webstack' },
+  description:
+    'פיתוח תוכנה בהתאמה אישית לעסקים: מערכות Web, ממשקי ניהול ואינטגרציות שחוסכים זמן. ספרו לנו על הצורך ונבנה פתרון שמתאים בדיוק לכם.',
   alternates: {
     canonical: absoluteUrl('/services/software-development'),
   },

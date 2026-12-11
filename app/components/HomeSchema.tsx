@@ -1,7 +1,7 @@
 import { homeFaqItems } from '../data/homeFaq';
 import {
   BUSINESS_ALTERNATE_NAMES,
-  BUSINESS_EMAILS,
+  BUSINESS_EMAIL_INFO,
   BUSINESS_NAME,
   ORGANIZATION_ID,
   WEBSITE_ALTERNATE_NAMES,
@@ -36,7 +36,7 @@ export default function HomeSchema() {
       url: siteUrl,
       logo: organizationLogo(siteUrl),
       telephone: '+972-50-9159951',
-      email: [...BUSINESS_EMAILS],
+      email: BUSINESS_EMAIL_INFO,
       openingHours: 'Su-Th 09:00-18:00',
       openingHoursSpecification: [
         {
@@ -53,7 +53,7 @@ export default function HomeSchema() {
         addressCountry: 'IL',
       },
       hasMap: GOOGLE_MAPS_URL,
-      sameAs: organizationSameAs(GOOGLE_MAPS_URL, 'https://adi-phone.co.il'),
+      sameAs: organizationSameAs(GOOGLE_MAPS_URL),
       areaServed: [
         'פרדס חנה-כרכור',
         'חדרה',

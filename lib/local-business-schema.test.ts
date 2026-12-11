@@ -18,8 +18,6 @@ describe('business JSON-LD brand names', () => {
     assert.match(schemaSource, /'Top Webstack'/);
     assert.match(schemaSource, /'Top Webstack'/);
     assert.match(schemaSource, /'topwebstack'/);
-    assert.match(schemaSource, /'עדי פון'/);
-    assert.match(schemaSource, /'עדי פון תקשורת'/);
     assert.match(schemaSource, /'@id': ORGANIZATION_ID/);
   });
 
@@ -31,8 +29,8 @@ describe('business JSON-LD brand names', () => {
     assert.match(homeSource, /alternateName: \[\.\.\.BUSINESS_ALTERNATE_NAMES\]/);
     assert.match(homeSource, /url: 'https:\/\/topwebstack\.co\.il\/'/);
     assert.match(homeSource, /DigitalMarketingAgency/);
-    assert.match(homeSource, /sameAs: organizationSameAs\(GOOGLE_MAPS_URL, 'https:\/\/adi-phone\.co\.il'\)/);
+    assert.match(homeSource, /sameAs: organizationSameAs\(GOOGLE_MAPS_URL\)/);
     assert.match(homeSource, /logo: organizationLogo\(siteUrl\)/);
-    assert.match(homeSource, /email: \[\.\.\.BUSINESS_EMAILS\]/);
+    assert.match(homeSource, /email: BUSINESS_EMAIL_INFO/);
   });
 });

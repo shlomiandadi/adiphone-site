@@ -112,22 +112,39 @@ export const BLOG_META_OVERRIDES: Record<
     relatedLabel: 'שירות בניית אתרי וורדפרס',
   },
   'nyhvl-kmpyyn-mmvmn': {
+    metaTitle: 'ניהול קמפיין ממומן: מדריך 2026 | Top Webstack',
+    metaDesc:
+      'ניהול קמפיין ממומן בגוגל, מטא וטיקטוק: מיקוד קהל, שליטה בתקציב ומדידת תוצאות. מדריך מעשי — ואם תרצו, ננהל את הקמפיין בשבילכם.',
     relatedService: SERVICE_CANONICALS.ppc,
     relatedLabel: 'שירות ניהול קמפיינים ממומנים',
   },
   'ptrvnvt-bynh-mlakvtyt': {
-    metaTitle: 'פתרונות בינה מלאכותית: מדריך מעשי לעסק | Top Webstack',
+    metaTitle: 'בינה מלאכותית לעסקים: מדריך מעשי | Top Webstack',
     metaDesc:
-      'מדריך מעשי ליישום בינה מלאכותית בעסק: צ׳אטבוט, לידים וקידום במנועי AI. איך בוחרים פתרון ומתחילים בליווי Top Webstack.',
+      'בינה מלאכותית לעסקים: איך להתחיל עם צ\'אטבוט, אוטומציות ולידים — דוגמאות מעשיות לעסקים קטנים. רוצים לבדוק מה מתאים לכם? דברו איתנו.',
     relatedService: SERVICE_CANONICALS.ai,
     relatedLabel: 'שירות פתרונות AI לעסקים',
   },
   'mh-zh-seo': {
-    metaTitle: 'SEO למתחילים: מדריך לקידום בגוגל | Top Webstack',
+    metaTitle: 'מה זה SEO? מדריך קידום אתרים למתחילים | Top Webstack',
     metaDesc:
-      'SEO למתחילים: מה זה קידום אתרים, איך גוגל קורא את האתר, ומה לבדוק לפני שמשלמים על קידום. קבלו ייעוץ חינם מ-Top Webstack ונצא לדרך ברורה, בלי ז׳רגון מיותר.',
+      'מה זה SEO ואיך מקדמים אתר בגוגל? מדריך למתחילים: מילות מפתח, תוכן, SEO טכני וקישורים — צעד אחר צעד. רוצים שנבדוק את האתר שלכם? דברו איתנו.',
     relatedService: SERVICE_CANONICALS.aeoGeo,
     relatedLabel: 'קידום במנועי AI (AEO ו-GEO)',
+  },
+  'mh-zh-kydvm-avrgny': {
+    metaTitle: 'מה זה קידום אורגני (SEO) ולמה הוא חשוב | Top Webstack',
+    metaDesc:
+      'מה זה קידום אורגני ואיך הוא מביא לקוחות מגוגל בלי לשלם על כל קליק? הסבר פשוט, דוגמאות ומה לבדוק לפני שבוחרים חברת קידום.',
+    relatedService: SERVICE_CANONICALS.seo,
+    relatedLabel: 'שירות קידום אתרים אורגני (SEO)',
+  },
+  'ptrvnvt-bann': {
+    metaTitle: 'פתרונות ענן לעסקים: מדריך בחירה | Top Webstack',
+    metaDesc:
+      'פתרונות ענן לעסק: איך בוחרים שירות מתאים, חוסכים בעלויות ושומרים על אבטחה. מדריך מעשי — ולשירותי ענן מנוהלים, דברו איתנו.',
+    relatedService: '/services/cloud',
+    relatedLabel: 'שירותי ענן לעסקים',
   },
   'ayk-lbchvr-chbrt-kydvm-atrym': {
     relatedService: SERVICE_CANONICALS.aeoGeo,
@@ -150,9 +167,9 @@ export const BLOG_META_OVERRIDES: Record<
     relatedLabel: 'הקמת אתר תדמית',
   },
   shopify: {
-    metaTitle: 'אתר שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack',
+    metaTitle: 'חנות שופיפיי בעברית: מחיר, יתרונות וחסרונות | Top Webstack',
     metaDesc:
-      'אתר שופיפיי בעברית: כמה עולה חנות Shopify, מה היתרונות והחסרונות, ומתי זה מתאים לעסק. קבלו ייעוץ חינם מ-Top Webstack ונקים לכם חנות שמוכרת.',
+      'חנות שופיפיי בעברית: כמה עולה, יתרונות וחסרונות, ומתי עדיף ווקומרס. מדריך החלטה לבעלי עסקים — וייעוץ חינם להקמת החנות.',
     relatedService: '/services/ecommerce',
     relatedLabel: 'הקמת חנות אונליין',
   },
@@ -180,6 +197,9 @@ export const BLOG_META_OVERRIDES: Record<
     relatedLabel: 'עסק ב-ChatGPT Business Hub',
   },
   'What-is-AEO-Answer-Engine-Optimization-and-Why-Does-It-Change': {
+    metaTitle: 'מה זה AEO? קידום בתשובות של ChatGPT ו-AI | Top Webstack',
+    metaDesc:
+      'מה זה AEO ואיך העסק שלכם מופיע בתשובות של ChatGPT, Gemini ו-Google AI Overviews? ההבדל בין AEO, GEO ו-SEO וצעדים מעשיים להתחלה.',
     relatedService: SERVICE_CANONICALS.aeoGeo,
     relatedLabel: 'קידום במנועי AI (AEO ו-GEO)',
   },
@@ -271,24 +291,49 @@ export function applyBlogCategoryMetadata(slug: string, meta: Metadata): Metadat
  */
 export const PAGE_META_OVERRIDES: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Top Webstack (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון',
+    title: 'בניית אתרים וקידום אורגני (SEO/AEO/GEO) לעסקים | Top Webstack',
     description:
       'בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI לעסקים. סוכנות דיגיטל מפרדס חנה. ייעוץ חינם: 050-9159951.',
   },
   '/services/seo': {
-    title: 'קידום אתרים אורגני לעסקים | Top Webstack',
+    title: 'חברת קידום אתרים אורגני לעסקים | Top Webstack',
     description:
-      'קידום אתרים אורגני לעסקים: מחקר מילות מפתח, תוכן ושיפור טכני שמביאים פניות מגוגל. קבלו ייעוץ חינם מ-Top Webstack ונבנה תוכנית שמתאימה לעסק שלכם.',
+      'קידום אתרים אורגני בגוגל ובמנועי AI: מחקר מילות מפתח, תוכן ו-SEO טכני שמביאים פניות. דברו איתנו לתוכנית קידום מותאמת לעסק.',
   },
   '/services/web-development': {
-    title: 'בניית אתר תדמית לעסקים | Top Webstack',
+    title: 'בניית אתר תדמית לעסקים – מ-6,500 ₪ | Top Webstack',
     description:
-      'בניית אתר תדמית לעסק: אתר מותאם, מהיר ונוח בנייד, שמסביר את השירות ומביא פניות. קבלו ייעוץ חינם מ-Top Webstack. אתר תדמית מ-6,500 ₪. נתחיל בשיחה קצרה.',
+      'בניית אתר תדמית לעסק: עיצוב מותאם, מהיר בנייד ומוכן לגוגל. אתר תדמית מ-6,500 ₪ עם ליווי אישי. השאירו פרטים וקבלו ייעוץ חינם.',
   },
   '/services/ecommerce': {
-    title: 'בניית חנות אינטרנטית לעסק | Top Webstack',
+    title: 'בניית חנות וירטואלית לעסקים | Top Webstack',
     description:
-      'בניית חנות אינטרנטית לעסק: קטלוג, סליקה ישראלית ומשלוחים, עם ניהול שקל לעדכן מהנייד. קבלו ייעוץ חינם מ-Top Webstack ונקים חנות שמוכרת, בלי מערכת מיותרת.',
+      'בניית חנות וירטואלית לעסק: קטלוג, סליקה ישראלית ומשלוחים, ניהול קל מהנייד ועיצוב שמוכר. השאירו פרטים לייעוץ חינם על החנות שלכם.',
+  },
+  '/pricing': {
+    title: 'מחירון בניית אתרים ודפי נחיתה | Top Webstack',
+    description:
+      'כמה עולה לבנות אתר? דף נחיתה מ-2,500 ₪ ואתר תדמית מ-6,500 ₪. מחירים שקופים, בלי הפתעות. קבלו הצעה מותאמת לעסק שלכם.',
+  },
+  '/services/software-development': {
+    title: 'פיתוח תוכנה ומערכות Web בהתאמה אישית | Top Webstack',
+    description:
+      'פיתוח תוכנה בהתאמה אישית לעסקים: מערכות Web, ממשקי ניהול ואינטגרציות שחוסכים זמן. ספרו לנו על הצורך ונבנה פתרון שמתאים בדיוק לכם.',
+  },
+  '/services/aeo-geo': {
+    title: 'קידום GEO ו-AEO – הופעה בתשובות AI | Top Webstack',
+    description:
+      'קידום GEO ו-AEO לעסקים: הופעה בתשובות של ChatGPT, Perplexity ו-Google AI Overviews. בדיקת נראות AI לעסק שלכם — דברו איתנו.',
+  },
+  '/services/bniyat-atarim-haifa': {
+    title: 'בניית וקידום אתרים בחיפה והצפון | Top Webstack',
+    description:
+      'בניית וקידום אתרים בחיפה, בקריות ובצפון: אתר מהיר שמביא פניות וקידום מקומי בגוגל. פגישה או ליווי מרחוק — השאירו פרטים.',
+  },
+  '/services/web-development/lawyers': {
+    title: 'בניית אתר לעורך דין ומשרדי עורכי דין | Top Webstack',
+    description:
+      'בניית אתר לעורך דין: עמודי תחומי עיסוק, טופס פנייה קצר, התאמה לנייד וקידום בגוגל. אתר מקצועי שמביא פניות — דברו איתנו.',
   },
   '/services/ppc': {
     title: 'שירותי קידום ממומן (PPC) – קמפיינים בגוגל | Top Webstack',

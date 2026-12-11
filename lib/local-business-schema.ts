@@ -7,7 +7,7 @@ export const ORGANIZATION_ID = 'https://topwebstack.co.il/#organization';
 export const WEBSITE_ID = 'https://topwebstack.co.il/#website';
 
 export const BUSINESS_NAME = 'Top Webstack';
-export const BUSINESS_ALTERNATE_NAME = 'עדי פון תקשורת';
+export const BUSINESS_ALTERNATE_NAME = 'טופ ווב סטאק';
 /** Structured-data spelling variant; visible brand remains Top Webstack. */
 export const BUSINESS_NAME_VARIANT = 'Top WebStack';
 export const BUSINESS_ALTERNATE_NAMES = [
@@ -17,8 +17,6 @@ export const BUSINESS_ALTERNATE_NAMES = [
   'Top WebStack',
   'Top Webstack',
   'topwebstack',
-  'עדי פון',
-  'עדי פון תקשורת',
 ] as const;
 export const WEBSITE_ALTERNATE_NAMES = [
   'טופ ווב סטאק',
@@ -26,13 +24,12 @@ export const WEBSITE_ALTERNATE_NAMES = [
   'Top WebStack',
   'Top Webstack',
   'topwebstack',
-  'עדי פון',
 ] as const;
 export const BUSINESS_PHONE = '+972-50-9159951';
-export const BUSINESS_EMAIL = 'adiphoneseo@gmail.com';
+export const BUSINESS_EMAIL = 'info@topwebstack.co.il';
 export const BUSINESS_EMAIL_INFO = 'info@topwebstack.co.il';
 export const BUSINESS_EMAIL_TOPWEBSTACK = 'info@topwebstack.app';
-export const BUSINESS_EMAILS = [BUSINESS_EMAIL, BUSINESS_EMAIL_INFO, BUSINESS_EMAIL_TOPWEBSTACK] as const;
+export const BUSINESS_EMAILS = [BUSINESS_EMAIL_INFO, BUSINESS_EMAIL_TOPWEBSTACK] as const;
 export const BUSINESS_STREET = 'זמיר 95';
 export const BUSINESS_LOCALITY = 'פרדס חנה-כרכור';
 
@@ -85,7 +82,7 @@ export function buildLocalBusinessJsonLd(options: BuildOptions = {}) {
     url: pageUrl,
     logo: organizationLogo(siteUrl),
     telephone: BUSINESS_PHONE,
-    email: [...BUSINESS_EMAILS],
+    email: BUSINESS_EMAIL_INFO,
     openingHours: 'Su-Th 09:00-18:00',
     openingHoursSpecification: [
       {
@@ -102,7 +99,7 @@ export function buildLocalBusinessJsonLd(options: BuildOptions = {}) {
       addressCountry: 'IL',
     },
     hasMap: GOOGLE_MAPS_REVIEWS_URL,
-    sameAs: organizationSameAs(GOOGLE_MAPS_REVIEWS_URL, 'https://adi-phone.co.il'),
+    sameAs: organizationSameAs(GOOGLE_MAPS_REVIEWS_URL),
     areaServed: areas.map((name) => ({
       '@type': name === 'השרון' || name === 'הצפון' || name === 'חיפה והקריות' ? 'AdministrativeArea' : 'City',
       name,

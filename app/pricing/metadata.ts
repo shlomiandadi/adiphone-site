@@ -2,18 +2,18 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '../../lib/seo';
 
 export const metadata: Metadata = {
-  title: 'מחירון בניית אתרים',
+  title: { absolute: 'מחירון בניית אתרים ודפי נחיתה | Top Webstack' },
   description:
-    'מחירון בניית אתרים של Top Webstack: דף נחיתה מ-2,500 ₪, אתר תדמית מ-6,500 ₪, חנות מ-12,000 ₪ ומערכת מ-20,000 ₪. מחירים התחלתיים שקופים.',
+    'כמה עולה לבנות אתר? דף נחיתה מ-2,500 ₪ ואתר תדמית מ-6,500 ₪. מחירים שקופים, בלי הפתעות. קבלו הצעה מותאמת לעסק שלכם.',
   keywords:
     'מחירון בניית אתרים, כמה עולה לבנות אתר, מחיר בניית אתר, בניית אתר מחיר, Top Webstack',
   alternates: {
     canonical: absoluteUrl('/pricing'),
   },
   openGraph: {
-    title: 'מחירון בניית אתרים | Top Webstack',
+    title: 'מחירון בניית אתרים ודפי נחיתה | Top Webstack',
     description:
-      'מחירים התחלתיים שקופים לבניית אתר: דף נחיתה, אתר תדמית, חנות אונליין ופיתוח מותאם.',
+      'כמה עולה לבנות אתר? דף נחיתה מ-2,500 ₪ ואתר תדמית מ-6,500 ₪. מחירים שקופים, בלי הפתעות. קבלו הצעה מותאמת לעסק שלכם.',
     url: absoluteUrl('/pricing'),
     type: 'website',
     locale: 'he_IL',

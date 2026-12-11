@@ -90,6 +90,21 @@ export const EXAMPLES = [
 
 export const FAQ = [
   {
+    question: 'מה זה קידום GEO?',
+    answer:
+      'קידום GEO (Generative Engine Optimization) הוא התאמת האתר והזהות הדיגיטלית של העסק כך שמנועים גנרטיביים כמו ChatGPT, Perplexity ו-Google AI Overviews יוכלו להבין, לאמת ולצטט אתכם בתוך התשובה. בניגוד ל-SEO קלאסי שמתמקד בדירוג קישורים, GEO מתמקד במבנה תשובה, סכמות וישות מותג ברורה.',
+  },
+  {
+    question: 'איך בוחרים חברת קידום GEO?',
+    answer:
+      'בודקים שהחברה מודדת ציטוטים והופעות במנועי AI בצורה שקופה, מטמיעה נתונים מובנים (Organization, FAQPage, Article), וכותבת תוכן מבוסס שאלות אמיתיות של לקוחות בלי הבטחות שווא על שליטה באלגוריתם של ChatGPT.',
+  },
+  {
+    question: 'אפשר למדוד אם ChatGPT ממליץ על העסק?',
+    answer:
+      'כן, באמצעות מעקב תקופתי על רשימת פרומפטים מוגדרת מראש ב-ChatGPT, Gemini ו-Perplexity, לצד נתוני קליקים ו-CTR מתשובות AI ב-Google Search Console. זה מאפשר לראות מגמות אמיתיות בלי להמציא מספרים.',
+  },
+  {
     question: 'מה ההבדל בין AEO, GEO ו-SEO?',
     answer:
       'SEO (קידום אורגני) עוסק בעיקר בהופעה ברשימת הקישורים של גוגל: טכני, תוכן, סמכות וחוויית משתמש. AEO (Answer Engine Optimization) מתמקד בכך שהתוכן שלכם יוכל להופיע כתשובה ישירה — בתיבות תשובה, בעוזרים ובסיכומים. GEO (Generative Engine Optimization) מתמקד בהופעה ובציטוט בתוך תשובות שנוצרות על ידי מנועים גנרטיביים כמו ChatGPT, Google AI Overviews ו-Perplexity. בפועל שלושתם משלימים זה את זה: בלי יסודות SEO טובים, AEO ו-GEO כמעט לא עובדים.',

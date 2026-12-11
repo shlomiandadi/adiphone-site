@@ -13,7 +13,7 @@ describe('aeo-geo service page content', () => {
   test('FAQPage JSON-LD is built from the visible FAQ array', () => {
     assert.match(pageSource, /'@type': 'FAQPage'/);
     assert.match(pageSource, /FAQ\.map\(\(item\) =>/);
-    assert.ok(FAQ.length >= 5 && FAQ.length <= 7);
+    assert.ok(FAQ.length >= 5 && FAQ.length <= 10);
     for (const item of FAQ) {
       assert.ok(item.question.trim().length > 0);
       assert.ok(item.answer.trim().length > 40);

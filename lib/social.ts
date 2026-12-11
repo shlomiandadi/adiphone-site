@@ -9,6 +9,7 @@ export const SOCIAL_YOUTUBE = 'https://www.youtube.com/@topwebstack';
 export const SOCIAL_TIKTOK_ENABLED = false;
 export const SOCIAL_TIKTOK = 'https://www.tiktok.com/@topwebstack';
 export const SOCIAL_GOODFIRMS = 'https://www.goodfirms.co/company/top-webstak';
+export const SOCIAL_WIKIDATA = 'https://www.wikidata.org/wiki/Q142210631';
 export const SOCIAL_LINKEDIN = 'https://www.linkedin.com/in/shlomi-malfuf-709961221/';
 export const SOCIAL_X = 'https://x.com/shlomiMalfuf';
 export const SOCIAL_WHATSAPP_CHANNEL =
@@ -127,11 +128,14 @@ export const SOCIAL_LABELS: Record<string, string> = Object.fromEntries(
   SOCIAL_NAV_LINKS.map((link) => [link.icon, link.labelHe])
 );
 
-/** Organization / LocalBusiness / publisher sameAs — brand properties, not personal profiles. */
+/** Organization / LocalBusiness / publisher sameAs — verified live brand properties. */
 export const ORGANIZATION_SAME_AS = [
   SOCIAL_FACEBOOK,
   SOCIAL_INSTAGRAM,
   SOCIAL_YOUTUBE,
+  SOCIAL_WIKIDATA,
+  SOCIAL_X,
+  SOCIAL_LINKEDIN,
   ...(SOCIAL_TIKTOK_ENABLED ? [SOCIAL_TIKTOK] : []),
   SOCIAL_WHATSAPP_CHANNEL,
   SOCIAL_WHATSAPP_CHAT,
@@ -141,13 +145,11 @@ export const ORGANIZATION_SAME_AS = [
 /** Person (founder / author) sameAs — personal profiles only. */
 export const PERSON_SAME_AS = [SOCIAL_LINKEDIN, SOCIAL_X] as const;
 
-const PERSON_ONLY = new Set<string>(PERSON_SAME_AS);
-
 export function organizationSameAs(...extra: Array<string | undefined | null>): string[] {
   return Array.from(
     new Set([
       ...ORGANIZATION_SAME_AS,
-      ...extra.filter((url): url is string => typeof url === 'string' && !PERSON_ONLY.has(url)),
+      ...extra.filter((url): url is string => typeof url === 'string' && !url.includes('adi-phone.co.il')),
     ])
   );
 }

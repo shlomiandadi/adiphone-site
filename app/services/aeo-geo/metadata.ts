@@ -2,18 +2,18 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '../../../lib/seo';
 
 export const metadata: Metadata = {
-  title: 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstack',
+  title: { absolute: 'קידום GEO ו-AEO – הופעה בתשובות AI | Top Webstack' },
   description:
-    'מה זה AEO ו-GEO? אופטימיזציה שגורמת לעסק שלכם להופיע בתשובות של מנועי AI כמו ChatGPT, Google AI Overviews ו-Perplexity. לייעוץ חייגו 050-9159951.',
+    'קידום GEO ו-AEO לעסקים: הופעה בתשובות של ChatGPT, Perplexity ו-Google AI Overviews. בדיקת נראות AI לעסק שלכם — דברו איתנו.',
   keywords:
     'AEO, GEO, קידום AEO, מה זה AEO, קידום GEO, קידום במנועי AI, Answer Engine Optimization, Generative Engine Optimization, Top Webstack',
   alternates: {
     canonical: absoluteUrl('/services/aeo-geo'),
   },
   openGraph: {
-    title: 'קידום במנועי AI – AEO ו-GEO לעסקים | Top Webstack',
+    title: 'קידום GEO ו-AEO – הופעה בתשובות AI | Top Webstack',
     description:
-      'אופטימיזציה שגורמת לעסק שלכם להופיע בתשובות של מנועי AI כמו ChatGPT, Google AI Overviews ו-Perplexity.',
+      'קידום GEO ו-AEO לעסקים: הופעה בתשובות של ChatGPT, Perplexity ו-Google AI Overviews. בדיקת נראות AI לעסק שלכם — דברו איתנו.',
     url: absoluteUrl('/services/aeo-geo'),
     type: 'website',
     locale: 'he_IL',

@@ -340,3 +340,33 @@
 @media (prefers-reduced-motion: reduce) {
   .sc-home *, .sc-home *::before, .sc-home *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- lower homepage sections (areas, team, tech, FAQ, blog, contact): same editorial heads as the showcase ---------- */
+.sc-home .tws-legacy :is(h2.text-3xl, h2.text-4xl) {
+  text-align: right !important;
+  color: #fff !important;
+  font-size: clamp(2.6rem, 5.4vw, 5rem) !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.4rem !important;
+}
+.sc-home .tws-legacy :is(h2.text-3xl, h2.text-4xl)::before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-bottom: 1.3rem;
+  border-radius: 2px;
+  background: var(--sc-cyan);
+}
+.sc-home .tws-legacy :is(h2.text-3xl, h2.text-4xl) + p {
+  text-align: right !important;
+  margin-right: 0 !important;
+  max-width: 44rem;
+  font-size: 1.2rem;
+  color: var(--sc-mut) !important;
+}
+.sc-home .tws-legacy :is(div.text-center, div.mx-auto.text-center):has(> h2) { text-align: right !important; margin-right: 0; }
+.sc-home .tws-legacy > section { padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(3rem, 6vw, 6rem); border-top: 1px solid var(--sc-line); }
+.sc-home .tws-legacy > section:first-child { border-top: 0; }

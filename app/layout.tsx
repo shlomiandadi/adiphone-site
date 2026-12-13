@@ -1,5 +1,6 @@
 import './globals.css';
 import './components/showcase/site-chrome.css';
+import './components/showcase/inner-skin.css';
 import type { Metadata, Viewport } from 'next';
 import { Heebo } from 'next/font/google';
 import Header from './components/Header';

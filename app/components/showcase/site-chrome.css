@@ -393,3 +393,7 @@ html.sc-bar-wait .sc-tbar { transform: translateY(150%); }
   .sc-mega *, .sc-mnav * { animation: none !important; }
 }
 .sc-menu-on .sc-tbar { display: none; }
+
+/* off-palette accents left in older components (contact info icons etc.): action blue */
+:is(.sc-home, #main-content) :is(.bg-purple-500, .bg-purple-600, .bg-orange-500, .bg-orange-600, .bg-pink-500, .bg-indigo-500):not(a):not(button) { background-color: var(--sc-blue) !important; }
+:is(.sc-home, #main-content) :is(.text-purple-500, .text-purple-600, .text-orange-500, .text-pink-500) { color: var(--sc-cyan) !important; }

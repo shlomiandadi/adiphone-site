@@ -221,10 +221,10 @@ export default function FloatingButtons() {
               <ChatbotHoneypot id="chatbot-hp-mobile" value={honeypot} onChange={setHoneypot} />
               <div className="flex items-center justify-between p-4 border-b border-gray-200">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                  <div className="w-8 h-8 bg-[#1F4FE0] rounded-full flex items-center justify-center">
                     <RobotIcon />
                   </div>
-                  <span className="font-bold text-purple-700">צ'אט AI</span>
+                  <span className="font-bold text-[#03173A]">צ'אט AI</span>
                 </div>
                 <button
                   onClick={() => setChatbotOpen(false)}
@@ -257,7 +257,7 @@ export default function FloatingButtons() {
                     maxLength={500}
                     autoFocus
                   />
-                  <button className="ml-2 bg-purple-600 text-white px-4 py-1 rounded disabled:opacity-50" onClick={sendMessage} disabled={loading}>
+                  <button className="ml-2 bg-[#1F4FE0] text-white px-4 py-1 rounded disabled:opacity-50" onClick={sendMessage} disabled={loading}>
                     שלח
                   </button>
                 </div>
@@ -276,8 +276,8 @@ export default function FloatingButtons() {
             <div className="relative bg-white rounded-t-xl shadow-2xl w-full max-w-sm max-h-[70vh] overflow-y-auto" dir="rtl">
               <div className="flex items-center justify-between p-4 border-b border-gray-200">
                 <div className="flex items-center gap-2">
-                  <FaWheelchair className="w-5 h-5 text-orange-600" />
-                  <span className="font-bold text-orange-700">הגדרות נגישות</span>
+                  <FaWheelchair className="w-5 h-5 text-[#1F4FE0]" />
+                  <span className="font-bold text-[#1F4FE0]">הגדרות נגישות</span>
                 </div>
                 <button
                   onClick={() => setAccessibilityOpen(false)}
@@ -290,7 +290,7 @@ export default function FloatingButtons() {
               <div className="p-4 space-y-4">
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                    <FaFont className="w-4 h-4 text-orange-600" />
+                    <FaFont className="w-4 h-4 text-[#1F4FE0]" />
                     גודל גופן
                   </h3>
                   <div className="flex items-center gap-2">
@@ -313,7 +313,7 @@ export default function FloatingButtons() {
                     </button>
                     <button
                       onClick={resetFontSize}
-                      className="px-3 py-2 bg-orange-100 hover:bg-orange-200 text-orange-700 rounded-lg transition-colors text-sm"
+                      className="px-3 py-2 bg-[#EEF3FF] hover:bg-[#DCE6FF] text-[#1F4FE0] rounded-lg transition-colors text-sm"
                     >
                       איפוס
                     </button>
@@ -321,7 +321,7 @@ export default function FloatingButtons() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                    <FaEye className="w-4 h-4 text-orange-600" />
+                    <FaEye className="w-4 h-4 text-[#1F4FE0]" />
                     ניגודיות גבוהה
                   </h3>
                   <button
@@ -354,7 +354,7 @@ export default function FloatingButtons() {
                     <button
                       onClick={() => changeCursorSize('small')}
                       className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                        cursorSize === 'small' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                        cursorSize === 'small' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                       }`}
                     >
                       קטן
@@ -362,7 +362,7 @@ export default function FloatingButtons() {
                     <button
                       onClick={() => changeCursorSize('normal')}
                       className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                        cursorSize === 'normal' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                        cursorSize === 'normal' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                       }`}
                     >
                       רגיל
@@ -370,7 +370,7 @@ export default function FloatingButtons() {
                     <button
                       onClick={() => changeCursorSize('large')}
                       className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                        cursorSize === 'large' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                        cursorSize === 'large' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                       }`}
                     >
                       גדול
@@ -409,7 +409,7 @@ export default function FloatingButtons() {
         >
           <button
             onClick={() => setChatbotOpen(!chatbotOpen)}
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-700 text-white shadow-lg"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#03173A] text-white shadow-lg"
             aria-label="פתח צ'אט AI"
           >
             <RobotIcon />
@@ -490,11 +490,11 @@ export default function FloatingButtons() {
 
       {/* Phone Button */}
       <div className="float-pop float-pop-cw float-pop-d2 relative group">
-        <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
+        <div className="absolute -inset-1 bg-gradient-to-r from-transparent to-transparent rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
         <Link
           href="tel:0509159951"
           prefetch={false}
-          className="relative flex items-center justify-center w-14 h-14 bg-blue-500 hover:bg-blue-600 rounded-full shadow-lg transition-colors duration-200"
+          className="relative flex items-center justify-center w-14 h-14 bg-[#1F4FE0] hover:bg-[#03173A] rounded-full shadow-lg transition-colors duration-200"
           aria-label="התקשר אלינו"
         >
           <span className="absolute -top-10 right-0 bg-black text-white text-sm py-1 px-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -519,10 +519,10 @@ export default function FloatingButtons() {
 
       {/* Chatbot Button */}
       <div className="float-pop float-pop-d3 relative group">
-        <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-purple-400 rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
+        <div className="absolute -inset-1 bg-gradient-to-r from-transparent to-transparent rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
         <button
           onClick={() => setChatbotOpen(!chatbotOpen)}
-          className="relative flex items-center justify-center w-14 h-14 bg-purple-500 hover:bg-purple-600 rounded-full shadow-lg transition-colors duration-200"
+          className="relative flex items-center justify-center w-14 h-14 bg-[#03173A] hover:bg-[#1F4FE0] rounded-full shadow-lg ring-1 ring-white/20 transition-colors duration-200"
           aria-label="פתח צ'אט AI"
         >
           <span className="absolute -top-10 right-0 bg-black text-white text-sm py-1 px-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -534,10 +534,10 @@ export default function FloatingButtons() {
 
       {/* Accessibility Button */}
       <div className="float-pop float-pop-cw float-pop-d4 relative group">
-        <div className="absolute -inset-1 bg-gradient-to-r from-orange-600 to-orange-400 rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
+        <div className="absolute -inset-1 bg-gradient-to-r from-transparent to-transparent rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
         <button
           onClick={() => setAccessibilityOpen(!accessibilityOpen)}
-          className="relative flex items-center justify-center w-14 h-14 bg-orange-500 hover:bg-orange-600 rounded-full shadow-lg transition-colors duration-200"
+          className="relative flex items-center justify-center w-14 h-14 bg-[#03173A] hover:bg-[#1F4FE0] rounded-full shadow-lg ring-1 ring-white/20 transition-colors duration-200"
           aria-label="פתח הגדרות נגישות"
         >
           <span className="absolute -top-10 right-0 bg-black text-white text-sm py-1 px-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -575,10 +575,10 @@ export default function FloatingButtons() {
             <ChatbotHoneypot id="chatbot-hp-desktop" value={honeypot} onChange={setHoneypot} />
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                <div className="w-8 h-8 bg-[#1F4FE0] rounded-full flex items-center justify-center">
                   <RobotIcon />
                 </div>
-                <span className="font-bold text-purple-700">צ'אט AI</span>
+                <span className="font-bold text-[#03173A]">צ'אט AI</span>
               </div>
               <button
                 onClick={() => setChatbotOpen(false)}
@@ -611,7 +611,7 @@ export default function FloatingButtons() {
                   maxLength={500}
                   autoFocus
                 />
-                <button className="ml-2 bg-purple-600 text-white px-4 py-1 rounded disabled:opacity-50" onClick={sendMessage} disabled={loading}>
+                <button className="ml-2 bg-[#1F4FE0] text-white px-4 py-1 rounded disabled:opacity-50" onClick={sendMessage} disabled={loading}>
                   שלח
                 </button>
               </div>
@@ -630,8 +630,8 @@ export default function FloatingButtons() {
           <div className="relative bg-white rounded-t-xl shadow-2xl w-full max-w-sm max-h-[80vh] overflow-y-auto" dir="rtl">
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
               <div className="flex items-center gap-2">
-                <FaWheelchair className="w-5 h-5 text-orange-600" />
-                <span className="font-bold text-orange-700">הגדרות נגישות</span>
+                <FaWheelchair className="w-5 h-5 text-[#1F4FE0]" />
+                <span className="font-bold text-[#1F4FE0]">הגדרות נגישות</span>
               </div>
               <button
                 onClick={() => setAccessibilityOpen(false)}
@@ -644,7 +644,7 @@ export default function FloatingButtons() {
             <div className="p-4 space-y-4">
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                  <FaFont className="w-4 h-4 text-orange-600" />
+                  <FaFont className="w-4 h-4 text-[#1F4FE0]" />
                   גודל גופן
                 </h3>
                 <div className="flex items-center gap-2">
@@ -667,7 +667,7 @@ export default function FloatingButtons() {
                   </button>
                   <button
                     onClick={resetFontSize}
-                    className="px-3 py-2 bg-orange-100 hover:bg-orange-200 text-orange-700 rounded-lg transition-colors text-sm"
+                    className="px-3 py-2 bg-[#EEF3FF] hover:bg-[#DCE6FF] text-[#1F4FE0] rounded-lg transition-colors text-sm"
                   >
                     איפוס
                   </button>
@@ -675,7 +675,7 @@ export default function FloatingButtons() {
               </div>
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                  <FaEye className="w-4 h-4 text-orange-600" />
+                  <FaEye className="w-4 h-4 text-[#1F4FE0]" />
                   ניגודיות גבוהה
                 </h3>
                 <button
@@ -708,7 +708,7 @@ export default function FloatingButtons() {
                   <button
                     onClick={() => changeCursorSize('small')}
                     className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                      cursorSize === 'small' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                      cursorSize === 'small' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                     }`}
                   >
                     קטן
@@ -716,7 +716,7 @@ export default function FloatingButtons() {
                   <button
                     onClick={() => changeCursorSize('normal')}
                     className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                      cursorSize === 'normal' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                      cursorSize === 'normal' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                     }`}
                   >
                     רגיל
@@ -724,7 +724,7 @@ export default function FloatingButtons() {
                   <button
                     onClick={() => changeCursorSize('large')}
                     className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                      cursorSize === 'large' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                      cursorSize === 'large' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                     }`}
                   >
                     גדול

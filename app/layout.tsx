@@ -98,7 +98,7 @@ export default async function RootLayout({
       <head>
         <meta
           name="business-profile-verification"
-          content="dXi2QaNUJ-unBs_OCUrrS9l0rpIrj6hi9F8eAT1wpj8"
+          content="7arvAFpPO7bkHnxq-XsqsZkYvTneHwt8aZZtMft4Ab0"
         />
         <script
           id="consent-bootstrap"

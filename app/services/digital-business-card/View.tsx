@@ -82,6 +82,7 @@ export default function DigitalBusinessCardView() {
       heroTheme="apps"
       h1={PAGE.h1}
       subtitle={PAGE.subtitle}
+      priceLine={PAGE.priceLine}
       accentClass="border-blue-600"
       accentBgClass="bg-blue-50"
       stepBgClass="bg-blue-600"

@@ -153,11 +153,7 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
       <Hero3D
         theme="local"
         title={h1}
-        priceLine={
-          content.path === '/services/bniyat-atarim-pardes-hana'
-            ? 'דף נחיתה מ-2,500 ₪ · אתר תדמית מ-6,500 ₪ · מענה תוך שעתיים'
-            : undefined
-        }
+        priceLine="דף נחיתה החל מ-799 ₪ · אתר תדמית החל מ-1,499 ₪ · מוכן ביום אחד"
         subtitle={content.heroLead}
         cityName={content.cityName}
         align="center"

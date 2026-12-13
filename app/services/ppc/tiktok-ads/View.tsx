@@ -91,7 +91,7 @@ export default function TiktokAdsView() {
             <Link href="/services/landing-pages" className="text-orange-600 underline">
               בניית דף נחיתה
             </Link>
-            , דף נחיתה מ-2,500 ₪.
+            , דף נחיתה החל מ-799 ₪ (מוכן ביום אחד).
           </p>
           <p>
             להרחבה כללית:{' '}

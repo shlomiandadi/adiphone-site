@@ -149,7 +149,8 @@ export default async function SeoServicePage() {
       <Hero3D
         theme="seo"
         title="קידום אתרים מקצועי ושירותי SEO לעסקים"
-        subtitle="שירותי SEO מקצועיים שמביאים לעסק שלכם תנועה איכותית ולקוחות מגוגל – לאורך זמן."
+        priceLine="קידום אורגני (SEO / GEO) החל מ-999 ₪ לחודש"
+        subtitle="שירותי SEO מקצועיים שמביאים לעסק שלכם תנועה איכותית ולקוחות מגוגל - לאורך זמן."
         align="center"
         ctas={[
           { href: `tel:${PHONE_TEL}`, label: `חייגו: ${PHONE_DISPLAY}` },
@@ -337,7 +338,7 @@ export default async function SeoServicePage() {
         <div className="container mx-auto max-w-5xl">
           <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">כמה עולה קידום אתרים</h2>
           <p className="mx-auto mb-10 max-w-3xl text-right text-lg leading-relaxed text-gray-700">
-            לקידום אתרים אין מחיר קבוע שמתאים לכל עסק. ההצעה נבנית אחרי ניתוח של האתר ושל המתחרים,
+            ניהול קידום אתרים אורגני מתחיל מ-999 ₪ לחודש. ההצעה המדויקת נבנית אחרי ניתוח של האתר ושל המתחרים,
             ולכן שני עסקים באותו תחום יכולים לקבל הצעות שונות. אלה הגורמים המרכזיים שמשפיעים:
           </p>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

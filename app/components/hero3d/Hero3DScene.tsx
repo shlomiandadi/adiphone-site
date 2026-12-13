@@ -369,15 +369,15 @@ function PricingScene() {
     <>
       <div className="h3d-price-card pc1">
         <b>דף נחיתה</b>
-        <span>מ-2,500 ₪</span>
+        <span>החל מ-799 ₪</span>
       </div>
       <div className="h3d-price-card pc2">
         <b>אתר תדמית</b>
-        <span>מ-6,500 ₪</span>
+        <span>החל מ-1,499 ₪</span>
       </div>
       <div className="h3d-price-card pc3">
         <b>חנות</b>
-        <span>מ-12,000 ₪</span>
+        <span>החל מ-2,999 ₪</span>
       </div>
     </>
   );

@@ -4,7 +4,7 @@ import { absoluteUrl } from '../../../lib/seo';
 export const metadata: Metadata = {
   title: "אוטומציה לעסקים ובוט וואטסאפ | Top Webstack",
   description:
-    "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstack.",
+    "אוטומציה לעסקים החל מ-999 ₪: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstack.",
   keywords:
     "אוטומציה לעסקים, אוטומציה עסקית, בוט וואטסאפ, צ׳אט בוט, Top Webstack",
   alternates: {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "אוטומציה לעסקים ובוט וואטסאפ | Top Webstack",
     description:
-      "אוטומציה לעסקים: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstack.",
+      "אוטומציה לעסקים החל מ-999 ₪: בוט וואטסאפ, צ׳אט בוט וחיבור תהליכים חוזרים בין טפסים, וואטסאפ וגיליונות. Top Webstack.",
     url: absoluteUrl("/services/automation"),
     type: 'website',
     locale: 'he_IL',

@@ -87,7 +87,7 @@ export default function MetaAdsView() {
             <Link href="/services/landing-pages" className="text-orange-600 underline">
               בניית דף נחיתה
             </Link>{' '}
-            (דף נחיתה מ-2,500 ₪) — לפני שמגדילים מדיה.
+            (דף נחיתה החל מ-799 ₪, מוכן ביום אחד) - לפני שמגדילים מדיה.
           </p>
           <p>
             מדריכים כלליים:{' '}

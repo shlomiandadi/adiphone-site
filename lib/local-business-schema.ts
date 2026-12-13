@@ -83,6 +83,7 @@ export function buildLocalBusinessJsonLd(options: BuildOptions = {}) {
     logo: organizationLogo(siteUrl),
     telephone: BUSINESS_PHONE,
     email: BUSINESS_EMAIL_INFO,
+    priceRange: 'החל מ-799 ₪',
     openingHours: 'Su-Th 09:00-18:00',
     openingHoursSpecification: [
       {

@@ -36,11 +36,11 @@ export default function ServicesPage() {
   const services = [
     {
       title: "בניית אתרים",
-      description: "אתרי תדמית, דפי נחיתה וחנויות שנבנים כנכס דיגיטלי לעסק",
+      description: "אתרי תדמית החל מ-1,499 ₪ (מוכן ביום אחד), דפי נחיתה וחנויות כנכס דיגיטלי לעסק",
       icon: <FaCode className="w-8 h-8 text-blue-600" />,
       image: "/images/services/web-development.svg",
       link: "/services/web-development",
-      features: ["אתר תדמית", "דף נחיתה", "חנות אונליין", "וורדפרס"]
+      features: ["אתר תדמית החל מ-1,499 ₪", "מוכן ביום אחד", "חנות החל מ-2,999 ₪", "וורדפרס"]
     },
     {
       title: "קידום אתרים",
@@ -166,19 +166,19 @@ export default function ServicesPage() {
     },
     {
       title: "כרטיס ביקור דיגיטלי",
-      description: "QR וקישור לפרטי קשר, וואטסאפ וניווט — בלי אפליקציה מיותרת",
+      description: "QR וקישור לפרטי קשר, וואטסאפ וניווט - החל מ-399 ₪, מוכן ביום אחד",
       icon: <FaAddressCard className="w-8 h-8 text-blue-600" />,
       image: "/images/services/web-development.svg",
       link: "/services/digital-business-card",
-      features: ["עמוד לנייד", "QR וקישור קצר", "עדכון מרכזי", "חיבור לאתר"]
+      features: ["החל מ-399 ₪", "מוכן ביום אחד", "QR וקישור קצר", "עדכון מרכזי"]
     },
     {
       title: "בניית דף נחיתה",
-      description: "עמוד אחד לקמפיין או לשירות בודד, עם טופס ומדידה",
+      description: "עמוד אחד לקמפיין או לשירות בודד, עם טופס ומדידה - מוכן ביום אחד",
       icon: <FaBullhorn className="w-8 h-8 text-blue-600" />,
       image: "/images/services/web-development.svg",
       link: "/services/landing-pages",
-      features: ["מסר אחד", "טופס ווואטסאפ", "פיקסל", "דף נחיתה מ-2,500 ₪"]
+      features: ["מוכן ביום אחד", "טופס ווואטסאפ", "פיקסל", "דף נחיתה החל מ-799 ₪"]
     },
     {
       title: "מערכת CRM מותאמת",

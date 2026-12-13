@@ -8,7 +8,7 @@
 - כתובת: זמיר 95, פרדס חנה-כרכור, ישראל
 - טלפון ווואטסאפ: +972-50-9159951
 - דוא"ל: info@topwebstack.co.il
-- מחירי פתיחה מאושרים: דף נחיתה מ-2,500 ₪ | אתר תדמית מ-6,500 ₪
+- מחירי פתיחה מאושרים: דף נחיתה החל מ-799 ₪ (מוכן ביום אחד) | אתר תדמית החל מ-1,499 ₪ (מוכן ביום אחד) | חנות אונליין החל מ-2,999 ₪ | פיתוח מותאם ומערכת החל מ-4,999 ₪ | כרטיס ביקור דיגיטלי החל מ-399 ₪ (מוכן ביום אחד) | אוטומציות ובוט וואטסאפ החל מ-999 ₪ | קידום SEO וניהול PPC החל מ-999 ₪ לחודש
 - אזורי שירות: פרדס חנה-כרכור, חדרה, קיסריה, זכרון יעקב, בנימינה, אור עקיבא, נתניה, יוקנעם, עפולה, השרון, חיפה והקריות, הצפון (ובפריסה ארצית מרחוק)
 - שפה: עברית
 
@@ -21,21 +21,21 @@
 - [מחירון בניית אתרים](https://topwebstack.co.il/pricing): מחירי פתיחה שקופים
 
 ## שירותים
-- [בניית אתרים](https://topwebstack.co.il/services/web-development): אתרי תדמית, קטלוג ומערכות Web — מחירים, תהליך ודוגמאות
-- [בניית אתרי וורדפרס](https://topwebstack.co.il/services/wordpress)
-- [חנויות אונליין (איקומרס)](https://topwebstack.co.il/services/ecommerce)
-- [קידום אתרים אורגני (SEO)](https://topwebstack.co.il/services/seo)
-- [קידום ממומן (PPC)](https://topwebstack.co.il/services/ppc)
-- [כרטיס ביקור דיגיטלי](https://topwebstack.co.il/services/digital-business-card)
-- [בניית דף נחיתה](https://topwebstack.co.il/services/landing-pages)
+- [בניית אתרים](https://topwebstack.co.il/services/web-development): אתרי תדמית החל מ-1,499 ₪ (מוכן ביום אחד), קטלוג ומערכות Web
+- [בניית אתרי וורדפרס](https://topwebstack.co.il/services/wordpress): אתר תדמית בוורדפרס החל מ-1,499 ₪ - מוכן ביום אחד
+- [חנויות אונליין (איקומרס)](https://topwebstack.co.il/services/ecommerce): החל מ-2,999 ₪ כולל סליקה ישראלית ומשלוחים
+- [קידום אתרים אורגני (SEO)](https://topwebstack.co.il/services/seo): החל מ-999 ₪ לחודש
+- [קידום ממומן (PPC)](https://topwebstack.co.il/services/ppc): החל מ-999 ₪ לחודש
+- [כרטיס ביקור דיגיטלי](https://topwebstack.co.il/services/digital-business-card): החל מ-399 ₪ - מוכן ביום אחד
+- [בניית דף נחיתה](https://topwebstack.co.il/services/landing-pages): החל מ-799 ₪ - מוכן ביום אחד
 - [מערכת CRM מותאמת](https://topwebstack.co.il/services/crm)
 - [קידום אתרים לוקאלי](https://topwebstack.co.il/services/local-seo)
-- [אוטומציה לעסקים](https://topwebstack.co.il/services/automation)
+- [אוטומציה לעסקים](https://topwebstack.co.il/services/automation): החל מ-999 ₪
 - [פרסום בפייסבוק ובאינסטגרם](https://topwebstack.co.il/services/ppc/meta-ads)
 - [פרסום בטיקטוק](https://topwebstack.co.il/services/ppc/tiktok-ads)
-- [קידום במנועי AI – AEO ו-GEO](https://topwebstack.co.il/services/aeo-geo)
-- [עסק ב-ChatGPT Business Hub](https://topwebstack.co.il/services/chatgpt-business-hub): תביעת פרופיל, אימות וניהול Insights
-- [פרסום ממומן ב-ChatGPT](https://topwebstack.co.il/services/chatgpt-ads): הקמת חשבון Ads Manager, מודעות וניהול קמפיינים
+- [קידום במנועי AI - AEO ו-GEO](https://topwebstack.co.il/services/aeo-geo)
+- [עסק ב-ChatGPT Business Hub](https://topwebstack.co.il/services/chatgpt-business-hub): הקמה החל מ-799 ₪, ניהול 149 ₪ לחודש
+- [פרסום ממומן ב-ChatGPT](https://topwebstack.co.il/services/chatgpt-ads): הקמה 799 ₪, ניהול החל מ-599 ₪ לחודש
 - [פיתוח אפליקציות](https://topwebstack.co.il/services/mobile-apps)
 - [עיצוב UI/UX](https://topwebstack.co.il/services/ui-design)
 - [אנליטיקס וניתוח נתונים](https://topwebstack.co.il/services/analytics)

@@ -330,7 +330,7 @@ export default function ChatGptBusinessHubPage() {
             <article className="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
               <h3 className="mb-2 text-2xl font-bold text-gray-900">הקמת פרופיל (חד-פעמי)</h3>
               <p className="mb-1 text-3xl font-bold text-blue-700">
-                מ-2,500 ₪
+                החל מ-799 ₪
               </p>
               <p className="mb-4 text-gray-600">
                 תביעה, אימות, בניית פרופיל, חיבור פיד אם זמין והגדרת גישה ל-Insights.
@@ -347,7 +347,7 @@ export default function ChatGptBusinessHubPage() {
             <article className="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
               <h3 className="mb-2 text-2xl font-bold text-gray-900">ניהול שוטף</h3>
               <p className="mb-1 text-3xl font-bold text-blue-700">
-                250 ₪ לחודש
+                149 ₪ לחודש
               </p>
               <p className="mb-4 text-gray-600">מעקב Insights, עדכוני פרטים בפרופיל ודוח תקופתי.</p>
               <ul className="flex-1 space-y-3">

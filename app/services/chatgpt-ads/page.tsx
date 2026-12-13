@@ -86,13 +86,13 @@ const PROCESS = [
   },
 ];
 
-const SETUP_PRICE = 1500;
+const SETUP_PRICE = 799;
 
 const MANAGEMENT_PACKAGES = [
   {
     id: 'starter',
     name: 'בסיס',
-    price: 1000,
+    price: 599,
     summary: 'לעסק עם קמפיין ממוקד ותקציב מדיה צנוע.',
     includes: [
       'קמפיין פעיל אחד',
@@ -104,7 +104,7 @@ const MANAGEMENT_PACKAGES = [
   {
     id: 'standard',
     name: 'סטנדרט',
-    price: 1500,
+    price: 899,
     summary: 'לעסק שרוצה כיסוי רחב יותר בקמפיין אחד או שניים.',
     includes: [
       'עד שני קמפיינים פעילים',
@@ -116,7 +116,7 @@ const MANAGEMENT_PACKAGES = [
   {
     id: 'growth',
     name: 'צמיחה',
-    price: 2000,
+    price: 1299,
     summary: 'לעסק עם מספר מוצרים או קהלים שדורשים מעקב צמוד.',
     includes: [
       'עד שלושה קמפיינים פעילים',
@@ -128,7 +128,7 @@ const MANAGEMENT_PACKAGES = [
   {
     id: 'premium',
     name: 'פרימיום',
-    price: 2500,
+    price: 1699,
     summary: 'להיקפים גדולים יותר ולשילוב עם ערוצים נוספים.',
     includes: [
       'מספר קמפיינים מורחב (לפי אפיון)',

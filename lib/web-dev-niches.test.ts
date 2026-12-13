@@ -32,8 +32,9 @@ describe('web development niche pages', () => {
   test('lawyers FAQ includes starting prices and a /pricing link in copy and JSON-LD', () => {
     const priceFaq = LAWYERS_NICHE.faq.find((item) => item.question.includes('כמה עולה אתר'));
     assert.ok(priceFaq);
-    assert.match(priceFaq.answer, /דף נחיתה החל מ-2,500 ₪/);
-    assert.match(priceFaq.answer, /אתר תדמית החל מ-6,500 ₪/);
+    assert.match(priceFaq.answer, /דף נחיתה החל מ-799 ₪/);
+    assert.match(priceFaq.answer, /אתר תדמית החל מ-1,499 ₪/);
+    assert.match(priceFaq.answer, /מוכן ביום אחד/);
     assert.match(priceFaq.answer, /href="\/pricing"/);
     assert.doesNotMatch(priceFaq.answer, /מע.?מ/);
     const graph = buildNicheJsonLd(LAWYERS_NICHE)['@graph'];

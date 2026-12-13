@@ -60,7 +60,7 @@ function demoEntry(
     description,
     services,
     durationSeconds,
-    uploadDate: '2026-12-08',
+    uploadDate: '2026-12-08T00:00:00+02:00',
     ...demoMedia(slug),
   };
 }
@@ -93,7 +93,7 @@ export const portfolioDemos: PortfolioDemo[] = [
     durationSeconds: 33,
     width: 1280,
     height: 720,
-    uploadDate: '2026-12-06',
+    uploadDate: '2026-12-06T00:00:00+02:00',
   },
   {
     slug: 'landing',
@@ -117,7 +117,7 @@ export const portfolioDemos: PortfolioDemo[] = [
     durationSeconds: 32,
     width: 1280,
     height: 720,
-    uploadDate: '2026-12-06',
+    uploadDate: '2026-12-06T00:00:00+02:00',
   },
   {
     slug: 'card',
@@ -141,7 +141,7 @@ export const portfolioDemos: PortfolioDemo[] = [
     durationSeconds: 25,
     width: 1280,
     height: 720,
-    uploadDate: '2026-12-06',
+    uploadDate: '2026-12-06T00:00:00+02:00',
   },
   demoEntry(
     'clinic',
@@ -439,6 +439,14 @@ export function iso8601Duration(seconds: number): string {
   return `PT${Math.round(seconds)}S`;
 }
 
+export function iso8601UploadDate(dateOrDatetime: string): string {
+  const trimmed = dateOrDatetime.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    return `${trimmed}T00:00:00+02:00`;
+  }
+  return trimmed;
+}
+
 export function portfolioDemoVideoObject(demo: PortfolioDemo) {
   return {
     '@context': 'https://schema.org',
@@ -447,7 +455,7 @@ export function portfolioDemoVideoObject(demo: PortfolioDemo) {
     description: demo.description,
     thumbnailUrl: demo.poster,
     contentUrl: demo.mp4,
-    uploadDate: demo.uploadDate,
+    uploadDate: iso8601UploadDate(demo.uploadDate),
     duration: iso8601Duration(demo.durationSeconds),
   };
 }

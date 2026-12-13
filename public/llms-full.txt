@@ -11,15 +11,30 @@ Top Webstack היא סוכנות דיגיטל, הממוקמת בזמיר 95, פ�
 - דוא"ל: adiphoneseo@gmail.com, info@topwebstack.co.il, info@topwebstack.app
 - כתובת: זמיר 95, פרדס חנה-כרכור, ישראל
 
+## מחירון וזמני אספקה
+- דף נחיתה: החל מ-799 ₪ - מוכן ביום אחד
+- אתר תדמית (עד 6-8 עמודים ב-Next.js או וורדפרס): החל מ-1,499 ₪ - מוכן ביום אחד
+- כרטיס ביקור דיגיטלי: החל מ-399 ₪ - מוכן ביום אחד
+- חנות אונליין (איקומרס, עד כ-50 מוצרים, סליקה ומשלוחים): החל מ-2,999 ₪
+- פיתוח מותאם / מערכת / פורטל: החל מ-4,999 ₪ (לפי אפיון)
+- אוטומציות ובוט וואטסאפ: החל מ-999 ₪
+- קידום אתרים אורגני (SEO / GEO) וניהול קמפיינים ממומנים (PPC): החל מ-999 ₪ לחודש
+- פרופיל עסקי ב-ChatGPT Business Hub: הקמה החל מ-799 ₪, ניהול שוטף 149 ₪ לחודש
+- פרסום ב-ChatGPT Ads: הקמה 799 ₪, חבילות ניהול החל מ-599 ₪ לחודש (599 / 899 / 1,299 / 1,699 ₪)
+- תוספות: תחזוקה בסיסית 149 ₪ לחודש, תחזוקה מורחבת 299 ₪ לחודש, אחסון מנוהל 49-99 ₪ לחודש, כתיבת תוכן 149-249 ₪ לעמוד
+- מפרט מלא: https://topwebstack.co.il/pricing
+
 ## שירותים (תיאור)
-- בניית אתרים: אתרי תדמית, קטלוג ומערכות Web, מהירים, מאובטחים ומותאמים לנייד — מחירים, תהליך ודוגמאות. https://topwebstack.co.il/services/web-development
-- בניית אתרי וורדפרס: אתרים על מערכת וורדפרס עם ממשק ניהול נוח. https://topwebstack.co.il/services/wordpress
-- חנויות אונליין (איקומרס): חנויות למכירה אונליין עם ניהול מוצרים וסליקה. https://topwebstack.co.il/services/ecommerce
-- קידום אתרים אורגני (SEO): שיפור הדירוג בתוצאות החיפוש הטבעיות של גוגל. https://topwebstack.co.il/services/seo
-- קידום ממומן (PPC): ניהול קמפיינים בגוגל וברשתות החברתיות. https://topwebstack.co.il/services/ppc
+- בניית אתרים: אתרי תדמית החל מ-1,499 ₪ (מוכן ביום אחד), קטלוג ומערכות Web, מהירים, מאובטחים ומותאמים לנייד. https://topwebstack.co.il/services/web-development
+- בניית דף נחיתה: עמוד ממוקד לקמפיין או לשירות בודד החל מ-799 ₪ - מוכן ביום אחד. https://topwebstack.co.il/services/landing-pages
+- כרטיס ביקור דיגיטלי: עמוד קשר מהיר לנייד עם QR החל מ-399 ₪ - מוכן ביום אחד. https://topwebstack.co.il/services/digital-business-card
+- בניית אתרי וורדפרס: אתרים על מערכת וורדפרס עם ממשק ניהול נוח החל מ-1,499 ₪ - מוכן ביום אחד. https://topwebstack.co.il/services/wordpress
+- חנויות אונליין (איקומרס): חנויות למכירה אונליין עם ניהול מוצרים וסליקה החל מ-2,999 ₪. https://topwebstack.co.il/services/ecommerce
+- קידום אתרים אורגני (SEO): שיפור הדירוג בתוצאות החיפוש הטבעיות של גוגל החל מ-999 ₪ לחודש. https://topwebstack.co.il/services/seo
+- קידום ממומן (PPC): ניהול קמפיינים בגוגל וברשתות החברתיות החל מ-999 ₪ לחודש. https://topwebstack.co.il/services/ppc
 - קידום במנועי AI (AEO / GEO): אופטימיזציה להופעה בתשובות של מנועי AI כמו ChatGPT, Google AI Overviews ו-Perplexity. https://topwebstack.co.il/services/aeo-geo
-- ChatGPT Business Hub: תביעת פרופיל עסקי, אימות וניהול Insights ב-ChatGPT. https://topwebstack.co.il/services/chatgpt-business-hub
-- ChatGPT Ads: פרסום ממומן ב-ChatGPT — Ads Manager, מודעות ומדידה. https://topwebstack.co.il/services/chatgpt-ads
+- ChatGPT Business Hub: תביעת פרופיל עסקי, אימות וניהול Insights ב-ChatGPT (הקמה החל מ-799 ₪, ניהול 149 ₪ לחודש). https://topwebstack.co.il/services/chatgpt-business-hub
+- ChatGPT Ads: פרסום ממומן ב-ChatGPT - Ads Manager, מודעות ומדידה (הקמה 799 ₪, ניהול החל מ-599 ₪ לחודש). https://topwebstack.co.il/services/chatgpt-ads
 - פיתוח אפליקציות: אפליקציות לאנדרואיד ול-iOS. https://topwebstack.co.il/services/mobile-apps
 - עיצוב UI/UX: עיצוב חוויית משתמש וממשק. https://topwebstack.co.il/services/ui-design
 - אנליטיקס: איסוף וניתוח נתונים לקבלת החלטות. https://topwebstack.co.il/services/analytics

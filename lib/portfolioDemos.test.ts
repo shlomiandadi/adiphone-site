@@ -9,6 +9,7 @@ import {
   getPortfolioDemo,
   gridPortfolioDemos,
   iso8601Duration,
+  iso8601UploadDate,
   portfolioDemos,
   portfolioDemoVideoObject,
   portfolioDemoVideoObjects,
@@ -93,7 +94,7 @@ describe('portfolio demo videos', () => {
     assert.equal(law.durationSeconds, 33);
     assert.equal(law.width, 1280);
     assert.equal(law.height, 720);
-    assert.equal(law.uploadDate, '2026-12-06');
+    assert.equal(law.uploadDate, '2026-12-06T00:00:00+02:00');
     assert.ok(law.webm.includes('f_webm'));
     assert.ok(law.mp4.includes('f_mp4'));
     assert.equal(law.services.length, 5);
@@ -109,7 +110,7 @@ describe('portfolio demo videos', () => {
     assert.equal(landing.durationSeconds, 32);
     assert.equal(landing.width, 1280);
     assert.equal(landing.height, 720);
-    assert.equal(landing.uploadDate, '2026-12-06');
+    assert.equal(landing.uploadDate, '2026-12-06T00:00:00+02:00');
     assert.ok(landing.webm.includes('f_webm'));
     assert.ok(landing.webm.includes('demo-webm'));
     assert.ok(landing.mp4.includes('f_mp4'));
@@ -117,7 +118,7 @@ describe('portfolio demo videos', () => {
     assert.ok(landing.services.some((item) => item.includes('מצלמת גלילה')));
     const schema = portfolioDemoVideoObject(landing);
     assert.equal(schema.duration, 'PT32S');
-    assert.equal(schema.uploadDate, '2026-12-06');
+    assert.equal(schema.uploadDate, '2026-12-06T00:00:00+02:00');
     assert.doesNotMatch(JSON.stringify(schema), noPriceOrVat);
   });
 
@@ -131,7 +132,7 @@ describe('portfolio demo videos', () => {
     assert.equal(card.durationSeconds, 25);
     assert.equal(card.width, 1280);
     assert.equal(card.height, 720);
-    assert.equal(card.uploadDate, '2026-12-06');
+    assert.equal(card.uploadDate, '2026-12-06T00:00:00+02:00');
     assert.ok(card.webm.includes('f_webm'));
     assert.ok(card.webm.includes('demo-webm'));
     assert.ok(card.mp4.includes('f_mp4'));
@@ -139,19 +140,28 @@ describe('portfolio demo videos', () => {
     assert.ok(card.services.some((item) => item.includes('תלת־ממדי')));
     const schema = portfolioDemoVideoObject(card);
     assert.equal(schema.duration, 'PT25S');
-    assert.equal(schema.uploadDate, '2026-12-06');
+    assert.equal(schema.uploadDate, '2026-12-06T00:00:00+02:00');
     assert.doesNotMatch(JSON.stringify(schema), noPriceOrVat);
   });
 
-  test('VideoObject JSON-LD has required fields and no prices', () => {
+  test('VideoObject JSON-LD has required fields, ISO 8601 uploadDate with timezone, and no prices', () => {
+    const isoUploadDatePattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}([+-]\d{2}:\d{2}|Z)$/;
     const schemas = portfolioDemoVideoObjects();
     assert.equal(schemas.length, 31);
     assert.equal(schemas[0]['@type'], 'VideoObject');
     assert.equal(schemas[0].thumbnailUrl, portfolioDemos[0].poster);
     assert.equal(schemas[0].contentUrl, portfolioDemos[0].mp4);
-    assert.equal(schemas[0].uploadDate, '2026-12-06');
+    assert.equal(schemas[0].uploadDate, '2026-12-06T00:00:00+02:00');
     assert.equal(schemas[0].duration, iso8601Duration(33));
     assert.equal(schemas[0].duration, 'PT33S');
+    for (const demo of portfolioDemos) {
+      assert.match(demo.uploadDate, isoUploadDatePattern, `demo ${demo.slug} uploadDate`);
+    }
+    for (const schema of schemas) {
+      assert.match(schema.uploadDate, isoUploadDatePattern, `VideoObject ${schema.name} uploadDate`);
+    }
+    assert.equal(iso8601UploadDate('2026-12-06'), '2026-12-06T00:00:00+02:00');
+    assert.equal(iso8601UploadDate('2026-12-08T00:00:00+02:00'), '2026-12-08T00:00:00+02:00');
     const serialized = JSON.stringify(portfolioDemoVideoObject(portfolioDemos[0]));
     assert.doesNotMatch(serialized, noPriceOrVat);
     assert.equal('offers' in schemas[0], false);
@@ -203,7 +213,7 @@ describe('portfolio demo videos', () => {
     assert.doesNotMatch(gridIslandSource, /<video/);
     const clinic = getPortfolioDemo('clinic');
     assert.ok(clinic);
-    assert.equal(clinic.uploadDate, '2026-12-08');
+    assert.equal(clinic.uploadDate, '2026-12-08T00:00:00+02:00');
     assert.equal(clinic.durationSeconds, 31);
     assert.equal(portfolioDemoVideoObject(clinic).duration, 'PT31S');
     assert.equal(portfolioDemoVideoObject(clinic).thumbnailUrl, clinic.poster);
@@ -232,7 +242,7 @@ describe('portfolio demo videos', () => {
     assert.match(serviceExampleSource, /PortfolioDemoCard/);
     assert.doesNotMatch(landingExampleSource, noPriceOrVat);
     assert.match(landingMetaSource, /בניית דף נחיתה לקמפיין \| Top Webstack/);
-    assert.match(landingContentSource, /דף נחיתה מ-2,500/);
+    assert.match(landingContentSource, /דף נחיתה החל מ-799 ₪/);
     assert.match(landingExampleSource, /ServiceDemosStrip/);
     assert.match(landingExampleSource, /drive/);
     assert.match(stripSource, /portfolioDemoVideoObject/);

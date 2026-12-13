@@ -12,8 +12,9 @@ describe('code FAQs', () => {
 
     const small = cleanupBlogHtml('<div class="faq-section"></div>', 'bnyyt-atrym-laskym-ktnym');
     assert.match(small, /בניית אתרים לעסקים קטנים מתחילה/);
-    assert.match(small, /דף נחיתה מ-2,500 ₪/);
-    assert.match(small, /אתר תדמית מ-6,500 ₪/);
+    assert.match(small, /דף נחיתה החל מ-799 ₪/);
+    assert.match(small, /אתר תדמית החל מ-1,499 ₪/);
+    assert.match(small, /מוכן ביום אחד/);
     assert.match(small, /href="\/services\/web-development">בניית אתר תדמית</);
 
     const shopify = cleanupBlogHtml('<p>גוף.</p>', 'shopify');

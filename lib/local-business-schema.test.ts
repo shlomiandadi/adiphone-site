@@ -19,6 +19,7 @@ describe('business JSON-LD brand names', () => {
     assert.match(schemaSource, /'Top Webstack'/);
     assert.match(schemaSource, /'topwebstack'/);
     assert.match(schemaSource, /'@id': ORGANIZATION_ID/);
+    assert.match(schemaSource, /priceRange: 'החל מ-799 ₪'/);
   });
 
   test('homepage WebSite and LocalBusiness graphs use the approved brand names and ids', () => {
@@ -32,5 +33,6 @@ describe('business JSON-LD brand names', () => {
     assert.match(homeSource, /sameAs: organizationSameAs\(GOOGLE_MAPS_URL\)/);
     assert.match(homeSource, /logo: organizationLogo\(siteUrl\)/);
     assert.match(homeSource, /email: BUSINESS_EMAIL_INFO/);
+    assert.match(homeSource, /priceRange: 'החל מ-799 ₪'/);
   });
 });

@@ -4,7 +4,7 @@ import { absoluteUrl } from '../../../lib/seo';
 export const metadata: Metadata = {
   title: "כרטיס ביקור דיגיטלי לעסקים | Top Webstack",
   description:
-    "כרטיס ביקור דיגיטלי לעסק: קישור אחד לפרטים, וואטסאפ, ניווט ואתר. Top Webstack בונה כרטיס ברור לנייד, בלי אפליקציה מיותרת.",
+    "כרטיס ביקור דיגיטלי לעסק החל מ-399 ₪ - מוכן ביום אחד: קישור אחד לפרטים, וואטסאפ, ניווט ואתר. בלי אפליקציה מיותרת.",
   keywords:
     "כרטיס ביקור דיגיטלי, כרטיס ביקור דיגיטלי לעסק, NFC, Top Webstack",
   alternates: {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "כרטיס ביקור דיגיטלי לעסקים | Top Webstack",
     description:
-      "כרטיס ביקור דיגיטלי לעסק: קישור אחד לפרטים, וואטסאפ, ניווט ואתר. Top Webstack בונה כרטיס ברור לנייד, בלי אפליקציה מיותרת.",
+      "כרטיס ביקור דיגיטלי לעסק החל מ-399 ₪ - מוכן ביום אחד: קישור אחד לפרטים, וואטסאפ, ניווט ואתר. בלי אפליקציה מיותרת.",
     url: absoluteUrl("/services/digital-business-card"),
     type: 'website',
     locale: 'he_IL',

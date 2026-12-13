@@ -36,8 +36,9 @@ describe('cleanupBlogHtml', () => {
     assert.equal(local.includes('/services/bniyat-atarim-haifa'), true);
     assert.equal(local.includes('/services/web-development'), true);
     assert.match(local, /data-small-business-cost-intro/);
-    assert.match(local, /דף נחיתה החל מ-2,500 ₪/);
-    assert.match(local, /אתר תדמית החל מ-6,500 ₪/);
+    assert.match(local, /דף נחיתה החל מ-799 ₪/);
+    assert.match(local, /אתר תדמית החל מ-1,499 ₪/);
+    assert.match(local, /מוכן ביום אחד/);
     assert.equal(local.includes('/services/web-development">בניית אתר תדמית לעסקים'), true);
     const seo = cleanupBlogHtml('<p>תוכן.</p>', 'mh-zh-seo');
     assert.equal(seo.includes('/services/aeo-geo'), true);

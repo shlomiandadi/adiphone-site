@@ -22,7 +22,7 @@ const Blog = dynamic(() => import('./components/Blog'));
 const HOME_TITLE =
   'בניית אתרים וקידום אורגני (SEO/AEO/GEO) לעסקים | Top Webstack';
 const HOME_DESCRIPTION =
-  'בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI לעסקים. סוכנות דיגיטל מפרדס חנה. ייעוץ חינם: 050-9159951.';
+  'בניית אתרים וקידום לעסקים: דף נחיתה החל מ-799 ₪ ואתר תדמית החל מ-1,499 ₪ - מוכן ביום אחד. קידום בגוגל (SEO/AI) וקמפיינים. ייעוץ: 050-9159951.';
 
 const homeMetadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -65,7 +65,7 @@ export default function Home() {
           mark={<HeroLogoMark />}
           title="בניית וקידום אתרים לעסקים – Top Webstack"
           extraHeading="סוכנות דיגיטל מפרדס חנה"
-          priceLine="דף נחיתה מ-2,500 ₪ · אתר תדמית מ-6,500 ₪ · מענה תוך שעתיים"
+          priceLine="דף נחיתה החל מ-799 ₪ · אתר תדמית החל מ-1,499 ₪ · מוכן ביום אחד"
           subtitle="אנחנו מספקים לעסקים בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI"
           ctas={[{ href: '/contact', label: 'צור קשר' }]}
         />

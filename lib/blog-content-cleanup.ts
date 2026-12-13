@@ -180,7 +180,7 @@ const SHOPIFY_CTA_MARKER = 'data-shopify-cta';
 const SHOPIFY_CTA_HTML = `<p ${SHOPIFY_CTA_MARKER}><a href="${SHOPIFY_ECOMMERCE_HREF}">רוצים חנות שופיפיי בעברית? נקים לכם אותה</a></p>`;
 
 const SMALL_BUSINESS_INTRO_MARKER = 'data-small-business-cost-intro';
-const SMALL_BUSINESS_INTRO_HTML = `<p ${SMALL_BUSINESS_INTRO_MARKER}>בניית אתר לעסק קטן מתחילה מהעלות ומהשלב הראשון: אפיון קצר, עמודים ברורים ותוכן אמיתי. דף נחיתה החל מ-2,500 ₪ ואתר תדמית החל מ-6,500 ₪. איך מתחילים? ראו את תהליך <a href="/services/web-development">בניית אתר תדמית לעסקים</a>.</p>`;
+const SMALL_BUSINESS_INTRO_HTML = `<p ${SMALL_BUSINESS_INTRO_MARKER}>בניית אתר לעסק קטן מתחילה מהעלות ומהשלב הראשון: אפיון קצר, עמודים ברורים ותוכן אמיתי. דף נחיתה החל מ-799 ₪ ואתר תדמית החל מ-1,499 ₪ - מוכן ביום אחד. איך מתחילים? ראו את תהליך <a href="/services/web-development">בניית אתר תדמית לעסקים</a>.</p>`;
 
 const SMALL_BUSINESS_WA_CTA_MARKER = 'data-small-business-wa-cta';
 const SMALL_BUSINESS_WA_HREF =

@@ -43,32 +43,33 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="tws-section tws-capabilities" aria-labelledby="services-title">
-      <div className="tws-wrap">
-        <p className="tws-eyebrow">CAPABILITIES</p>
-        <h2 id="services-title" className="tws-h2">השירותים שלנו</h2>
-        <p className="tws-lead">פתרונות דיגיטל מקצה לקצה לעסק שלך</p>
+    <section className="sc-srv" id="services" aria-labelledby="services-title">
+      <div className="sc-w">
+        <div className="sc-chd">
+          <div>
+            <p className="sc-kicker sc-kicker--blue"><i aria-hidden="true" />מה אנחנו עושים</p>
+            <h2 id="services-title" className="sc-h2" data-split>השירותים שלנו</h2>
+            <p className="sc-srv__lead">פתרונות דיגיטל מקצה לקצה לעסק שלך</p>
+          </div>
+          <Link href="/services" className="sc-more sc-more--blue" data-magnetic>
+            לכל השירותים שלנו <span className="sc-arr" aria-hidden="true">←</span>
+          </Link>
+        </div>
 
-        <ol className="tws-cap-grid">
+        <ol className="sc-sl" data-srv-list>
           {services.map((service, index) => (
-            <li key={service.link}>
-              <Link href={service.link} className="tws-cap tws-glass tws-spot">
-                <span className="tws-cap__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <span className="tws-eyebrow tws-eyebrow--dim">{service.eyebrow}</span>
-                <h3 className="tws-cap__title">{service.title}</h3>
-                <p className="tws-cap__text">{service.description}</p>
-                <span className="tws-cap__more">
-                  קרא עוד
-                  <svg className="tws-cap__arrow" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
-                  </svg>
-                </span>
+            <li key={service.link} data-fold="row">
+              <Link href={service.link} className="sc-si" data-srv-row>
+                <span className="sc-si__no sc-en" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="sc-si__h3">{service.title}</h3>
+                <p className="sc-si__p">{service.description}</p>
+                <span className="sc-si__a" aria-hidden="true">←</span>
               </Link>
             </li>
           ))}
         </ol>
 
-        <p className="tws-inline-links">
+        <p className="sc-inline-links">
           מחפשים{' '}
           <Link href="/services/web-development">בניית אתרים</Link>
           {', '}
@@ -79,14 +80,6 @@ export default function Services() {
           <Link href="/services/chatgpt-business-hub">הקמת עסק ב-ChatGPT Business Hub</Link>
           ?
         </p>
-        <div className="tws-center">
-          <Link href="/services" className="tws-btn tws-btn--ghost" data-magnetic>
-            לכל השירותים שלנו
-            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
-            </svg>
-          </Link>
-        </div>
       </div>
     </section>
   );

@@ -96,7 +96,14 @@ function ContactColumn({ title, links }: { title: string; links: FooterLinkView[
 
 function FooterMarkup({ data }: { data: FooterView }) {
   return (
-    <footer className="bg-gray-900 text-white" data-cta-location="footer">
+    <footer className="sc-ft bg-gray-900 text-white" data-cta-location="footer">
+      <div className="sc-ft__talk">
+        <p className="sc-ft__big" data-fold="talk">בואו נדבר</p>
+        <Link href="/contact" prefetch={false} className="sc-ft__circ" data-magnetic data-cta="true">
+          ייעוץ חינם
+          <span aria-hidden="true">←</span>
+        </Link>
+      </div>
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           <div>

@@ -1,4 +1,5 @@
 import './globals.css';
+import './components/showcase/site-chrome.css';
 import type { Metadata, Viewport } from 'next';
 import { Heebo } from 'next/font/google';
 import Header from './components/Header';
@@ -94,7 +95,7 @@ export default async function RootLayout({
   const loadGaBootstrap = isNetlifyProductionContext();
 
   return (
-    <html lang="he" dir="rtl" className={`scroll-smooth ${heebo.variable}`}>
+    <html lang="he" dir="rtl" className={`scroll-smooth ${heebo.variable}`} suppressHydrationWarning>
       <head>
         <meta
           name="business-profile-verification"

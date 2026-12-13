@@ -3,24 +3,25 @@ import dynamic from 'next/dynamic';
 import Services from './components/Services';
 import ServiceAreas from './components/ServiceAreas';
 import WebDevNicheHub from './components/WebDevNicheHub';
-import Portfolio from './components/Portfolio';
 import Team from './components/Team';
 import Contact from './components/Contact';
-import ProcessSteps from './components/ProcessSteps';
 import Technologies from './components/Technologies';
 import HomeSchema from './components/HomeSchema';
 import FeaturedHomePosts from './components/FeaturedHomePosts';
-import Testimonials from './components/Testimonials';
-import Hero3D from './components/hero3d/Hero3D';
-import HeroLogoMark from './components/logo3d/HeroLogoMark';
 import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
 import { applyHardcodedPageMetadata, DEFAULT_OG_IMAGE } from '../lib/seo';
 import KineticMarquee from './components/home-editorial/KineticMarquee';
 import SolutionSelector from './components/home-editorial/SolutionSelector';
-import ImpactCounters from './components/home-editorial/ImpactCounters';
 import EditorialEffects from './components/home-editorial/EditorialEffects';
 import { grotesk } from './components/home-editorial/fonts';
 import './components/home-editorial/home-editorial.css';
+import './components/showcase/home-showcase.css';
+import ShowcaseHero from './components/showcase/ShowcaseHero';
+import ProjectsGallery from './components/showcase/ProjectsGallery';
+import ReviewsShowcase from './components/showcase/ReviewsShowcase';
+import ProcessShowcase from './components/showcase/ProcessShowcase';
+import ShowcaseMotion from './components/showcase/ShowcaseMotion';
+import { getShowcaseProjects } from './components/showcase/data';
 
 const HomeFAQ = dynamic(() => import('./components/HomeFAQ'));
 const Blog = dynamic(() => import('./components/Blog'));
@@ -60,21 +61,22 @@ export async function generateMetadata() {
   return applyHardcodedPageMetadata('/', merged);
 }
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getShowcaseProjects();
   return (
     <>
       <SeoAgentPageExtras path="/" />
       <HomeSchema />
-      <div className={`tws-home overflow-hidden ${grotesk.variable}`}>
+      <div className={`tws-home sc-home ${grotesk.variable}`}>
         <EditorialEffects />
-        <Hero3D
-          theme="home"
-          mark={<HeroLogoMark />}
+        <ShowcaseMotion />
+        <ShowcaseHero
+          projects={projects}
           eyebrow="WEB ARCHITECTURE · SEO & GEO ENGINE"
-          title="בניית וקידום אתרים לעסקים – Top Webstack"
+          titleLines={['בניית וקידום ', 'אתרים לעסקים ', '– Top Webstack']}
           extraHeading="סוכנות דיגיטל מפרדס חנה"
-          priceLine="דף נחיתה החל מ-799 ₪ · אתר תדמית החל מ-1,499 ₪ · מוכן ביום אחד"
           subtitle="אנחנו מספקים לעסקים בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI"
+          readyLabel="מוכן ביום אחד"
           ctas={[
             { href: '/contact', label: 'צור קשר' },
             { href: '#solutions', label: 'מה העסק שלך צריך?', variant: 'secondary' },
@@ -83,49 +85,41 @@ export default function Home() {
 
         <KineticMarquee />
 
-        <SolutionSelector />
+        <ProjectsGallery projects={projects} />
+
+        <ReviewsShowcase />
 
         <Services />
 
-        <ImpactCounters />
+        <SolutionSelector />
+
+        <ProcessShowcase />
 
         <div className="tws-legacy">
-        <section data-reveal>
-          <ProcessSteps />
-        </section>
+          <WebDevNicheHub />
 
-        <section data-reveal>
-          <Technologies />
-        </section>
+          <ServiceAreas includeExtraServices />
 
-        <WebDevNicheHub />
+          <section data-reveal>
+            <Team />
+          </section>
 
-        <ServiceAreas includeExtraServices />
+          <section data-reveal>
+            <Technologies />
+          </section>
 
-        <section data-reveal>
-          <Portfolio />
-        </section>
+          <section data-reveal>
+            <HomeFAQ />
+          </section>
 
-        <section data-reveal>
-          <Team />
-        </section>
+          <section data-reveal>
+            <FeaturedHomePosts />
+            <Blog />
+          </section>
 
-        <section data-reveal>
-          <Testimonials />
-        </section>
-
-        <section data-reveal>
-          <HomeFAQ />
-        </section>
-
-        <section data-reveal>
-          <FeaturedHomePosts />
-          <Blog />
-        </section>
-
-        <section data-reveal>
-          <Contact />
-        </section>
+          <section data-reveal>
+            <Contact />
+          </section>
         </div>
       </div>
     </>

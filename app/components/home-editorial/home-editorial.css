@@ -5,24 +5,24 @@
    ========================================================================== */
 
 .tws-home {
-  --obs: #050508;
-  --mid: #0c0c14;
-  --mid-2: #11111c;
+  --obs: #030915;
+  --mid: #0a1630;
+  --mid-2: #0e1b33;
   --line: rgba(255, 255, 255, 0.1);
   --line-strong: rgba(255, 255, 255, 0.18);
   --ink: #eef0f5;
   --mist: #a3abbd;
   --dim: #6f7789;
-  --accent: #4f8bff;
-  --accent-2: #38bdf8;
-  --accent-ink: #050508;
+  --accent: #1f4fe0;
+  --accent-2: #35c6f4;
+  --accent-ink: #030915;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --radius: 24px;
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(1100px 700px at 85% -5%, rgba(79, 139, 255, 0.12), transparent 60%),
-    radial-gradient(900px 600px at 0% 40%, rgba(56, 189, 248, 0.06), transparent 60%),
+    radial-gradient(1100px 700px at 85% -5%, rgba(31, 79, 224, 0.12), transparent 60%),
+    radial-gradient(900px 600px at 0% 40%, rgba(53, 198, 244, 0.06), transparent 60%),
     var(--obs);
   color: var(--ink);
 }
@@ -81,7 +81,7 @@
 /* Glass surface with a cursor-tracked spotlight (vars set by EditorialEffects) */
 .tws-glass {
   position: relative;
-  background: linear-gradient(160deg, rgba(22, 22, 34, 0.72), rgba(12, 12, 20, 0.6));
+  background: linear-gradient(160deg, rgba(14, 27, 51, 0.72), rgba(10, 22, 48, 0.6));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   -webkit-backdrop-filter: blur(18px);
@@ -94,7 +94,7 @@
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(79, 139, 255, 0.85), rgba(56, 189, 248, 0.25) 40%, transparent 70%);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(31, 79, 224, 0.85), rgba(53, 198, 244, 0.25) 40%, transparent 70%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -107,7 +107,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(79, 139, 255, 0.08), transparent 60%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(31, 79, 224, 0.08), transparent 60%);
   opacity: 0;
   transition: opacity 300ms ease;
   pointer-events: none;
@@ -160,7 +160,7 @@
   height: 520px;
   margin: -260px 0 0 -260px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(79, 139, 255, 0.13), rgba(56, 189, 248, 0.05) 40%, transparent 68%);
+  background: radial-gradient(circle, rgba(31, 79, 224, 0.13), rgba(53, 198, 244, 0.05) 40%, transparent 68%);
   pointer-events: none;
   opacity: 0;
   transition: opacity 500ms ease;
@@ -171,9 +171,9 @@
 /* ---------- Hero: existing 3D scene, editorial typography ---------- */
 .tws-home .h3d-stage {
   background:
-    radial-gradient(900px 600px at 18% 30%, rgba(79, 139, 255, 0.22), transparent 60%),
-    radial-gradient(700px 500px at 90% 90%, rgba(56, 189, 248, 0.12), transparent 60%),
-    linear-gradient(180deg, #07070d 0%, var(--obs) 100%);
+    radial-gradient(900px 600px at 18% 30%, rgba(31, 79, 224, 0.22), transparent 60%),
+    radial-gradient(700px 500px at 90% 90%, rgba(53, 198, 244, 0.12), transparent 60%),
+    linear-gradient(180deg, #061028 0%, var(--obs) 100%);
 }
 .tws-home .h3d-stage::after {
   /* hairline grid that fades into the page */
@@ -238,7 +238,7 @@
 .tws-home .h3d-stage [data-cta-location='hero'].bg-blue-600 {
   background: var(--ink);
   color: var(--accent-ink);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 18px 50px -12px rgba(79, 139, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 18px 50px -12px rgba(31, 79, 224, 0.55);
 }
 .tws-home .h3d-stage [data-cta-location='hero'].bg-blue-600:hover { background: #fff; }
 .tws-home .h3d-stage [data-cta-location='hero'].border-white\/80 { border-color: var(--line-strong); }
@@ -248,7 +248,7 @@
   position: relative;
   padding-block: 1.75rem;
   border-block: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(12, 12, 20, 0.6), rgba(5, 5, 8, 0.2));
+  background: linear-gradient(180deg, rgba(10, 22, 48, 0.6), rgba(3, 9, 21, 0.2));
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
@@ -279,7 +279,7 @@
   width: 10px;
   height: 10px;
   flex-shrink: 0;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: var(--accent);
   transform: rotate(45deg);
   border-radius: 2px;
 }
@@ -372,7 +372,7 @@
   border-radius: 50%;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23050508' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 70% no-repeat,
-    linear-gradient(135deg, var(--accent), var(--accent-2));
+    var(--accent);
 }
 .tws-panel__links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 2rem; }
 .tws-panel__side {
@@ -454,7 +454,7 @@
 .tws-cap__more { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; color: var(--ink); }
 .tws-cap__arrow { transition: transform 260ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .tws-cap:hover { transform: translateY(-4px); border-color: rgba(79, 139, 255, 0.4); }
+  .tws-cap:hover { transform: translateY(-4px); border-color: rgba(31, 79, 224, 0.4); }
   .tws-cap:hover .tws-cap__num {
     color: transparent;
     -webkit-text-stroke-color: var(--accent-2);
@@ -463,7 +463,7 @@
 }
 .tws-cap:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
 .tws-inline-links { margin: 2.5rem 0 0; text-align: center; font-size: 1.1rem; color: var(--mist); }
-.tws-inline-links a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(79, 139, 255, 0.6); text-underline-offset: 4px; }
+.tws-inline-links a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(31, 79, 224, 0.6); text-underline-offset: 4px; }
 .tws-inline-links a:hover { color: var(--accent-2); }
 
 /* ---------- Impact counters ---------- */
@@ -484,7 +484,7 @@
   letter-spacing: -0.04em;
   text-align: right;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, #ffffff 20%, #7fa8ff 120%);
+  background: linear-gradient(180deg, #ffffff 20%, #a8e6ff 120%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -516,7 +516,7 @@
 .tws-legacy .shadow-md,
 .tws-legacy .shadow-xl,
 .tws-legacy .shadow {
-  background-color: rgba(18, 18, 28, 0.66) !important;
+  background-color: rgba(10, 22, 48, 0.66) !important;
   border: 1px solid var(--line);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
   -webkit-backdrop-filter: blur(18px);
@@ -530,13 +530,13 @@
 .tws-legacy .text-blue-600, .tws-legacy .text-blue-700, .tws-legacy .text-blue-800 { color: var(--accent-2) !important; }
 .tws-legacy h2 { letter-spacing: -0.025em; font-weight: 900; }
 .tws-legacy [class*='border-gray-'], .tws-legacy [class*='border-slate-'], .tws-legacy .divide-y > * { border-color: var(--line) !important; }
-.tws-legacy .bg-blue-100, .tws-legacy .bg-green-100, .tws-legacy .bg-purple-100, .tws-legacy .bg-orange-100 { background-color: rgba(79, 139, 255, 0.12) !important; }
+.tws-legacy .bg-blue-100, .tws-legacy .bg-green-100, .tws-legacy .bg-purple-100, .tws-legacy .bg-orange-100 { background-color: rgba(31, 79, 224, 0.12) !important; }
 .tws-legacy .bg-blue-600, .tws-legacy .bg-blue-700 { background-color: var(--ink) !important; color: var(--accent-ink) !important; }
 .tws-legacy .bg-blue-600:hover, .tws-legacy .bg-blue-700:hover, .tws-legacy .hover\:bg-blue-700:hover, .tws-legacy .hover\:bg-blue-800:hover { background-color: #fff !important; }
 .tws-legacy input:not([type='checkbox']):not([type='radio']),
 .tws-legacy select,
 .tws-legacy textarea {
-  background-color: rgba(5, 5, 8, 0.7) !important;
+  background-color: rgba(3, 9, 21, 0.7) !important;
   color: var(--ink) !important;
   border-color: rgba(163, 171, 189, 0.28) !important;
   border-radius: 14px !important;
@@ -545,7 +545,7 @@
 .tws-legacy input:focus, .tws-legacy select:focus, .tws-legacy textarea:focus {
   outline: none;
   border-color: var(--accent) !important;
-  box-shadow: 0 0 0 4px rgba(79, 139, 255, 0.18) !important;
+  box-shadow: 0 0 0 4px rgba(31, 79, 224, 0.18) !important;
 }
 .tws-legacy select option { background: var(--mid); color: var(--ink); }
 .tws-legacy label { color: var(--ink) !important; }
@@ -555,9 +555,9 @@
   font-weight: 800;
 }
 .tws-legacy form button[type='submit']:not(:disabled) {
-  background: linear-gradient(135deg, var(--accent), #6a5cff) !important;
+  background: var(--accent) !important;
   color: #fff !important;
-  box-shadow: 0 18px 44px -16px rgba(79, 139, 255, 0.7);
+  box-shadow: 0 18px 44px -16px rgba(31, 79, 224, 0.7);
 }
 .tws-legacy form a { color: var(--accent-2) !important; }
 .tws-legacy .section-parallax-bg { display: none; }

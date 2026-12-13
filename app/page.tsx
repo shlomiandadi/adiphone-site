@@ -15,6 +15,12 @@ import Hero3D from './components/hero3d/Hero3D';
 import HeroLogoMark from './components/logo3d/HeroLogoMark';
 import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
 import { applyHardcodedPageMetadata, DEFAULT_OG_IMAGE } from '../lib/seo';
+import KineticMarquee from './components/home-editorial/KineticMarquee';
+import SolutionSelector from './components/home-editorial/SolutionSelector';
+import ImpactCounters from './components/home-editorial/ImpactCounters';
+import EditorialEffects from './components/home-editorial/EditorialEffects';
+import { grotesk } from './components/home-editorial/fonts';
+import './components/home-editorial/home-editorial.css';
 
 const HomeFAQ = dynamic(() => import('./components/HomeFAQ'));
 const Blog = dynamic(() => import('./components/Blog'));
@@ -59,27 +65,37 @@ export default function Home() {
     <>
       <SeoAgentPageExtras path="/" />
       <HomeSchema />
-      <div className="overflow-hidden">
+      <div className={`tws-home overflow-hidden ${grotesk.variable}`}>
+        <EditorialEffects />
         <Hero3D
           theme="home"
           mark={<HeroLogoMark />}
+          eyebrow="WEB ARCHITECTURE · SEO & GEO ENGINE"
           title="בניית וקידום אתרים לעסקים – Top Webstack"
           extraHeading="סוכנות דיגיטל מפרדס חנה"
           priceLine="דף נחיתה החל מ-799 ₪ · אתר תדמית החל מ-1,499 ₪ · מוכן ביום אחד"
           subtitle="אנחנו מספקים לעסקים בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI"
-          ctas={[{ href: '/contact', label: 'צור קשר' }]}
+          ctas={[
+            { href: '/contact', label: 'צור קשר' },
+            { href: '#solutions', label: 'מה העסק שלך צריך?', variant: 'secondary' },
+          ]}
         />
 
+        <KineticMarquee />
+
+        <SolutionSelector />
+
+        <Services />
+
+        <ImpactCounters />
+
+        <div className="tws-legacy">
         <section data-reveal>
           <ProcessSteps />
         </section>
 
         <section data-reveal>
           <Technologies />
-        </section>
-
-        <section data-reveal>
-          <Services />
         </section>
 
         <WebDevNicheHub />
@@ -110,6 +126,7 @@ export default function Home() {
         <section data-reveal>
           <Contact />
         </section>
+        </div>
       </div>
     </>
   );

@@ -96,6 +96,10 @@ export default async function RootLayout({
   return (
     <html lang="he" dir="rtl" className={`scroll-smooth ${heebo.variable}`}>
       <head>
+        <meta
+          name="business-profile-verification"
+          content="dXi2QaNUJ-unBs_OCUrrS9l0rpIrj6hi9F8eAT1wpj8"
+        />
         <script
           id="consent-bootstrap"
           dangerouslySetInnerHTML={{

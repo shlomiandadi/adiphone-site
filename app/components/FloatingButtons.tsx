@@ -221,10 +221,10 @@ export default function FloatingButtons() {
               <ChatbotHoneypot id="chatbot-hp-mobile" value={honeypot} onChange={setHoneypot} />
               <div className="flex items-center justify-between p-4 border-b border-gray-200">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                  <div className="w-8 h-8 bg-[#1F4FE0] rounded-full flex items-center justify-center">
                     <RobotIcon />
                   </div>
-                  <span className="font-bold text-purple-700">צ'אט AI</span>
+                  <span className="font-bold text-[#03173A]">צ'אט AI</span>
                 </div>
                 <button
                   onClick={() => setChatbotOpen(false)}
@@ -257,7 +257,7 @@ export default function FloatingButtons() {
                     maxLength={500}
                     autoFocus
                   />
-                  <button className="ml-2 bg-purple-600 text-white px-4 py-1 rounded disabled:opacity-50" onClick={sendMessage} disabled={loading}>
+                  <button className="ml-2 bg-[#1F4FE0] text-white px-4 py-1 rounded disabled:opacity-50" onClick={sendMessage} disabled={loading}>
                     שלח
                   </button>
                 </div>
@@ -276,8 +276,8 @@ export default function FloatingButtons() {
             <div className="relative bg-white rounded-t-xl shadow-2xl w-full max-w-sm max-h-[70vh] overflow-y-auto" dir="rtl">
               <div className="flex items-center justify-between p-4 border-b border-gray-200">
                 <div className="flex items-center gap-2">
-                  <FaWheelchair className="w-5 h-5 text-orange-600" />
-                  <span className="font-bold text-orange-700">הגדרות נגישות</span>
+                  <FaWheelchair className="w-5 h-5 text-[#1F4FE0]" />
+                  <span className="font-bold text-[#1F4FE0]">הגדרות נגישות</span>
                 </div>
                 <button
                   onClick={() => setAccessibilityOpen(false)}
@@ -290,7 +290,7 @@ export default function FloatingButtons() {
               <div className="p-4 space-y-4">
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                    <FaFont className="w-4 h-4 text-orange-600" />
+                    <FaFont className="w-4 h-4 text-[#1F4FE0]" />
                     גודל גופן
                   </h3>
                   <div className="flex items-center gap-2">
@@ -313,7 +313,7 @@ export default function FloatingButtons() {
                     </button>
                     <button
                       onClick={resetFontSize}
-                      className="px-3 py-2 bg-orange-100 hover:bg-orange-200 text-orange-700 rounded-lg transition-colors text-sm"
+                      className="px-3 py-2 bg-[#EEF3FF] hover:bg-[#DCE6FF] text-[#1F4FE0] rounded-lg transition-colors text-sm"
                     >
                       איפוס
                     </button>
@@ -321,7 +321,7 @@ export default function FloatingButtons() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                    <FaEye className="w-4 h-4 text-orange-600" />
+                    <FaEye className="w-4 h-4 text-[#1F4FE0]" />
                     ניגודיות גבוהה
                   </h3>
                   <button
@@ -354,7 +354,7 @@ export default function FloatingButtons() {
                     <button
                       onClick={() => changeCursorSize('small')}
                       className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                        cursorSize === 'small' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                        cursorSize === 'small' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                       }`}
                     >
                       קטן
@@ -362,7 +362,7 @@ export default function FloatingButtons() {
                     <button
                       onClick={() => changeCursorSize('normal')}
                       className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                        cursorSize === 'normal' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                        cursorSize === 'normal' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                       }`}
                     >
                       רגיל
@@ -370,7 +370,7 @@ export default function FloatingButtons() {
                     <button
                       onClick={() => changeCursorSize('large')}
                       className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                        cursorSize === 'large' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                        cursorSize === 'large' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                       }`}
                     >
                       גדול
@@ -409,7 +409,7 @@ export default function FloatingButtons() {
         >
           <button
             onClick={() => setChatbotOpen(!chatbotOpen)}
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-700 text-white shadow-lg"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#03173A] text-white shadow-lg"
             aria-label="פתח צ'אט AI"
           >
             <RobotIcon />
@@ -423,67 +423,39 @@ export default function FloatingButtons() {
               <path d="M11.984 2a1 1 0 0 1 .993.883l.007.117v1.07a2.5 2.5 0 0 0 2.354 2.495l.146.005h1.07a1 1 0 0 1 .117 1.993l-.117.007h-1.07a4.5 4.5 0 0 1-4.493-4.354L11.984 2Zm-1.16 3.277a8 8 0 1 1-3.548 15.556 1 1 0 0 1-.64-1.265l.041-.11.335-.76a1 1 0 0 1 1.589-.354l.088.082.6.6a1 1 0 0 0 1.464-1.366l-.077-.082-1.2-1.2a1 1 0 0 1 .235-1.58l.111-.052 1.13-.452a1 1 0 0 0-.328-1.945l-.112.005h-.85a1 1 0 0 1-.988-1.16l.02-.112.2-.8a1 1 0 0 0-1.32-1.164l-.103.043-.8.4a1 1 0 0 1-1.216-1.56l.087-.067a7.966 7.966 0 0 1 2.652-1.192Z" />
             </svg>
           </button>
-          <button
-            onClick={() => setAccessibilityOpen(!accessibilityOpen)}
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-orange-600 text-white shadow-lg"
-            aria-label="פתח הגדרות נגישות"
-          >
-            <FaWheelchair className="h-5 w-5" />
-          </button>
         </div>
         )}
 
         <nav
           aria-label="פעולות יצירת קשר"
           data-cta-location="floating"
-          className="fixed inset-x-0 bottom-0 z-[99999] border-t border-slate-800 bg-[#071433] shadow-[0_-8px_24px_rgba(7,20,51,0.35)] md:hidden"
-          style={{
-            paddingBottom: 'env(safe-area-inset-bottom, 0px)',
-            willChange: 'transform',
-            transform: 'translateZ(0)',
-            backfaceVisibility: 'hidden',
-          }}
+          className="sc-tbar md:hidden"
         >
-          <div className="grid grid-cols-3 gap-2 px-2 py-2">
-            <Link
-              href="tel:0509159951"
-              prefetch={false}
-              data-cta="true"
-              className="flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-blue-700 px-2 py-2 text-white"
-              aria-label="התקשרו: 050-9159951"
-            >
-              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              <span className="text-xs font-semibold">התקשרו</span>
-            </Link>
-            <Link
-              href={whatsappHref}
-              prefetch={false}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta="true"
-              className="flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-green-700 px-2 py-2 text-white"
-              aria-label="וואטסאפ"
-            >
-              <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-              </svg>
-              <span className="text-xs font-semibold">וואטסאפ</span>
-            </Link>
-            <Link
-              href="/contact#contact-form"
-              prefetch={false}
-              data-cta="true"
-              className="flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-sky-400 px-2 py-2 text-slate-950"
-              aria-label="הצעת מחיר"
-            >
-              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6M7 4h7l4 4v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" />
-              </svg>
-              <span className="text-xs font-semibold">הצעת מחיר</span>
-            </Link>
-          </div>
+          <Link href="/contact#contact-form" prefetch={false} data-cta="true" className="sc-tbar__main" aria-label="ייעוץ חינם, מעבר לטופס">
+            ייעוץ חינם
+          </Link>
+          <Link href="tel:0509159951" prefetch={false} data-cta="true" aria-label="התקשרו: 050-9159951">
+            <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span>התקשרו</span>
+          </Link>
+          <Link href={whatsappHref} prefetch={false} target="_blank" rel="noopener noreferrer" data-cta="true" aria-label="וואטסאפ">
+            <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            <span>וואטסאפ</span>
+          </Link>
+          <button
+            type="button"
+            className="sc-tbar__ax"
+            onClick={() => setAccessibilityOpen(!accessibilityOpen)}
+            aria-label="פתח הגדרות נגישות"
+            aria-expanded={accessibilityOpen}
+          >
+            <FaWheelchair aria-hidden="true" />
+            <span>נגישות</span>
+          </button>
         </nav>
       </>
     );
@@ -518,11 +490,11 @@ export default function FloatingButtons() {
 
       {/* Phone Button */}
       <div className="float-pop float-pop-cw float-pop-d2 relative group">
-        <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
+        <div className="absolute -inset-1 bg-gradient-to-r from-transparent to-transparent rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
         <Link
           href="tel:0509159951"
           prefetch={false}
-          className="relative flex items-center justify-center w-14 h-14 bg-blue-500 hover:bg-blue-600 rounded-full shadow-lg transition-colors duration-200"
+          className="relative flex items-center justify-center w-14 h-14 bg-[#1F4FE0] hover:bg-[#03173A] rounded-full shadow-lg transition-colors duration-200"
           aria-label="התקשר אלינו"
         >
           <span className="absolute -top-10 right-0 bg-black text-white text-sm py-1 px-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -547,10 +519,10 @@ export default function FloatingButtons() {
 
       {/* Chatbot Button */}
       <div className="float-pop float-pop-d3 relative group">
-        <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-purple-400 rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
+        <div className="absolute -inset-1 bg-gradient-to-r from-transparent to-transparent rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
         <button
           onClick={() => setChatbotOpen(!chatbotOpen)}
-          className="relative flex items-center justify-center w-14 h-14 bg-purple-500 hover:bg-purple-600 rounded-full shadow-lg transition-colors duration-200"
+          className="relative flex items-center justify-center w-14 h-14 bg-[#03173A] hover:bg-[#1F4FE0] rounded-full shadow-lg ring-1 ring-white/20 transition-colors duration-200"
           aria-label="פתח צ'אט AI"
         >
           <span className="absolute -top-10 right-0 bg-black text-white text-sm py-1 px-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -562,10 +534,10 @@ export default function FloatingButtons() {
 
       {/* Accessibility Button */}
       <div className="float-pop float-pop-cw float-pop-d4 relative group">
-        <div className="absolute -inset-1 bg-gradient-to-r from-orange-600 to-orange-400 rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
+        <div className="absolute -inset-1 bg-gradient-to-r from-transparent to-transparent rounded-full blur opacity-50 group-hover:opacity-75 transition duration-200"></div>
         <button
           onClick={() => setAccessibilityOpen(!accessibilityOpen)}
-          className="relative flex items-center justify-center w-14 h-14 bg-orange-500 hover:bg-orange-600 rounded-full shadow-lg transition-colors duration-200"
+          className="relative flex items-center justify-center w-14 h-14 bg-[#03173A] hover:bg-[#1F4FE0] rounded-full shadow-lg ring-1 ring-white/20 transition-colors duration-200"
           aria-label="פתח הגדרות נגישות"
         >
           <span className="absolute -top-10 right-0 bg-black text-white text-sm py-1 px-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -603,10 +575,10 @@ export default function FloatingButtons() {
             <ChatbotHoneypot id="chatbot-hp-desktop" value={honeypot} onChange={setHoneypot} />
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                <div className="w-8 h-8 bg-[#1F4FE0] rounded-full flex items-center justify-center">
                   <RobotIcon />
                 </div>
-                <span className="font-bold text-purple-700">צ'אט AI</span>
+                <span className="font-bold text-[#03173A]">צ'אט AI</span>
               </div>
               <button
                 onClick={() => setChatbotOpen(false)}
@@ -639,7 +611,7 @@ export default function FloatingButtons() {
                   maxLength={500}
                   autoFocus
                 />
-                <button className="ml-2 bg-purple-600 text-white px-4 py-1 rounded disabled:opacity-50" onClick={sendMessage} disabled={loading}>
+                <button className="ml-2 bg-[#1F4FE0] text-white px-4 py-1 rounded disabled:opacity-50" onClick={sendMessage} disabled={loading}>
                   שלח
                 </button>
               </div>
@@ -658,8 +630,8 @@ export default function FloatingButtons() {
           <div className="relative bg-white rounded-t-xl shadow-2xl w-full max-w-sm max-h-[80vh] overflow-y-auto" dir="rtl">
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
               <div className="flex items-center gap-2">
-                <FaWheelchair className="w-5 h-5 text-orange-600" />
-                <span className="font-bold text-orange-700">הגדרות נגישות</span>
+                <FaWheelchair className="w-5 h-5 text-[#1F4FE0]" />
+                <span className="font-bold text-[#1F4FE0]">הגדרות נגישות</span>
               </div>
               <button
                 onClick={() => setAccessibilityOpen(false)}
@@ -672,7 +644,7 @@ export default function FloatingButtons() {
             <div className="p-4 space-y-4">
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                  <FaFont className="w-4 h-4 text-orange-600" />
+                  <FaFont className="w-4 h-4 text-[#1F4FE0]" />
                   גודל גופן
                 </h3>
                 <div className="flex items-center gap-2">
@@ -695,7 +667,7 @@ export default function FloatingButtons() {
                   </button>
                   <button
                     onClick={resetFontSize}
-                    className="px-3 py-2 bg-orange-100 hover:bg-orange-200 text-orange-700 rounded-lg transition-colors text-sm"
+                    className="px-3 py-2 bg-[#EEF3FF] hover:bg-[#DCE6FF] text-[#1F4FE0] rounded-lg transition-colors text-sm"
                   >
                     איפוס
                   </button>
@@ -703,7 +675,7 @@ export default function FloatingButtons() {
               </div>
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                  <FaEye className="w-4 h-4 text-orange-600" />
+                  <FaEye className="w-4 h-4 text-[#1F4FE0]" />
                   ניגודיות גבוהה
                 </h3>
                 <button
@@ -736,7 +708,7 @@ export default function FloatingButtons() {
                   <button
                     onClick={() => changeCursorSize('small')}
                     className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                      cursorSize === 'small' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                      cursorSize === 'small' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                     }`}
                   >
                     קטן
@@ -744,7 +716,7 @@ export default function FloatingButtons() {
                   <button
                     onClick={() => changeCursorSize('normal')}
                     className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                      cursorSize === 'normal' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                      cursorSize === 'normal' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                     }`}
                   >
                     רגיל
@@ -752,7 +724,7 @@ export default function FloatingButtons() {
                   <button
                     onClick={() => changeCursorSize('large')}
                     className={`px-3 py-2 rounded-lg transition-colors text-sm ${
-                      cursorSize === 'large' ? 'bg-orange-100 text-orange-700' : 'bg-gray-200 hover:bg-gray-300'
+                      cursorSize === 'large' ? 'bg-[#EEF3FF] text-[#1F4FE0]' : 'bg-gray-200 hover:bg-gray-300'
                     }`}
                   >
                     גדול

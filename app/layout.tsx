@@ -92,7 +92,7 @@ async function getMegaFeatured() {
 
 const heebo = Heebo({ 
   subsets: ['hebrew', 'latin'],
-  weight: ['300', '400', '500', '700', '900'],
+  // variable font: one file per subset covers every weight the design uses (300-900)
   display: 'swap',
   adjustFontFallback: true,
   fallback: ['Arial', 'Helvetica Neue', 'sans-serif'],

@@ -692,3 +692,17 @@ main#main-content {
     width: 104px;
   }
 }
+
+/* ---- mobile LCP: the home headline and its text block paint immediately (desktop keeps the motion) ---- */
+@media (max-width: 1199.98px) {
+  .t8-js h1 .t8-ln > span,
+  .t8-js .t8-htxt .t8-eye,
+  .t8-js .t8-htxt .t8-lead,
+  .t8-js .t8-htxt .t8-prices,
+  .t8-js .t8-htxt .t8-cta,
+  .t8-js .t8-htxt .t8-rate {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

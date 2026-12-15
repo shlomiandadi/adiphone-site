@@ -452,8 +452,14 @@ function run(signal: AbortSignal): () => void {
     layout();
     req();
   });
-  layout();
-  frame();
+  // first measure one frame later: setup above wrote styles in this frame, so reading
+  // rects now would force a synchronous layout (Lighthouse "forced reflow")
+  const first = requestAnimationFrame(() => {
+    frame();
+    layout();
+    req();
+  });
+  cleanups.push(() => cancelAnimationFrame(first));
   cleanups.push(() => {
     if (cases) cases.style.height = '';
   });

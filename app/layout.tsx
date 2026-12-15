@@ -2,6 +2,7 @@ import './globals.css';
 import './t8/t8.css';
 import './t8/t8-site.css';
 import './t8/t8-skin.css';
+import './t8/t8-inner.css';
 import type { Metadata, Viewport } from 'next';
 import { Heebo } from 'next/font/google';
 import Header from './components/Header';

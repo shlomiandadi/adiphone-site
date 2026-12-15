@@ -119,6 +119,9 @@ const heebo = Heebo({
   variable: '--font-heebo',
 });
 
+// first family name next/font generated for Heebo (used by the mobile hero font gate)
+const HEEBO_FAMILY = heebo.style.fontFamily.split(',')[0].trim();
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -203,7 +206,7 @@ export default async function RootLayout({
         <script
           id="t8-boot"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var d=document.documentElement;if(!('IntersectionObserver' in window))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('t8-js');}catch(e){}})();`,
+            __html: `(function(){try{var d=document.documentElement;if(innerWidth<1200&&document.fonts&&document.fonts.load){d.classList.add('t8-fw');var u=function(){d.classList.remove('t8-fw')};setTimeout(u,1800);document.fonts.load('700 40px '+${JSON.stringify(HEEBO_FAMILY)},'\u05d1\u05e0\u05d9\u05d9\u05ea Top').then(u,u)}}catch(e){}try{var d=document.documentElement;if(!('IntersectionObserver' in window))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('t8-js');}catch(e){}})();`,
           }}
         />
         <script

@@ -818,3 +818,11 @@ main#main-content {
 .t8-off *::after {
   animation-play-state: paused !important;
 }
+
+/* mobile home hero: the text block is anchored to the bottom, so a late web-font swap
+   moved the whole block (CLS). It stays hidden (space kept) until Heebo is ready, max 1.8s. */
+@media (max-width: 1199.98px) {
+  html.t8-fw #t8-htxt {
+    visibility: hidden;
+  }
+}

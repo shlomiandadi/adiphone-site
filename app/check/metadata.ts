@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: absoluteUrl('/check'),
   },
+  robots: {
+    index: false,
+    follow: true,
+  },
   openGraph: {
     title: 'בדיקת אתר חינם | Top Webstack',
     description:

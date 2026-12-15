@@ -6,7 +6,7 @@ import { createSeoAgentGenerateMetadata } from '@/seo-agent-apply';
 import LegalPageLayout, { LegalSection } from '../components/LegalPageLayout';
 
 const pageMetadata = {
-  title: 'מחיקת נתוני משתמש | עדי פון תקשורת',
+  title: 'מחיקת נתוני משתמש | Top Webstack',
   description: 'איך לבקש מחיקה של פרטים אישיים שנאספו בטפסי לידים בפייסבוק ובאינסטגרם או בטפסי האתר של Top Webstack, ומה קורה אחרי שהבקשה מתקבלת אצלנו לטיפול.',
   alternates: {
     canonical: '/data-deletion',
@@ -34,7 +34,7 @@ export default function DataDeletion() {
     <LegalPageLayout title="מחיקת נתוני משתמש" lastUpdated="עדכון אחרון: 25.10.2026" toc={TOC}>
         <LegalSection>
           <p>
-            Top Webstack הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות.
+            Top Webstack (בעל העסק הרשום: מלפוף עדי, להלן: &quot;החברה&quot;, &quot;אנחנו&quot;) עוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות.
           </p>
         </LegalSection>
 
@@ -81,7 +81,7 @@ export default function DataDeletion() {
 
         <LegalSection id="facebook" heading="הסרה דרך פייסבוק">
           <p>
-            אפשר גם לפנות ישירות לעסק שאליו מילאת את הטופס, או להסיר את האפליקציה &quot;TopWebstak Leads&quot; מהגדרות פייסבוק שלך (הגדרות ← אבטחה והתחברות ← אפליקציות ואתרים) ולבקש מחיקה בנוסף במייל.
+            אפשר גם לפנות ישירות לעסק שאליו מילאת את הטופס, או להסיר את האפליקציה &quot;Top Webstack Leads&quot; מהגדרות פייסבוק שלך (הגדרות ← אבטחה והתחברות ← אפליקציות ואתרים) ולבקש מחיקה בנוסף במייל.
           </p>
         </LegalSection>
 

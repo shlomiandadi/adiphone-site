@@ -40,7 +40,7 @@ const sendCustomerEmail = async (data: {
     from: 'Top Webstack <noreply@adi-phone.co.il>',
     to: data.email,
     replyTo: 'shlomiandadi@gmail.com',
-    subject: 'תודה שפנית אלינו - עדי פון תקשורת',
+    subject: 'תודה שפנית אלינו - Top Webstack',
     html: `
       <div dir="rtl" style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9f9f9;">
         <div style="background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
@@ -58,7 +58,7 @@ const sendCustomerEmail = async (data: {
             </ul>
           </div>
           ${formatAttributionEmailHtml(normalizeAttribution(data))}
-          <p style="color: #666; line-height: 1.6;">בברכה,<br><strong>צוות עדי פון תקשורת</strong></p>
+          <p style="color: #666; line-height: 1.6;">בברכה,<br><strong>צוות Top Webstack</strong></p>
         </div>
       </div>
     `

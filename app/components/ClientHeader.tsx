@@ -41,6 +41,7 @@ function getIcon(iconName: string | undefined) {
 
 export default function ClientHeader({ items }: { items?: NavigationItem[] | null }) {
   const navItems = withRequiredHeaderMenu(items);
+  const [hasMounted, setHasMounted] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [searchExpanded, setSearchExpanded] = useState(false);
@@ -72,6 +73,10 @@ export default function ClientHeader({ items }: { items?: NavigationItem[] | nul
       return pages;
     }, []);
   }, [navItems]);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -345,7 +350,7 @@ export default function ClientHeader({ items }: { items?: NavigationItem[] | nul
                         </svg>
                       )}
                     </Link>
-                    {item.submenu && (
+                    {hasMounted && item.submenu && (
                       <div className={`header-dropdown absolute right-0 top-full pt-2 z-50 ${
                         item.submenu.length > 6 ? 'w-[min(28rem,calc(100vw-2rem))]' : 'w-72'
                       }`}>
@@ -494,6 +499,7 @@ export default function ClientHeader({ items }: { items?: NavigationItem[] | nul
         </nav>
       </header>
 
+      {hasMounted && (
       <div
         ref={menuOverlayRef}
         className={`fixed inset-0 z-[60] lg:hidden ${isMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
@@ -607,6 +613,7 @@ export default function ClientHeader({ items }: { items?: NavigationItem[] | nul
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }

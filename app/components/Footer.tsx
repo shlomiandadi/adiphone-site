@@ -1,5 +1,6 @@
+'use client';
+
 import Link from 'next/link';
-import { FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
 import {
   footerCopyrightLine,
   HARDCODED_FOOTER,
@@ -18,17 +19,21 @@ import BrandLogo from './BrandLogo';
 import BusinessDetails from './BusinessDetails';
 import { SocialIconLink } from './SocialLinks';
 
-const DETAIL_ICONS = {
-  phone: FaPhone,
-  envelope: FaEnvelope,
-  'map-marker': FaMapMarkerAlt,
+const DETAIL_ICON_IDS = {
+  phone: 'phone',
+  envelope: 'envelope',
+  'map-marker': 'map-marker',
 } as const;
 
 function DetailRow({ link }: { link: FooterLinkView }) {
-  const Icon = DETAIL_ICONS[link.icon as keyof typeof DETAIL_ICONS];
+  const iconId = DETAIL_ICON_IDS[link.icon as keyof typeof DETAIL_ICON_IDS];
   const content = (
     <>
-      {Icon ? <Icon className="ml-2" /> : null}
+      {iconId ? (
+        <svg className="ml-2 h-4 w-4 shrink-0" aria-hidden="true">
+          <use href={`/images/tech-sprite.svg#${iconId}`} />
+        </svg>
+      ) : null}
       {link.url ? (
         <a
           href={link.url}
@@ -63,7 +68,7 @@ function LinkColumn({ title, links, services }: { title: string; links: FooterLi
 }
 
 function ContactColumn({ title, links }: { title: string; links: FooterLinkView[] }) {
-  const details = links.filter((link) => !link.icon || link.icon in DETAIL_ICONS);
+  const details = links.filter((link) => !link.icon || link.icon in DETAIL_ICON_IDS);
   const socials = links.filter(
     (link) => link.icon && link.icon in SOCIAL_LABELS && isPublishedSocialIcon(link.icon)
   );

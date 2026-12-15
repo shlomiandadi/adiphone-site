@@ -221,7 +221,7 @@ export async function serviceOgImage(title: string) {
             </div>
           ))}
           <div style={{ display: 'flex', marginTop: 28 }}>
-            <OgLine text="בנייה וקידום אתרים · עדי פון תקשורת" fontSize={30} color="#cbd5e1" />
+            <OgLine text="בנייה וקידום אתרים · Top Webstack" fontSize={30} color="#cbd5e1" />
           </div>
         </div>
 

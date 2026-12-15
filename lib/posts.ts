@@ -293,6 +293,8 @@ export const getTagLeafRows = contentCache(
 );
 
 export async function getTagLabel(value: string): Promise<string> {
+  const normalizeBrandLabel = (label: string) =>
+    /^top[\s-]*webstac?k$/i.test(label.trim()) ? 'Top Webstack' : label;
   let decoded = value;
   try {
     decoded = decodeURIComponent(value);
@@ -307,11 +309,11 @@ export async function getTagLabel(value: string): Promise<string> {
       select: { name: true },
     });
     const name = tag?.name?.trim();
-    if (name) return name;
+    if (name) return normalizeBrandLabel(name);
   } catch {
     // fall through to the decoded path segment
   }
-  return decoded.replace(/-/g, ' ');
+  return normalizeBrandLabel(decoded.replace(/-/g, ' '));
 }
 
 export async function getPostsByCategory(categorySlug: string) {

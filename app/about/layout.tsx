@@ -41,7 +41,7 @@ const personSchema = {
   name: 'שלומי',
   worksFor: { '@id': ORGANIZATION_ID },
   sameAs: [...PERSON_SAME_AS],
-  // TODO(owner): add a Person entry for עדי פון once a public profile/link exists.
+  // TODO(owner): add a Person entry for עדי once a public profile/link exists.
 };
 
 export default function AboutLayout({

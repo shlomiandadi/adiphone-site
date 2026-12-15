@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import {
   SERVICE_AREA_CARD_CLASS,

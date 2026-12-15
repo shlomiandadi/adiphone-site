@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 
 const HOME_TITLE =
-  'Top Webstack (טופ ווב סטאק) – בניית וקידום אתרים בפרדס חנה-כרכור | עדי פון';
+  'בניית אתרים וקידום אורגני (SEO/AEO/GEO) לעסקים | Top Webstack';
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
   description: 'בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI לעסקים. סוכנות דיגיטל מפרדס חנה. ייעוץ חינם: 050-9159951.',
-  keywords: 'פיתוח אתרים, בניית אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, שיווק דיגיטלי, Top Webstack, עדי פון תקשורת',
+  keywords: 'פיתוח אתרים, בניית אתרים, קידום אתרים, SEO, בניית חנויות, אפליקציות, שיווק דיגיטלי, Top Webstack',
   openGraph: {
     title: HOME_TITLE,
     description: 'בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI לעסקים. סוכנות דיגיטל מפרדס חנה. ייעוץ חינם: 050-9159951.',

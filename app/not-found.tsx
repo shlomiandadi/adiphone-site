@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import BrandLogo from './components/BrandLogo';
 
 export const metadata: Metadata = {
-  title: 'עדי פון תקשורת | עמוד 404 - הדף לא נמצא',
+  title: 'Top Webstack | עמוד 404 - הדף לא נמצא',
   description: 'מצטערים, העמוד שחיפשת לא נמצא. אנא נסה לחפש בעמוד הבית או צור איתנו קשר.',
   robots: 'noindex, follow'
 };

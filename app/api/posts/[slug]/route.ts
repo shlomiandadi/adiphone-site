@@ -62,7 +62,12 @@ export async function GET(
           { status: 404 }
         );
       }
-      return NextResponse.json(post, {
+      // Public response: no internal author id or author email.
+      const { authorEmail: _email, authorId: _id, ...publicPost } = post as typeof post & {
+        authorEmail?: unknown;
+        authorId?: unknown;
+      };
+      return NextResponse.json(publicPost, {
         headers: { 'Cache-Control': PUBLIC_CACHE_CONTROL },
       });
     }

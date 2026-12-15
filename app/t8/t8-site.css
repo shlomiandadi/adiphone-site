@@ -631,13 +631,20 @@ main#main-content {
 .t8-srch input::placeholder {
   color: #B9C4D6;
 }
-.t8-srch input:focus {
-  outline: none;
-  background: #fff;
-  color: #03173A;
-  border-color: #1F4FE0;
+.t8-srch input {
+  transition: width .25s ease, background-color .2s ease, border-color .2s ease;
 }
-.t8-srch button {
+.t8-srch input:focus,
+.t8-srch input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(53, 198, 244, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: #35C6F4;
+  width: 220px;
+}
+.t8-srch input:focus ~ button { color: #35C6F4; }
+.t8-srch form > button {
   position: absolute;
   right: 10px;
   top: 50%;
@@ -649,7 +656,7 @@ main#main-content {
   border: 0;
   padding: 0;
 }
-.t8-srch button svg {
+.t8-srch form > button svg {
   width: 16px;
   height: 16px;
 }
@@ -665,7 +672,33 @@ main#main-content {
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
   overflow: hidden;
   z-index: 101;
+  padding: 6px;
+  background: #0A1630;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
 }
+.t8-srch-it {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  text-align: right;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+.t8-srch-it b { font-size: 15px; font-weight: 700; }
+.t8-srch-it small { font-size: 12px; color: #8FA0BC; }
+.t8-srch-it.t8-srch-on,
+.t8-srch-it:hover { background: rgba(53, 198, 244, 0.12); }
+.t8-srch-it.t8-srch-on b { color: #35C6F4; }
+.t8-srch-none { margin: 0; padding: 14px; font-size: 14px; color: #B9C4D6; }
 @media (min-width: 1536px) {
   .t8-srch input {
     width: 160px;

@@ -807,3 +807,17 @@ html:not(.t8-v8) body .t8-abt8 .t8-bg7 .t8-go{width:52px;height:52px;font-size:2
 .t8-nln8 a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 .t8-nln8 .t8-nlt8 { margin-top: 14px; font-size: 14px; color: #7A869C; }
 .t8-tpl .t8-nln8 { padding-bottom: 60px; }
+
+/* header: modern current-page + hover marker (glowing pill line that grows from the center) */
+html body header.t8-hd .t8-nav a { position: relative; transition: color .2s ease; }
+html body header.t8-hd .t8-nav a::after {
+  content: ''; position: absolute; left: 50%; right: auto; bottom: -9px;
+  width: 100%; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, #35C6F4, #2F6BFF);
+  box-shadow: 0 0 12px rgba(53, 198, 244, .55);
+  transform: translateX(-50%) scaleX(0); transform-origin: center;
+  opacity: 0; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+}
+html body header.t8-hd .t8-nav a:hover::after { transform: translateX(-50%) scaleX(.55); opacity: .7; }
+html body header.t8-hd .t8-nav a.t8-on::after { transform: translateX(-50%) scaleX(1); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { html body header.t8-hd .t8-nav a::after { transition: none; } }

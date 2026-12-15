@@ -3,7 +3,15 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { NavigationItem } from '../../components/navigation-data';
-import SearchResult from '../../components/SearchResult';
+
+function kind(href: string) {
+  if (href.startsWith('/services/bniyat-atarim-')) return 'אזור שירות';
+  if (href.startsWith('/services')) return 'שירות';
+  if (href.startsWith('/blog')) return 'בלוג';
+  if (href.startsWith('/portfolio')) return 'תיק עבודות';
+  if (href.startsWith('/faq')) return 'שאלות נפוצות';
+  return 'עמוד';
+}
 
 /** Header search: same behaviour as the previous header (suggests pages from the menu, Enter opens the first/active one). */
 export default function HeaderSearch({ items }: { items: NavigationItem[] }) {
@@ -49,7 +57,7 @@ export default function HeaderSearch({ items }: { items: NavigationItem[] }) {
     if (!open) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setActive((p) => (p < suggestions.length - 1 ? p + 1 : p));
+      setActive((p) => (p < Math.min(suggestions.length, 8) - 1 ? p + 1 : p));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActive((p) => (p > 0 ? p - 1 : -1));
@@ -88,11 +96,26 @@ export default function HeaderSearch({ items }: { items: NavigationItem[] }) {
           </svg>
         </button>
       </form>
-      {open && suggestions.length > 0 ? (
-        <div className="t8-srch-list">
-          {suggestions.map((s, i) => (
-            <SearchResult key={s.href} suggestion={s} isActive={i === active} onSelect={() => select(s)} />
-          ))}
+      {open && query.trim() ? (
+        <div className="t8-srch-list" role="listbox" aria-label="תוצאות חיפוש">
+          {suggestions.length ? (
+            suggestions.slice(0, 8).map((s, i) => (
+              <button
+                key={s.href}
+                type="button"
+                role="option"
+                aria-selected={i === active}
+                className={i === active ? 't8-srch-it t8-srch-on' : 't8-srch-it'}
+                onMouseEnter={() => setActive(i)}
+                onClick={() => select(s)}
+              >
+                <b>{s.name}</b>
+                <small>{kind(s.href)}</small>
+              </button>
+            ))
+          ) : (
+            <p className="t8-srch-none">לא נמצאו עמודים מתאימים</p>
+          )}
         </div>
       ) : null}
     </div>

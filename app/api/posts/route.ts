@@ -81,8 +81,6 @@ const getPublicPostsList = contentCache(
         createdAt: post.createdAt,
         updatedAt: post.updatedAt,
         authorName: post.authorName,
-        authorEmail: post.authorEmail,
-        authorId: post.authorId,
         views: post.views,
         likes: post.likes,
         metaTitle: post.metaTitle,

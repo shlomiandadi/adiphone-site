@@ -168,8 +168,16 @@ body.high-contrast *:not(main):not(section):not(article):not(aside):not(header):
 }
 
 /* Focus styles for better accessibility */
-*:focus {
-  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+/* Mouse/touch clicks show no frame. Keyboard users get a soft rounded glow. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+:where(a, button, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid #35C6F4;
+  outline-offset: 3px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 6px rgba(53, 198, 244, 0.18);
+  transition: outline-offset 0.15s ease, box-shadow 0.15s ease;
 }
 
 /* Skip to main content */

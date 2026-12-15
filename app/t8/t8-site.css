@@ -712,9 +712,10 @@ main#main-content {
 #t8-hd .t8-logo img {
   flex: none;
 }
+/* the logo file is 4:1; draw it at exactly that ratio (same visible size as before) */
 #t8-hd .t8-logo img {
-  width: 156px;
-  height: auto;
+  width: 136px;
+  height: 34px;
 }
 @media (min-width: 1200px) and (max-width: 1359.98px) {
   #t8-hd .t8-nav {

@@ -113,7 +113,7 @@ function FooterMarkup({ data }: { data: FooterView }) {
           <div className={t('brand')}>
             <Link href="/" prefetch={false} aria-label="Top Webstack, לעמוד הבית">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/logo-horizontal-transparent.svg" alt="Top Webstack" width={174} height={38} loading="lazy" />
+              <img src="/brand/logo-horizontal-transparent.svg" alt="Top Webstack" width={152} height={38} loading="lazy" />
             </Link>
             <p className={t('hx4 nm')}>{data.name}</p>
             <p>{data.description}</p>

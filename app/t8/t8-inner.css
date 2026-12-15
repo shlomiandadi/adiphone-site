@@ -747,3 +747,63 @@ html:not(.t8-v8) body .t8-abt8 .t8-abp8{margin-top:70px;gap:60px;font-size:20px;
   html:not(.t8-v8) body .t8-bg7 .t8-sb{order:3;width:auto;flex:1}
   html:not(.t8-v8) body .t8-bg7 .t8-go{order:4;width:44px;height:44px;font-size:18px}
 }
+
+/* about: contact rows smaller than the design's 82px (owner request) */
+html:not(.t8-v8) body .t8-abt8 .t8-bg7 b{font-size:44px;letter-spacing:-.03em}
+html:not(.t8-v8) body .t8-abt8 .t8-bg7 .t8-b{padding:24px 0;gap:32px}
+html:not(.t8-v8) body .t8-abt8 .t8-bg7 .t8-go{width:52px;height:52px;font-size:20px}
+@media (max-width:1199.98px){
+  html:not(.t8-v8) body .t8-abt8 .t8-bg7 b{font-size:clamp(22px,6.4vw,32px)}
+  html:not(.t8-v8) body .t8-abt8 .t8-bg7 .t8-b{padding:18px 0}
+}
+
+/* cookie banner in the 8.1 style: dark card, flat round buttons */
+.t8-ckb8{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:24px;pointer-events:none}
+.t8-ckc8{pointer-events:auto;max-width:880px;margin:0 auto;background:#0A1630;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px 28px;box-shadow:0 30px 80px rgba(0,0,0,.5);font-family:var(--font-heebo),'Heebo',sans-serif}
+.t8-ckt8{font-size:18px;font-weight:800;margin-bottom:6px}
+.t8-ckd8{font-size:15px;line-height:1.6;color:#B9C4D6;margin-bottom:18px}
+.t8-ckl8{color:#35C6F4;text-decoration:underline;margin-right:4px}
+.t8-ckg8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.t8-cko8{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);cursor:pointer;user-select:none}
+.t8-ckn8{font-weight:700;font-size:15px}
+.t8-cks8{font-size:13px;color:#A9B4C8}
+.t8-ckm8{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}
+.t8-ckp8{width:20px;height:20px;accent-color:#1F4FE0;flex:none}
+.t8-ckx8{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.t8-cka8{font:inherit;font-weight:700;font-size:15px;line-height:1.2;border-radius:999px;padding:12px 22px;cursor:pointer;border:1.5px solid transparent;transition:background .2s,border-color .2s}
+.t8-ckr8{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.t8-ckr8:hover{border-color:#fff}
+.t8-ckz8{background:#1F4FE0;color:#fff}
+.t8-ckz8:hover{background:#2b5cf0}
+.t8-cky8{background:#fff;color:#030915}
+.t8-cky8:hover{background:#E3EAFF}
+.t8-cka8:focus-visible{outline:2px solid #35C6F4;outline-offset:2px}
+@media (max-width:1199.98px){
+  .t8-ckb8{padding:12px 12px calc(84px + env(safe-area-inset-bottom,0px))}
+  .t8-ckc8{padding:18px;border-radius:18px}
+  .t8-ckd8{font-size:14px;margin-bottom:14px}
+  .t8-ckg8{grid-template-columns:minmax(0,1fr)}
+  .t8-ckx8{justify-content:stretch}
+  .t8-cka8{flex:1 1 auto;padding:11px 14px;font-size:14px}
+}
+
+/* ---- Uniform vertical rhythm (owner: spacing must be consistent everywhere) ----
+   Blocks that follow each other inside a plain band wrapper get one standard gap.
+   :where() keeps specificity at 0, so any block with its own margin keeps it. */
+:where(main .t8-zs > .t8-w[class="t8-w"]) > :where(* + *:not(script):not(style)) { margin-top: 40px; }
+:where(main .t8-c6.t8-c8, main .t8-cv8 .t8-c8) > :where(* + *) { margin-top: 12px; }
+@media (max-width: 1199.98px) {
+  :where(main .t8-zs > .t8-w[class="t8-w"]) > :where(* + *:not(script):not(style)) { margin-top: 28px; }
+}
+.t8-cv8 .t8-p8 + .t8-sm8 { margin-top: 16px; }
+.t8-cv8 .t8-h38 + .t8-g8 { margin-top: 24px; }
+
+/* industry pages (lawyers / accountants / clinics) */
+.t8-nqx8 { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(127,140,165,.3); }
+.t8-nqx8 li { position: relative; padding: 14px 28px 14px 0; border-bottom: 1px solid rgba(127,140,165,.3); }
+.t8-nqx8 li::before { content: ''; position: absolute; right: 4px; top: 25px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+.t8-nqs8 { list-style: none; padding: 0; }
+.t8-nln8 p { text-align: center; font-size: 16px; line-height: 2; color: #4A5873; }
+.t8-nln8 a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.t8-nln8 .t8-nlt8 { margin-top: 14px; font-size: 14px; color: #7A869C; }
+.t8-tpl .t8-nln8 { padding-bottom: 60px; }

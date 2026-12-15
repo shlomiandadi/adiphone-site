@@ -57,6 +57,15 @@ function LegalTableOfContents({ items }: { items: LegalTocItem[] }) {
   );
 }
 
+/** Short word for the round seal on the hero stage (words from the page title). */
+function sealText(title: string) {
+  if (title.includes('נגישות')) return 'נגישות לכולם';
+  if (title.includes('פרטיות')) return 'פרטיות';
+  if (title.includes('מחיקת')) return 'מחיקת נתונים';
+  if (title.includes('תנאי')) return 'תנאי שימוש';
+  return 'מידע משפטי';
+}
+
 export default function LegalPageLayout({
   title,
   lastUpdated,
@@ -78,6 +87,22 @@ export default function LegalPageLayout({
             <Breadcrumbs />
             <h1>{title}</h1>
             {lastUpdated ? <p className={t('lgu8')}>{lastUpdated}</p> : null}
+          </div>
+          <div className={t('stg')} aria-hidden="true">
+            <div className={t('docs')}>
+              <div className={t('pp b1')} />
+              <div className={t('pp b2')} />
+              <div className={t('pp f')} data-d="16">
+                <small>Top Webstack</small>
+                <b>{title}</b>
+                {toc.slice(0, 5).map((item) => (
+                  <p key={item.id}>{item.label.replace(/^\d+\.\s*/, '')}</p>
+                ))}
+              </div>
+              <div className={t('seal')} data-d="30">
+                {sealText(title)}
+              </div>
+            </div>
           </div>
         </div>
       </header>

@@ -124,57 +124,57 @@ export default function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div className="cookie-banner fixed inset-x-0 bottom-0 z-50 p-4 sm:p-6 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-6">
-      <div className="mx-auto max-w-4xl rounded-xl border border-gray-200 bg-white shadow-xl">
-        <div className="p-4 sm:p-6">
-          <p className="text-base sm:text-lg font-semibold leading-snug min-h-[1.75rem] mb-2">שימוש בעוגיות (Cookies)</p>
-          <p className="text-sm text-gray-600 mb-4 leading-relaxed">
+    <div className="cookie-banner t8-ckb8">
+      <div className="t8-ckc8">
+        <div>
+          <p className="t8-ckt8">שימוש בעוגיות (Cookies)</p>
+          <p className="t8-ckd8">
             אנו משתמשים בעוגיות הכרחיות לתפקוד האתר. בכפוף להסכמתך נשתמש גם בעוגיות למדידות ובשיווק. ניתן לשנות העדפה בכל עת.
             קרא עוד ב־
-            <a href="/privacy-policy" className="text-blue-600 underline mr-1">מדיניות הפרטיות</a>.
+            <a href="/privacy-policy" className="t8-ckl8">מדיניות הפרטיות</a>.
           </p>
 
           {showCustomize && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div className="flex items-center justify-between p-3 rounded-lg bg-gray-50">
+            <div className="t8-ckg8">
+              <div className="t8-cko8">
                 <div>
-                  <div className="font-medium">חיוניות</div>
-                  <div className="text-xs text-gray-500">תמיד פעיל. נדרש להפעלת האתר.</div>
+                  <div className="t8-ckn8">חיוניות</div>
+                  <div className="t8-cks8">תמיד פעיל. נדרש להפעלת האתר.</div>
                 </div>
-                <span className="text-xs px-2 py-1 rounded-full bg-gray-200 text-gray-700">חובה</span>
+                <span className="t8-ckm8">חובה</span>
               </div>
-              <label className="flex items-center justify-between p-3 rounded-lg bg-gray-50 cursor-pointer select-none">
+              <label className="t8-cko8">
                 <div>
-                  <div className="font-medium">אנליטיקה</div>
-                  <div className="text-xs text-gray-500">שיפור ביצועים ומדידות.</div>
+                  <div className="t8-ckn8">אנליטיקה</div>
+                  <div className="t8-cks8">שיפור ביצועים ומדידות.</div>
                 </div>
                 <input
                   type="checkbox"
-                  className="h-5 w-5"
+                  className="t8-ckp8"
                   checked={categories.analytics}
                   onChange={(e) => setCategories((c) => ({ ...c, analytics: e.target.checked }))}
                 />
               </label>
-              <label className="flex items-center justify-between p-3 rounded-lg bg-gray-50 cursor-pointer select-none">
+              <label className="t8-cko8">
                 <div>
-                  <div className="font-medium">שיווק</div>
-                  <div className="text-xs text-gray-500">תוכן מותאם ומעקב פרסומי.</div>
+                  <div className="t8-ckn8">שיווק</div>
+                  <div className="t8-cks8">תוכן מותאם ומעקב פרסומי.</div>
                 </div>
                 <input
                   type="checkbox"
-                  className="h-5 w-5"
+                  className="t8-ckp8"
                   checked={categories.marketing}
                   onChange={(e) => setCategories((c) => ({ ...c, marketing: e.target.checked }))}
                 />
               </label>
-              <label className="flex items-center justify-between p-3 rounded-lg bg-gray-50 cursor-pointer select-none">
+              <label className="t8-cko8">
                 <div>
-                  <div className="font-medium">פונקציונליות</div>
-                  <div className="text-xs text-gray-500">שיפור חווית המשתמש.</div>
+                  <div className="t8-ckn8">פונקציונליות</div>
+                  <div className="t8-cks8">שיפור חווית המשתמש.</div>
                 </div>
                 <input
                   type="checkbox"
-                  className="h-5 w-5"
+                  className="t8-ckp8"
                   checked={categories.functional}
                   onChange={(e) => setCategories((c) => ({ ...c, functional: e.target.checked }))}
                 />
@@ -182,11 +182,11 @@ export default function CookieConsent() {
             </div>
           )}
 
-          <div className="flex flex-wrap gap-2 sm:gap-3 justify-end">
+          <div className="t8-ckx8">
             {!showCustomize && (
               <>
                 <button
-                  className="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50"
+                  className="t8-cka8 t8-ckr8"
                   onClick={() =>
                     persistAndClose({ necessary: true, analytics: false, marketing: false, functional: false })
                   }
@@ -194,13 +194,13 @@ export default function CookieConsent() {
                   דחיית עוגיות לא חיוניות
                 </button>
                 <button
-                  className="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
+                  className="t8-cka8 t8-ckz8"
                   onClick={() => setShowCustomize(true)}
                 >
                   התאמה אישית
                 </button>
                 <button
-                  className="px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-700"
+                  className="t8-cka8 t8-cky8"
                   onClick={() =>
                     persistAndClose({ necessary: true, analytics: true, marketing: true, functional: true })
                   }
@@ -212,13 +212,13 @@ export default function CookieConsent() {
             {showCustomize && (
               <>
                 <button
-                  className="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50"
+                  className="t8-cka8 t8-ckr8"
                   onClick={() => setShowCustomize(false)}
                 >
                   חזרה
                 </button>
                 <button
-                  className="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
+                  className="t8-cka8 t8-ckz8"
                   onClick={() => persistAndClose(categories)}
                 >
                   שמירת העדפות

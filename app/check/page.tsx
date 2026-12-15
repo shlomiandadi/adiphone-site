@@ -1,5 +1,7 @@
 import WebsiteCheckForm from '../components/WebsiteCheckForm';
 import { t } from '../t8/cx';
+import Hero3D from '../components/hero3d/Hero3D';
+import { checkStageHtml } from '../components/hero3d/stages';
 import { isolateLatinPhrases } from '../../lib/bidi';
 import { PHONE_DISPLAY } from '../../lib/pricing';
 import { WHATSAPP_BASE } from '../../lib/whatsapp';
@@ -21,17 +23,13 @@ const CHECKS = [
 
 export default function WebsiteCheckPage() {
   return (
-    <div className={t('tpl chk8')} dir="rtl" lang="he">
-      <section className={t('ahz legal lgh8 chh8')}>
-        <div className={t('w')}>
-          <div className={t('tx')}>
-          <p className={t('chk8k')}>Top Webstack · בדיקת אתר חינם</p>
-          <h1>
-            בדיקת אתר חינם תוך 24 שעות — 3 תקלות שמונעות ממך לידים
-          </h1>
-          </div>
-        </div>
-      </section>
+    <div className={t('tpl chp8')} dir="rtl" lang="he">
+      <Hero3D
+        theme="check"
+        eyebrow="Top Webstack · בדיקת אתר חינם"
+        title="בדיקת אתר חינם תוך 24 שעות — 3 תקלות שמונעות ממך לידים"
+        stageHtml={checkStageHtml}
+      />
 
       <section className={t('zs wt sheet')}>
         <div className={t('w chg8')}>

@@ -21,7 +21,9 @@ export type HeroTheme =
   | 'portfolio'
   | 'blog'
   | 'services'
-  | 'chatgpt-ads';
+  | 'chatgpt-ads'
+  | 'faq'
+  | 'check';
 
 export type HeroCta = {
   href: string;
@@ -44,5 +46,13 @@ export type Hero3DProps = {
   align?: 'start' | 'center';
   /** Homepage-only mark. Other pages omit it so its client code stays off their bundles. */
   mark?: ReactNode;
+  /** Page-specific decorative stage (aria-hidden) that replaces the default layer stack. */
+  stage?: ReactNode;
+  /** Same as `stage`, as trusted static markup from the design (rendered directly into `.t8-stg`). */
+  stageHtml?: string;
+  /** Words for the running strip under the hero (repeats words already on the page). */
+  marquee?: string[];
+  /** Small fact row under the CTAs. Facts only. */
+  facts?: { value: ReactNode; label: string }[];
   children?: ReactNode;
 };

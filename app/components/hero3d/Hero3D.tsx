@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import type { Hero3DProps, HeroTheme } from './types';
 import { t } from '../../t8/cx';
@@ -51,6 +52,10 @@ export default function Hero3D({
   ctas = [],
   cityName,
   mark = null,
+  stage,
+  stageHtml,
+  marquee,
+  facts,
   children,
 }: Hero3DProps) {
   const ExtraTag = extraHeadingAs;
@@ -119,7 +124,24 @@ export default function Hero3D({
               })}
             </div>
           ) : null}
+          {facts && facts.length ? (
+            <div className={t('facts')}>
+              {facts.map((f, i) => (
+                <div key={i}>
+                  <b>{f.value}</b>
+                  {f.label}
+                </div>
+              ))}
+            </div>
+          ) : null}
         </div>
+        {stageHtml ? (
+          <div className={t('stg')} aria-hidden="true" dangerouslySetInnerHTML={{ __html: stageHtml }} />
+        ) : stage ? (
+          <div className={t('stg')} aria-hidden="true">
+            {stage}
+          </div>
+        ) : (
         <div className={t('stg')} aria-hidden="true">
           <div className={t('xpl')}>
             <div className={t('sc')} data-d="22">
@@ -159,7 +181,20 @@ export default function Hero3D({
             </div>
           </div>
         </div>
+        )}
       </div>
+      {marquee && marquee.length ? (
+        <div className={t('mq')} aria-hidden="true">
+          <div className={t('tr')}>
+            {[...marquee, ...marquee].map((m, i) => (
+              <Fragment key={i}>
+                <span>{m}</span>
+                <i>/</i>
+              </Fragment>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

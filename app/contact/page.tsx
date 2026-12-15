@@ -5,6 +5,7 @@ import LazyGoogleMap from '../components/LazyGoogleMap';
 import BusinessDetails from '../components/BusinessDetails';
 import SocialLinks from '../components/SocialLinks';
 import { t } from '../t8/cx';
+import { contactStageHtml } from '../components/hero3d/stages';
 import { Band, BandHead } from '../t8/inner';
 
 export default function Contact() {
@@ -19,6 +20,7 @@ export default function Contact() {
           { href: 'tel:+972509159951', label: 'חייגו: 050-9159951' },
           { href: '#contact-form', label: 'לטופס יצירת קשר', variant: 'secondary' },
         ]}
+        stageHtml={contactStageHtml}
       />
 
       <Band tone="wt" sheet id="contact-form">

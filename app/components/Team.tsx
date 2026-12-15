@@ -29,27 +29,18 @@ const team = [
 export default function Team() {
   return (
     <Band tone="dk">
-      <BandHead index={3} title="הצוות שלנו" />
-      <div className={t('tm8')}>
-        {team.map((member, index) => (
-          <div key={index} className={t('tmc8 rz')}>
-            <span className={t('tmi8')} aria-hidden="true">
-              <svg aria-hidden="true">
-                <use href={`/images/tech-sprite.svg#${member.leadIcon}`} />
-              </svg>
-            </span>
-            <h3>{member.name}</h3>
-            <p className={t('tmr8')}>{member.role}</p>
-            <p className={t('tmb8')}>{member.bio}</p>
-            <div className={t('tms8')}>
-              {member.skills.map((skill, skillIndex) => (
-                <div key={skillIndex}>
-                  <svg aria-hidden="true">
-                    <use href={`/images/tech-sprite.svg#${skill.iconId}`} />
-                  </svg>
-                  <span>{skill.text}</span>
-                </div>
-              ))}
+      <BandHead index={2} kicker="האנשים" title="הצוות שלנו" />
+      <div className={t('tm7')}>
+        {team.map((member) => (
+          <div key={member.name} className={t('pr rz')}>
+            <div className={t('ini')} aria-hidden="true">
+              {member.name.charAt(0)}
+            </div>
+            <div className={t('bd')}>
+              <h3>{member.name}</h3>
+              <div className={t('rl')}>{member.role}</div>
+              <p>{member.bio}</p>
+              <div className={t('sl')}>{member.skills.map((x) => x.text).join(' / ')}</div>
             </div>
           </div>
         ))}

@@ -9,6 +9,8 @@ import {
 } from '../../lib/faq';
 import { DEFAULT_OG_IMAGE } from '../../lib/seo';
 import { t } from '../t8/cx';
+import Hero3D from '../components/hero3d/Hero3D';
+import { faqStageHtml } from '../components/hero3d/stages';
 
 export const dynamic = 'force-static';
 export const revalidate = false;
@@ -47,20 +49,15 @@ export default function FaqIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <section className={t('ahz legal lgh8')}>
-        <div className={t('w')}>
-          <div className={t('tx')}>
-            <h1>שאלות נפוצות</h1>
-            <p className={t('fqd8')}>
-              ריכזנו כאן {FAQ_TOTAL} שאלות ותשובות על בניית אתרים, קידום בגוגל, קמפיינים ממומנים,
-              בינה מלאכותית, מחירים ואמון. בחרו נושא כדי לקרוא את כל התשובות בעברית.
-            </p>
-            <p className={t('fql8')}>
-              <a href="https://leads.adi-phone.co.il/faq">שאלות על מערכת לידים לוואטסאפ</a>
-            </p>
-          </div>
-        </div>
-      </section>
+      <Hero3D theme="faq" title="שאלות נפוצות" stageHtml={faqStageHtml(FAQ_TOTAL)}>
+        <p className={t('fqd8')}>
+          ריכזנו כאן {FAQ_TOTAL} שאלות ותשובות על בניית אתרים, קידום בגוגל, קמפיינים ממומנים,
+          בינה מלאכותית, מחירים ואמון. בחרו נושא כדי לקרוא את כל התשובות בעברית.
+        </p>
+        <p className={t('fql8')}>
+          <a href="https://leads.adi-phone.co.il/faq">שאלות על מערכת לידים לוואטסאפ</a>
+        </p>
+      </Hero3D>
 
       <section className={t('zs wt sheet')} aria-label="שאלות נבחרות">
         <div className={t('w')}>

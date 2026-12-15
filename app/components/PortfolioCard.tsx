@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { responsiveAttributes } from '../../lib/responsiveImage';
+import { t } from '../t8/cx';
 
 interface Project {
   title: string;
@@ -17,35 +18,37 @@ interface PortfolioCardProps {
 export default function PortfolioCard({ project }: PortfolioCardProps) {
   const src = project.imageSrc || `/images/portfolio/${project.image}.svg`;
   const card = (
-    <div className="flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-lg">
-      <img
-        alt={project.title}
-        width={360}
-        height={192}
-        className="h-48 w-full object-cover"
-        {...responsiveAttributes(src, {
-          sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px',
-          widths: [360, 480, 720],
-          fetchPriority: 'low',
-          priority: false,
-        })}
-        loading="lazy"
-        decoding="async"
-        fetchPriority="low"
-      />
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="mb-2 text-xl font-bold text-gray-900">{project.title}</h3>
-        <p className="mb-4 line-clamp-3 text-gray-600">{project.description}</p>
-        {project.category ? (
-          <div className="mt-auto text-sm text-gray-500">{project.category}</div>
-        ) : null}
-      </div>
+    <div className={t('pfc8 pfk8')}>
+      <span className={t('sh71 br pfm8')}>
+        <span className={t('bb')} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <img
+          alt={project.title}
+          width={360}
+          height={192}
+          {...responsiveAttributes(src, {
+            sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px',
+            widths: [360, 480, 720],
+            fetchPriority: 'low',
+            priority: false,
+          })}
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
+        />
+      </span>
+      <h3>{project.title}</h3>
+      <p>{project.description}</p>
+      {project.category ? <span className={t('pfg8')}>{project.category}</span> : null}
     </div>
   );
 
   if (project.href) {
     return (
-      <Link href={project.href} className="block h-full">
+      <Link href={project.href} className={t('pfl8')}>
         {card}
       </Link>
     );

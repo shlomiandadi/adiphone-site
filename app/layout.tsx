@@ -12,6 +12,7 @@ import PageOffset from './components/PageOffset';
 import Motion from './t8/Motion';
 import ArticleToc from './t8/ArticleToc';
 import { getShowcaseProjects, cld } from './components/showcase/data';
+import { portfolioDemos } from '../lib/portfolioDemos';
 import BreadcrumbSchema from './components/BreadcrumbSchema';
 import { BreadcrumbLeafProvider } from './components/BreadcrumbLeaf';
 import FloatingButtons from './components/FloatingButtons';
@@ -85,10 +86,27 @@ function normalizeHeaderForCompare(items?: Parameters<typeof withRequiredHeaderM
 const DEFAULT_HEADER_SIGNATURE = JSON.stringify(normalizeHeaderForCompare(null));
 const DEFAULT_FOOTER_SIGNATURE = JSON.stringify(normalizeFooterForCompare(null));
 
+const MEGA_IMG = 'c_fill,g_north,w_600,h_396,f_auto,q_auto';
+
+/** Images for the services mega menu: real projects and demo sites, so each service shows a different site. */
 async function getMegaFeatured() {
   const projects = await getShowcaseProjects();
-  const p = projects.find((x) => x.image && x.slug !== 'panda-bot');
-  return p ? { name: p.name, slug: p.slug, image: cld(p.image, 'c_fill,g_north,w_600,h_396,f_auto,q_auto') } : null;
+  const real = projects
+    .filter((x) => x.image && x.slug !== 'panda-bot')
+    .map((p) => ({ name: p.name, slug: p.slug, image: cld(p.image, MEGA_IMG), href: `/portfolio/${p.slug}` }));
+  const demos = portfolioDemos.map((d) => ({
+    name: d.business,
+    slug: d.slug,
+    image: cld(d.poster, MEGA_IMG),
+    href: '/portfolio',
+    category: d.category,
+  }));
+  const gallery = [];
+  for (let i = 0; i < Math.max(real.length, demos.length); i++) {
+    if (real[i]) gallery.push(real[i]);
+    if (demos[i]) gallery.push(demos[i]);
+  }
+  return { featured: real[0] ?? null, gallery };
 }
 
 const heebo = Heebo({ 
@@ -220,7 +238,7 @@ export default async function RootLayout({
           />
         ) : null}
         <div className="t8-sbar" id="t8-sbar" aria-hidden="true" />
-        <Header items={headerItemsProp} featured={megaFeatured} />
+        <Header items={headerItemsProp} featured={megaFeatured.featured} gallery={megaFeatured.gallery} />
         <Motion />
         <PageOffset>
           <div id="site-breadcrumbs" className="container mx-auto min-w-0 max-w-full overflow-hidden px-4">

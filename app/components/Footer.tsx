@@ -16,7 +16,6 @@ import {
 import { isPublishedSocialIcon, SOCIAL_LABELS, type SocialNetworkId } from '../../lib/social';
 import { isolateLatinPhrases } from '../../lib/bidi';
 import { t } from '../t8/cx';
-import BusinessDetails from './BusinessDetails';
 import { SocialIconLink } from './SocialLinks';
 
 const DETAIL_ICON_IDS = {
@@ -130,9 +129,6 @@ function FooterMarkup({ data }: { data: FooterView }) {
         <div className={t('fbot')}>
           <div>
             <span>Top Webstack (טופ ווב סטאק)</span> <span>{footerCopyrightLine(data.copyrightText)}</span>
-          </div>
-          <div className={t('bd')}>
-            <BusinessDetails variant="footer" />
           </div>
         </div>
       </div>

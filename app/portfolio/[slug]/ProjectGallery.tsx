@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, type ComponentType } from 'react';
 import { lightboxImageUrl, responsiveAttributes } from '../../../lib/responsiveImage';
+import { t } from '../../t8/cx';
 
 export default function ProjectGallery({
   name,
@@ -42,16 +43,15 @@ export default function ProjectGallery({
   if (images.length === 0) return null;
 
   return (
-    <div className="mb-8 [content-visibility:auto] [contain-intrinsic-size:auto_480px]">
-      <h2 className="mb-4 text-xl font-semibold">גלריית תמונות</h2>
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+    <div className={t('pjg8')}>
+      <h2>גלריית תמונות</h2>
+      <div className={t('pjgg8')}>
         {images.map((img, i) => (
           <img
             key={i}
             alt={name + ' image ' + (i + 1)}
             width={480}
             height={270}
-            className="aspect-video w-full cursor-pointer rounded-lg object-cover shadow transition-transform hover:scale-105"
             {...responsiveAttributes(img, {
               sizes: '(max-width: 768px) 50vw, 280px',
               widths: [320, 480, 640, 960],

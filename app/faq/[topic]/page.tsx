@@ -14,6 +14,7 @@ import {
   relatedPagesForTopic,
   siblingTopics,
 } from '../../../lib/faq';
+import { t } from '../../t8/cx';
 import { DEFAULT_OG_IMAGE } from '../../../lib/seo';
 
 export const dynamic = 'force-static';
@@ -71,7 +72,7 @@ export default function FaqTopicPage({ params }: PageProps) {
   const schema = faqPageJsonLd(data.items);
 
   return (
-    <div className="bg-gray-50">
+    <div className={t('tpl')}>
       <SetBreadcrumbLeaf title={data.titleHe} />
       <PageBreadcrumbJsonLd pathname={pathname} leafTitle={data.titleHe} />
       <script
@@ -79,58 +80,46 @@ export default function FaqTopicPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <section className="bg-gradient-to-b from-white to-gray-50 px-4 pb-8 pt-6">
-        <div className="container mx-auto max-w-3xl">
-          <p className="mb-3 text-sm text-blue-700">
-            <Link href="/faq" className="hover:underline">
-              לכל השאלות הנפוצות
-            </Link>
-          </p>
-          <h1 className="mb-3 text-3xl font-bold text-gray-900 md:text-4xl">{data.titleHe}</h1>
-          <p className="text-lg leading-relaxed text-gray-600">{data.descriptionHe}</p>
+      <section className={t('ahz legal lgh8')}>
+        <div className={t('w')}>
+          <div className={t('tx')}>
+            <p className={t('fql8')}>
+              <Link href="/faq">לכל השאלות הנפוצות</Link>
+            </p>
+            <h1>{data.titleHe}</h1>
+            <p className={t('fqd8')}>{data.descriptionHe}</p>
+          </div>
         </div>
       </section>
 
-      <section className="px-4 pb-12" aria-label={data.titleHe}>
-        <div className="container mx-auto max-w-3xl">
+      <section className={t('zs wt sheet')} aria-label={data.titleHe}>
+        <div className={t('w')}>
           <FaqAccordion items={data.items} />
         </div>
       </section>
 
-      <section className="px-4 pb-16">
-        <div className="container mx-auto grid max-w-3xl gap-8 md:grid-cols-2">
+      <section className={t('zs mi')}>
+        <div className={t('w fqr8')}>
           <div>
-            <h2 className="mb-3 text-lg font-semibold text-gray-900">עמודים קשורים</h2>
-            <ul className="space-y-2">
+            <h2>עמודים קשורים</h2>
+            <ul>
               {related.map((link) => (
                 <li key={link.href}>
                   {link.external ? (
-                    <a
-                      href={link.href}
-                      className="text-blue-700 underline-offset-4 hover:underline"
-                    >
-                      {link.label}
-                    </a>
+                    <a href={link.href}>{link.label}</a>
                   ) : (
-                    <Link href={link.href} className="text-blue-700 underline-offset-4 hover:underline">
-                      {link.label}
-                    </Link>
+                    <Link href={link.href}>{link.label}</Link>
                   )}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="mb-3 text-lg font-semibold text-gray-900">נושאים נוספים</h2>
-            <ul className="space-y-2">
+            <h2>נושאים נוספים</h2>
+            <ul>
               {siblings.map((topic) => (
                 <li key={topic.topic}>
-                  <Link
-                    href={`/faq/${topic.topic}`}
-                    className="text-blue-700 underline-offset-4 hover:underline"
-                  >
-                    {topic.titleHe}
-                  </Link>
+                  <Link href={`/faq/${topic.topic}`}>{topic.titleHe}</Link>
                 </li>
               ))}
             </ul>

@@ -27,8 +27,8 @@ describe('BlogKeyTakeaways wiring', () => {
   test('TOC still has one mobile and one desktop variant', () => {
     assert.match(tocSrc, /blog-toc-mobile/);
     assert.match(tocSrc, /blog-toc-desktop/);
-    assert.match(tocSrc, /lg:hidden/);
-    assert.match(tocSrc, /hidden lg:block/);
+    assert.match(tocSrc, /btm8/);
+    assert.match(tocSrc, /btd8/);
   });
 
   test('empty summary never falls back to H2 copy', () => {

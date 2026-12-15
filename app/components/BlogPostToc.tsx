@@ -1,17 +1,16 @@
 import type { BlogHeading } from '../../lib/blog-article-enhance';
+import { t } from '../t8/cx';
 
 function TocList({ headings }: { headings: BlogHeading[] }) {
   return (
     <nav aria-label="תוכן עניינים">
-      <ul className="space-y-1">
+      <ul className={t('btl8')}>
         {headings.map((heading) => (
           <li key={heading.id}>
             <a
               href={`#${heading.id}`}
-              className={`block rounded px-3 py-2 text-sm text-gray-600 hover:bg-[#02336E]/5 hover:text-[#02336E] ${
-                heading.level > 2 ? 'text-[13px]' : 'font-medium'
-              }`}
-              style={{ paddingInlineStart: `${(heading.level - 2) * 12 + 12}px` }}
+              className={heading.level > 2 ? t('sub8') : undefined}
+              style={{ paddingInlineStart: `${(heading.level - 2) * 14 + 14}px` }}
             >
               {heading.text}
             </a>
@@ -37,26 +36,26 @@ export default function BlogPostToc({
   return (
     <>
       {mobile ? (
-        <details className="blog-toc-mobile mb-8 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm lg:hidden">
-          <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 font-semibold text-[#02336E]">
+        <details className={`blog-toc-mobile ${t('btm8')}`}>
+          <summary>
             <span>תוכן עניינים</span>
-            <span className="blog-toc-chevron text-[#22DEFB]" aria-hidden>
+            <span className={`blog-toc-chevron ${t('chv8')}`} aria-hidden>
               ▾
             </span>
           </summary>
-          <div className="border-t border-gray-100 px-2 py-3">
+          <div className={t('btb8')}>
             <TocList headings={headings} />
           </div>
         </details>
       ) : null}
 
       {desktop ? (
-        <aside className="blog-toc-desktop hidden lg:block">
-          <div className="sticky top-24 w-64 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-            <p className="border-b border-gray-200 px-4 py-3 font-semibold text-[#02336E]">
+        <aside className={`blog-toc-desktop ${t('btd8')}`}>
+          <div className={t('bts8')}>
+            <p className={t('btt8')}>
               תוכן עניינים
             </p>
-            <div className="max-h-[28rem] overflow-y-auto p-2">
+            <div className={t('btx8')}>
               <TocList headings={headings} />
             </div>
           </div>

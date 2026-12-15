@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
+const SRC = path.join(ROOT, 'app/t8/t8.full.css'); // full generated design CSS (not imported)
 const CSS = path.join(ROOT, 'app/t8/t8.css');
 const SRC_DIRS = ['app', 'lib'];
 
@@ -40,7 +41,7 @@ THEMES.forEach((x) => tokens.add('th-' + x.slice(1, -1)));
 
 const used = (sel) => [...sel.matchAll(/\.t8-([A-Za-z0-9_-]+)/g)].every((m) => tokens.has(m[1]));
 
-const css = fs.readFileSync(CSS, 'utf8');
+const css = fs.readFileSync(SRC, 'utf8');
 let kept = 0;
 let dropped = 0;
 

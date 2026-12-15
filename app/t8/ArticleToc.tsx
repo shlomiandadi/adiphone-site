@@ -22,10 +22,15 @@ export default function ArticleToc() {
     const main = document.getElementById('main-content');
     const hero = main?.querySelector('.t8-hz');
     if (!main || !hero || main.querySelector('.t8-tpl')) return;
-    const heads = Array.from(main.querySelectorAll<HTMLHeadingElement>('.t8-hz ~ * h2')).filter(
-      (h) => h.offsetParent !== null && (h.textContent || '').trim().length > 1
+    // only text pages (articles, service pages, legal) - never listing pages such as the portfolio or blog index
+    const textPage = /^\/(blog\/[^/]+|services\/[^/]+|about|privacy-policy|terms|accessibility-statement|data-deletion)\/?$/.test(
+      pathname || ''
     );
-    if (heads.length < 3) return;
+    if (!textPage) return;
+    const heads = Array.from(main.querySelectorAll<HTMLHeadingElement>('.t8-hz ~ * h2')).filter(
+      (h) => h.offsetParent !== null && (h.textContent || '').trim().length > 1 && !h.closest('a, article, li')
+    );
+    if (heads.length < 3 || heads.length > 14) return;
     const list = heads.map((h, i) => {
       if (!h.id) h.id = `sec-${i + 1}`;
       return { id: h.id, text: (h.textContent || '').trim() };

@@ -18,14 +18,23 @@ interface ServicePricingProps {
 }
 
 /** 8.1 price rail card (`.ru7 .rc`). Same package data, links and tracking attributes as before. */
-export function PackageCard({ pkg, i }: { pkg: PricingPackage; i: number }) {
+export function PackageCard({ pkg, i, more }: { pkg: PricingPackage; i: number; more?: { href: string; label: string } }) {
   const hl = !!pkg.highlighted;
   return (
     <div className={t('rc', hl && 'hl')} style={{ ['--i' as string]: i }}>
       <div className={t('stop')} aria-hidden="true" />
       {hl && <p className={t('badge')}>הבחירה הנפוצה לעסק מקומי</p>}
       <h3>{pkg.name}</h3>
-      <p className={t('price')}>{pkg.priceLabel}</p>
+      <p className={t('price')}>
+        {pkg.priceLabel.startsWith('החל מ-') ? (
+          <>
+            <small>החל מ-</small>
+            {pkg.priceLabel.slice('החל מ-'.length)}
+          </>
+        ) : (
+          pkg.priceLabel
+        )}
+      </p>
       <p>{pkg.summary}</p>
       <ul>
         {pkg.includes.map((feature) => (
@@ -53,6 +62,11 @@ export function PackageCard({ pkg, i }: { pkg: PricingPackage; i: number }) {
           השאירו פרטים
         </Link>
       </div>
+      {more ? (
+        <Link href={more.href} className={t('rcm8')}>
+          {more.label}
+        </Link>
+      ) : null}
     </div>
   );
 }

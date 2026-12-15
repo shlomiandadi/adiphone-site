@@ -3,6 +3,8 @@ import BlogCard from '../components/BlogCard';
 import Hero3D from '../components/hero3d/Hero3D';
 import BlogSchema from '../components/BlogSchema';
 import BlogNewsletterForm from '../components/BlogNewsletterForm';
+import { t } from '../t8/cx';
+import { Band } from '../t8/inner';
 import { BLOG_POSTS_PER_PAGE, getPublishedPostsPage } from '../../lib/posts';
 
 export const revalidate = 3600;
@@ -78,7 +80,7 @@ export default async function Blog({
   const toPost = Math.min(pagination.page * pagination.limit, pagination.total);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className={t('tpl')}>
       <BlogSchema posts={posts} />
       <Hero3D
         theme="blog"
@@ -88,117 +90,73 @@ export default async function Blog({
         ctas={[{ href: '#blog-posts', label: 'למאמרים' }]}
       />
 
-      <div data-reveal className="container mx-auto px-4 py-16">
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div id="blog-posts" className="lg:col-span-2 scroll-mt-28">
-            <Link
-              href="/blog/kama-oleh-bniyat-atar-2026"
-              className="mb-8 block rounded-2xl border border-blue-100 bg-blue-50 p-6 text-right shadow-sm transition-colors hover:bg-blue-100"
-            >
-              <p className="mb-1 text-sm font-semibold text-blue-700">מדריך מעודכן ל-2026</p>
-              <h2 className="mb-2 text-2xl font-bold text-gray-900">כמה עולה בניית אתר ב-2026</h2>
-              <p className="text-gray-700">
-                טבלת מחירים לדף נחיתה, אתר תדמית, חנות ומערכת – לפי המחירון באתר, בלי מספרים סותרים.
-              </p>
-            </Link>
-            <p className="mb-8 text-right text-gray-700 dark:text-gray-300">
-              לעבודת בניית האתר עצמה:{' '}
-              <Link href="/services/web-development" className="font-semibold text-blue-700 underline">
-                בניית אתרים
-              </Link>
-              {' '}ו{' '}
-              <Link href="/services/web-development" className="font-semibold text-blue-700 underline">
-                בניית אתר תדמית
-              </Link>
-              .
+      <Band tone="wt" sheet id="blog-posts">
+        <Link href="/blog/kama-oleh-bniyat-atar-2026" className={t('feat6 ft8 rz')}>
+          <div className={t('tx')}>
+            <p className={t('fb8')}>מדריך מעודכן ל-2026</p>
+            <h2>כמה עולה בניית אתר ב-2026</h2>
+            <p className={t('lead')}>
+              טבלת מחירים לדף נחיתה, אתר תדמית, חנות ומערכת – לפי המחירון באתר, בלי מספרים סותרים.
             </p>
-            {posts.length === 0 ? (
-              <div className="text-center py-12">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                  אין פוסטים זמינים כרגע
-                </h2>
-                <p className="text-gray-600 dark:text-gray-300">
-                  בקרוב נוסיף תוכן מעניין לבלוג שלנו
-                </p>
-              </div>
-            ) : (
-              <>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
-                  מציג {fromPost}–{toPost} מתוך {pagination.total} מאמרים
-                </p>
-
-                <div className="grid md:grid-cols-2 gap-8">
-                  {posts.map((post) => (
-                    <BlogCard key={post.id} post={post} />
-                  ))}
-                </div>
-
-                {showPagination && (
-                  <nav
-                    className="mt-12 flex flex-wrap items-center justify-center gap-2"
-                    aria-label="ניווט בין עמודי הבלוג"
-                  >
-                    {pagination.page > 1 ? (
-                      <Link
-                        href={blogHref(pagination.page - 1)}
-                        className="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium transition-colors hover:bg-blue-50 dark:hover:bg-gray-700"
-                      >
-                        הקודם
-                      </Link>
-                    ) : (
-                      <span className="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium opacity-40">
-                        הקודם
-                      </span>
-                    )}
-
-                    {pageNumbers.map((item, index) =>
-                      item === 'ellipsis' ? (
-                        <span
-                          key={`ellipsis-${index}`}
-                          className="px-2 text-gray-400"
-                          aria-hidden="true"
-                        >
-                          …
-                        </span>
-                      ) : (
-                        <Link
-                          key={item}
-                          href={blogHref(item)}
-                          aria-current={item === pagination.page ? 'page' : undefined}
-                          className={`min-w-[2.5rem] px-3 py-2 rounded-lg font-medium transition-colors text-center ${
-                            item === pagination.page
-                              ? 'bg-blue-600 text-white shadow-md'
-                              : 'border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-gray-700'
-                          }`}
-                        >
-                          {item}
-                        </Link>
-                      )
-                    )}
-
-                    {pagination.page < pagination.pages ? (
-                      <Link
-                        href={blogHref(pagination.page + 1)}
-                        className="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium transition-colors hover:bg-blue-50 dark:hover:bg-gray-700"
-                      >
-                        הבא
-                      </Link>
-                    ) : (
-                      <span className="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium opacity-40">
-                        הבא
-                      </span>
-                    )}
-                  </nav>
+          </div>
+          <span className={t('go')} aria-hidden="true">←</span>
+        </Link>
+        <p className={t('bl8')}>
+          לעבודת בניית האתר עצמה:{' '}
+          <Link href="/services/web-development">בניית אתרים</Link>
+          {' '}ו{' '}
+          <Link href="/services/web-development">בניית אתר תדמית</Link>
+          .
+        </p>
+        {posts.length === 0 ? (
+          <div className={t('emp8')}>
+            <h2>אין פוסטים זמינים כרגע</h2>
+            <p>בקרוב נוסיף תוכן מעניין לבלוג שלנו</p>
+          </div>
+        ) : (
+          <>
+            <p className={t('cnt8')}>
+              מציג {fromPost}–{toPost} מתוך {pagination.total} מאמרים
+            </p>
+            <div className={t('mg7 bg8')}>
+              {posts.map((post, i) => (
+                <BlogCard key={post.id} post={post} index={i} />
+              ))}
+            </div>
+            {showPagination && (
+              <nav className={t('pg8')} aria-label="ניווט בין עמודי הבלוג">
+                {pagination.page > 1 ? (
+                  <Link href={blogHref(pagination.page - 1)}>הקודם</Link>
+                ) : (
+                  <span className={t('dis8')}>הקודם</span>
                 )}
-              </>
+                {pageNumbers.map((item, index) =>
+                  item === 'ellipsis' ? (
+                    <span key={`ellipsis-${index}`} className={t('el8')} aria-hidden="true">
+                      …
+                    </span>
+                  ) : (
+                    <Link
+                      key={item}
+                      href={blogHref(item)}
+                      aria-current={item === pagination.page ? 'page' : undefined}
+                      className={item === pagination.page ? t('on8') : undefined}
+                    >
+                      {item}
+                    </Link>
+                  )
+                )}
+                {pagination.page < pagination.pages ? (
+                  <Link href={blogHref(pagination.page + 1)}>הבא</Link>
+                ) : (
+                  <span className={t('dis8')}>הבא</span>
+                )}
+              </nav>
             )}
-          </div>
-
-          <div className="lg:col-span-1">
-            <BlogNewsletterForm />
-          </div>
-        </div>
-      </div>
+          </>
+        )}
+        <BlogNewsletterForm />
+      </Band>
     </div>
   );
 }

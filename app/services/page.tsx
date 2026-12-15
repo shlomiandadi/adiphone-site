@@ -1,9 +1,5 @@
-'use client';
-
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { FaSearch, FaWordpress, FaShoppingCart, FaMobileAlt, FaPaintBrush, FaBullhorn, FaChartLine, FaCode, FaBrain, FaCloud, FaRobot, FaAddressCard, FaMapMarkerAlt, FaCogs, FaUsers } from 'react-icons/fa';
 import { AGENCY_PROVIDER, SERVICES_HUB_ITEMS, buildServiceJsonLd } from '../../lib/service-schema';
 import { absoluteUrl } from '../../lib/seo';
@@ -11,26 +7,9 @@ import { CITY_SERVICE_AREAS } from '../../lib/service-areas';
 import Hero3D from '../components/hero3d/Hero3D';
 import ServiceCtaBanner from '../components/ServiceCtaBanner';
 import WebDevNicheHub from '../components/WebDevNicheHub';
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5 }
-};
-
-const staggerChildren = {
-  animate: {
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
-
-const iconAnimation = {
-  initial: { scale: 0.8, opacity: 0 },
-  animate: { scale: 1, opacity: 1 },
-  transition: { duration: 0.3 }
-};
+import { t } from '../t8/cx';
+import { pad2 } from '../t8/ui';
+import { Band, BandHead } from '../t8/inner';
 
 export default function ServicesPage() {
   const services = [
@@ -240,7 +219,7 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+    <div className={t('tpl')}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hubServiceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hubCatalogSchema) }} />
       <Hero3D
@@ -251,90 +230,51 @@ export default function ServicesPage() {
         ctas={[{ href: '/contact', label: 'צרו קשר' }]}
       />
 
-      {/* Services Grid */}
-      <div data-reveal className="container mx-auto px-4 py-16">
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          variants={staggerChildren}
-          initial="initial"
-          animate="animate"
-        >
+      {/* Services list */}
+      <Band tone="wt" sheet>
+        <div className={t('rows7 svl8')}>
           {services.map((service, index) => (
-            <motion.div
-              key={index}
-              variants={fadeInUp}
-              data-tilt
-              className="group relative bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
-            >
-              <Link href={service.link} className="block">
-                <div className="relative h-48">
-                  <Image
-                    src={service.image}
-                    alt={service.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <motion.div
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.3 }}
-                      className="bg-gray-50 dark:bg-gray-700 p-3 rounded-lg"
-                    >
-                      {service.icon}
-                    </motion.div>
-                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-                      {service.title}
-                    </h3>
-                  </div>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4">
-                    {service.description}
-                  </p>
-                  <ul className="space-y-2">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center text-gray-600 dark:text-gray-400">
-                        <span className="mr-2">•</span>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Link>
-            </motion.div>
+            <Link key={index} href={service.link} className={t('r7')}>
+              <span className={t('no')} aria-hidden="true">
+                {pad2(index + 1)}
+              </span>
+              <h3>{service.title}</h3>
+              <div className={t('dd')}>
+                <p>{service.description}</p>
+                <ul className={t('sl svf8')}>
+                  {service.features.map((feature, idx) => (
+                    <li key={idx}>{feature}</li>
+                  ))}
+                </ul>
+              </div>
+              <span className={t('go')} aria-hidden="true">
+                ←
+              </span>
+            </Link>
           ))}
-        </motion.div>
-      </div>
+        </div>
+      </Band>
 
       <WebDevNicheHub />
 
-      <section data-reveal className="container mx-auto px-4 pb-16">
-        <h2 className="text-3xl font-bold text-center mb-4 text-gray-900 dark:text-white">בניית אתרים לפי אזור</h2>
-        <p className="text-center text-gray-600 dark:text-gray-300 mb-8">
-          עמוד ייעודי לכל אזור שירות – בלי לחפש בתפריט העליון.
-        </p>
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <Band tone="dk">
+        <BandHead title="בניית אתרים לפי אזור" side="עמוד ייעודי לכל אזור שירות – בלי לחפש בתפריט העליון." />
+        <ul className={t('ar8')}>
           {CITY_SERVICE_AREAS.map((city) => (
             <li key={city.href}>
-              <Link
-                href={city.href}
-                className="block rounded-xl border border-gray-100 bg-white p-5 text-right shadow-sm transition-colors hover:border-blue-200 hover:bg-blue-50 dark:border-gray-700 dark:bg-gray-800"
-              >
-                <span className="font-semibold text-blue-700 underline dark:text-blue-400">{city.name}</span>
-                <span className="mt-2 block text-sm text-gray-600 dark:text-gray-300">{city.blurb}</span>
+              <Link href={city.href}>
+                <span className={t('an8')}>{city.name}</span>
+                <span className={t('ab8')}>{city.blurb}</span>
               </Link>
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-center text-lg text-gray-700 dark:text-gray-300">
-          <Link href="/services/aeo-geo" className="font-semibold text-blue-700 underline">
+        <p className={t('more8')}>
+          <Link href="/services/aeo-geo" className={t('btn o')}>
             הופעה בתשובות של ChatGPT ו-Gemini
           </Link>
         </p>
-      </section>
+      </Band>
 
       <ServiceCtaBanner serviceKey="services" />
     </div>

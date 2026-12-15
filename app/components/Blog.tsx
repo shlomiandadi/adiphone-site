@@ -15,7 +15,7 @@ interface BlogPost {
   slug: string;
   published: boolean;
   authorName: string;
-  authorEmail: string;
+  authorEmail?: string;
   views: number;
   likes: number;
   metaTitle: string;

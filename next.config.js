@@ -48,6 +48,9 @@ const nextConfig = {
   },
   compiler: {
     styledComponents: true,
+    // Production builds ship no console.log/info/warn/debug (browser or server).
+    // console.error stays so real failures still reach the Netlify function logs.
+    removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error'] } : false,
   },
   reactStrictMode: true,
   distDir: '.next',
@@ -58,6 +61,7 @@ const nextConfig = {
     ignoreDuringBuilds: false,
   },
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   staticPageGenerationTimeout: 120,
   // Cache policy is path-scoped on purpose. A /:path* rule would also match
   // /netlify-prerender-function and can re-attach year-long CDN cache to the
@@ -76,6 +80,10 @@ const nextConfig = {
     const documentSecurity = [
       { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
       { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+      { key: 'X-Frame-Options', value: 'DENY' },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
       {
         key: 'Content-Security-Policy-Report-Only',
         value:

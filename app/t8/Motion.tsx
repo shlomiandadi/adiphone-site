@@ -34,6 +34,16 @@ function run(signal: AbortSignal): () => void {
   };
   const home = Boolean($('t8-hero'));
 
+  // endless decorative animations rest while their section is off screen (smooth scrolling on phones)
+  {
+    const zones = all('main > section, main > div > section, .t8-hz, .t8-zs, .t8-hero, footer');
+    const rest = io(
+      (entries) => entries.forEach((e) => (e.target as HTMLElement).classList.toggle(C('off'), !e.isIntersecting)),
+      { rootMargin: '200px 0px' }
+    );
+    zones.forEach((z) => rest.observe(z));
+  }
+
   // reading progress + thumb bar on inner pages
   const sbar = $('t8-sbar');
   const tpb = one<HTMLElement>('.toc6 .pb i');

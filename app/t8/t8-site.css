@@ -797,3 +797,23 @@ main#main-content {
     padding-left: 72px;
   }
 }
+
+/* ---- smooth scrolling on phones ---- */
+/* no vertical snapping: it pulled the page to the hero / reviews and felt stuck */
+@media (max-width: 1199.98px) {
+  html.t8-js,
+  html.t8-js:not(.t8-v8) {
+    scroll-snap-type: none !important;
+  }
+  /* radar dots animated box-shadow (repaint every frame); keep them static on phones */
+  .t8-js .t8-radar .t8-pt6 i {
+    animation: none !important;
+  }
+}
+/* endless animations pause while their section is off screen */
+.t8-off,
+.t8-off *,
+.t8-off *::before,
+.t8-off *::after {
+  animation-play-state: paused !important;
+}

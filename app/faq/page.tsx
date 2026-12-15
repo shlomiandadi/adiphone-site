@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import FaqAccordion from '../components/FaqAccordion';
 import {
   FAQ_TOTAL,
@@ -11,6 +10,8 @@ import { DEFAULT_OG_IMAGE } from '../../lib/seo';
 import { t } from '../t8/cx';
 import Hero3D from '../components/hero3d/Hero3D';
 import { faqStageHtml } from '../components/hero3d/stages';
+import { Band, BandHead } from '../t8/inner';
+import FaqTopics from './FaqTopics';
 
 export const dynamic = 'force-static';
 export const revalidate = false;
@@ -49,7 +50,22 @@ export default function FaqIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <Hero3D theme="faq" title="שאלות נפוצות" stageHtml={faqStageHtml(FAQ_TOTAL)}>
+      <Hero3D
+        theme="faq"
+        title="שאלות נפוצות"
+        eyebrow={`${topics.length} נושאים`}
+        stageHtml={faqStageHtml(FAQ_TOTAL)}
+        ctas={[
+          { href: '/contact', label: 'ייעוץ חינם' },
+          { href: '#topics', label: 'לנושאים', variant: 'secondary' },
+        ]}
+        facts={[
+          { value: String(FAQ_TOTAL), label: 'שאלות ותשובות' },
+          { value: String(topics.length), label: 'נושאים' },
+          { value: 'עברית', label: 'כל התשובות' },
+        ]}
+        marquee={topics.slice(0, 10).map((tp) => tp.titleHe)}
+      >
         <p className={t('fqd8')}>
           ריכזנו כאן {FAQ_TOTAL} שאלות ותשובות על בניית אתרים, קידום בגוגל, קמפיינים ממומנים,
           בינה מלאכותית, מחירים ואמון. בחרו נושא כדי לקרוא את כל התשובות בעברית.
@@ -59,29 +75,29 @@ export default function FaqIndexPage() {
         </p>
       </Hero3D>
 
-      <section className={t('zs wt sheet')} aria-label="שאלות נבחרות">
-        <div className={t('w')}>
-          <div className={t('fqh8')}>
-            <h2>שאלות נבחרות</h2>
-            <p>כמה תשובות קצרות שחוזרות הרבה. את כל השאלות לפי נושא תמצאו בכרטיסים למטה.</p>
+      <Band tone="wt" sheet id="topics">
+        <div className={t('zh rz')}>
+          <div className={t('ix')} aria-hidden="true">
+            01
           </div>
-          <FaqAccordion items={featured} />
+          <div className={t('hb')}>
+            <div className={t('kk')}>בחרו נושא</div>
+            <p className={t('h2x')}>{topics.length} נושאים</p>
+          </div>
+          <div className={t('side')}>{FAQ_TOTAL} שאלות בחמש קבוצות. מצביעים על נושא ורואים כמה שאלות יש בו.</div>
         </div>
-      </section>
+        <FaqTopics topics={topics} total={FAQ_TOTAL} />
+      </Band>
 
-      <section className={t('zs mi')} aria-label="נושאי שאלות נפוצות">
-        <div className={t('w')}>
-          <div className={t('g8 g8-3 fqt8')}>
-            {topics.map((topic) => (
-              <Link key={topic.topic} href={`/faq/${topic.topic}`} className={t('c6 fqc8')}>
-                <h2>{topic.titleHe}</h2>
-                <p>{topic.descriptionHe}</p>
-                <span className={t('fqn8')}>{topic.count} שאלות</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Band tone="mi">
+        <BandHead
+          index={2}
+          kicker="הכי נשאלות"
+          title="שאלות נבחרות"
+          side="כמה תשובות קצרות שחוזרות הרבה. את כל השאלות לפי נושא תמצאו למעלה."
+        />
+        <FaqAccordion items={featured} />
+      </Band>
     </div>
   );
 }

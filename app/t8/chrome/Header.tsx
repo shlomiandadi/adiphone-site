@@ -8,6 +8,7 @@ import { withRequiredHeaderMenu } from '../../../lib/cms/headerMenu';
 import { whatsappHrefForPath } from '../../../lib/whatsapp';
 import { PHONE_DISPLAY, PHONE_TEL, PRICING_PACKAGES } from '../../../lib/pricing';
 import { t } from '../cx';
+import HeaderSearch from './HeaderSearch';
 
 type SubItem = NonNullable<NavigationItem['submenu']>[number];
 export type MegaProject = { name: string; slug: string; image: string | null; width?: number; height?: number };
@@ -236,6 +237,7 @@ export default function Header({ items, featured }: { items?: NavigationItem[] |
             })}
           </nav>
           <div className={t('act')}>
+            <HeaderSearch items={navItems} />
             <a className={t('tel')} href={`tel:${PHONE_TEL}`} data-cta="true">
               {PHONE_DISPLAY}
             </a>

@@ -603,3 +603,71 @@ main#main-content {
   transform: none;
   animation: none;
 }
+
+/* header search (kept from the previous header; desktop >= 1280px like before) */
+.t8-srch {
+  position: relative;
+  display: none;
+}
+@media (min-width: 1280px) {
+  .t8-srch {
+    display: block;
+  }
+}
+.t8-srch form {
+  position: relative;
+}
+.t8-srch input {
+  width: 128px;
+  height: 36px;
+  padding: 0 34px 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+.t8-srch input::placeholder {
+  color: #B9C4D6;
+}
+.t8-srch input:focus {
+  outline: none;
+  background: #fff;
+  color: #03173A;
+  border-color: #1F4FE0;
+}
+.t8-srch button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #B9C4D6;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.t8-srch button svg {
+  width: 16px;
+  height: 16px;
+}
+.t8-srch-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 288px;
+  background: #fff;
+  color: #03173A;
+  border-radius: 12px;
+  border: 1px solid #D3DAE5;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  z-index: 101;
+}
+@media (min-width: 1536px) {
+  .t8-srch input {
+    width: 160px;
+  }
+}

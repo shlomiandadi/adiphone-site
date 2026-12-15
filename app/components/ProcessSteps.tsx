@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-export const defaultSteps = [
+const defaultSteps = [
   {
     title: "פגישת ייעוץ",
     description: "נפגש לשיחת היכרות ונבין את הצרכים והמטרות של העסק שלך"

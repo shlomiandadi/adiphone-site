@@ -28,7 +28,7 @@ export default function ServiceAreas({
       <div className="container mx-auto px-4">
         <h2 className="mb-4 text-center text-3xl font-bold dark:text-white">{heading}</h2>
         <p className="mb-10 text-center text-gray-600 dark:text-gray-300">
-          בניית אתרים לעסקים בשרון, בחוף הכרמל ובצפון: עמוד ייעודי לכל אזור.
+          בניית אתרים לעסקים בשרון, בחוף הכרמל ובצפון — עמוד ייעודי לכל אזור.
         </p>
         <ul className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-5">
           {CITY_SERVICE_AREAS.map((city) => (

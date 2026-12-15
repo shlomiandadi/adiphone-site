@@ -730,3 +730,5 @@ a.t8-pfc8:hover, .t8-pfl8:hover .t8-pfc8 { border-color: var(--cyan); transform:
   html.t8-js:not(.t8-v8) body .t8-track > .t8-case:not(.t8-idx) > .t8-media { flex: 1; min-width: 0; }
   html.t8-js:not(.t8-v8) body .t8-track > .t8-case:not(.t8-idx) > .t8-media .t8-fr:not(.t8-ph) img { aspect-ratio: 3 / 2; width: 100%; height: auto; }
 }
+/* home hero: the full-screen project reveal was removed, so the hero is no longer pinned */
+@media (min-width: 1200px) { html.t8-js:not(.t8-v8) body .t8-hero { height: auto; } html.t8-js:not(.t8-v8) body .t8-hero .t8-stick { position: relative; } }

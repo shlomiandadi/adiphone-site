@@ -88,10 +88,8 @@ function Hero({ projects }: { projects: ShowcaseProject[] }) {
   const wallSrc = withImages.filter((p) => !PHONE_SLUGS.has(p.slug));
   const wall = wallSrc.length ? Array.from({ length: 15 }, (_, i) => wallSrc[i % wallSrc.length]) : [];
   const cols = [wall.slice(0, 5), wall.slice(5, 10), wall.slice(10, 15)];
-  const featured = withImages.find((p) => !PHONE_SLUGS.has(p.slug)) || withImages[0];
   const landing = PRICING_PACKAGES.find((p) => p.id === 'landing')!;
   const brochure = PRICING_PACKAGES.find((p) => p.id === 'brochure')!;
-  const [fName, fSub] = featured ? splitName(featured.name) : ['', null];
   return (
     <section className={t('hero')} id="t8-hero" aria-labelledby="t8-h1">
       <div className={t('stick')}>
@@ -162,23 +160,6 @@ function Hero({ projects }: { projects: ShowcaseProject[] }) {
             </span>
           </a>
         </div>
-        {featured ? (
-          <div className={t('reveal')} id="t8-rvl">
-            <img src={shot(featured, 1600) || ''} alt="" loading="lazy" decoding="async" width={1600} height={1067} />
-            <div className={t('rc')}>
-              <div>
-                <div className={t('num')}>
-                  <bdi dir="ltr">01 / {pad2(Math.min(4, withImages.length))}</bdi>
-                </div>
-                <p className={t('hx3')}>{fName}</p>
-                {fSub ? <p>{fSub}</p> : null}
-              </div>
-              <Link className={t('btn wh')} href={`/portfolio/${featured.slug}`} prefetch={false}>
-                לצפייה בפרויקט <Arrow />
-              </Link>
-            </div>
-          </div>
-        ) : null}
         <div className={t('hint')} aria-hidden="true">
           <i />
           גלול למטה

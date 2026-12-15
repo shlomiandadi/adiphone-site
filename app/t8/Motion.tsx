@@ -348,9 +348,10 @@ function run(signal: AbortSignal): () => void {
   const frame = () => {
     ticking = false;
     const vh = innerHeight;
-    if (!mobile && hero && wall && txt && rvl) {
+    if (!mobile && hero && wall && txt) {
       const r = hero.getBoundingClientRect();
-      const p = clamp(-r.top / (r.height - vh));
+      // hero is no longer pinned: progress runs while it scrolls out of view
+      const p = clamp(-r.top / Math.max(r.height, vh));
       txt.style.transform = `translate3d(0,${-p * 220}px,0)`;
       txt.style.opacity = String(1 - clamp(p * 2.2));
       const ry = -26 + mx * 6 + p * 26;
@@ -358,9 +359,9 @@ function run(signal: AbortSignal): () => void {
       wall.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${-10 + p * 10}deg) scale(${1 + p * 0.9})`;
       wall.style.opacity = String(1 - clamp((p - 0.35) * 2.4));
       const qq = ease(clamp((p - 0.22) / 0.6));
-      rvl.style.opacity = String(clamp((p - 0.18) * 6));
-      rvl.style.transform = `scale(${0.28 + 0.72 * qq})`;
-      rvl.style.borderRadius = `${28 * (1 - qq)}px`;
+      if (rvl) rvl.style.opacity = String(clamp((p - 0.18) * 6));
+      if (rvl) rvl.style.transform = `scale(${0.28 + 0.72 * qq})`;
+      if (rvl) rvl.style.borderRadius = `${28 * (1 - qq)}px`;
       if (rc) rc.style.opacity = String(clamp((p - 0.78) * 6));
       heroP = p;
     }

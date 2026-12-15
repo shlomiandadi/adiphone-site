@@ -51,7 +51,7 @@ export default function FloatingButtons() {
     setMounted(true);
     chatOpenedAtRef.current = Date.now();
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+      setIsMobile(window.innerWidth < 1200);
     };
     
     checkMobile();
@@ -207,12 +207,10 @@ export default function FloatingButtons() {
   if (isMobile) {
     return (
       <>
-        {/* Spacer so page content / footer clear the existing mobile CRO bar */}
-        <div className="h-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:hidden" aria-hidden="true" />
         
         {/* Chatbot Panel */}
         {chatbotOpen && (
-          <div className="fixed inset-0 z-[99999] flex items-end justify-end p-4 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:hidden">
+          <div className="fixed inset-0 z-[99999] flex items-end justify-end p-4 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] ">
             <div 
               className="absolute inset-0 bg-black bg-opacity-50"
               onClick={() => setChatbotOpen(false)}
@@ -268,7 +266,7 @@ export default function FloatingButtons() {
 
         {/* Accessibility Panel */}
         {accessibilityOpen && (
-          <div className="fixed inset-0 z-[99999] flex items-end justify-end p-4 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:hidden">
+          <div className="fixed inset-0 z-[99999] flex items-end justify-end p-4 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] ">
             <div 
               className="absolute inset-0 bg-black bg-opacity-50"
               onClick={() => setAccessibilityOpen(false)}
@@ -404,7 +402,7 @@ export default function FloatingButtons() {
             Hidden until cookie consent so they do not overlap the first-visit cookie banner. */}
         {cookieSettled && (
         <div
-          className="fixed left-3 z-[99998] flex flex-col gap-2 md:hidden"
+          className="fixed left-3 z-[99998] flex flex-col gap-2"
           style={{ bottom: 'calc(4.75rem + env(safe-area-inset-bottom, 0px) + 0.75rem)' }}
         >
           <button
@@ -429,9 +427,9 @@ export default function FloatingButtons() {
         <nav
           aria-label="פעולות יצירת קשר"
           data-cta-location="floating"
-          className="sc-tbar md:hidden"
+          className="t8-mbar"
         >
-          <Link href="/contact#contact-form" prefetch={false} data-cta="true" className="sc-tbar__main" aria-label="ייעוץ חינם, מעבר לטופס">
+          <Link href="/contact#contact-form" prefetch={false} data-cta="true" className="t8-c" aria-label="ייעוץ חינם, מעבר לטופס">
             ייעוץ חינם
           </Link>
           <Link href="tel:0509159951" prefetch={false} data-cta="true" aria-label="התקשרו: 050-9159951">
@@ -448,7 +446,7 @@ export default function FloatingButtons() {
           </Link>
           <button
             type="button"
-            className="sc-tbar__ax"
+            className="t8-ax"
             onClick={() => setAccessibilityOpen(!accessibilityOpen)}
             aria-label="פתח הגדרות נגישות"
             aria-expanded={accessibilityOpen}

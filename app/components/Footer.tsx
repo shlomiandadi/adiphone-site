@@ -15,7 +15,7 @@ import {
 } from '../../lib/cms/footerData';
 import { isPublishedSocialIcon, SOCIAL_LABELS, type SocialNetworkId } from '../../lib/social';
 import { isolateLatinPhrases } from '../../lib/bidi';
-import BrandLogo from './BrandLogo';
+import { t } from '../t8/cx';
 import BusinessDetails from './BusinessDetails';
 import { SocialIconLink } from './SocialLinks';
 
@@ -27,37 +27,36 @@ const DETAIL_ICON_IDS = {
 
 function DetailRow({ link }: { link: FooterLinkView }) {
   const iconId = DETAIL_ICON_IDS[link.icon as keyof typeof DETAIL_ICON_IDS];
-  const content = (
-    <>
+  return (
+    <li className={t('fd')}>
       {iconId ? (
-        <svg className="ml-2 h-4 w-4 shrink-0" aria-hidden="true">
+        <svg aria-hidden="true">
           <use href={`/images/tech-sprite.svg#${iconId}`} />
         </svg>
       ) : null}
       {link.url ? (
         <a
           href={link.url}
-          className="hover:text-white transition-colors"
           aria-label={link.url.startsWith('mailto:') ? `שליחת דוא״ל אל ${link.title}` : undefined}
+          dir={link.icon === 'phone' ? 'ltr' : undefined}
         >
           {link.title}
         </a>
       ) : (
         <span>{link.title}</span>
       )}
-    </>
+    </li>
   );
-  return <p className="flex items-center">{content}</p>;
 }
 
-function LinkColumn({ title, links, services }: { title: string; links: FooterLinkView[]; services?: boolean }) {
+function LinkColumn({ title, links }: { title: string; links: FooterLinkView[] }) {
   return (
-    <div>
-      <h3 className="text-xl font-bold mb-4">{title}</h3>
-      <ul className={services ? 'space-y-2 columns-1' : 'space-y-2'}>
+    <div className={t('cl')}>
+      <h3 className={t('hx4')}>{title}</h3>
+      <ul>
         {links.map((link) => (
           <li key={link.id || `${link.title}-${link.url}`}>
-            <Link href={link.url || '/'} prefetch={false} className="text-gray-400 hover:text-white transition-colors">
+            <Link href={link.url || '/'} prefetch={false}>
               {isolateLatinPhrases(link.title)}
             </Link>
           </li>
@@ -73,14 +72,14 @@ function ContactColumn({ title, links }: { title: string; links: FooterLinkView[
     (link) => link.icon && link.icon in SOCIAL_LABELS && isPublishedSocialIcon(link.icon)
   );
   return (
-    <div>
-      <h3 className="text-xl font-bold mb-4">{title}</h3>
-      <div className="mt-8 space-y-2">
+    <div className={t('cl')}>
+      <h3 className={t('hx4')}>{title}</h3>
+      <ul>
         {details.map((link) => (
           <DetailRow key={link.id || `${link.icon}-${link.title}`} link={link} />
         ))}
-      </div>
-      <nav aria-label="רשתות חברתיות" className="mt-4 flex flex-wrap items-center gap-1">
+      </ul>
+      <nav aria-label="רשתות חברתיות" className={t('soc')}>
         {socials.map((link) => {
           const icon = link.icon as SocialNetworkId;
           const label = SOCIAL_LABELS[icon] || link.title;
@@ -101,40 +100,40 @@ function ContactColumn({ title, links }: { title: string; links: FooterLinkView[
 
 function FooterMarkup({ data }: { data: FooterView }) {
   return (
-    <footer className="sc-ft bg-gray-900 text-white" data-cta-location="footer">
-      <div className="sc-ft__talk">
-        <p className="sc-ft__big" data-fold="talk">בואו נדבר</p>
-        <Link href="/contact" prefetch={false} className="sc-ft__circ" data-magnetic data-cta="true">
-          ייעוץ חינם
-          <span aria-hidden="true">←</span>
-        </Link>
-      </div>
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-          <div>
-            <Link href="/" prefetch={false} className="mb-4 inline-block">
-              <BrandLogo height={40} loading="lazy" />
+    <footer className={t('ft pg')} data-cta-location="footer">
+      <div className={t('light')} aria-hidden="true" />
+      <div className={t('w')}>
+        <div className={t('talk')}>
+          <p className={t('big')}>בואו נדבר</p>
+          <Link href="/contact" prefetch={false} className={t('circ mag')} data-cta="true">
+            ייעוץ חינם
+            <span className={t('ar')} aria-hidden="true">←</span>
+          </Link>
+        </div>
+        <div className={t('ftop')}>
+          <div className={t('brand')}>
+            <Link href="/" prefetch={false} aria-label="Top Webstack, לעמוד הבית">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/logo-horizontal-transparent.svg" alt="Top Webstack" width={174} height={38} loading="lazy" />
             </Link>
-            <h3 className="text-xl font-bold mb-4">{data.name}</h3>
-            <p className="text-gray-400">{data.description}</p>
+            <p className={t('hx4 nm')}>{data.name}</p>
+            <p>{data.description}</p>
           </div>
           {data.columns.map((column) =>
             column.kind === 'contact' ? (
               <ContactColumn key={column.id || column.title} title={column.title} links={column.links} />
             ) : (
-              <LinkColumn
-                key={column.id || column.title}
-                title={column.title}
-                links={column.links}
-                services={column.kind === 'services'}
-              />
+              <LinkColumn key={column.id || column.title} title={column.title} links={column.links} />
             )
           )}
         </div>
-        <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
-          <p>Top Webstack (טופ ווב סטאק)</p>
-          <BusinessDetails variant="footer" />
-          <p className="mt-4">{footerCopyrightLine(data.copyrightText)}</p>
+        <div className={t('fbot')}>
+          <div>
+            <span>Top Webstack (טופ ווב סטאק)</span> <span>{footerCopyrightLine(data.copyrightText)}</span>
+          </div>
+          <div className={t('bd')}>
+            <BusinessDetails variant="footer" />
+          </div>
         </div>
       </div>
     </footer>

@@ -1,30 +1,11 @@
 import type { Metadata } from 'next';
-import dynamic from 'next/dynamic';
-import Services from './components/Services';
-import ServiceAreas from './components/ServiceAreas';
-import WebDevNicheHub from './components/WebDevNicheHub';
-import Team from './components/Team';
-import Contact from './components/Contact';
-import Technologies from './components/Technologies';
 import HomeSchema from './components/HomeSchema';
-import FeaturedHomePosts from './components/FeaturedHomePosts';
 import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
 import { applyHardcodedPageMetadata, DEFAULT_OG_IMAGE } from '../lib/seo';
-import KineticMarquee from './components/home-editorial/KineticMarquee';
-import SolutionSelector from './components/home-editorial/SolutionSelector';
-import EditorialEffects from './components/home-editorial/EditorialEffects';
-import { grotesk } from './components/home-editorial/fonts';
-import './components/home-editorial/home-editorial.css';
-import './components/showcase/home-showcase.css';
-import ShowcaseHero from './components/showcase/ShowcaseHero';
-import ProjectsGallery from './components/showcase/ProjectsGallery';
-import ReviewsShowcase from './components/showcase/ReviewsShowcase';
-import ProcessShowcase from './components/showcase/ProcessShowcase';
-import ShowcaseMotion from './components/showcase/ShowcaseMotion';
 import { getShowcaseProjects } from './components/showcase/data';
-
-const HomeFAQ = dynamic(() => import('./components/HomeFAQ'));
-const Blog = dynamic(() => import('./components/Blog'));
+import { getPublishedPostsPage } from '../lib/posts';
+import { FAQ_TOTAL } from '../lib/faq';
+import Home8, { type HomePost } from './t8/home/Home';
 
 const HOME_TITLE =
   'בניית אתרים וקידום אורגני (SEO/AEO/GEO) לעסקים | Top Webstack';
@@ -61,67 +42,22 @@ export async function generateMetadata() {
   return applyHardcodedPageMetadata('/', merged);
 }
 
+async function getHomePosts(): Promise<HomePost[]> {
+  try {
+    const { posts } = await getPublishedPostsPage(1, 3);
+    return (posts as HomePost[]).slice(0, 3);
+  } catch {
+    return [];
+  }
+}
+
 export default async function Home() {
-  const projects = await getShowcaseProjects();
+  const [projects, posts] = await Promise.all([getShowcaseProjects(), getHomePosts()]);
   return (
     <>
       <SeoAgentPageExtras path="/" />
       <HomeSchema />
-      <div className={`tws-home sc-home ${grotesk.variable}`}>
-        <EditorialEffects />
-        <ShowcaseMotion />
-        <ShowcaseHero
-          projects={projects}
-          eyebrow="WEB ARCHITECTURE · SEO & GEO ENGINE"
-          titleLines={['בניית וקידום ', 'אתרים לעסקים ', '– Top Webstack']}
-          extraHeading="סוכנות דיגיטל מפרדס חנה"
-          subtitle="אנחנו מספקים לעסקים בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI"
-          readyLabel="מוכן ביום אחד"
-          ctas={[
-            { href: '/contact', label: 'צור קשר' },
-            { href: '#solutions', label: 'מה העסק שלך צריך?', variant: 'secondary' },
-          ]}
-        />
-
-        <KineticMarquee />
-
-        <ProjectsGallery projects={projects} />
-
-        <ReviewsShowcase />
-
-        <Services />
-
-        <SolutionSelector />
-
-        <ProcessShowcase />
-
-        <div className="tws-legacy">
-          <WebDevNicheHub />
-
-          <ServiceAreas includeExtraServices />
-
-          <section data-reveal>
-            <Team />
-          </section>
-
-          <section data-reveal>
-            <Technologies />
-          </section>
-
-          <section data-reveal>
-            <HomeFAQ />
-          </section>
-
-          <section data-reveal>
-            <FeaturedHomePosts />
-            <Blog />
-          </section>
-
-          <section data-reveal>
-            <Contact />
-          </section>
-        </div>
-      </div>
+      <Home8 projects={projects} posts={posts} faqCount={FAQ_TOTAL} />
     </>
   );
 }

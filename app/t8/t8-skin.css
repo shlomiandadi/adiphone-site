@@ -1,0 +1,238 @@
+/* Fallback 8.1 skin for inner pages that keep their own JSX (service pages, area pages, FAQ topics...).
+   Ported from the earlier inner-page skin; rebuilt templates carry .t8-tpl and are excluded. */
+:root{--sc-blue:#1f4fe0;--sc-cyan:#35c6f4;--sc-ease:cubic-bezier(0.16,0.84,0.2,1);--sc-ink:#030915;--sc-line:rgba(255,255,255,0.13);--sc-mist:#f2f4f7;--sc-mut:#a9b4c8;--sc-navy:#03173a}
+/* Showcase 5: inner pages. Every inner page renders <div.page-offset> right before <main>, the homepage does not,
+   so `.page-offset ~ #main-content:not(:has(.t8-tpl))` scopes this to inner pages without JS. Content and markup are untouched:
+   this only re-skins the shared hero (Hero3D), the breadcrumb band, legal headers, sections, cards, buttons and forms. */
+
+/* ---------- body: light editorial sections like the prototype (white / mist, navy type, blue accents) ---------- */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) { color: #0b1630; background: #fff; overflow-x: clip; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .bg-gray-50,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .bg-slate-50,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .bg-gray-100 { background-color: var(--sc-mist) !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .bg-blue-50,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .bg-sky-50,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .bg-indigo-50 { background-color: #eef3ff !important; }
+
+/* headings */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) :is(section, article, div) > h2:not(.t8-hz h2),
+.page-offset ~ #main-content:not(:has(.t8-tpl)) h2.text-3xl,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) h2.text-4xl {
+  font-weight: 900 !important;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) h2.text-3xl,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) h2.text-4xl { font-size: clamp(2rem, 3.8vw, 3.4rem) !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) h2:not([class*='text-white']):not(.t8-hz h2) { color: var(--sc-navy); }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) h3.text-xl,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) h3.text-2xl { font-weight: 800 !important; letter-spacing: -0.015em; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section.py-16,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section.py-20,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section.py-12 { padding-top: clamp(4rem, 8vw, 7rem) !important; padding-bottom: clamp(4rem, 8vw, 7rem) !important; }
+
+/* accents: one action blue, no purple / neon */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .text-blue-500,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .text-blue-600,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .text-blue-700,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .text-indigo-600,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .text-purple-600 { color: var(--sc-blue) !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .text-blue-800,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .text-blue-900 { color: var(--sc-navy) !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .text-gray-600 { color: #4a5873 !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .border-blue-600,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .border-blue-500 { border-color: var(--sc-blue) !important; }
+
+/* cards: flat, hairline border, big radius (prototype .cx / .mini) */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) :is(.shadow, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl):not(a):not(button):not(input):not(.t8-hz *) {
+  box-shadow: none !important;
+  border: 1px solid #dce2eb;
+  border-radius: 20px !important;
+  transition: transform 0.5s var(--sc-ease), border-color 0.3s;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) :is(.hover\:shadow-xl, .hover\:shadow-2xl, .hover\:shadow-lg):hover {
+  border-color: var(--sc-blue) !important;
+  box-shadow: 0 24px 50px -24px rgba(3, 23, 58, 0.35) !important;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .bg-white.rounded-xl,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .bg-white.rounded-2xl { border-radius: 20px !important; }
+
+/* buttons: pills, navy primary */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) :is(a, button):is(.bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-purple-600) {
+  background: var(--sc-navy) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  font-weight: 700;
+  transition: background-color 0.25s, transform 0.45s var(--sc-ease);
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) :is(a, button):is(.bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-purple-600):hover { background: var(--sc-blue) !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) :is(a, button).bg-green-600 { border-radius: 999px !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) :is(a, button).bg-white.text-blue-600 { color: var(--sc-navy) !important; border-radius: 999px !important; }
+
+/* dark feature blocks (former blue / indigo / purple gradients) -> ink with the blue light */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) :is([class^='from-blue-6'], [class*=' from-blue-6'], [class^='from-blue-7'], [class*=' from-blue-7'], [class^='from-blue-8'], [class*=' from-blue-8'], [class^='from-blue-9'], [class*=' from-blue-9'], [class^='from-indigo-6'], [class*=' from-indigo-6'], [class^='from-indigo-7'], [class*=' from-indigo-7'], [class^='from-indigo-8'], [class*=' from-indigo-8'], [class^='from-purple-6'], [class*=' from-purple-6'], [class^='from-purple-7'], [class*=' from-purple-7'], [class^='from-purple-8'], [class*=' from-purple-8'], [class^='from-[#0'], [class*=' from-[#0']):not(.t8-hz) {
+  background-image:
+    radial-gradient(700px 500px at 10% 0%, rgba(31, 79, 224, 0.45), transparent 65%),
+    linear-gradient(var(--sc-navy), var(--sc-navy)) !important;
+  background-color: var(--sc-navy) !important;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .bg-blue-600:not(a):not(button),
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .bg-blue-700:not(a):not(button) { background-color: var(--sc-blue) !important; }
+
+/* text links inside running text */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) :is(p, li) > a:not([class*='bg-']):not([class*='rounded']) {
+  color: var(--sc-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .prose { --tw-prose-headings: var(--sc-navy); --tw-prose-links: var(--sc-blue); color: #26334f; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .prose h2 { font-weight: 900; letter-spacing: -0.025em; }
+
+/* forms (same fields and handlers, new look) */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) form :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']), select, textarea) {
+  border: 1.5px solid #c6cedb !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: #0b1630 !important;
+  min-height: 3.25rem;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) form :is(input, select, textarea):focus {
+  outline: none !important;
+  border-color: var(--sc-blue) !important;
+  box-shadow: 0 0 0 4px rgba(31, 79, 224, 0.15) !important;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) form button[type='submit']:not(:disabled) {
+  background: var(--sc-navy) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  min-height: 3.5rem;
+  font-weight: 800;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) form button[type='submit']:not(:disabled):hover { background: var(--sc-blue) !important; }
+
+/* focus */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) :is(a, button, summary):focus-visible { outline: 3px solid var(--sc-blue) !important; outline-offset: 3px; }
+
+/* ---------- motion: grid cards fold up into place as they scroll in (CSS only, no JS, skipped for reduced motion) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .page-offset ~ #main-content:not(:has(.t8-tpl)) section .grid > *,
+    .page-offset ~ #main-content:not(:has(.t8-tpl)) section > .container > h2,
+    .page-offset ~ #main-content:not(:has(.t8-tpl)) section > .container > .text-center:first-child {
+      animation: sc-inner-fold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+      transform-origin: 50% 0;
+    }
+  }
+}
+@keyframes sc-inner-fold {
+  from { opacity: 0.2; transform: perspective(1100px) rotateX(28deg) translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* headings inside dark blocks keep their light colour */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .text-white h2:not([class*='text-']),
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .text-white h3:not([class*='text-']) { color: inherit !important; }
+
+/* ---------- editorial rhythm: right-aligned section heads with a blue kicker line ---------- */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section > .container > h2.text-center,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section > .container > .text-center:first-child { text-align: right !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section > .container > .text-center:first-child > p { margin-right: 0 !important; margin-left: auto; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section > .container > h2::before,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section > .container > .text-center:first-child > h2::before,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .prose h2::before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-bottom: 1.1rem;
+  border-radius: 2px;
+  background: var(--sc-blue);
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .text-white h2::before { background: var(--sc-cyan); }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .container.max-w-3xl,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .container.max-w-4xl { max-width: 52rem; }
+
+/* flat cards instead of grey gradients */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) :is([class*='from-gray-50'], [class*='from-slate-50'], [class*='from-white']):not(section) {
+  background-image: none !important;
+  background-color: #f7f9fc !important;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section.bg-gray-50 :is([class*='from-gray-50'], .bg-white):not(section):not(input):not(select):not(textarea) { background-color: #fff !important; }
+
+/* ---------- article layout (service pages, blog posts): plain reading column + line TOC, like the prototype ---------- */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section:has(.prose) { background: #fff !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .flex-1 > .shadow-xl:has(.prose) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  animation: none !important;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .prose { font-size: 1.125rem; line-height: 1.85; max-width: 46rem; margin-inline: 0 auto; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .prose h2 { font-size: clamp(1.75rem, 2.6vw, 2.4rem); line-height: 1.15; margin-top: 3.5rem; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .prose h3 { color: var(--sc-navy); font-weight: 800; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .prose li::marker { color: var(--sc-blue); }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .prose strong { color: #0b1630; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) p.border-r-4 {
+  border-color: var(--sc-blue) !important;
+  border-radius: 12px !important;
+  background: #eef3ff !important;
+  font-size: 1.25rem !important;
+  color: #26334f !important;
+}
+/* table of contents: no box, numbered lines, sticky */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .sticky:has(> button) {
+  top: 110px !important;
+  width: 18rem !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  animation: none !important;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .sticky:has(> button) > button {
+  padding: 0 0 0.75rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em;
+  color: var(--sc-blue) !important;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .sticky:has(> button) a {
+  display: block;
+  padding: 0.6rem 0 !important;
+  border-bottom: 1px solid #e2e7ef;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #4a5873 !important;
+  font-size: 0.93rem;
+  text-decoration: none !important;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .sticky:has(> button) a:hover,
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .sticky:has(> button) a[aria-current],
+.page-offset ~ #main-content:not(:has(.t8-tpl)) .sticky:has(> button) a.font-semibold { color: var(--sc-navy) !important; font-weight: 800; }
+
+/* ---------- pages without the shared hero (faq, check, blog posts...): the section holding the H1 becomes the dark page head ---------- */
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section:has(h1):not(.t8-hz):not(:has(section)):not(:has(.prose)) {
+  background:
+    radial-gradient(900px 600px at 8% -10%, rgba(31, 79, 224, 0.42), transparent 65%),
+    var(--sc-ink) !important;
+  color: #fff;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem) !important;
+  padding-bottom: clamp(3.5rem, 7vw, 6rem) !important;
+  border-bottom: 1px solid var(--sc-line);
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section:has(h1):not(.t8-hz):not(:has(section)):not(:has(.prose)) h1 {
+  color: #fff !important;
+  font-size: clamp(2.6rem, 5.6vw, 5.2rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.035em;
+}
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section:has(h1):not(.t8-hz):not(:has(section)):not(:has(.prose)) :is(p, li, span):not([class*='bg-']) { color: #d2dae7 !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section:has(h1):not(.t8-hz):not(:has(section)):not(:has(.prose)) a:not([class*='bg-']) { color: var(--sc-cyan) !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section:has(h1):not(.t8-hz):not(:has(section)):not(:has(.prose)) :is(h2, h3) { color: #fff !important; }
+.page-offset ~ #main-content:not(:has(.t8-tpl)) section:has(h1):not(.t8-hz):not(:has(section)):not(:has(.prose)) h2::before { background: var(--sc-cyan); }

@@ -148,7 +148,7 @@ export default function ChatGptBusinessHubPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white" dir="rtl">
+    <div className="t8-tpl t8-cvp8" dir="rtl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -169,54 +169,54 @@ export default function ChatGptBusinessHubPage() {
           },
         ]}
       >
-        <p className="mt-4 max-w-2xl text-center text-sm text-white/85">
+        <p className="t8-sm8 t8-ctr8">
           {isolateLatinPhrases(
             'השירות בבטא אצל OpenAI, והזכאות תלויה בסוג העסק ובאישור שלהם. תביעת פרופיל לא מבטיחה ש-ChatGPT ימליץ עליכם יותר.'
           )}
         </p>
       </Hero3D>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <p className="mb-6 text-lg leading-relaxed text-gray-700">
+      <section className="t8-zs t8-wt t8-cv8 t8-sheet">
+        <div className="t8-w t8-nar8">
+          <p className="t8-p8">
             ChatGPT כבר מדבר על עסקים, מפנה לאתרים ומשווה בין מותגים. עד לאחרונה כמעט לא הייתה דרך לנהל
             את מה שמופיע שם. OpenAI פתחה בבטא את Business Hub — הלוח שבו תובעים את הפרופיל, מעדכנים
             פרטים ורואים נתוני Insights על אזכורים וקליקים.
           </p>
-          <p className="mb-6 text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8">
             לעסק ישראלי זה אומר דבר מעשי: אפשר לאמת בעלות, לכתוב תיאור בעברית, לקשר לאתר הקיים ולראות
             סיכומי אזכורים — בלי מנוי צוות ובלי חשבון מודעות. זה לא מחליף אתר ברור, טופס פנייה או מענה
             בוואטסאפ. זה שכבה שמנהלת איך העסק מוצג בתוך ChatGPT, לצד הערוצים שכבר עובדים אצלכם.
           </p>
-          <p className="text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8">
             ב-Top Webstack, אנחנו מלווים את ההקמה ואת הניהול השוטף — כולל אימות,
             כתיבת הפרופיל, בדיקות בעברית וחיבור ל
-            <Link href="/services/aeo-geo" className="text-blue-700 underline">
+            <Link href="/services/aeo-geo">
               אופטימיזציה של האתר לתשובות AI
             </Link>
             . השירות מיועד לעסק עם אתר, לא למי שמחפש קיצור דרך בלי נוכחות דיגיטלית.
           </p>
-          <p className="mt-6 text-sm text-gray-500">Top Webstack אינה קשורה ל-OpenAI.</p>
+          <p className="t8-sm8 t8-mt8">Top Webstack אינה קשורה ל-OpenAI.</p>
         </div>
       </section>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <div className="rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6">
-            <h2 className="mb-3 text-2xl font-bold text-gray-900">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w t8-nar8">
+          <div className="t8-callout8">
+            <h2 className="t8-h8">
               מה זה {isolateLatinPhrases('ChatGPT Business Hub')}?
             </h2>
-            <p className="mb-4 text-lg leading-relaxed text-gray-800">
+            <p className="t8-p8">
               Business Hub הוא לוח הניהול של התוכנית &quot;עסקים ב-ChatGPT&quot; (Businesses in ChatGPT),
               שהושקה בבטא ב-10 בנובמבר 2026. אחרי אימות בעלות ואימות זהות ב-Persona, אפשר לעדכן אתר,
               תיאור, קטגוריה, לוגו ומדיניות, ולראות נתונים מצטברים על 28 הימים האחרונים: אזכורים,
               קליקים לאתר ונושאי גילוי.
             </p>
-            <p className="mb-4 text-lg leading-relaxed text-gray-800">
+            <p className="t8-p8">
               לחנויות אפשר לחבר פיד מוצרים עם מחיר וזמינות כשהאפשרות זמינה לעסק — חיבור פיד לא מבטיח
               שהמוצרים יופיעו בהמלצות של ChatGPT.
             </p>
-            <p className="text-lg leading-relaxed text-gray-800">
+            <p className="t8-p8">
               <strong>זה לא מנוי ChatGPT Business.</strong> מנוי הצוות הוא מוצר בתשלום נפרד. Business Hub
               הוא כלי לניהול איך העסק מופיע מול משתמשים — בלי חובה על מנוי צוות או חשבון מודעות.
             </p>
@@ -224,52 +224,52 @@ export default function ChatGptBusinessHubPage() {
         </div>
       </section>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">למי זה מתאים עכשיו, ולמי עדיין לא</h2>
-          <p className="mb-4 text-lg text-gray-700">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">למי זה מתאים עכשיו, ולמי עדיין לא</h2>
+          <p className="t8-p8">
             <strong>מתאים בעיקר ל:</strong> חנויות אונליין עם אתר (כולל Shopify), עסקי שירות דיגיטליים עם
             אתר ברור, ומותגים שכבר מופיעים בתשובות ChatGPT ורוצים לנהל פרטים ומדידה.
           </p>
-          <p className="mb-4 text-lg text-gray-700">
+          <p className="t8-p8">
             <strong>כדאי לבדוק לפני שמתחילים:</strong> עסק פיזי מקומי — לפי OpenAI, חנויות רחוב ומסעדות
             יכולות כרגע לתבוע רק רשומה קיימת בארצות הברית. חנויות אונליין ועסקי שירות מקוון מחוץ לארצות
             הברית יכולים עכשיו, בהדרגה, לתבוע פרופיל ולפרסם סוכן AI בתוך ChatGPT — בכפוף לזכאות ולאישור של
             OpenAI. תמיכה רשמית בעברית בתוך ChatGPT לא אושרה.
           </p>
-          <p className="text-lg text-gray-700">
+          <p className="t8-p8">
             אנחנו בודקים זכאות מול החשבון והמדיניות העדכנית של OpenAI לפני תביעה. לא כל בקשה מאושרת.
           </p>
         </div>
       </section>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">מה אנחנו עושים</h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">מה אנחנו עושים</h2>
+          <div className="t8-g8 t8-g8-3">
             {WHAT_WE_DO.map((item) => (
-              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                <item.icon className="mb-3 h-8 w-8 text-blue-600" aria-hidden />
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
+              <div key={item.title} className="t8-c6 t8-c8">
+                <item.icon className="t8-ico8" aria-hidden />
+                <h3 className="t8-h38">{item.title}</h3>
+                <p>{item.description}</p>
               </div>
             ))}
           </div>
-          <p className="mt-8 text-center text-gray-700">
+          <p className="t8-ctr8 t8-mt8">
             משלבים עם{' '}
-            <Link href="/services/aeo-geo" className="text-blue-700 underline">
+            <Link href="/services/aeo-geo">
               אופטימיזציה של האתר לתשובות AI
             </Link>
             ,{' '}
-            <Link href="/services/seo" className="text-blue-700 underline">
+            <Link href="/services/seo">
               קידום אורגני
             </Link>
             ,{' '}
-            <Link href="/services/ecommerce" className="text-blue-700 underline">
+            <Link href="/services/ecommerce">
               בניית חנות מוכנה לקניות של סוכני AI
             </Link>{' '}
             ו
-            <Link href="/services/web-development" className="text-blue-700 underline">
+            <Link href="/services/web-development">
               בניית אתרים
             </Link>{' '}
             לפי הצורך.
@@ -277,22 +277,22 @@ export default function ChatGptBusinessHubPage() {
         </div>
       </section>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">שלבי הקמה</h2>
-          <p className="mx-auto mb-10 max-w-3xl text-center text-lg text-gray-700">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">שלבי הקמה</h2>
+          <p className="t8-p8 t8-ctr8">
             כך Top Webstack מתכננים, מחברים, בודקים ומשיקים פרופיל ב-ChatGPT Business Hub ותהליך עבודה
             מתאים לעסק בישראל. כל שלב תלוי בזכאות ובאישור של OpenAI; לא מתחילים תביעה לפני בדיקה.
           </p>
-          <ol className="mx-auto max-w-3xl space-y-6">
+          <ol className="t8-stk8 t8-nar8">
             {SETUP_STEPS.map((step, index) => (
-              <li key={step.title} className="flex gap-4 rounded-xl bg-gray-50 p-6 text-right shadow-sm">
-                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blue-600 font-bold text-white">
+              <li key={step.title} className="t8-c6 t8-c8 t8-row8">
+                <div className="t8-sn8">
                   {index + 1}
                 </div>
                 <div>
-                  <h3 className="mb-2 text-lg font-semibold text-gray-900">{step.title}</h3>
-                  <p className="leading-relaxed text-gray-600">{step.description}</p>
+                  <h3 className="t8-h38">{step.title}</h3>
+                  <p>{step.description}</p>
                 </div>
               </li>
             ))}
@@ -300,97 +300,95 @@ export default function ChatGptBusinessHubPage() {
         </div>
       </section>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">למי זה מתאים ומה מקבלים בפועל</h2>
-          <p className="mx-auto mb-10 max-w-3xl text-center text-lg text-gray-700">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">למי זה מתאים ומה מקבלים בפועל</h2>
+          <p className="t8-p8 t8-ctr8">
             מתאים בעיקר לעסק עם אתר שרוצה לנהל איך הוא מופיע ב-ChatGPT, ולחבר את הפנייה חזרה לתהליך
             שכבר קיים. לא מתאים כתחליף לאתר, ולא מבטיח המלצות או מכירות. ארבע הדוגמאות למטה הן שימושים
             נפוצים — ההיקף המדויק נקבע באפיון.
           </p>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="t8-g8 t8-g8-2">
             {USE_CASES.map((item) => (
-              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                <item.icon className="mb-3 h-8 w-8 text-blue-600" aria-hidden />
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="leading-relaxed text-gray-600">{item.description}</p>
+              <div key={item.title} className="t8-c6 t8-c8">
+                <item.icon className="t8-ico8" aria-hidden />
+                <h3 className="t8-h38">{item.title}</h3>
+                <p>{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section data-reveal className="bg-blue-50 px-4 py-16">
-        <div className="container mx-auto max-w-4xl">
-          <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">מחירים</h2>
-          <p className="mx-auto mb-10 max-w-2xl text-center text-lg text-gray-700">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">מחירים</h2>
+          <p className="t8-p8 t8-ctr8">
             מחירי פתיחה. אחרי בדיקת זכאות ושיחת אפיון קצרה תקבלו הצעה מדויקת להיקף שלכם.
           </p>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <article className="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
-              <h3 className="mb-2 text-2xl font-bold text-gray-900">הקמת פרופיל (חד-פעמי)</h3>
-              <p className="mb-1 text-3xl font-bold text-blue-700">
+          <div className="t8-g8 t8-g8-3">
+            <article className="t8-c6 t8-c8">
+              <h3 className="t8-h38">הקמת פרופיל (חד-פעמי)</h3>
+              <p className="t8-pp8 t8-b8">
                 החל מ-799 ₪
               </p>
-              <p className="mb-4 text-gray-600">
+              <p>
                 תביעה, אימות, בניית פרופיל, חיבור פיד אם זמין והגדרת גישה ל-Insights.
               </p>
-              <ul className="flex-1 space-y-3">
+              <ul className="t8-ul8 t8-plain8">
                 {['בדיקת זכאות וליווי אימות Persona', 'כתיבה ועדכון פרטי הפרופיל'].map((line) => (
-                  <li key={line} className="flex items-start gap-3">
-                    <FaCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-500" aria-hidden />
-                    <span className="text-gray-700">{line}</span>
+                  <li key={line} className="t8-li8">
+                    <FaCheck className="t8-ico8" aria-hidden />
+                    <span>{line}</span>
                   </li>
                 ))}
               </ul>
             </article>
-            <article className="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
-              <h3 className="mb-2 text-2xl font-bold text-gray-900">ניהול שוטף</h3>
-              <p className="mb-1 text-3xl font-bold text-blue-700">
+            <article className="t8-c6 t8-c8">
+              <h3 className="t8-h38">ניהול שוטף</h3>
+              <p className="t8-pp8 t8-b8">
                 149 ₪ לחודש
               </p>
-              <p className="mb-4 text-gray-600">מעקב Insights, עדכוני פרטים בפרופיל ודוח תקופתי.</p>
-              <ul className="flex-1 space-y-3">
+              <p>מעקב Insights, עדכוני פרטים בפרופיל ודוח תקופתי.</p>
+              <ul className="t8-ul8 t8-plain8">
                 {['אופציונלי — לא חובה עם ההקמה', 'ניתן לשלב עם קידום במנועי AI'].map((line) => (
-                  <li key={line} className="flex items-start gap-3">
-                    <FaCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-500" aria-hidden />
-                    <span className="text-gray-700">{line}</span>
+                  <li key={line} className="t8-li8">
+                    <FaCheck className="t8-ico8" aria-hidden />
+                    <span>{line}</span>
                   </li>
                 ))}
               </ul>
             </article>
-            <article className="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
-              <div className="mb-3 flex items-center gap-3">
-                <FaRobot className="h-8 w-8 text-blue-600" aria-hidden />
-                <h3 className="text-2xl font-bold text-gray-900">הקמת סוכן ChatGPT לחנות אונליין</h3>
+            <article className="t8-c6 t8-c8">
+              <div className="t8-li8">
+                <FaRobot className="t8-ico8" aria-hidden />
+                <h3 className="t8-h38">הקמת סוכן ChatGPT לחנות אונליין</h3>
               </div>
-              <p className="mb-4 text-gray-600">
+              <p>
                 לחנויות אונליין ולעסקי שירות מקוון זכאים. אחרי בדיקת זכאות ושיחת אפיון קצרה תקבלו הצעה
                 מדויקת להיקף שלכם. בלי הבטחת המלצות או מכירות.
               </p>
-              <ul className="flex-1 space-y-3">
+              <ul className="t8-ul8 t8-plain8">
                 {[
                   'תביעת פרופיל העסק ב-Business Hub',
                   'פיד מוצרים עם מחירים ומלאי',
                   'הגדרת הסוכן בתוך ChatGPT',
                   'מעקב Insights',
                 ].map((line) => (
-                  <li key={line} className="flex items-start gap-3">
-                    <FaCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-500" aria-hidden />
-                    <span className="text-gray-700">{line}</span>
+                  <li key={line} className="t8-li8">
+                    <FaCheck className="t8-ico8" aria-hidden />
+                    <span>{line}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-center font-semibold text-white hover:bg-blue-700"
+              <div className="t8-acts8">
+                <Link href="/contact"
+                  className="t8-btn t8-nv"
                 >
                   שיחת ייעוץ של 15 דקות
                 </Link>
-                <a
-                  href={WHATSAPP_HREF}
-                  className="inline-flex items-center justify-center rounded-lg border border-blue-600 px-4 py-2.5 text-center font-semibold text-blue-700 hover:bg-blue-50"
+                <a href={WHATSAPP_HREF}
+                  className="t8-btn t8-ol"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -399,13 +397,13 @@ export default function ChatGptBusinessHubPage() {
               </div>
             </article>
           </div>
-          <p className="mt-8 text-center text-gray-700">
+          <p className="t8-ctr8 t8-mt8">
             פירוט נוסף ב
-            <Link href="/pricing" className="text-blue-700 underline">
+            <Link href="/pricing">
               מחירון
             </Link>
             . מודעות ב-ChatGPT — מוצר נפרד; ראו{' '}
-            <Link href="/services/chatgpt-ads" className="text-blue-700 underline">
+            <Link href="/services/chatgpt-ads">
               פרסום ממומן ב-ChatGPT
             </Link>
             .

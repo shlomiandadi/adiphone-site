@@ -128,7 +128,7 @@ export default async function PpcServicePage() {
   };
 
   return (
-    <div className="min-h-screen bg-white" dir="rtl">
+    <div className="t8-tpl t8-cvp8" dir="rtl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -145,23 +145,23 @@ export default async function PpcServicePage() {
       />
 
       {/* Intro */}
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <div className="rounded-xl border-r-4 border-orange-500 bg-orange-50 p-6">
-            <h2 className="mb-3 text-2xl font-bold text-gray-900">מה זה קידום ממומן (PPC) ואיך הוא עובד?</h2>
-            <p className="text-lg leading-relaxed text-gray-800">
+      <section className="t8-zs t8-wt t8-cv8 t8-sheet">
+        <div className="t8-w t8-nar8">
+          <div className="t8-callout8">
+            <h2 className="t8-h8">מה זה קידום ממומן (PPC) ואיך הוא עובד?</h2>
+            <p className="t8-p8">
               קידום ממומן (PPC) הוא פרסום בתשלום בגוגל וברשתות החברתיות, שבו משלמים בעיקר כאשר
               גולש מקליק על המודעה. זו הדרך המהירה והמדידה ביותר להביא לאתר תנועה ממוקדת של
               לקוחות פוטנציאליים, לצד{' '}
-              <Link href="/services/seo" className="text-orange-600 underline">
+              <Link href="/services/seo">
                 קידום אורגני (SEO)
               </Link>{' '}
               לטווח ארוך.
             </p>
           </div>
-          <p className="mt-6 text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8 t8-mt8">
             רוצים להעמיק? קראו את המדריך שלנו:{' '}
-            <Link href="/blog/nyhvl-kmpyyn-mmvmn" className="text-orange-600 underline">
+            <Link href="/blog/nyhvl-kmpyyn-mmvmn">
               איך לנהל קמפיין ממומן נכון
             </Link>
             .
@@ -169,23 +169,23 @@ export default async function PpcServicePage() {
         </div>
       </section>
 
-      <section data-reveal className="border-y border-orange-100 bg-orange-50 px-4 py-10">
-        <div className="container mx-auto max-w-3xl text-center">
-          <p className="text-lg text-gray-800">
+      <section className="t8-zs t8-mi t8-cv8 t8-tight">
+        <div className="t8-w t8-nar8 t8-ctr8">
+          <p className="t8-p8">
             מודעה מסומנת מתחת לתשובת ChatGPT היא ערוץ נפרד מגוגל Ads וממטא — לא אותו חשבון ולא אותה
             מדידה. לפרסום ב-Ads Manager ראו{' '}
-            <Link href="/services/chatgpt-ads" className="font-semibold text-orange-700 underline">
+            <Link href="/services/chatgpt-ads">
               פרסום ממומן ב-ChatGPT
             </Link>
             . תקציב המדיה נקבע בנפרד לכל פלטפורמה.
           </p>
-          <p className="mt-4 text-lg text-gray-800">
+          <p className="t8-p8">
             לפייסבוק ולאינסטגרם ראו{' '}
-            <Link href="/services/ppc/meta-ads" className="font-semibold text-orange-700 underline">
+            <Link href="/services/ppc/meta-ads">
               פרסום בפייסבוק ובאינסטגרם
             </Link>
             . לטיקטוק ראו{' '}
-            <Link href="/services/ppc/tiktok-ads" className="font-semibold text-orange-700 underline">
+            <Link href="/services/ppc/tiktok-ads">
               פרסום בטיקטוק
             </Link>
             .
@@ -194,22 +194,22 @@ export default async function PpcServicePage() {
       </section>
 
       {/* What's included */}
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">מה כולל ניהול קמפיין ממומן אצלנו</h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">מה כולל ניהול קמפיין ממומן אצלנו</h2>
+          <div className="t8-g8 t8-g8-3">
             {INCLUDED.map((item) => (
-              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">
+              <div key={item.title} className="t8-c6 t8-c8">
+                <h3 className="t8-h38">
                   {'href' in item && item.href ? (
-                    <Link href={item.href} className="text-orange-700 underline">
+                    <Link href={item.href}>
                       {item.title}
                     </Link>
                   ) : (
                     item.title
                   )}
                 </h3>
-                <p className="text-gray-600">{item.description}</p>
+                <p>{item.description}</p>
               </div>
             ))}
           </div>
@@ -217,10 +217,10 @@ export default async function PpcServicePage() {
       </section>
 
       {/* Who it's for */}
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">למי מתאים קידום ממומן?</h2>
-          <ul className="list-disc space-y-2 pr-6 text-lg text-gray-700">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">למי מתאים קידום ממומן?</h2>
+          <ul className="t8-ul8">
             <li>עסקים שרוצים פניות מהר, בלי להמתין לתוצאות של קידום אורגני.</li>
             <li>השקת מוצר, שירות או מבצע חדש שדורש חשיפה מיידית.</li>
             <li>עסקים מקומיים שרוצים להגיע ללקוחות באזור גיאוגרפי מוגדר.</li>
@@ -230,17 +230,17 @@ export default async function PpcServicePage() {
       </section>
 
       {/* Process */}
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">תהליך העבודה: מאפיון ועד אופטימיזציה</h2>
-          <div className="grid gap-6 md:grid-cols-4">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">תהליך העבודה: מאפיון ועד אופטימיזציה</h2>
+          <div className="t8-g8 t8-g8-4">
             {PROCESS.map((step, index) => (
-              <div key={step.title} className="rounded-xl bg-white p-6 text-center shadow-sm">
-                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-orange-500 font-bold text-white">
+              <div key={step.title} className="t8-c6 t8-c8 t8-ctr8">
+                <div className="t8-sn8">
                   {index + 1}
                 </div>
-                <h3 className="mb-2 text-lg font-semibold text-gray-900">{step.title}</h3>
-                <p className="text-sm text-gray-600">{step.description}</p>
+                <h3 className="t8-h38">{step.title}</h3>
+                <p className="t8-sm8">{step.description}</p>
               </div>
             ))}
           </div>
@@ -248,10 +248,10 @@ export default async function PpcServicePage() {
       </section>
 
       {/* How results are measured */}
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">איך מודדים תוצאות: לידים, CPL ו-ROAS</h2>
-          <p className="text-lg leading-relaxed text-gray-700">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">איך מודדים תוצאות: לידים, CPL ו-ROAS</h2>
+          <p className="t8-p8">
             אנחנו מגדירים מעקב המרות אמיתי (שיחות, טפסים ורכישות) ומודדים את העלות לכל פנייה
             (CPL) ואת תשואת הפרסום (ROAS) בחנויות. המטרה היא לא רק קליקים, אלא פניות ומכירות
             במחיר שמשתלם לעסק – עם דיווח שקוף על הביצועים ועל השינויים שאנחנו מבצעים.
@@ -260,32 +260,32 @@ export default async function PpcServicePage() {
       </section>
 
       {/* Pricing model */}
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">כמה עולה ניהול קמפיינים?</h2>
-          <p className="text-lg leading-relaxed text-gray-700">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">כמה עולה ניהול קמפיינים?</h2>
+          <p className="t8-p8">
             ניהול קמפיין ממומן מורכב משני תשלומים שונים, וחשוב להפריד ביניהם מראש: תקציב
             הפרסום משולם ישירות לגוגל או למטא עבור החשיפות והקליקים, ודמי הניהול משולמים
             בנפרד על האפיון, ההקמה, המעקב והאופטימיזציה השוטפת. בהצעת המחיר נפרט כל חלק
             בנפרד, כדי שיהיה ברור מה הולך לפלטפורמה ומה לעבודה.
           </p>
-          <p className="mt-4 text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8">
             דמי הניהול אצלנו מתחילים מ-999 ₪ לחודש, והיקף ההצעה נקבע לפי מספר הפלטפורמות
             שמנהלים (גוגל, פייסבוק, אינסטגרם, טיקטוק), רמת תקציב הפרסום המתוכנן, מספר הקמפיינים
             הפעילים במקביל, הפקת הקריאייטיב ותדירות הדיווח.
           </p>
-          <p className="mt-4 text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8">
             אם לקמפיין חסר עמוד יעד ברור, אפשר להתחיל מדף נחיתה החל מ-799 ₪ שמוכן ביום אחד - המחירים
             המאושרים לבניית אתרים מופיעים ב
-            <Link href="/pricing" className="text-orange-600 underline">
+            <Link href="/pricing">
               מחירון בניית אתרים
             </Link>
             , ופירוט העבודה ב
-            <Link href="/services/web-development" className="text-orange-600 underline">
+            <Link href="/services/web-development">
               בניית אתרים
             </Link>
             . להצעת מחיר לניהול הקמפיין עצמו, פנו אלינו דרך{' '}
-            <Link href="/contact" className="text-orange-600 underline">
+            <Link href="/contact">
               עמוד יצירת הקשר
             </Link>
             {' '}או חייגו {PHONE_DISPLAY}.
@@ -294,14 +294,14 @@ export default async function PpcServicePage() {
       </section>
 
       {/* How to choose a paid-ads company */}
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">איך לבחור חברה לקידום ממומן?</h2>
-          <p className="text-lg leading-relaxed text-gray-700">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">איך לבחור חברה לקידום ממומן?</h2>
+          <p className="t8-p8">
             חיפוש &quot;חברה לקידום ממומן&quot; מחזיר הרבה הבטחות דומות. ב-Top Webstack אנחנו
             מעדיפים רשימת בדיקה פשוטה שאפשר לבקש מכל ספק - כולל מאיתנו - לפני שחותמים:
           </p>
-          <ul className="mt-6 list-disc space-y-3 pr-6 text-lg text-gray-700">
+          <ul className="t8-ul8">
             <li>
               <strong>בעלות על חשבונות הפרסום:</strong> חשבון Google Ads וחשבון מטא נפתחים
               או נשארים על שם העסק. אנחנו מקבלים הרשאת ניהול, לא לוקחים את הנכס.
@@ -327,14 +327,14 @@ export default async function PpcServicePage() {
               חתם על ההצעה. אצלנו הניהול נשאר אצל הצוות שמכיר את העסק.
             </li>
           </ul>
-          <p className="mt-6 text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8 t8-mt8">
             אם אתם מחפשים חברה לקידום ממומן שגם יודעת לבנות את עמוד היעד, אפשר לשלב את
             הקמפיין עם{' '}
-            <Link href="/services/web-development" className="text-orange-600 underline">
+            <Link href="/services/web-development">
               בניית אתרים
             </Link>
             . לשאלות או להצעת מחיר:{' '}
-            <Link href="/contact" className="text-orange-600 underline">
+            <Link href="/contact">
               צרו קשר
             </Link>
             .
@@ -343,14 +343,14 @@ export default async function PpcServicePage() {
       </section>
 
       {/* FAQ */}
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-3xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">שאלות נפוצות</h2>
-          <div className="space-y-4">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">שאלות נפוצות</h2>
+          <div className="t8-stk8">
             {FAQ.map((item) => (
-              <div key={item.question} className="rounded-xl border border-gray-100 bg-white p-6 text-right shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.question}</h3>
-                <p className="text-gray-700">{item.answer}</p>
+              <div key={item.question} className="t8-c6 t8-c8">
+                <h3 className="t8-h38">{item.question}</h3>
+                <p>{item.answer}</p>
               </div>
             ))}
           </div>
@@ -358,14 +358,14 @@ export default async function PpcServicePage() {
         </div>
       </section>
 
-      <section data-reveal className="px-4 pb-4 text-center">
-        <p className="text-gray-600">
+      <section className="t8-zs t8-mi t8-cv8 t8-tight">
+        <p>
           קשור:{' '}
-          <Link href="/services/seo" className="underline">קידום אורגני (SEO)</Link> ·{' '}
-          <Link href="/services/aeo-geo" className="underline">קידום במנועי AI (AEO/GEO)</Link> ·{' '}
-          <Link href="/services/web-development" className="underline">בניית אתרים</Link> ·{' '}
-          <Link href="/pricing" className="underline">מחירון</Link> ·{' '}
-          <Link href="/contact" className="underline">צור קשר</Link>
+          <Link href="/services/seo">קידום אורגני (SEO)</Link> ·{' '}
+          <Link href="/services/aeo-geo">קידום במנועי AI (AEO/GEO)</Link> ·{' '}
+          <Link href="/services/web-development">בניית אתרים</Link> ·{' '}
+          <Link href="/pricing">מחירון</Link> ·{' '}
+          <Link href="/contact">צור קשר</Link>
         </p>
       </section>
       <ServiceCtaBanner serviceKey="ppc" image={projectImage} imageAlt="פרויקט קידום ממומן" />

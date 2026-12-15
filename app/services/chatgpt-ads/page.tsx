@@ -167,7 +167,7 @@ export default function ChatGptAdsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white" dir="rtl">
+    <div className="t8-tpl t8-cvp8" dir="rtl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -188,45 +188,43 @@ export default function ChatGptAdsPage() {
           },
         ]}
       >
-        <p className="mt-4 max-w-2xl text-center text-sm text-white/85">
+        <p className="t8-sm8 t8-ctr8">
           {isolateLatinPhrases(
             'Top Webstack אינה קשורה ל-OpenAI. מודעה בתשלום אינה המלצה של ChatGPT ואינה משנה את התשובה האורגנית.'
           )}
         </p>
       </Hero3D>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <p className="mb-6 text-lg leading-relaxed text-gray-700">
+      <section className="t8-zs t8-wt t8-cv8 t8-sheet">
+        <div className="t8-w t8-nar8">
+          <p className="t8-p8">
             {isolateLatinPhrases(
               'ChatGPT Ads הוא מערכת מודעות נפרדת: כרטיס מסומן שמופיע בדרך כלל מתחת לתשובת ChatGPT, לפי הקשר השיחה. זה לא תביעת פרופיל ב-'
             )}
-            <Link href="/services/chatgpt-business-hub" className="text-blue-700 underline">
+            <Link href="/services/chatgpt-business-hub">
               ChatGPT Business Hub
             </Link>
             {isolateLatinPhrases(' ולא «קידום ב-ChatGPT» האורגני ב-')}
-            <Link href="/services/aeo-geo" className="text-blue-700 underline">
+            <Link href="/services/aeo-geo">
               קידום במנועי AI (AEO/GEO)
             </Link>
             . שלושת השירותים משלימים זה את זה — אבל הם לא אותו מוצר.
           </p>
-          <p className="text-sm text-gray-500">Top Webstack אינה קשורה ל-OpenAI.</p>
+          <p className="t8-sm8">Top Webstack אינה קשורה ל-OpenAI.</p>
         </div>
       </section>
 
-      <section data-reveal className="border-y border-blue-100 bg-blue-50 px-4 py-12">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-2xl font-bold text-gray-900">
+      <section className="t8-zs t8-mi t8-cv8 t8-tight">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">
             מודעה בתשלום לעומת פרופיל עסקי ב-{isolateLatinPhrases('Business Hub')}
           </h2>
-          <div className="space-y-4 text-lg leading-relaxed text-gray-800">
+          <div className="t8-p8">
             <p>
               <strong>{isolateLatinPhrases('ChatGPT Ads')}:</strong> כרטיס מודעה מסומן שמופיע בדרך כלל
               מתחת לתשובת ChatGPT. משלמים ל-OpenAI על חשיפות/קליקים לפי הגדרות הקמפיין. המודעה לא
               משנה את התשובה האורגנית ולא נראית כהמלצה של ChatGPT (לפי{' '}
-              <a
-                href="https://help.openai.com/he-il/articles/20001207-ads-in-chatgpt-the-basics"
-                className="text-blue-700 underline"
+              <a href="https://help.openai.com/he-il/articles/20001207-ads-in-chatgpt-the-basics"
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -238,7 +236,7 @@ export default function ChatGptAdsPage() {
               <strong>{isolateLatinPhrases('Business Hub')}:</strong> לוח לתביעת הפרופיל הרשמי,
               עדכון פרטי העסק ומעקב אחרי אזכורים וקליקים אורגניים — בלי לשלם על מודעה מתחת לתשובה.
               השירות שלנו לפרופיל:{' '}
-              <Link href="/services/chatgpt-business-hub" className="text-blue-700 underline">
+              <Link href="/services/chatgpt-business-hub">
                 עסק ב-ChatGPT Business Hub
               </Link>
               . אפשר לשלב את שני הערוצים, אבל הם לא מחליפים זה את זה.
@@ -247,15 +245,13 @@ export default function ChatGptAdsPage() {
         </div>
       </section>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <div className="rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6">
-            <h2 className="mb-3 text-2xl font-bold text-gray-900">למי מוצגות מודעות?</h2>
-            <p className="mb-4 text-lg leading-relaxed text-gray-800">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w t8-nar8">
+          <div className="t8-callout8">
+            <h2 className="t8-h8">למי מוצגות מודעות?</h2>
+            <p className="t8-p8">
               לפי{' '}
-              <a
-                href="https://help.openai.com/he-il/articles/20001207-ads-in-chatgpt-the-basics"
-                className="text-blue-700 underline"
+              <a href="https://help.openai.com/he-il/articles/20001207-ads-in-chatgpt-the-basics"
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -267,13 +263,11 @@ export default function ChatGptAdsPage() {
               למשתמשים שזוהו כמתחת לגיל 18. המודעות מסומנות ומופרדות מהתשובה, והמפרסם מקבל מדדים
               מצטברים בלבד, בלי תוכן השיחות.
             </p>
-            <p className="text-lg leading-relaxed text-gray-800">
+            <p className="t8-p8">
               {isolateLatinPhrases(
                 'ברשימת OpenAI ל-Ads Manager ישראל מסומנת כ-Available לשירות עצמי ('
               )}
-              <a
-                href="https://help.openai.com/en/articles/20001245-ads-manager-availability"
-                className="text-blue-700 underline"
+              <a href="https://help.openai.com/en/articles/20001245-ads-manager-availability"
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -287,15 +281,13 @@ export default function ChatGptAdsPage() {
         </div>
       </section>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">למי זה מתאים — ולמי לא</h2>
-          <p className="mb-4 text-lg text-gray-700">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">למי זה מתאים — ולמי לא</h2>
+          <p className="t8-p8">
             <strong>מתאים בעיקר ל:</strong> מוצרים לצרכן, שירותים מקומיים, תיירות וחוויות, ומוצרים
             דיגיטליים והשכלה — לפי{' '}
-            <a
-              href="https://openai.com/policies/ad-policies/"
-              className="text-blue-700 underline"
+            <a href="https://openai.com/policies/ad-policies/"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -303,7 +295,7 @@ export default function ChatGptAdsPage() {
             </a>
             .
           </p>
-          <p className="text-lg text-gray-700">
+          <p className="t8-p8">
             <strong>לא מתאים כרגע (מחוץ לארה״ב, לפי המדיניות):</strong> שירותים פיננסיים, רפואיים
             ומשפטיים ככלל; ובכל מקום — הימורים, פוליטיקה, היכרויות, אלכוהול וטבק. בודקים זכאות לפני
             כל התחייבות. {isolateLatinPhrases('האישור הסופי הוא של OpenAI.')}.
@@ -311,18 +303,16 @@ export default function ChatGptAdsPage() {
         </div>
       </section>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">
             פורמט, מיקוד וחיוב — לפי {isolateLatinPhrases('OpenAI')}
           </h2>
-          <p className="mb-4 text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8">
             {isolateLatinPhrases(
               'פורמט מודעה סטנדרטי כולל שם מפרסם, כותרת, תיאור, דף נחיתה וקריאייטיב; ייתכנו אפשרויות נוספות (למשל תמונה בודדת או ריבוי תמונות) לפי מה שפתוח בחשבון — ראו '
             )}
-            <a
-              href="https://help.openai.com/en/articles/20001212-create-ads-for-chatgpt-ads"
-              className="text-blue-700 underline"
+            <a href="https://help.openai.com/en/articles/20001212-create-ads-for-chatgpt-ads"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -330,25 +320,21 @@ export default function ChatGptAdsPage() {
             </a>
             .
           </p>
-          <p className="mb-4 text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8">
             {isolateLatinPhrases(
               'מיקוד כולל מדינות ולעיתים מיקומים מדויקים יותר, פלטפורמות אופציונליות וקהלים מותאמים כשהם זמינים. רמזי הקשר (Context hints) מתארים נושאים רלוונטיים — הם אינם מילות מפתח בהתאמה מדויקת ואינם מבטיחים הופעה בשיחה מסוימת. זמינות אפשרויות המיקוד משתנה לפי מדינה, סוג קמפיין והחשבון; אנחנו לא מבטיחים מיקוד דמוגרפי או כיסוי מלא של כל המשתמשים.'
             )}
           </p>
-          <p className="text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8">
             {isolateLatinPhrases('חיוב המדיה הוא לאחר הצגת המודעות (פוסטפיי). יעדי קמפיין ותקציב מוגדרים לפי ')}
-            <a
-              href="https://help.openai.com/en/articles/20001210"
-              className="text-blue-700 underline"
+            <a href="https://help.openai.com/en/articles/20001210"
               rel="noopener noreferrer"
               target="_blank"
             >
               יצירת קמפיינים
             </a>{' '}
             ו
-            <a
-              href="https://help.openai.com/en/articles/20001216-billing-payment"
-              className="text-blue-700 underline"
+            <a href="https://help.openai.com/en/articles/20001216-billing-payment"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -359,45 +345,45 @@ export default function ChatGptAdsPage() {
         </div>
       </section>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">מה אנחנו עושים</h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">מה אנחנו עושים</h2>
+          <div className="t8-g8 t8-g8-3">
             {WHAT_WE_DO.map((item) => (
-              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                <item.icon className="mb-3 h-8 w-8 text-blue-600" aria-hidden />
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="text-gray-600">{isolateLatinPhrases(item.description)}</p>
+              <div key={item.title} className="t8-c6 t8-c8">
+                <item.icon className="t8-ico8" aria-hidden />
+                <h3 className="t8-h38">{item.title}</h3>
+                <p>{isolateLatinPhrases(item.description)}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">תהליך העבודה</h2>
-          <div className="grid gap-6 md:grid-cols-4">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">תהליך העבודה</h2>
+          <div className="t8-g8 t8-g8-4">
             {PROCESS.map((step, index) => (
-              <div key={step.title} className="rounded-xl bg-gray-50 p-6 text-center shadow-sm">
-                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-bold text-white">
+              <div key={step.title} className="t8-c6 t8-c8 t8-ctr8">
+                <div className="t8-sn8">
                   {index + 1}
                 </div>
-                <h3 className="mb-2 text-lg font-semibold text-gray-900">{step.title}</h3>
-                <p className="text-sm text-gray-600">{isolateLatinPhrases(step.description)}</p>
+                <h3 className="t8-h38">{step.title}</h3>
+                <p className="t8-sm8">{isolateLatinPhrases(step.description)}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section data-reveal className="border-y border-blue-100 bg-blue-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-8 text-center text-3xl font-bold text-gray-900">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">
             {isolateLatinPhrases('סוכן AI ממומן ב-ChatGPT (Sponsored Business Agents)')}
           </h2>
-          <div className="rounded-xl border-r-4 border-blue-600 bg-white p-6 text-right shadow-sm">
-            <div className="space-y-4 text-lg leading-relaxed text-gray-800">
+          <div className="t8-callout8">
+            <div className="t8-p8">
               <p>
                 {isolateLatinPhrases(
                   'סוכן AI ממומן הוא פורמט בקידום ממומן ב-ChatGPT: במודעה זכאית אפשר לבחור Start chat ולשאול על מוצרים או שירותים בתוך ChatGPT, או Visit site לאתר. לפי OpenAI המודעות אינן משפיעות על התשובות האורגניות. זה פרסום סוכן עסקי ב-ChatGPT — Sponsored Agents של OpenAI — שמתאים לעסק שרוצה לידים והמרות מתוך השיחה, לא רק כרטיס מתחת לתשובה.'
@@ -407,9 +393,7 @@ export default function ChatGptAdsPage() {
                 {isolateLatinPhrases(
                   'הפורמט בהשקה הדרגתית למפרסמים זכאים ב-Ads Manager, בלי רשימת מדינות שפורסמה. Top Webstack מחברת אותו ברגע שהוא נפתח בחשבון שלכם. לפי '
                 )}
-                <a
-                  href="https://help.openai.com/en/articles/20001651-setting-up-a-sponsored-business-agent-in-ads-manager"
-                  className="text-blue-700 underline"
+                <a href="https://help.openai.com/en/articles/20001651-setting-up-a-sponsored-business-agent-in-ads-manager"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -421,44 +405,40 @@ export default function ChatGptAdsPage() {
               </p>
             </div>
           </div>
-          <p className="mb-6 mt-10 text-center text-lg font-semibold text-gray-900">ארבעה צעדים קצרים:</p>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          <p className="t8-p8 t8-ctr8 t8-mt8">ארבעה צעדים קצרים:</p>
+          <div className="t8-g8 t8-g8-4 t8-g8m2">
             {SPONSORED_AGENT_STEPS.map((step, index) => (
-              <div
-                key={step.title}
-                className="flex h-full min-h-[9.5rem] flex-col items-center rounded-xl bg-white p-4 text-center shadow-sm md:min-h-[11rem] md:p-6"
+              <div key={step.title}
+                className="t8-c6 t8-c8 t8-ctr8"
               >
-                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-bold text-white">
+                <div className="t8-sn8">
                   {index + 1}
                 </div>
-                <step.icon className="mx-auto mb-2 h-6 w-6 text-blue-600" aria-hidden />
-                <h3 className="text-sm font-semibold leading-snug text-gray-900 md:text-lg">{step.title}</h3>
+                <step.icon className="t8-ico8" aria-hidden />
+                <h3 className="t8-h38">{step.title}</h3>
               </div>
             ))}
           </div>
-          <div className="mt-10 rounded-xl bg-white p-6 text-center shadow-sm">
-            <p className="text-lg leading-relaxed text-gray-800">אפשר לשלב את הקמפיין עם</p>
-            <Link
-              href="/services/chatgpt-business-hub"
-              className="mx-auto my-3 inline-flex min-h-11 w-full max-w-md items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 sm:w-auto"
+          <div className="t8-c6 t8-c8 t8-ctr8">
+            <p className="t8-p8">אפשר לשלב את הקמפיין עם</p>
+            <Link href="/services/chatgpt-business-hub"
+              className="t8-btn t8-ol"
             >
               הקמת סוכן עסקי ב-{isolateLatinPhrases('ChatGPT')}
             </Link>
-            <p className="text-balance text-lg leading-relaxed text-gray-800">
+            <p className="t8-p8">
               {isolateLatinPhrases('כחבילה משולבת של סוכן ממומן וסוכן אורגני.')}
             </p>
           </div>
         </div>
       </section>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">איך משלמים ל-OpenAI</h2>
-          <p className="mb-4 text-lg leading-relaxed text-gray-700">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">איך משלמים ל-OpenAI</h2>
+          <p className="t8-p8">
             לפי{' '}
-            <a
-              href="https://help.openai.com/en/articles/20001210"
-              className="text-blue-700 underline"
+            <a href="https://help.openai.com/en/articles/20001210"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -469,17 +449,17 @@ export default function ChatGptAdsPage() {
             פני שבעה ימים (ביום בודד ההוצאה עשויה להגיע עד פי שניים). התשלום למדיה הוא ישירות ל-OpenAI,
             נפרד מדמי הניהול שלנו.
           </p>
-          <p className="text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8">
             לשילוב עם{' '}
-            <Link href="/services/ppc" className="text-blue-700 underline">
+            <Link href="/services/ppc">
               קידום ממומן בגוגל וברשתות חברתיות (PPC)
             </Link>
             , עם{' '}
-            <Link href="/services/chatgpt-business-hub" className="text-blue-700 underline">
+            <Link href="/services/chatgpt-business-hub">
               פרופיל עסקי ב-Business Hub
             </Link>
             , ועם{' '}
-            <Link href="/services/aeo-geo" className="text-blue-700 underline">
+            <Link href="/services/aeo-geo">
               קידום אורגני במנועי AI
             </Link>
             .
@@ -487,63 +467,63 @@ export default function ChatGptAdsPage() {
         </div>
       </section>
 
-      <section data-reveal className="bg-blue-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">מחירים</h2>
-          <p className="mx-auto mb-6 max-w-2xl text-center text-lg text-gray-700">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">מחירים</h2>
+          <p className="t8-p8 t8-ctr8">
             מחירי השירות. תקציב המדיה משולם ישירות ל-OpenAI (מינימום רשמי 60 ₪ ליום בחשבון
             שקלי). אחרי בדיקת זכאות ואפיון קצר נאשר את חבילת הניהול המתאימה.
           </p>
-          <article className="mx-auto mb-10 max-w-xl rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
-            <h3 className="mb-2 text-2xl font-bold text-gray-900">הקמה חד-פעמית</h3>
-            <p className="mb-1 text-3xl font-bold text-blue-700">
+          <article className="t8-c6 t8-c8 t8-nar8">
+            <h3 className="t8-h38">הקמה חד-פעמית</h3>
+            <p className="t8-pp8 t8-b8">
               {SETUP_PRICE.toLocaleString('he-IL')} ₪
             </p>
-            <p className="mb-4 text-gray-600">
+            <p>
               בדיקת זכאות, הקמת חשבון, חיוב ומדידה, מודעות ראשונות ורמזי הקשר.
             </p>
-            <ul className="space-y-3">
+            <ul className="t8-ul8 t8-plain8">
               {['חשבון על שם העסק והרשאות צוות', 'חיבור מדידת המרות ו-UTM', 'מודעות ראשונות לפני השקה'].map(
                 (line) => (
-                  <li key={line} className="flex items-start gap-3">
-                    <FaCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-500" aria-hidden />
-                    <span className="text-gray-700">{line}</span>
+                  <li key={line} className="t8-li8">
+                    <FaCheck className="t8-ico8" aria-hidden />
+                    <span>{line}</span>
                   </li>
                 )
               )}
             </ul>
           </article>
-          <h3 className="mb-6 text-center text-2xl font-bold text-gray-900">חבילות ניהול חודשי</h3>
-          <div className="grid gap-6 md:grid-cols-2">
+          <h3 className="t8-h38">חבילות ניהול חודשי</h3>
+          <div className="t8-g8 t8-g8-2">
             {MANAGEMENT_PACKAGES.map((pkg) => (
               <article
                 key={pkg.id}
-                className="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100"
+                className="t8-c6 t8-c8"
               >
-                <h4 className="mb-1 text-xl font-bold text-gray-900">{pkg.name}</h4>
-                <p className="mb-3 text-sm text-gray-600">{pkg.summary}</p>
-                <p className="mb-4 text-3xl font-bold text-blue-700">
+                <h4 className="t8-h38">{pkg.name}</h4>
+                <p className="t8-sm8">{pkg.summary}</p>
+                <p className="t8-pp8 t8-b8">
                   {pkg.price.toLocaleString('he-IL')} ₪{' '}
-                  <span className="text-base font-medium text-gray-600">לחודש</span>
+                  <span className="t8-b8">לחודש</span>
                 </p>
-                <ul className="flex-1 space-y-3">
+                <ul className="t8-ul8 t8-plain8">
                   {pkg.includes.map((line) => (
-                    <li key={line} className="flex items-start gap-3">
-                      <FaCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-500" aria-hidden />
-                      <span className="text-gray-700">{line}</span>
+                    <li key={line} className="t8-li8">
+                      <FaCheck className="t8-ico8" aria-hidden />
+                      <span>{line}</span>
                     </li>
                   ))}
                 </ul>
               </article>
             ))}
           </div>
-          <p className="mt-8 text-center text-gray-700">
+          <p className="t8-ctr8 t8-mt8">
             פירוט נוסף ב
-            <Link href="/pricing" className="text-blue-700 underline">
+            <Link href="/pricing">
               מחירון
             </Link>
             . צריכים גם דף נחיתה מותאם? ראו{' '}
-            <Link href="/services/web-development" className="text-blue-700 underline">
+            <Link href="/services/web-development">
               בניית אתרים
             </Link>
             .
@@ -551,11 +531,11 @@ export default function ChatGptAdsPage() {
         </div>
       </section>
 
-      <section data-reveal className="border-t border-gray-100 px-4 py-10">
-        <div className="container mx-auto max-w-3xl text-center">
-          <p className="text-lg text-gray-700">
+      <section className="t8-zs t8-wt t8-cv8 t8-tight">
+        <div className="t8-w t8-nar8 t8-ctr8">
+          <p className="t8-p8">
             מחפשים קמפיינים בגוגל ובמטא? ראו{' '}
-            <Link href="/services/ppc" className="font-semibold text-blue-700 underline">
+            <Link href="/services/ppc">
               קידום ממומן (PPC)
             </Link>
             — ערוץ נפרד, עם חשבונות פרסום נפרדים ותקציב מדיה משלו.

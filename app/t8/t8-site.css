@@ -671,3 +671,24 @@ main#main-content {
     width: 160px;
   }
 }
+
+/* logo never shrinks when the header row is tight (1200–1440px) */
+#t8-hd .t8-logo,
+#t8-hd .t8-logo img,
+#t8-hd .t8-w > a:first-child,
+#t8-hd .t8-logo img {
+  flex: none;
+}
+#t8-hd .t8-logo img {
+  width: 156px;
+  height: auto;
+}
+@media (min-width: 1200px) and (max-width: 1359.98px) {
+  #t8-hd .t8-nav {
+    gap: 16px;
+    font-size: 14.5px;
+  }
+  .t8-srch input {
+    width: 104px;
+  }
+}

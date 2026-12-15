@@ -1,3 +1,5 @@
+'use client';
+
 import { homeFaqItems } from '../data/homeFaq';
 import {
   BUSINESS_ALTERNATE_NAMES,

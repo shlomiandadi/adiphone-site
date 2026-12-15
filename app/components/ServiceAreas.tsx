@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { CITY_SERVICE_AREAS, EXTRA_SERVICE_AREA_LINKS } from '../../lib/service-areas';
 import {

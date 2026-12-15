@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { FEATURED_HOME_POSTS } from '../../lib/related-content';
 

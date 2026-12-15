@@ -238,7 +238,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const metadata = await mergeSeoAgentMetadata(`/blog/${post.slug}`, {
     title: title.includes(' | Top Webstack') ? { absolute: title } : title,
     description,
-    keywords: post.tags?.join(', '),
+    keywords: post.tags
+      ?.map((tag: string) => (/^top[\s-]*webstac?k$/i.test(tag.trim()) ? 'Top Webstack' : tag))
+      .join(', '),
     authors: [{ name: post.authorName }],
     robots: post.robots || undefined,
     alternates: {

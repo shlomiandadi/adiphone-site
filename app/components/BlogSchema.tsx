@@ -26,7 +26,7 @@ export default function BlogSchema({ posts }: BlogSchemaProps) {
     "publisher": {
       "@type": "Organization",
       "name": "Top Webstack",
-      "alternateName": ["עדי פון תקשורת", "Top Webstack"],
+      "alternateName": ["Top Webstack", "טופ ווב סטאק"],
       "url": "https://topwebstack.co.il",
       "logo": organizationLogo(),
       "sameAs": [...ORGANIZATION_SAME_AS]
@@ -45,7 +45,7 @@ export default function BlogSchema({ posts }: BlogSchemaProps) {
       "publisher": {
         "@type": "Organization",
         "name": "Top Webstack",
-        "alternateName": ["עדי פון תקשורת", "Top Webstack"],
+        "alternateName": ["Top Webstack", "טופ ווב סטאק"],
         "url": "https://topwebstack.co.il",
         "logo": organizationLogo(),
         "sameAs": [...ORGANIZATION_SAME_AS]

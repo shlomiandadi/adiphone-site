@@ -1,4 +1,5 @@
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaClock } from 'react-icons/fa';
+'use client';
+
 import LeadForm from './LeadForm';
 import SocialLinks from './SocialLinks';
 
@@ -27,7 +28,9 @@ export default function Contact() {
               <div className="space-y-6">
                 <div className="flex items-start space-x-4 rtl:space-x-reverse">
                   <div className="flex-shrink-0 w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-                    <FaPhone className="text-blue-600 dark:text-blue-400 text-xl" />
+                    <svg className="w-5 h-5 text-blue-600 dark:text-blue-400" aria-hidden="true">
+                      <use href="/images/tech-sprite.svg#phone" />
+                    </svg>
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 dark:text-white">טלפון</h4>
@@ -37,7 +40,9 @@ export default function Contact() {
 
                 <div className="flex items-start space-x-4 rtl:space-x-reverse">
                   <div className="flex-shrink-0 w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
-                    <FaEnvelope className="text-green-600 dark:text-green-400 text-xl" />
+                    <svg className="w-5 h-5 text-green-600 dark:text-green-400" aria-hidden="true">
+                      <use href="/images/tech-sprite.svg#envelope" />
+                    </svg>
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 dark:text-white">אימייל</h4>
@@ -55,7 +60,9 @@ export default function Contact() {
 
                 <div className="flex items-start space-x-4 rtl:space-x-reverse">
                   <div className="flex-shrink-0 w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
-                    <FaMapMarkerAlt className="text-purple-600 dark:text-purple-400 text-xl" />
+                    <svg className="w-5 h-5 text-purple-600 dark:text-purple-400" aria-hidden="true">
+                      <use href="/images/tech-sprite.svg#map-marker" />
+                    </svg>
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 dark:text-white">כתובת</h4>
@@ -65,7 +72,9 @@ export default function Contact() {
 
                 <div className="flex items-start space-x-4 rtl:space-x-reverse">
                   <div className="flex-shrink-0 w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
-                    <FaClock className="text-orange-600 dark:text-orange-400 text-xl" />
+                    <svg className="w-5 h-5 text-orange-600 dark:text-orange-400" aria-hidden="true">
+                      <use href="/images/tech-sprite.svg#clock" />
+                    </svg>
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 dark:text-white">שעות פעילות</h4>

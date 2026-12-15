@@ -4,7 +4,7 @@ import { createSeoAgentGenerateMetadata } from '@/seo-agent-apply';
 import LegalPageLayout, { LegalSection } from '../components/LegalPageLayout';
 
 const pageMetadata = {
-  title: 'מדיניות פרטיות | עדי פון תקשורת',
+  title: 'מדיניות פרטיות | Top Webstack',
   description: 'מדיניות פרטיות של Top Webstack: איזה מידע נאסף באתר, מטרות עיבוד לפי תיקון 13 לחוק הגנת הפרטיות, עוגיות, זכויותיך ופרטי יצירת קשר.',
   alternates: {
     canonical: '/privacy-policy',
@@ -42,7 +42,7 @@ export default function PrivacyPolicy() {
     <LegalPageLayout title="מדיניות פרטיות" lastUpdated="עדכון אחרון: 25.10.2026" toc={TOC}>
         <LegalSection id="who" heading="1. מי אנחנו">
           <p className="mb-2">
-            Top Webstack הוא שם מסחרי של עדי פון תקשורת (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;), העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות.
+            Top Webstack (בעל העסק הרשום: מלפוף עדי, להלן: &quot;החברה&quot;, &quot;אנחנו&quot;) היא סוכנות דיגיטל העוסקת בבניית אתרים, קידום אתרים ומערכות דיגיטליות.
           </p>
           <p>
             מדיניות זו מסבירה כיצד אנו אוספים, משתמשים, שומרים וחולקים מידע אישי בקשר לאתר זה ולשירותים שלנו. המדיניות מנוסחת בהתאם לעקרונות תיקון 13 לחוק הגנת הפרטיות, התשמ&quot;א-1981.
@@ -145,7 +145,7 @@ export default function PrivacyPolicy() {
 
         <LegalSection id="contact" heading="14. יצירת קשר">
           <ul className="pr-5 text-gray-700">
-            <li><b>שם העסק (בקר מידע):</b> Top Webstack (שם מסחרי של עדי פון תקשורת)</li>
+            <li><b>שם העסק (בקר מידע):</b> Top Webstack (שם משפטי: מלפוף עדי)</li>
             <li>
               <b>דוא&quot;ל לפניות פרטיות:</b>{' '}
               <a className="text-blue-700 hover:underline" href={`mailto:${CONTACT_EMAIL}?subject=${CONTACT_EMAIL_SUBJECT}`}>

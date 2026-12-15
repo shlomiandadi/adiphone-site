@@ -94,7 +94,7 @@ function SeoScene() {
     <>
       <div className="h3d-back-card" />
       <div className="h3d-panel h3d-search-panel">
-        <div className="h3d-search-bar">top webstack</div>
+        <div className="h3d-search-bar">Top Webstack</div>
         <div className="h3d-serp">
           <div className="h3d-serp-item rise-1">
             <b>Top Webstack</b>
@@ -387,7 +387,7 @@ function AboutScene() {
   return (
     <>
       <div className="h3d-back-card" />
-      <div className="h3d-about-card ac1">עדי פון</div>
+      <div className="h3d-about-card ac1">עדי</div>
       <div className="h3d-about-card ac2">שלומי</div>
       <FloatCard className="h3d-float-b">פרדס חנה</FloatCard>
     </>

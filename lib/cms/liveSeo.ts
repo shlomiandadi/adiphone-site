@@ -147,7 +147,7 @@ const INLINE_PAGES: Array<{ path: string; meta: Metadata }> = [
   {
     path: '/privacy-policy',
     meta: {
-      title: 'מדיניות פרטיות | עדי פון תקשורת',
+      title: 'מדיניות פרטיות | Top Webstack',
       description:
         'מדיניות פרטיות של Top Webstack: איזה מידע נאסף באתר, מטרות עיבוד לפי תיקון 13 לחוק הגנת הפרטיות, עוגיות, זכויותיך ופרטי יצירת קשר.',
       alternates: { canonical: '/privacy-policy' },

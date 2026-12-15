@@ -18,8 +18,66 @@ import {
 } from './components/DeferredWidgets';
 import TopStrip from './components/TopStrip';
 import { FALLBACK_LAYOUT_CMS, getLayoutCms } from '../lib/cms/layoutData';
+import { withRequiredHeaderMenu } from '../lib/cms/headerMenu';
+import {
+  HARDCODED_FOOTER,
+  type FooterView,
+  withRequiredCheckLink,
+  withRequiredContactEmails,
+  withRequiredFaqLink,
+  withRequiredServiceLinks,
+  withRequiredSocialLinks,
+  withServiceAreaColumn,
+} from '../lib/cms/footerData';
 import { isNetlifyProductionContext, META_PIXEL_ID } from '../lib/thirdPartyTags';
 import { GA4_MEASUREMENT_ID } from '../lib/tracking';
+
+function normalizeFooterForCompare(footer?: FooterView | null) {
+  const base = withServiceAreaColumn(
+    withRequiredServiceLinks(
+      withRequiredFaqLink(
+        withRequiredCheckLink(
+          withRequiredSocialLinks(withRequiredContactEmails(footer || HARDCODED_FOOTER))
+        )
+      )
+    )
+  );
+  return {
+    name: base.name,
+    description: base.description,
+    copyrightText: base.copyrightText,
+    columns: base.columns.map((col) => ({
+      title: col.title,
+      kind: col.kind,
+      links: col.links.map((l) => ({
+        title: l.title,
+        url: l.url,
+        ...(l.icon ? { icon: l.icon } : {}),
+        ...(l.openInNewTab ? { openInNewTab: true } : {}),
+      })),
+    })),
+  };
+}
+
+function normalizeHeaderForCompare(items?: Parameters<typeof withRequiredHeaderMenu>[0]) {
+  return withRequiredHeaderMenu(items).map((item) => ({
+    name: item.name,
+    href: item.href,
+    ...(item.submenu
+      ? {
+          submenu: item.submenu.map((sub) => ({
+            name: sub.name,
+            href: sub.href,
+            ...(sub.description ? { description: sub.description } : {}),
+            ...(sub.icon ? { icon: sub.icon } : {}),
+          })),
+        }
+      : {}),
+  }));
+}
+
+const DEFAULT_HEADER_SIGNATURE = JSON.stringify(normalizeHeaderForCompare(null));
+const DEFAULT_FOOTER_SIGNATURE = JSON.stringify(normalizeFooterForCompare(null));
 
 const heebo = Heebo({ 
   subsets: ['hebrew', 'latin'],
@@ -92,6 +150,16 @@ export default async function RootLayout({
   const gaId = cms.tracking.ga || GA4_MEASUREMENT_ID;
   const pixelId = cms.tracking.pixel || META_PIXEL_ID;
   const loadGaBootstrap = isNetlifyProductionContext();
+  const normalizedHeader = cms.headerMenu ? normalizeHeaderForCompare(cms.headerMenu) : null;
+  const headerItemsProp =
+    normalizedHeader && JSON.stringify(normalizedHeader) !== DEFAULT_HEADER_SIGNATURE
+      ? normalizedHeader
+      : undefined;
+  const normalizedFooter = cms.footer ? normalizeFooterForCompare(cms.footer) : null;
+  const footerProp =
+    normalizedFooter && JSON.stringify(normalizedFooter) !== DEFAULT_FOOTER_SIGNATURE
+      ? normalizedFooter
+      : undefined;
 
   return (
     <html lang="he" dir="rtl" className={`scroll-smooth ${heebo.variable}`}>
@@ -131,7 +199,7 @@ export default async function RootLayout({
             linkText={cms.topStrip.linkText}
           />
         ) : null}
-        <Header items={cms.headerMenu} />
+        <Header items={headerItemsProp} />
         <WowEffects />
         <PageOffset>
           <div id="site-breadcrumbs" className="container mx-auto min-w-0 max-w-full overflow-hidden px-4">
@@ -141,7 +209,7 @@ export default async function RootLayout({
         <main id="main-content" className="flex-grow w-full">
           {children}
         </main>
-        <Footer cmsFooter={cms.footer} />
+        <Footer cmsFooter={footerProp} />
         <FloatingButtons />
         <DeferredAccessibilityBar />
         <DeferredTags gaId={gaId} pixelId={pixelId} />

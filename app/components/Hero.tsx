@@ -28,7 +28,7 @@ export default function Hero() {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-              עדי פון תקשורת
+              Top Webstack
               <br />
               <span className="text-primary">פתרונות דיגיטליים מתקדמים</span>
             </h1>

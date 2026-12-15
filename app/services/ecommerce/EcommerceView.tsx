@@ -86,7 +86,7 @@ export default function EcommerceView({ children }: { children?: ReactNode }) {
       },
       {
         title: "התאמה למובייל",
-        description: "יותר מ-70% מהקניות מתבצעות מהנייד. אנו מבטיחים שהחנות שלך תיראה ותעבוד מושלם בכל מסך.",
+        description: "חלק מרכזי מהקניות אונליין מתבצע מהנייד. אנו מבטיחים שהחנות שלך תיראה ותעבוד מושלם בכל מסך.",
         icon: FaMobileAlt
       },
       {

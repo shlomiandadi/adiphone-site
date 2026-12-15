@@ -25,7 +25,7 @@ export const BLOG_AUTHOR = {
   worksFor: {
     '@type': 'Organization' as const,
     name: 'Top Webstack',
-    alternateName: ['עדי פון תקשורת', 'Top Webstack'],
+    alternateName: ['Top Webstack', 'טופ ווב סטאק'],
   },
 };
 
@@ -55,7 +55,7 @@ export function buildBlogPostingSchema(post: BlogPostingInput) {
     publisher: {
       '@type': 'Organization',
       name: 'Top Webstack',
-      alternateName: ['עדי פון תקשורת', 'Top Webstack'],
+      alternateName: ['Top Webstack', 'טופ ווב סטאק'],
       url: base,
       logo: publisherLogo(base),
       sameAs: [...ORGANIZATION_SAME_AS],

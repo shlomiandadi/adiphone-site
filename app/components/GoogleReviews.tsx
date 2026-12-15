@@ -1,7 +1,6 @@
 import {
   CONTACT_PAGE_REVIEWS,
   GOOGLE_MAPS_REVIEWS_URL,
-  GOOGLE_RATING,
   type SiteReview,
 } from '../../lib/reviews';
 
@@ -18,8 +17,8 @@ export default function GoogleReviews({
     <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
       <div className="mb-6 text-right">
         <h2 className="mb-2 text-2xl font-bold text-gray-900 dark:text-white">{heading}</h2>
-        <p className="text-lg font-semibold text-gray-800 dark:text-gray-100">
-          {GOOGLE_RATING.ratingValue} ★ מ-{GOOGLE_RATING.reviewCount} ביקורות בגוגל
+        <p className="mb-1 text-base font-medium text-gray-700 dark:text-gray-200">
+          ביקורות של לקוחות מפרופיל העסק בגוגל
         </p>
         <a
           href={GOOGLE_MAPS_REVIEWS_URL}

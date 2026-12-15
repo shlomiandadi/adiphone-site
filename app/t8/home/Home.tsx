@@ -104,7 +104,7 @@ function Hero({ projects }: { projects: ShowcaseProject[] }) {
                 {cols.map((col, c) => (
                   <div key={c} className={t('col', `c${c + 1}`)}>
                     {col.map((p, i) => (
-                      <Frame key={`${p.slug}-${i}`} p={p} w={540} sizes="(max-width: 1199px) 180px, 270px" eager={c === 1 && i < 2} priority={c === 1 && i === 0} />
+                      <Frame key={`${p.slug}-${i}`} p={p} w={540} sizes="(max-width: 1199px) 180px, 270px" eager priority={i === 0 && c < 2} />
                     ))}
                   </div>
                 ))}

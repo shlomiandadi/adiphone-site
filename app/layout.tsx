@@ -1,11 +1,16 @@
 import './globals.css';
+import './t8/t8.css';
+import './t8/t8-site.css';
+import './t8/t8-skin.css';
 import type { Metadata, Viewport } from 'next';
 import { Heebo } from 'next/font/google';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Breadcrumbs from './components/Breadcrumbs';
 import PageOffset from './components/PageOffset';
-import WowEffects from './components/WowEffects';
+import Motion from './t8/Motion';
+import ArticleToc from './t8/ArticleToc';
+import { getShowcaseProjects, cld } from './components/showcase/data';
 import BreadcrumbSchema from './components/BreadcrumbSchema';
 import { BreadcrumbLeafProvider } from './components/BreadcrumbLeaf';
 import FloatingButtons from './components/FloatingButtons';
@@ -78,6 +83,12 @@ function normalizeHeaderForCompare(items?: Parameters<typeof withRequiredHeaderM
 
 const DEFAULT_HEADER_SIGNATURE = JSON.stringify(normalizeHeaderForCompare(null));
 const DEFAULT_FOOTER_SIGNATURE = JSON.stringify(normalizeFooterForCompare(null));
+
+async function getMegaFeatured() {
+  const projects = await getShowcaseProjects();
+  const p = projects.find((x) => x.image && x.slug !== 'panda-bot');
+  return p ? { name: p.name, slug: p.slug, image: cld(p.image, 'c_fill,g_north,w_600,h_396,f_auto,q_auto') } : null;
+}
 
 const heebo = Heebo({ 
   subsets: ['hebrew', 'latin'],
@@ -161,12 +172,20 @@ export default async function RootLayout({
       ? normalizedFooter
       : undefined;
 
+  const megaFeatured = await getMegaFeatured();
+
   return (
-    <html lang="he" dir="rtl" className={`scroll-smooth ${heebo.variable}`}>
+    <html lang="he" dir="rtl" className={`scroll-smooth ${heebo.variable}`} suppressHydrationWarning>
       <head>
         <meta
           name="business-profile-verification"
           content="7arvAFpPO7bkHnxq-XsqsZkYvTneHwt8aZZtMft4Ab0"
+        />
+        <script
+          id="t8-boot"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var d=document.documentElement;if(!('IntersectionObserver' in window))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('t8-js');}catch(e){}})();`,
+          }}
         />
         <script
           id="consent-bootstrap"
@@ -177,7 +196,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className={`${heebo.className} bg-white text-gray-900 min-h-screen flex flex-col antialiased selection:bg-blue-600/10 selection:text-blue-600`}>
+      <body className={`${heebo.className} t8-body min-h-screen flex flex-col antialiased`}>
         <BreadcrumbLeafProvider>
         <BreadcrumbSchema />
         <script
@@ -199,8 +218,9 @@ export default async function RootLayout({
             linkText={cms.topStrip.linkText}
           />
         ) : null}
-        <Header items={headerItemsProp} />
-        <WowEffects />
+        <div className="t8-sbar" id="t8-sbar" aria-hidden="true" />
+        <Header items={headerItemsProp} featured={megaFeatured} />
+        <Motion />
         <PageOffset>
           <div id="site-breadcrumbs" className="container mx-auto min-w-0 max-w-full overflow-hidden px-4">
             <Breadcrumbs />
@@ -209,8 +229,10 @@ export default async function RootLayout({
         <main id="main-content" className="flex-grow w-full">
           {children}
         </main>
+        <ArticleToc />
         <Footer cmsFooter={footerProp} />
         <FloatingButtons />
+        <div className="t8-cur" id="t8-cur" aria-hidden="true" />
         <DeferredAccessibilityBar />
         <DeferredTags gaId={gaId} pixelId={pixelId} />
         <DeferredAnalyticsTracker />

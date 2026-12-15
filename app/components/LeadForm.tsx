@@ -97,56 +97,91 @@ export default function LeadForm({ formName, className = '', compact = false }: 
     }
   };
 
-  const fieldClass = compact
-    ? 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-800 dark:border-gray-700 dark:text-white'
-    : 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-800 dark:border-gray-700 dark:text-white';
+  const [bad, setBad] = useState<Record<string, boolean>>({});
+  const FIELD_ERRORS: Record<string, string> = {
+    name: 'נא למלא שם',
+    phone: 'נא למלא מספר טלפון',
+    service: 'נא לבחור סוג שירות',
+  };
+  const check = (name: keyof typeof formData) => setBad((b) => ({ ...b, [name]: !formData[name].trim() }));
+  const id = (f: string) => `${formName}-${f}`;
+  const field = (name: 'name' | 'phone' | 'service', label: string, input: React.ReactNode) => (
+    <div className={`t8-fl${bad[name] ? ' t8-bad' : ''}`}>
+      <label htmlFor={id(name)}>
+        {label} <span className="t8-rq" aria-hidden="true">*</span>
+      </label>
+      {input}
+      <span className="t8-er8" id={`${id(name)}-e`} aria-live="polite">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+        </svg>
+        <span>{bad[name] ? FIELD_ERRORS[name] : ''}</span>
+      </span>
+    </div>
+  );
+  const aria = (name: string) => ({
+    'aria-invalid': bad[name] ? true : undefined,
+    'aria-describedby': `${id(name)}-e`,
+  });
 
   return (
-    <form onSubmit={handleSubmit} data-form-name={formName} className={`space-y-5 ${className}`}>
-      <div>
-        <label htmlFor={`${formName}-name`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-          שם
-        </label>
+    <form
+      onSubmit={(e) => {
+        setBad({
+          name: !formData.name.trim(),
+          phone: !formData.phone.trim(),
+          service: !formData.service,
+        });
+        handleSubmit(e);
+      }}
+      data-form-name={formName}
+      className={`t8-form8 ${compact ? 't8-cmp' : ''} ${className}`}
+      noValidate
+    >
+      {field(
+        'name',
+        'שם',
         <input
           type="text"
-          id={`${formName}-name`}
+          id={id('name')}
           name="name"
           value={formData.name}
           onChange={handleChange}
+          onBlur={() => formData.name && check('name')}
           autoComplete="name"
-          className={fieldClass}
+          className="t8-ip8"
           required
+          {...aria('name')}
         />
-      </div>
-
-      <div>
-        <label htmlFor={`${formName}-phone`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-          טלפון
-        </label>
+      )}
+      {field(
+        'phone',
+        'טלפון',
         <input
           type="tel"
-          id={`${formName}-phone`}
+          id={id('phone')}
           name="phone"
           value={formData.phone}
           onChange={handleChange}
+          onBlur={() => formData.phone && check('phone')}
           autoComplete="tel"
           inputMode="tel"
-          className={fieldClass}
+          className="t8-ip8 t8-ltr"
           required
+          {...aria('phone')}
         />
-      </div>
-
-      <div>
-        <label htmlFor={`${formName}-service`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-          סוג שירות
-        </label>
+      )}
+      {field(
+        'service',
+        'סוג שירות',
         <select
-          id={`${formName}-service`}
+          id={id('service')}
           name="service"
           value={formData.service}
           onChange={handleChange}
-          className={fieldClass}
+          className="t8-ip8"
           required
+          {...aria('service')}
         >
           <option value="">בחרו סוג שירות</option>
           {LEAD_SERVICE_OPTIONS.map((option) => (
@@ -155,42 +190,30 @@ export default function LeadForm({ formName, className = '', compact = false }: 
             </option>
           ))}
         </select>
-      </div>
+      )}
 
       {error && (
-        <div className="p-4 rounded-lg text-center font-medium bg-red-100 text-red-700 border border-red-500">
+        <div className="t8-sum8" role="alert">
           {error}
         </div>
       )}
 
       {success && (
-        <div className="p-4 rounded-lg text-center font-medium bg-green-100 text-green-700 border border-green-500">
+        <div className="t8-done8" role="status">
           {success}
         </div>
       )}
 
-      <div className="space-y-3">
-        <p className="text-center text-sm text-gray-600 dark:text-gray-400">
-          בשליחת הטופס אני מאשר/ת את{' '}
-          <a href="/privacy-policy" className="text-blue-600 underline">
-            מדיניות הפרטיות
-          </a>
-        </p>
-        <button
-          type="submit"
-          data-cta="true"
-          disabled={isSubmitting}
-          className={`w-full py-3.5 rounded-lg font-semibold transition-colors ${
-            isSubmitting ? 'bg-gray-400 cursor-not-allowed' : 'bg-blue-700 hover:bg-blue-800'
-          } text-white`}
-        >
-          {isSubmitting ? 'שולח...' : 'שלחו ואחזור אליכם עוד היום ←'}
-        </button>
-      </div>
-
-      <p className="text-center text-sm text-gray-600 dark:text-gray-400">
-        ללא התחייבות · מענה ישיר מצוות הפיתוח
+      <p className="t8-chk">
+        בשליחת הטופס אני מאשר/ת את <a href="/privacy-policy">מדיניות הפרטיות</a>
       </p>
+      <button type="submit" data-cta="true" disabled={isSubmitting} aria-busy={isSubmitting || undefined} className="t8-btn">
+        <span className="t8-sp8" aria-hidden="true" />
+        <span>{isSubmitting ? 'שולח...' : 'שלחו ואחזור אליכם עוד היום'}</span>
+        <span className="t8-ar" aria-hidden="true">←</span>
+      </button>
+
+      <small>ללא התחייבות · מענה ישיר מצוות הפיתוח</small>
     </form>
   );
 }

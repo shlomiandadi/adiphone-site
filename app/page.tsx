@@ -1,23 +1,11 @@
 import type { Metadata } from 'next';
-import dynamic from 'next/dynamic';
-import Services from './components/Services';
-import ServiceAreas from './components/ServiceAreas';
-import WebDevNicheHub from './components/WebDevNicheHub';
-import Portfolio from './components/Portfolio';
-import Team from './components/Team';
-import Contact from './components/Contact';
-import ProcessSteps from './components/ProcessSteps';
-import Technologies from './components/Technologies';
 import HomeSchema from './components/HomeSchema';
-import FeaturedHomePosts from './components/FeaturedHomePosts';
-import Testimonials from './components/Testimonials';
-import Hero3D from './components/hero3d/Hero3D';
-import HeroLogoMark from './components/logo3d/HeroLogoMark';
 import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
 import { applyHardcodedPageMetadata, DEFAULT_OG_IMAGE } from '../lib/seo';
-
-const HomeFAQ = dynamic(() => import('./components/HomeFAQ'));
-const Blog = dynamic(() => import('./components/Blog'));
+import { getShowcaseProjects } from './components/showcase/data';
+import { getPublishedPostsPage } from '../lib/posts';
+import { FAQ_TOTAL } from '../lib/faq';
+import Home8, { type HomePost } from './t8/home/Home';
 
 const HOME_TITLE =
   'בניית אתרים וקידום אורגני (SEO/AEO/GEO) לעסקים | Top Webstack';
@@ -54,63 +42,22 @@ export async function generateMetadata() {
   return applyHardcodedPageMetadata('/', merged);
 }
 
-export default function Home() {
+async function getHomePosts(): Promise<HomePost[]> {
+  try {
+    const { posts } = await getPublishedPostsPage(1, 3);
+    return (posts as HomePost[]).slice(0, 3);
+  } catch {
+    return [];
+  }
+}
+
+export default async function Home() {
+  const [projects, posts] = await Promise.all([getShowcaseProjects(), getHomePosts()]);
   return (
     <>
       <SeoAgentPageExtras path="/" />
       <HomeSchema />
-      <div className="overflow-hidden">
-        <Hero3D
-          theme="home"
-          mark={<HeroLogoMark />}
-          title="בניית וקידום אתרים לעסקים – Top Webstack"
-          extraHeading="סוכנות דיגיטל מפרדס חנה"
-          priceLine="דף נחיתה החל מ-799 ₪ · אתר תדמית החל מ-1,499 ₪ · מוכן ביום אחד"
-          subtitle="אנחנו מספקים לעסקים בניית אתרים, קידום בגוגל (SEO), קמפיינים ממומנים וקידום במנועי AI"
-          ctas={[{ href: '/contact', label: 'צור קשר' }]}
-        />
-
-        <section data-reveal>
-          <ProcessSteps />
-        </section>
-
-        <section data-reveal>
-          <Technologies />
-        </section>
-
-        <section data-reveal>
-          <Services />
-        </section>
-
-        <WebDevNicheHub />
-
-        <ServiceAreas includeExtraServices />
-
-        <section data-reveal>
-          <Portfolio />
-        </section>
-
-        <section data-reveal>
-          <Team />
-        </section>
-
-        <section data-reveal>
-          <Testimonials />
-        </section>
-
-        <section data-reveal>
-          <HomeFAQ />
-        </section>
-
-        <section data-reveal>
-          <FeaturedHomePosts />
-          <Blog />
-        </section>
-
-        <section data-reveal>
-          <Contact />
-        </section>
-      </div>
+      <Home8 projects={projects} posts={posts} faqCount={FAQ_TOTAL} />
     </>
   );
 }

@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { PHONE_DISPLAY, PHONE_TEL } from '../../lib/local-website-building';
 import { LEGAL_TRADE_NAME, buildNicheJsonLd, type WebDevNicheContent } from '../../lib/web-dev-niches';
-import NicheHero from './niche-hero/NicheHero';
+import Hero3D from './hero3d/Hero3D';
 import ServiceCtaBanner from './ServiceCtaBanner';
 import FaqTopicMoreLink from './FaqTopicMoreLink';
+import { t } from '../t8/cx';
+import { Accordion, Band, BandHead, Card, Grid } from '../t8/inner';
 
 type Props = {
   content: WebDevNicheContent;
@@ -14,12 +16,16 @@ export default function WebDevNichePage({ content }: Props) {
   const cityLinks = content.relatedLinks.filter((link) => link.href.startsWith('/services/bniyat-atarim-'));
   const otherLinks = content.relatedLinks.filter((link) => !link.href.startsWith('/services/bniyat-atarim-'));
 
+  const tones = ['wt', 'mi'] as const;
+  let n = 0;
+  const next = () => ++n;
+
   return (
-    <div className="min-h-screen bg-white text-base leading-relaxed text-gray-800" dir="rtl">
+    <div className={t('tpl')} dir="rtl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <NicheHero
-        theme={content.theme}
+      <Hero3D
+        theme="web-development"
         title={content.h1}
         subtitle={content.subtitle}
         eyebrow={content.eyebrow}
@@ -30,195 +36,141 @@ export default function WebDevNichePage({ content }: Props) {
       />
 
       <main>
-        <section className="px-4 py-16" aria-labelledby="niche-intro">
-          <div className="container mx-auto max-w-3xl">
-            <h2 id="niche-intro" className="mb-6 text-3xl font-bold text-gray-900">
-              למי מיועד העמוד
-            </h2>
-            <div className="space-y-4 text-lg text-gray-700">
-              {content.intro.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-              ))}
-            </div>
+        <Band tone="wt" sheet labelledBy="niche-intro">
+          <BandHead index={next()} id="niche-intro" title="למי מיועד העמוד" />
+          <div className={t('txt8')}>
+            {content.intro.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            ))}
           </div>
-        </section>
+        </Band>
 
-        <section className="bg-gray-50 px-4 py-16" aria-labelledby="niche-problems">
-          <div className="container mx-auto max-w-5xl">
-            <h2 id="niche-problems" className="mb-10 text-center text-3xl font-bold text-gray-900">
-              {content.problemsTitle}
-            </h2>
-            <div className="grid gap-6 md:grid-cols-2">
-              {content.problems.map((item) => (
-                <article key={item.title} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-                  <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                  <p className="text-gray-600">{item.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Band tone="mi" labelledBy="niche-problems">
+          <BandHead index={next()} id="niche-problems" title={content.problemsTitle} />
+          <Grid cols={2}>
+            {content.problems.map((item, i) => (
+              <Card key={item.title} n={i + 1} title={item.title}>
+                <p>{item.description}</p>
+              </Card>
+            ))}
+          </Grid>
+        </Band>
 
-        <section className="px-4 py-16" aria-labelledby="niche-build">
-          <div className="container mx-auto max-w-5xl">
-            <h2 id="niche-build" className="mb-10 text-center text-3xl font-bold text-gray-900">
-              {content.buildTitle}
-            </h2>
-            <div className="grid gap-6 md:grid-cols-2">
-              {content.buildItems.map((item) => (
-                <article key={item.title} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-                  <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                  <p className="text-gray-600">{item.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Band tone="wt" labelledBy="niche-build">
+          <BandHead index={next()} id="niche-build" title={content.buildTitle} />
+          <Grid cols={2}>
+            {content.buildItems.map((item, i) => (
+              <Card key={item.title} n={i + 1} title={item.title}>
+                <p>{item.description}</p>
+              </Card>
+            ))}
+          </Grid>
+        </Band>
 
         {content.extraSections.map((section, index) => (
-          <section
-            key={section.title}
-            className={`${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'} px-4 py-16`}
-            aria-labelledby={`niche-extra-${index}`}
-          >
-            <div className="container mx-auto max-w-3xl">
-              <h2 id={`niche-extra-${index}`} className="mb-6 text-3xl font-bold text-gray-900">
-                {section.title}
-              </h2>
-              <div className="space-y-4 text-lg text-gray-700">
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-                ))}
-              </div>
+          <Band key={section.title} tone={tones[(index + 1) % 2]} labelledBy={`niche-extra-${index}`}>
+            <BandHead index={next()} id={`niche-extra-${index}`} title={section.title} />
+            <div className={t('txt8')}>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))}
               {section.list ? (
-                <ul className="mt-6 list-disc space-y-2 pr-6 text-lg text-gray-700">
+                <ul className={t('nqx8')}>
                   {section.list.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               ) : null}
             </div>
-          </section>
+          </Band>
         ))}
 
-        <section className="px-4 py-16" aria-labelledby="niche-process">
-          <div className="container mx-auto max-w-5xl">
-            <h2 id="niche-process" className="mb-10 text-center text-3xl font-bold text-gray-900">
-              {content.processTitle}
-            </h2>
-            <ol className="grid gap-6 md:grid-cols-4">
-              {content.process.map((step, index) => (
-                <li key={step.title} className="rounded-2xl bg-gray-50 p-6 text-center shadow-sm">
-                  <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-blue-700 font-bold text-white">
-                    {index + 1}
-                  </div>
-                  <h3 className="mb-2 text-lg font-semibold text-gray-900">{step.title}</h3>
-                  <p className="text-gray-600">{step.description}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <Band tone={tones[(content.extraSections.length + 1) % 2]} labelledBy="niche-process">
+          <BandHead index={next()} id="niche-process" title={content.processTitle} />
+          <ol className={t('g8 g8-4 nqs8')}>
+            {content.process.map((step, index) => (
+              <li key={step.title} className={t('c6 rz')}>
+                <div className={t('n')}>{String(index + 1).padStart(2, '0')}</div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </Band>
 
-        <section className="bg-gray-50 px-4 py-16" aria-labelledby="niche-trust">
-          <div className="container mx-auto max-w-3xl">
-            <h2 id="niche-trust" className="mb-6 text-3xl font-bold text-gray-900">
-              {content.trustTitle}
-            </h2>
-            <div className="space-y-4 text-lg text-gray-700">
-              {content.trustParagraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-              ))}
-            </div>
+        <Band tone={tones[content.extraSections.length % 2]} labelledBy="niche-trust">
+          <BandHead index={next()} id="niche-trust" title={content.trustTitle} />
+          <div className={t('txt8')}>
+            {content.trustParagraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            ))}
           </div>
-        </section>
+        </Band>
 
-        <section className="px-4 py-16" aria-labelledby="niche-local-seo">
-          <div className="container mx-auto max-w-3xl">
-            <h2 id="niche-local-seo" className="mb-6 text-3xl font-bold text-gray-900">
-              {content.localSeoTitle}
-            </h2>
-            <div className="space-y-4 text-lg text-gray-700">
-              {content.localSeoParagraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-              ))}
-            </div>
+        <Band tone={tones[(content.extraSections.length + 1) % 2]} labelledBy="niche-local-seo">
+          <BandHead index={next()} id="niche-local-seo" title={content.localSeoTitle} />
+          <div className={t('txt8')}>
+            {content.localSeoParagraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            ))}
             {cityLinks.length ? (
-              <p className="mt-6 text-lg text-gray-700">
+              <p>
                 אזורי שירות שכבר יש להם עמוד באתר:{' '}
                 {cityLinks.map((link, index) => (
                   <span key={link.href}>
                     {index > 0 ? (index === cityLinks.length - 1 ? ' ו' : ', ') : null}
-                    <Link href={link.href} className="font-semibold text-blue-700 underline underline-offset-2">
-                      {link.label}
-                    </Link>
+                    <Link href={link.href}>{link.label}</Link>
                   </span>
                 ))}
                 .
               </p>
             ) : null}
           </div>
-        </section>
+        </Band>
 
         {content.pricingSection ? (
-          <section className="bg-gray-50 px-4 py-16" aria-labelledby="niche-pricing">
-            <div className="container mx-auto max-w-3xl">
-              <h2 id="niche-pricing" className="mb-6 text-3xl font-bold text-gray-900">
-                {content.pricingSection.title}
-              </h2>
-              <ul className="mb-6 list-disc space-y-2 pr-6 text-lg text-gray-800">
+          <Band tone={tones[content.extraSections.length % 2]} labelledBy="niche-pricing">
+            <BandHead index={next()} id="niche-pricing" title={content.pricingSection.title} />
+            <div className={t('txt8')}>
+              <ul className={t('nqx8')}>
                 {content.pricingSection.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <p className="text-lg text-gray-700">
-                לכל חבילות בניית האתרים, תחזוקה ואחסון:{' '}
-                <Link href="/pricing" className="font-semibold text-blue-700 underline underline-offset-2">
-                  מחירון בניית אתרים
-                </Link>
-                .
+              <p>
+                לכל חבילות בניית האתרים, תחזוקה ואחסון: <Link href="/pricing">מחירון בניית אתרים</Link>.
               </p>
             </div>
-          </section>
+          </Band>
         ) : null}
 
-        <section className="bg-gray-50 px-4 py-16" aria-labelledby="niche-faq">
-          <div className="container mx-auto max-w-3xl">
-            <h2 id="niche-faq" className="mb-10 text-center text-3xl font-bold text-gray-900">
-              שאלות נפוצות
-            </h2>
-            <div className="space-y-4">
-              {content.faq.map((item) => (
-                <article key={item.question} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-                  <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.question}</h3>
-                  {item.answer.includes('<a ') ? (
-                    <p
-                      className="text-gray-700 [&_a]:font-semibold [&_a]:text-blue-700 [&_a]:underline"
-                      dangerouslySetInnerHTML={{ __html: item.answer }}
-                    />
-                  ) : (
-                    <p className="text-gray-700">{item.answer}</p>
-                  )}
-                </article>
-              ))}
-            </div>
-            <FaqTopicMoreLink servicePath={content.path} />
-          </div>
-        </section>
+        <Band tone="dk" labelledBy="niche-faq">
+          <BandHead index={next()} id="niche-faq" title="שאלות נפוצות" />
+          <Accordion
+            qAs="h3"
+            items={content.faq.map((item) => ({
+              q: item.question,
+              a: item.answer.includes('<a ') ? (
+                <p dangerouslySetInnerHTML={{ __html: item.answer }} />
+              ) : (
+                <p>{item.answer}</p>
+              ),
+            }))}
+          />
+          <FaqTopicMoreLink servicePath={content.path} />
+        </Band>
 
-        <nav className="px-4 pb-8" aria-label="קישורים פנימיים">
-          <div className="container mx-auto max-w-3xl text-center">
-            <p className="text-gray-600">
+        <nav className={t('zs wt tight nln8')} aria-label="קישורים פנימיים">
+          <div className={t('w')}>
+            <p>
               {otherLinks.map((link, index) => (
                 <span key={link.href}>
                   {index > 0 ? ' · ' : null}
-                  <Link href={link.href} className="text-blue-700 underline underline-offset-2">
-                    {link.label}
-                  </Link>
+                  <Link href={link.href}>{link.label}</Link>
                 </span>
               ))}
             </p>
-            <p className="mt-6 text-sm text-gray-500">{LEGAL_TRADE_NAME}</p>
+            <p className={t('nlt8')}>{LEGAL_TRADE_NAME}</p>
           </div>
         </nav>
       </main>

@@ -43,9 +43,11 @@ function Frame({
   eager,
   priority,
   sizes,
+  widths = [360, 540],
 }: {
   p: ShowcaseProject;
   w: number;
+  widths?: number[];
   alt?: string;
   eager?: boolean;
   priority?: boolean;
@@ -68,7 +70,7 @@ function Frame({
       </div>
       <img
         src={src}
-        srcSet={sizes ? `${shot(p, 360)} 360w, ${shot(p, 540)} 540w` : undefined}
+        srcSet={sizes ? widths.map((x) => `${shot(p, x)} ${x}w`).join(', ') : undefined}
         sizes={sizes}
         alt={alt}
         width={w}
@@ -104,7 +106,7 @@ function Hero({ projects }: { projects: ShowcaseProject[] }) {
                 {cols.map((col, c) => (
                   <div key={c} className={t('col', `c${c + 1}`)}>
                     {col.map((p, i) => (
-                      <Frame key={`${p.slug}-${i}`} p={p} w={540} sizes="(max-width: 1199px) 180px, 270px" eager priority={i === 0 && c < 2} />
+                      <Frame key={`${p.slug}-${i}`} p={p} w={540} sizes="(max-width: 1199px) 180px, 270px" eager priority={c === 1 && i >= 2} />
                     ))}
                   </div>
                 ))}
@@ -248,7 +250,7 @@ function Projects({ projects }: { projects: ShowcaseProject[] }) {
                 </Link>
               </div>
               <div className={t('media tilt', PHONE_SLUGS.has(p.slug) && 'phm')} data-cur="צפייה">
-                <Frame p={p} w={1080} alt={p.name} />
+                <Frame p={p} w={1080} alt={p.name} widths={[540, 800, 1080]} sizes="(max-width: 1199px) calc(100vw - 72px), 760px" />
               </div>
             </article>
           ))}

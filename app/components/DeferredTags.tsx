@@ -17,7 +17,9 @@ import {
 } from '../../lib/thirdPartyTags';
 
 const INTERACTION_EVENTS = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
-const TIMEOUT_MS = 7000;
+// Analytics waits for the first interaction; the fallback stays well past page load
+// so it never competes with the first paint or hydration.
+const TIMEOUT_MS = 20000;
 
 type Props = {
   gaId: string;

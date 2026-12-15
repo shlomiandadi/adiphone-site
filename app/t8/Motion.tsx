@@ -358,8 +358,20 @@ function run(signal: AbortSignal): () => void {
   const frame = () => {
     ticking = false;
     const vh = innerHeight;
+    // read every rect first, then write (avoids forced reflow between elements)
+    const R = new Map<Element, DOMRect>();
+    const read = (el: Element | null | undefined) => {
+      if (el && !R.has(el)) R.set(el, el.getBoundingClientRect());
+    };
+    if (!mobile) read(hero);
+    read(revs);
+    if (!mobile) read(cases);
+    folds.forEach(([el]) => read(el));
+    steps.forEach((el) => read(el));
+    lus.forEach((el) => read(el));
+    const rect = (el: Element) => R.get(el) || el.getBoundingClientRect();
     if (!mobile && hero && wall && txt) {
-      const r = hero.getBoundingClientRect();
+      const r = rect(hero);
       // hero is no longer pinned: progress runs while it scrolls out of view
       const p = clamp(-r.top / Math.max(r.height, vh));
       txt.style.transform = `translate3d(0,${-p * 220}px,0)`;
@@ -376,39 +388,41 @@ function run(signal: AbortSignal): () => void {
       heroP = p;
     }
     if (revs && disc) {
-      const r = revs.getBoundingClientRect();
+      const r = rect(revs);
       const p = clamp((vh - r.top) / (vh * 0.95));
       disc.style.transform = `scale(${0.04 + 0.96 * ease(p)})`;
       revs.classList.toggle(C('full'), p >= 1);
     }
     if (lt && !mobile) lt.style.transform = `translate3d(${mx * 80}px,${my * 60}px,0)`;
     if (!mobile && cases && track && pbar && cnt) {
-      const r = cases.getBoundingClientRect();
+      const r = rect(cases);
       const p = clamp(-r.top / (r.height - vh));
       const dist = track.scrollWidth - innerWidth;
       track.style.transform = `translate3d(${p * dist}px,0,0)`;
       pbar.style.transform = `scaleX(${p})`;
       const i = Math.min(n, Math.floor(p * n) + 1);
       cnt.textContent = `${String(i).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
-      all('.media .fr', track).forEach((fr) => {
-        const b = fr.getBoundingClientRect();
+      const frs = all('.media .fr', track);
+      const boxes = frs.map((fr) => fr.getBoundingClientRect());
+      frs.forEach((fr, k) => {
+        const b = boxes[k];
         const o = Math.max(-1, Math.min(1, (b.left + b.width / 2 - innerWidth / 2) / innerWidth));
         fr.style.transform = `perspective(1400px) rotateY(${(o * -34).toFixed(2)}deg) scale(${(1 - Math.abs(o) * 0.08).toFixed(3)})`;
       });
     }
     for (const [el, ax, g] of folds) {
-      const r = el.getBoundingClientRect();
+      const r = rect(el);
       if (r.top > vh + 60 || r.bottom < -vh) continue;
       const e = ease(clamp((vh - r.top) / (vh * 0.62)));
       el.style.transform = e >= 1 ? '' : `perspective(1100px) rotate${ax}(${(g * (1 - e)).toFixed(2)}deg)`;
       el.style.opacity = e >= 1 ? '' : (0.2 + 0.8 * e).toFixed(3);
     }
     steps.forEach((s) => {
-      const r = s.getBoundingClientRect();
+      const r = rect(s);
       s.style.setProperty('--p', clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3)).toFixed(3));
     });
     lus.forEach((el) => {
-      const r = el.getBoundingClientRect();
+      const r = rect(el);
       if (r.top > vh || r.bottom < 0) return;
       const p = clamp((vh * 0.82 - r.top) / (r.height + vh * 0.3));
       const ws = el.querySelectorAll(q('.w2'));

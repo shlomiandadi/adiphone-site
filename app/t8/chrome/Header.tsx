@@ -240,7 +240,7 @@ export default function Header({
         <div className={t('w')}>
           <Link href="/" prefetch={false} className={t('logo')} aria-label="Top Webstack, לעמוד הבית">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={LOGO} alt="Top Webstack" width={156} height={34} style={{ aspectRatio: '156/34' }} />
+            <img src={LOGO} alt="Top Webstack" width={136} height={34} style={{ aspectRatio: '4/1' }} />
           </Link>
           <nav className={t('nav')} aria-label="ראשי">
             {navItems.map((item) => {
@@ -369,7 +369,7 @@ export default function Header({
       <div id={drawerId} ref={drawerRef} className={t('mnav')} role="dialog" aria-modal="true" aria-label="תפריט">
         <div className={t('mt')}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LOGO} alt="Top Webstack" width={120} height={26} loading="lazy" />
+          <img src={LOGO} alt="Top Webstack" width={104} height={26} loading="lazy" style={{ width: 104, height: 26 }} />
           <button ref={closeRef} type="button" className={t('mx')} aria-label="סגירת תפריט" onClick={closeMenu}>
             <i />
             <i />

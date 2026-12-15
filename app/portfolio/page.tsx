@@ -5,6 +5,7 @@ import PortfolioDemos from '../components/PortfolioDemos';
 import { responsiveAttributes } from '../../lib/responsiveImage';
 import { getPublishedPortfolioList } from '../../lib/portfolioPublic';
 import { t } from '../t8/cx';
+import { PortfolioStage } from '../components/hero3d/stages';
 import { Band } from '../t8/inner';
 
 export const revalidate = 3600;
@@ -38,6 +39,8 @@ export default async function PortfolioPage() {
         subtitle="עבודות אמיתיות מתיק העבודות של Top Webstack"
         align="center"
         ctas={[{ href: '/contact', label: 'דברו איתנו על הפרויקט הבא' }]}
+        stage={<PortfolioStage items={projects} />}
+        marquee={projects.slice(0, 8).map((p) => p.name)}
       />
       <PortfolioDemos />
       <Band tone="dk">

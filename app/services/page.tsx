@@ -8,6 +8,7 @@ import Hero3D from '../components/hero3d/Hero3D';
 import ServiceCtaBanner from '../components/ServiceCtaBanner';
 import WebDevNicheHub from '../components/WebDevNicheHub';
 import { t } from '../t8/cx';
+import { servicesStageHtml } from '../components/hero3d/stages';
 import { pad2 } from '../t8/ui';
 import { Band, BandHead } from '../t8/inner';
 
@@ -228,6 +229,8 @@ export default function ServicesPage() {
         subtitle="פתרונות דיגיטליים מקצועיים להצלחת העסק שלכם"
         align="center"
         ctas={[{ href: '/contact', label: 'צרו קשר' }]}
+        stageHtml={servicesStageHtml(services.length)}
+        marquee={services.slice(0, 8).map((s) => s.title)}
       />
 
       {/* Services list */}

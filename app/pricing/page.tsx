@@ -5,6 +5,7 @@ import Hero3D from '../components/hero3d/Hero3D';
 import LeadFormSection from '../components/LeadFormSection';
 import { PackageCard } from '../components/ServicePricing';
 import { t } from '../t8/cx';
+import { PricingStage } from '../components/hero3d/stages';
 import { Accordion, Band, BandHead, Card, Grid } from '../t8/inner';
 import {
   PHONE_DISPLAY,
@@ -146,6 +147,7 @@ export default function PricingPage() {
           { href: '/contact', label: 'קבלו הצעת מחיר' },
           { href: '/services/web-development', label: 'בניית אתרים', variant: 'secondary' },
         ]}
+        stage={<PricingStage />}
       />
 
       <Band tone="wt" sheet>

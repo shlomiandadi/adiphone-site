@@ -4,6 +4,7 @@ import Hero3D from '../components/hero3d/Hero3D';
 import BlogSchema from '../components/BlogSchema';
 import BlogNewsletterForm from '../components/BlogNewsletterForm';
 import { t } from '../t8/cx';
+import { BlogStage } from '../components/hero3d/stages';
 import { Band } from '../t8/inner';
 import { BLOG_POSTS_PER_PAGE, getPublishedPostsPage } from '../../lib/posts';
 
@@ -88,6 +89,8 @@ export default async function Blog({
         subtitle="טיפים, מדריכים ועדכונים מהעולם הדיגיטלי"
         align="center"
         ctas={[{ href: '#blog-posts', label: 'למאמרים' }]}
+        stage={<BlogStage posts={posts} />}
+        marquee={Array.from(new Set(posts.map((p) => p.category))).slice(0, 7)}
       />
 
       <Band tone="wt" sheet id="blog-posts">

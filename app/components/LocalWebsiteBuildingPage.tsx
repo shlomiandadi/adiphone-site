@@ -8,8 +8,9 @@ import LeadFormSection from './LeadFormSection';
 import ServiceCtaBanner from './ServiceCtaBanner';
 import FaqTopicMoreLink from './FaqTopicMoreLink';
 import Testimonials from './Testimonials';
-import PortfolioCard from './PortfolioCard';
 import { FeatureCardIcon } from './icons';
+import { t } from '../t8/cx';
+import { Accordion, Article, Band, BandHead, Card, Chips, Grid } from '../t8/inner';
 import {
   LOCAL_WEBSITE_PAGES,
   PHONE_DISPLAY,
@@ -28,6 +29,18 @@ type Props = {
   content: LocalCityContent;
 };
 
+function linkify(text: string) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!match) return part;
+    return (
+      <Link key={`${match[2]}-${index}`} href={match[2]}>
+        {match[1]}
+      </Link>
+    );
+  });
+}
+
 function ExtraSectionBlock({
   section,
   muted,
@@ -36,46 +49,28 @@ function ExtraSectionBlock({
   muted?: boolean;
 }) {
   return (
-    <section data-reveal className={`${muted ? 'bg-gray-50' : 'bg-blue-50'} px-4 py-16`}>
-      <div className="container mx-auto max-w-3xl text-right">
-        <h2 className="mb-4 text-3xl font-bold text-gray-900">{section.title}</h2>
+    <Band tone={muted ? 'mi' : 'wt'}>
+      <BandHead title={section.title} small />
+      <div className={t('txt8')}>
         {section.paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 48)} className="mb-4 text-lg leading-relaxed text-gray-700">
-            {paragraph.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
-              const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-              if (!match) return part;
-              return (
-                <Link key={`${match[2]}-${index}`} href={match[2]} className="font-semibold text-blue-700 underline">
-                  {match[1]}
-                </Link>
-              );
-            })}
-          </p>
+          <p key={paragraph.slice(0, 48)}>{linkify(paragraph)}</p>
         ))}
-        {section.links.length > 0 && (
-          <ul className="space-y-2">
-            {section.links.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="text-lg font-semibold text-blue-700 underline">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
-    </section>
+      {section.links.length > 0 && (
+        <Chips big items={section.links.map((link) => ({ label: link.label, href: link.href }))} />
+      )}
+    </Band>
   );
 }
 
-function HighlightedParagraph({ text, className = '' }: { text: string; className?: string }) {
+function HighlightedParagraph({ text }: { text: string }) {
   const match = text.match(/^(.+?[.!?…])(\s+[\s\S]*)?$/);
   const lead = match?.[1] ?? text;
   const rest = match?.[2] ?? '';
 
   return (
-    <p className={`text-lg leading-relaxed text-gray-700 ${className}`}>
-      <span className="font-semibold text-[#02336E]">{lead}</span>
+    <p className={t('hp8')}>
+      <b>{lead}</b>
       {rest}
     </p>
   );
@@ -136,7 +131,7 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-white" dir="rtl" data-cta-location="service-page">
+    <div className={t('tpl')} dir="rtl" data-cta-location="service-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
@@ -164,96 +159,63 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
         ]}
       />
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-5xl text-right">
-          <h2 className="mb-8 text-3xl font-bold text-gray-900">{content.introTitle}</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {content.introParagraphs.map((paragraph) => (
-              <div
-                key={paragraph.slice(0, 48)}
-                className="rounded-2xl border border-[#22DEFB]/40 bg-white p-6 shadow-sm"
-              >
-                <HighlightedParagraph text={paragraph} />
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 rounded-2xl border border-gray-100 bg-[#02336E]/[0.04] p-6">
-            <p className="text-lg leading-relaxed text-gray-700">
-              בין אם אתם צריכים{' '}
-              <Link href="/services/web-development" className="text-blue-700 underline">
-                {tadmitLabels.primary}
-              </Link>
-              ,{' '}
-              <Link href="/services/ecommerce" className="text-blue-700 underline">
-                חנות אונליין
-              </Link>{' '}
-              או{' '}
-              <Link href="/services/wordpress" className="text-blue-700 underline">
-                אתר וורדפרס
-              </Link>
-              , נבנה לכם נכס דיגיטלי שעובד בשבילכם. מחירי פתיחה שקופים ב
-              <Link href="/pricing" className="text-blue-700 underline">
-                מחירון בניית אתרים
-              </Link>
-              .
-            </p>
-          </div>
+      <Article toc={false}>
+        <h2>{content.introTitle}</h2>
+        <Grid cols={content.introParagraphs.length > 1 ? 2 : 1}>
+          {content.introParagraphs.map((paragraph) => (
+            <Card key={paragraph.slice(0, 48)}>
+              <HighlightedParagraph text={paragraph} />
+            </Card>
+          ))}
+        </Grid>
+        <div className={t('callout')}>
+          בין אם אתם צריכים{' '}
+          <Link href="/services/web-development">{tadmitLabels.primary}</Link>
+          , <Link href="/services/ecommerce">חנות אונליין</Link> או{' '}
+          <Link href="/services/wordpress">אתר וורדפרס</Link>
+          , נבנה לכם נכס דיגיטלי שעובד בשבילכם. מחירי פתיחה שקופים ב
+          <Link href="/pricing">מחירון בניית אתרים</Link>.
         </div>
-      </section>
+      </Article>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl text-right">
-          <h2 className="mb-8 text-3xl font-bold text-gray-900">{content.localContextTitle}</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {content.localContextParagraphs.map((paragraph) => (
-              <div
-                key={paragraph.slice(0, 48)}
-                className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
-              >
-                <HighlightedParagraph text={paragraph} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Band tone="mi">
+        <BandHead index={1} title={content.localContextTitle} />
+        <Grid cols={content.localContextParagraphs.length > 1 ? 2 : 1}>
+          {content.localContextParagraphs.map((paragraph) => (
+            <Card key={paragraph.slice(0, 48)}>
+              <HighlightedParagraph text={paragraph} />
+            </Card>
+          ))}
+        </Grid>
+      </Band>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">
-            {content.typicalBusinessesTitle}
-          </h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {content.typicalBusinesses.map((item, index) => (
-              <div key={item.title} className="rounded-xl border border-gray-100 p-6 shadow-sm">
-                <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#02336E] text-[#22DEFB]">
-                  <FeatureCardIcon index={index} variant="business" className="h-5 w-5" />
-                </div>
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Band tone="dk">
+        <BandHead index={2} title={content.typicalBusinessesTitle} />
+        <Grid cols={3}>
+          {content.typicalBusinesses.map((item, index) => (
+            <Card key={item.title} n={index + 1} title={item.title}>
+              <span className={t('ic8')} aria-hidden="true">
+                <FeatureCardIcon index={index} variant="business" />
+              </span>
+              <p>{item.description}</p>
+            </Card>
+          ))}
+        </Grid>
+      </Band>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">
-            {content.includedTitle}
-          </h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {content.included.map((item, index) => (
-              <div key={item.title} className="rounded-xl bg-white p-6 shadow-sm">
-                <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#22DEFB]/20 text-[#02336E]">
-                  <FeatureCardIcon index={index} variant="included" className="h-5 w-5" />
-                </div>
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Band tone="wt">
+        <BandHead index={3} title={content.includedTitle} />
+        <Grid cols={3}>
+          {content.included.map((item, index) => (
+            <Card key={item.title} n={index + 1} title={item.title} tone={index === 0 ? 'nv' : undefined}>
+              <span className={t('ic8')} aria-hidden="true">
+                <FeatureCardIcon index={index} variant="included" />
+              </span>
+              <p>{item.description}</p>
+            </Card>
+          ))}
+        </Grid>
+      </Band>
 
       <ServiceCtaBanner
         serviceKey="local"
@@ -262,141 +224,126 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
         whatsappText={`שלום, אשמח לקבוע שיחת ייעוץ לבניית אתר ${inCity(content.cityName)}.`}
       />
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-5xl text-right">
-          <h2 className="mb-8 text-3xl font-bold text-gray-900">{content.servingTitle}</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {content.servingParagraphs.map((paragraph) => (
-              <div
-                key={paragraph.slice(0, 48)}
-                className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
-              >
-                <HighlightedParagraph text={paragraph} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Band tone="mi">
+        <BandHead index={4} title={content.servingTitle} />
+        <Grid cols={content.servingParagraphs.length > 1 ? 2 : 1}>
+          {content.servingParagraphs.map((paragraph) => (
+            <Card key={paragraph.slice(0, 48)}>
+              <HighlightedParagraph text={paragraph} />
+            </Card>
+          ))}
+        </Grid>
+      </Band>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">תהליך העבודה על בניית אתר {inCity(content.cityName)}</h2>
-          <div className="grid gap-6 md:grid-cols-4">
-            {content.process.map((step, index) => (
-              <div key={step.title} className="rounded-xl border border-gray-100 bg-white p-6 text-center shadow-sm">
-                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-bold text-white">
-                  {index + 1}
-                </div>
-                <h3 className="mb-2 text-lg font-semibold text-gray-900">{step.title}</h3>
-                <p className="text-sm text-gray-600">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Band tone="wt">
+        <BandHead index={5} title={`תהליך העבודה על בניית אתר ${inCity(content.cityName)}`} />
+        <Grid cols={content.process.length === 3 ? 3 : 4} className={t('steps6')}>
+          {content.process.map((step, index) => (
+            <Card key={step.title} n={index + 1} title={step.title} big={String(index + 1)}>
+              <p>{step.description}</p>
+            </Card>
+          ))}
+        </Grid>
+      </Band>
 
       {projects.length > 0 && (
-        <section data-reveal className="px-4 py-16">
-          <div className="container mx-auto max-w-5xl">
-            <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">פרויקטים שבנינו</h2>
-            <div className="grid gap-6 md:grid-cols-3">
-              {projects.slice(0, 3).map((project, index) => (
-                <PortfolioCard
-                  key={project.slug}
-                  project={{
-                    title: project.name,
-                    image: project.image ? 'project' : `project${(index % 3) + 1}`,
-                    imageSrc: project.image || undefined,
-                    description: project.description || '',
-                    category: '',
-                    href: `/portfolio/${project.slug}`,
-                  }}
-                />
-              ))}
-            </div>
+        <Band tone="dk">
+          <BandHead
+            index={6}
+            title="פרויקטים שבנינו"
+            side={
+              <Link href="/portfolio" prefetch={false} className={t('more')}>
+                תיק עבודות
+              </Link>
+            }
+          />
+          <div className={t('pj8')}>
+            {projects.slice(0, 3).map((project) => (
+              <div key={project.slug}>
+                <Link href={`/portfolio/${project.slug}`} prefetch={false} tabIndex={-1} aria-hidden="true">
+                  <div className={t('sh71 br')}>
+                    <span className={t('bb')}>
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.image || '/images/portfolio/project1.svg'}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={600}
+                      height={400}
+                    />
+                  </div>
+                </Link>
+                <h3>
+                  <Link href={`/portfolio/${project.slug}`} prefetch={false}>
+                    {project.name}
+                  </Link>
+                </h3>
+                {project.description ? <p>{project.description}</p> : null}
+              </div>
+            ))}
           </div>
-        </section>
+        </Band>
       )}
 
       <Testimonials />
 
       {content.neighborhoods && (
-        <section data-reveal className="bg-gray-50 px-4 py-16">
-          <div className="container mx-auto max-w-5xl text-right">
-            <h2 className="mb-8 text-3xl font-bold text-gray-900">
-              {content.neighborhoods.title || 'שכונות ואזורים שאנו משרתים'}
-            </h2>
-            <p className="mb-4 text-lg leading-relaxed text-gray-700">
-              {originFromPardesHana(content.cityName)}
-            </p>
-            <div className="mb-8 flex flex-wrap gap-3">
-              {content.neighborhoods.places.map((place) => (
-                <span key={place} className="rounded-full bg-white px-4 py-2 text-gray-800 shadow-sm">
-                  {place}
-                </span>
-              ))}
-            </div>
+        <Band tone="mi">
+          <BandHead
+            title={content.neighborhoods.title || 'שכונות ואזורים שאנו משרתים'}
+            side={originFromPardesHana(content.cityName)}
+            small
+          />
+          <Chips big items={content.neighborhoods.places.map((place) => ({ label: place }))} />
+          <div className={t('txt8 mt8')}>
             {content.neighborhoods.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 48)} className="mb-4 text-lg leading-relaxed text-gray-700">
-                {paragraph}
-              </p>
+              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
             ))}
           </div>
-        </section>
+        </Band>
       )}
 
       {content.localExamples && (
-        <section data-reveal className="px-4 py-16">
-          <div className="container mx-auto max-w-3xl text-right">
-            <h2 className="mb-4 text-3xl font-bold text-gray-900">{content.localExamples.title}</h2>
-            <p className="mb-4 text-lg leading-relaxed text-gray-700">
-              {content.localExamples.paragraphs[0] || REGIONAL_PORTFOLIO_INTRO}
-            </p>
-            <Link href={content.localExamples.href} className="text-lg font-semibold text-blue-700 underline">
-              {content.localExamples.label}
+        <Band tone="wt">
+          <BandHead title={content.localExamples.title} small />
+          <div className={t('txt8')}>
+            <p>{content.localExamples.paragraphs[0] || REGIONAL_PORTFOLIO_INTRO}</p>
+          </div>
+          <div className={t('more8')}>
+            <Link href={content.localExamples.href} className={t('btn nv')}>
+              {content.localExamples.label} <span className={t('ar')} aria-hidden="true">←</span>
             </Link>
           </div>
-        </section>
+        </Band>
       )}
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-center">
-          <h2 className="mb-6 text-3xl font-bold text-gray-900">בניית אתרים לפי אזור</h2>
-          <p className="mb-6 text-lg text-gray-700">{content.areasIntro}</p>
-          <div className="mb-8 flex flex-wrap justify-center gap-3">
-            {LOCAL_WEBSITE_PAGES.map((city) =>
-              city.path === content.path ? (
-                <span
-                  key={city.path}
-                  className="rounded-full bg-blue-700 px-4 py-2 font-semibold text-white shadow-sm"
-                >
-                  {city.name}
-                </span>
-              ) : (
-                <Link
-                  key={city.path}
-                  href={city.path}
-                  className="rounded-full bg-white px-4 py-2 text-blue-700 shadow-sm ring-1 ring-blue-100 transition-colors hover:bg-blue-50"
-                >
-                  בניית אתרים {inCity(city.name)}
-                </Link>
-              )
-            )}
-          </div>
-          {content.nearbyTowns.length > 0 && (
-            <>
-              <p className="mb-4 text-base text-gray-600">יישובים נוספים באזור השירות:</p>
-              <div className="flex flex-wrap justify-center gap-3">
-                {content.nearbyTowns.map((town) => (
-                  <span key={town} className="rounded-full bg-gray-50 px-4 py-2 text-gray-800 shadow-sm">
-                    {town}
-                  </span>
-                ))}
-              </div>
-            </>
+      <Band tone="dk">
+        <BandHead title="בניית אתרים לפי אזור" side={content.areasIntro} small />
+        <div className={t('chips6 big')}>
+          {LOCAL_WEBSITE_PAGES.map((city) =>
+            city.path === content.path ? (
+              <span key={city.path} className={t('cur8')} aria-current="page">
+                {city.name}
+              </span>
+            ) : (
+              <Link key={city.path} href={city.path}>
+                בניית אתרים {inCity(city.name)}
+              </Link>
+            )
           )}
         </div>
-      </section>
+        {content.nearbyTowns.length > 0 && (
+          <>
+            <p className={t('nb8')}>יישובים נוספים באזור השירות:</p>
+            <Chips items={content.nearbyTowns.map((town) => ({ label: town }))} />
+          </>
+        )}
+      </Band>
 
       {(content.extraSections ?? []).map((section, index) => (
         <ExtraSectionBlock key={section.title} section={section} muted={index % 2 === 1} />
@@ -409,84 +356,39 @@ export default async function LocalWebsiteBuildingPage({ content }: Props) {
       )}
 
       {content.localSeoSection && (
-        <section data-reveal className="bg-white px-4 py-16">
-          <div className="container mx-auto max-w-5xl">
-            <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">
-              {content.localSeoSection.title}
-            </h2>
-            <p className="mb-10 text-center text-lg leading-relaxed text-gray-700">
-              {content.localSeoSection.intro}
-            </p>
-            <div className="grid gap-6 md:grid-cols-3">
-              {content.localSeoSection.cards.map((card) => (
-                <div
-                  key={card.title}
-                  className="rounded-xl border border-gray-200 bg-gray-50 p-6 text-right shadow-sm"
-                >
-                  <h3 className="mb-2 text-xl font-semibold text-gray-900">{card.title}</h3>
-                  <p className="text-gray-600">{card.description}</p>
-                </div>
-              ))}
-            </div>
-            {content.localSeoSection.links.length > 0 && (
-              <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2">
-                {content.localSeoSection.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="text-lg font-semibold text-blue-700 underline">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </section>
+        <Band tone="mi">
+          <BandHead title={content.localSeoSection.title} side={content.localSeoSection.intro} small />
+          <Grid cols={3}>
+            {content.localSeoSection.cards.map((card, i) => (
+              <Card key={card.title} n={i + 1} title={card.title}>
+                <p>{card.description}</p>
+              </Card>
+            ))}
+          </Grid>
+          {content.localSeoSection.links.length > 0 && (
+            <Chips big items={content.localSeoSection.links.map((link) => ({ label: link.label, href: link.href }))} />
+          )}
+        </Band>
       )}
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">שאלות נפוצות</h2>
-          <div className="space-y-4">
-            {content.faq.map((item) => (
-              <div key={item.question} className="rounded-xl border border-gray-100 p-6 text-right shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.question}</h3>
-                <p className="text-gray-700">
-                  {item.answer.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
-                    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-                    if (!match) return part;
-                    return (
-                      <Link
-                        key={`${match[2]}-${index}`}
-                        href={match[2]}
-                        className="font-semibold text-blue-700 underline"
-                      >
-                        {match[1]}
-                      </Link>
-                    );
-                  })}
-                </p>
-              </div>
-            ))}
-          </div>
+      <Band tone="wt">
+        <BandHead title="שאלות נפוצות" />
+        <Accordion
+          qAs="h3"
+          items={content.faq.map((item) => ({ q: item.question, a: <p>{linkify(item.answer)}</p> }))}
+        />
+        <div className={t('fqm8')}>
           <FaqTopicMoreLink servicePath={content.path} />
-          <p className="mt-8 text-center text-lg text-gray-700">
-            למחירי פתיחה לדף נחיתה, אתר תדמית, חנות ומערכת:{' '}
-            <Link href="/pricing" className="font-semibold text-blue-700 underline">
-              מחירון בניית אתרים
-            </Link>
-            .{' '}
-            לעמוד הארצי:{' '}
-            <Link href="/services/web-development" className="font-semibold text-blue-700 underline">
-              בניית אתרים
-            </Link>
-            {' '}ולעמוד{' '}
-            <Link href="/services/web-development" className="font-semibold text-blue-700 underline">
-              {tadmitLabels.secondary}
-            </Link>
-            .
-          </p>
         </div>
-      </section>
+        <p className={t('rel8')}>
+          למחירי פתיחה לדף נחיתה, אתר תדמית, חנות ומערכת:{' '}
+          <Link href="/pricing">מחירון בניית אתרים</Link>
+          .{' '}
+          לעמוד הארצי: <Link href="/services/web-development">בניית אתרים</Link> ולעמוד{' '}
+          <Link href="/services/web-development">{tadmitLabels.secondary}</Link>
+          .
+        </p>
+      </Band>
 
       <ServiceCtaBanner
         serviceKey="local"

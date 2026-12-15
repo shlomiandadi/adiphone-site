@@ -211,7 +211,7 @@ export function Card({
 }
 
 /** Responsive card grid (2/3/4 columns on desktop, 1 on phones). */
-export function Grid({ cols = 3, children, className }: { cols?: 2 | 3 | 4; children: ReactNode; className?: string }) {
+export function Grid({ cols = 3, children, className }: { cols?: 1 | 2 | 3 | 4; children: ReactNode; className?: string }) {
   return <div className={[t('g8', `g8-${cols}`), className].filter(Boolean).join(' ')}>{children}</div>;
 }
 

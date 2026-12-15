@@ -1,50 +1,33 @@
-'use client';
-
 import { GOOGLE_MAPS_REVIEWS_URL, SITE_REVIEWS } from '../../lib/reviews';
+import { t } from '../t8/cx';
+import { Stars } from '../t8/ui';
+import { Band, BandHead } from '../t8/inner';
 
 const reviews = SITE_REVIEWS;
 
-function Stars() {
-  return (
-    <p className="mb-3 text-amber-500" aria-label="5 כוכבים">
-      ★★★★★
-    </p>
-  );
-}
-
 export default function Testimonials() {
   return (
-    <section className="bg-white py-20">
-      <div className="container mx-auto px-4">
-        <div className="mb-12 text-center">
-          <h2 className="mb-3 text-3xl font-bold text-gray-900 md:text-4xl">
-            ביקורות של לקוחות בגוגל
-          </h2>
-          <a
-            href={GOOGLE_MAPS_REVIEWS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-lg font-semibold text-blue-700 underline hover:text-blue-800"
-          >
+    <Band tone="wt">
+      <BandHead
+        title="ביקורות של לקוחות בגוגל"
+        side={
+          <a href={GOOGLE_MAPS_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className={t('more')}>
             לכל הביקורות בגוגל
           </a>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
-          {reviews.map((review) => (
-            <blockquote
-              key={review.name}
-              className="flex h-full flex-col rounded-2xl border border-gray-100 bg-gray-50 p-6 text-right shadow-sm"
-            >
-              <Stars />
-              <p className="mb-4 flex-grow text-gray-700 leading-relaxed">
-                &ldquo;{review.text}&rdquo;
-              </p>
-              <footer className="font-semibold text-gray-900">{review.name}</footer>
-            </blockquote>
-          ))}
-        </div>
+        }
+      />
+      <div className={t('rv6 g8 g8-3')}>
+        {reviews.map((review) => (
+          <blockquote key={review.name} className={t('c6 rz')}>
+            <Stars label="5 כוכבים" />
+            <p>&ldquo;{review.text}&rdquo;</p>
+            <footer className={t('who')}>
+              <i aria-hidden="true">{review.name.trim().charAt(0)}</i>
+              {review.name}
+            </footer>
+          </blockquote>
+        ))}
       </div>
-    </section>
+    </Band>
   );
 }

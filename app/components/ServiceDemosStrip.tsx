@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { t } from '../t8/cx';
+import { BandHead } from '../t8/inner';
 import {
   getPortfolioDemosBySlugs,
   portfolioDemoVideoObject,
@@ -20,7 +22,7 @@ export default function ServiceDemosStrip({
   if (demos.length === 0) return null;
 
   return (
-    <section data-reveal aria-labelledby={headingId} className="px-4 py-16">
+    <section aria-labelledby={headingId} className={t('zs nv demo8')}>
       {demos.map((demo) => (
         <script
           key={demo.slug}
@@ -28,16 +30,11 @@ export default function ServiceDemosStrip({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioDemoVideoObject(demo)) }}
         />
       ))}
-      <div className="container mx-auto max-w-6xl">
-        <div className="mb-8 text-center">
-          <h2 id={headingId} className="mb-3 text-3xl font-bold text-gray-900">
-            {heading}
-          </h2>
-          <p className="mx-auto max-w-2xl text-gray-600">{intro}</p>
-        </div>
+      <div className={t('w')}>
+        <BandHead id={headingId} title={heading} side={intro} />
         <PortfolioDemoGridIsland demos={demos} enableFilter={false} columns={4} />
-        <p className="mt-6 text-center text-gray-600">
-          <Link href="/portfolio" className="font-medium text-blue-700 underline">
+        <p className={t('more8')}>
+          <Link href="/portfolio" className={t('btn o')}>
             עוד דמואים בתיק העבודות
           </Link>
         </p>

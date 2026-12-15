@@ -182,3 +182,30 @@ a.t8-c6:hover { transform: translateY(-4px); }
 @media (min-width: 1200px) and (max-width: 1599.98px) {
   #main-content .t8-w { width: auto; max-width: 1296px; margin-left: max(100px, calc((100vw - 1296px) / 2)); margin-right: max(40px, calc((100vw - 1296px) / 2)); }
 }
+.t8-ib8 > * + * { margin-top: 18px; }
+.t8-rel8 { margin-top: 40px; font-size: 18px; color: #4A5873; }
+.t8-rel8 a { color: var(--blue); font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.t8-hp8 { font-size: 18px; line-height: 1.75; }
+.t8-hp8 b { display: block; font-size: 21px; line-height: 1.4; margin-bottom: 8px; color: var(--navy); }
+.t8-zs.t8-dk .t8-hp8 b, .t8-zs.t8-nv .t8-hp8 b { color: #fff; }
+.t8-c6 > .t8-hp8:first-child { margin-top: 0; }
+.t8-mt8 { margin-top: 30px; }
+.t8-more8 .t8-btn { text-decoration: none; }
+.t8-nb8 { margin-top: 36px; font-size: 16px; color: inherit; opacity: 0.85; }
+.t8-chips6 .t8-cur8 { background: var(--cyan); color: var(--ink); border-color: var(--cyan); font-weight: 800; }
+.t8-zs.t8-wt .t8-chips6 .t8-cur8, .t8-zs.t8-mi .t8-chips6 .t8-cur8 { background: var(--blue); color: #fff; border-color: var(--blue); }
+.t8-pj8 h3 a { color: inherit; }
+.t8-ic8 svg { width: 20px; height: 20px; }
+.t8-callout a, .t8-rel8 a, .t8-txt8 a { overflow-wrap: anywhere; }
+/* reviews band */
+.t8-rv6 .t8-c6 { display: flex; flex-direction: column; margin: 0; }
+.t8-rv6 .t8-c6 p { flex: 1; font-size: 19px; }
+.t8-rv6 .t8-c6 .t8-st svg { width: 20px; height: 20px; }
+@media (max-width: 759.98px) { .t8-rv6 .t8-c6 p { font-size: 17px; } }
+/* standalone lead form band */
+.t8-lfw8 { max-width: 560px; margin: 0 auto; text-align: center; }
+.t8-lfw8 h2 { font-size: 56px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; color: var(--navy); }
+.t8-lfw8 .t8-sub8 { margin-top: 14px; font-size: 18px; color: #4A5873; font-weight: 700; }
+.t8-lfw8 .t8-form { width: auto; margin-top: 30px; text-align: right; box-shadow: 0 30px 70px rgba(3, 23, 58, 0.12); border: 1px solid #E1E6EF; }
+@media (max-width: 1199.98px) { .t8-lfw8 h2 { font-size: 36px; } }
+.t8-g8-1 { grid-template-columns: minmax(0, 1fr); }

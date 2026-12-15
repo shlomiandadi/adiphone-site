@@ -34,9 +34,9 @@ const PHONE_SLUGS = new Set(['panda-bot']);
 const shot = (p: ShowcaseProject, w: number) =>
   PHONE_SLUGS.has(p.slug)
     ? cld(p.image, `c_fill,g_north,w_${Math.round(w / 2)},h_${Math.round((w / 2) * (758 / 366))},f_auto,q_auto`)
-    : cld(p.image, `c_fill,g_north,w_${w},h_${Math.round(w / 1.5)},f_auto,q_auto`);
+    : cld(p.image, `c_fill,g_north,w_${w},h_${Math.round(w / 1.5)},f_auto,q_auto:eco`);
 
-function Frame({ p, w, alt = '', eager }: { p: ShowcaseProject; w: number; alt?: string; eager?: boolean }) {
+function Frame({ p, w, alt = '', eager, priority }: { p: ShowcaseProject; w: number; alt?: string; eager?: boolean; priority?: boolean }) {
   const phone = PHONE_SLUGS.has(p.slug);
   const src = shot(p, w) || '';
   if (phone)
@@ -52,7 +52,7 @@ function Frame({ p, w, alt = '', eager }: { p: ShowcaseProject; w: number; alt?:
         <i />
         <i />
       </div>
-      <img src={src} alt={alt} width={w} height={Math.round(w / 1.5)} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img src={src} alt={alt} width={w} height={Math.round(w / 1.5)} loading={eager ? 'eager' : 'lazy'} decoding={priority ? 'sync' : 'async'} fetchPriority={priority ? 'high' : 'auto'} />
     </div>
   );
 }
@@ -80,7 +80,7 @@ function Hero({ projects }: { projects: ShowcaseProject[] }) {
                 {cols.map((col, c) => (
                   <div key={c} className={t('col', `c${c + 1}`)}>
                     {col.map((p, i) => (
-                      <Frame key={`${p.slug}-${i}`} p={p} w={540} eager={c === 1 && i < 2} />
+                      <Frame key={`${p.slug}-${i}`} p={p} w={420} eager={c === 1 && i < 2} priority={c === 1 && i === 0} />
                     ))}
                   </div>
                 ))}

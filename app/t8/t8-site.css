@@ -580,3 +580,26 @@ main#main-content {
 .t8-atoc a.t8-on i {
   color: #1F4FE0;
 }
+
+/* ---- WCAG AA: dimmed states stay >= 3:1 (large text) on the ink background ---- */
+.t8-js .t8-sw .t8-w2:not(.t8-on) {
+  opacity: 1;
+  color: #5E6B86;
+}
+.t8-tick span.t8-dim {
+  color: #5E6B86;
+}
+.t8-xpl .t8-pl .t8-hx4 {
+  opacity: 1;
+}
+.page-offset nav span,
+.page-offset nav [aria-current] {
+  color: #fff !important;
+}
+
+/* ---- LCP: inner-page headline paints at once (no entry animation) ---- */
+.t8-js .t8-hz h1 .t8-ln {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}

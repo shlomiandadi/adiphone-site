@@ -12,6 +12,7 @@ import {
 } from '../../../lib/portfolioPublic';
 import { PORTFOLIO_RELATED_SERVICE } from '../../../lib/related-content';
 import Link from 'next/link';
+import { t } from '../../t8/cx';
 import PortfolioCard from '../../components/PortfolioCard';
 import ServiceCtaBanner from '../../components/ServiceCtaBanner';
 import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
@@ -199,12 +200,9 @@ export default async function Page({ params }: { params: { slug: string } }) {
         heroImage={heroImage}
       />
       {relatedProjects.length > 0 ? (
-        <section
-          className="bg-gray-50 py-10 [content-visibility:auto] [contain-intrinsic-size:auto_1400px]"
-          aria-label="הפרויקטים שלנו"
-        >
-          <div className="container mx-auto max-w-4xl px-4">
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3">
+        <section className={t('zs dk pjm8')} aria-label="הפרויקטים שלנו">
+          <div className={t('w')}>
+            <div className={t('pf8')}>
               {relatedProjects.map((item) => (
                 <PortfolioCard
                   key={item.id}
@@ -224,11 +222,10 @@ export default async function Page({ params }: { params: { slug: string } }) {
       ) : null}
       <ServiceCtaBanner serviceKey={relatedService?.serviceHref} />
       {relatedService ? (
-        <p className="max-w-4xl mx-auto px-4 pb-10 text-right text-lg">
+        <p className={t('pjv8')}>
           השירות המתאים:{' '}
           <Link
             href={relatedService.serviceHref}
-            className="font-semibold text-blue-700 underline"
           >
             {relatedService.serviceLabel}
           </Link>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ContactService } from '@prisma/client';
+import { t } from '../t8/cx';
 import { attachAttribution, createMetaLeadSubmitContext, trackGenerateLead } from '../../lib/tracking';
 
 export default function BlogNewsletterForm() {
@@ -65,17 +66,17 @@ export default function BlogNewsletterForm() {
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 sticky top-8">
-      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+    <div className={t('nl8')}>
+      <h3>
         הירשם לניוזלטר
       </h3>
-      <p className="text-gray-600 dark:text-gray-300 mb-6">
+      <p className={t('nls8')}>
         קבל עדכונים על פוסטים חדשים וטיפים שימושיים
       </p>
 
-      <form onSubmit={handleSubmit} data-form-name="newsletter" className="space-y-4">
+      <form onSubmit={handleSubmit} data-form-name="newsletter" className={t('nlf8')}>
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+          <label htmlFor="name">
             שם מלא
           </label>
           <input
@@ -85,12 +86,12 @@ export default function BlogNewsletterForm() {
             value={formData.name}
             onChange={handleChange}
             required
-            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent dark:bg-gray-700 dark:text-white"
+            className={t('nli8')}
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+          <label htmlFor="email">
             דוא&quot;ל
           </label>
           <input
@@ -100,12 +101,12 @@ export default function BlogNewsletterForm() {
             value={formData.email}
             onChange={handleChange}
             required
-            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent dark:bg-gray-700 dark:text-white"
+            className={t('nli8')}
           />
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+          <label htmlFor="phone">
             טלפון
           </label>
           <input
@@ -114,35 +115,27 @@ export default function BlogNewsletterForm() {
             name="phone"
             value={formData.phone}
             onChange={handleChange}
-            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent dark:bg-gray-700 dark:text-white"
+            className={t('nli8')}
           />
         </div>
 
         {status && (
-          <div className={`p-4 rounded-lg text-center text-sm font-medium ${
-            status.includes('תודה')
-              ? 'bg-green-100 text-green-700 border border-green-500 dark:bg-green-900/30 dark:text-green-200'
-              : 'bg-red-100 text-red-700 border border-red-500 dark:bg-red-900/30 dark:text-red-200'
-          }`}>
+          <div className={t('nlm8', status.includes('תודה') ? 'nok8' : 'nbd8')} role="status">
             {status}
           </div>
         )}
 
-        <div className="space-y-3">
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+        <div className={t('nla8')}>
+          <p className={t('nlp8')}>
             בשליחת הטופס אני מאשר/ת את{' '}
-            <a href="/privacy-policy" className="text-blue-600 hover:underline">
+            <a href="/privacy-policy">
               מדיניות הפרטיות
             </a>
           </p>
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-200 ${
-              isSubmitting
-                ? 'bg-gray-400 cursor-not-allowed'
-                : 'bg-blue-600 hover:bg-blue-700 transform hover:scale-105'
-            } text-white shadow-lg`}
+            className={t('btn wh nlb8')}
           >
             {isSubmitting ? 'שולח...' : 'הרשמה לניוזלטר'}
           </button>

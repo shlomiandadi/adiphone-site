@@ -4,6 +4,8 @@ import Hero3D from '../components/hero3d/Hero3D';
 import PortfolioDemos from '../components/PortfolioDemos';
 import { responsiveAttributes } from '../../lib/responsiveImage';
 import { getPublishedPortfolioList } from '../../lib/portfolioPublic';
+import { t } from '../t8/cx';
+import { Band } from '../t8/inner';
 
 export const revalidate = 3600;
 
@@ -29,7 +31,7 @@ export default async function PortfolioPage() {
   const projects = await fetchProjects();
 
   return (
-    <main>
+    <main className={t('tpl')}>
       <Hero3D
         theme="portfolio"
         title="הפרויקטים שלנו"
@@ -38,34 +40,36 @@ export default async function PortfolioPage() {
         ctas={[{ href: '/contact', label: 'דברו איתנו על הפרויקט הבא' }]}
       />
       <PortfolioDemos />
-      <div data-reveal className="max-w-6xl mx-auto px-4 py-12">
-      {projects.length === 0 ? (
-        <div className="text-center text-gray-500">לא נמצאו פרויקטים.</div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <Link
-              key={project.id}
-              href={`/portfolio/${project.slug}`}
-              className="block bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden"
-            >
-              <img
-                alt={project.name}
-                className="w-full h-48 object-cover"
-                {...responsiveAttributes(project.image || `${cloudinaryBase}${project.slug}.jpg`, {
-                  sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px',
-                  widths: [360, 480, 720, 960],
-                })}
-              />
-              <div className="p-4">
-                <h2 className="text-xl font-semibold mb-2">{project.name}</h2>
-                <p className="text-gray-600 text-sm line-clamp-3">{project.description}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      )}
-      </div>
+      <Band tone="dk">
+        {projects.length === 0 ? (
+          <p className={t('emp8')}>לא נמצאו פרויקטים.</p>
+        ) : (
+          <div className={t('pf8')}>
+            {projects.map((project) => (
+              <Link key={project.id} href={`/portfolio/${project.slug}`} className={t('pfc8')}>
+                <span className={t('sh71 br pfm8')}>
+                  <span className={t('bb')} aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <img
+                    alt={project.name}
+                    width={720}
+                    height={450}
+                    {...responsiveAttributes(project.image || `${cloudinaryBase}${project.slug}.jpg`, {
+                      sizes: '(max-width: 759px) 100vw, (max-width: 1199px) 50vw, 420px',
+                      widths: [360, 480, 720, 960],
+                    })}
+                  />
+                </span>
+                <h2>{project.name}</h2>
+                <p>{project.description}</p>
+              </Link>
+            ))}
+          </div>
+        )}
+      </Band>
     </main>
   );
 } 

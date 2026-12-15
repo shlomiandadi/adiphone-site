@@ -6,6 +6,8 @@ import type { HeroTheme } from './hero3d/types';
 import Hero3D from './hero3d/Hero3D';
 import ServiceCtaBanner from './ServiceCtaBanner';
 import FaqTopicMoreLink from './FaqTopicMoreLink';
+import { t } from '../t8/cx';
+import { Accordion, Article, Band, BandHead, Card, Checks, Grid } from '../t8/inner';
 
 const PHONE_DISPLAY = '050-9159951';
 const PHONE_TEL = '+972509159951';
@@ -93,7 +95,7 @@ export default function HebrewServiceLanding(props: HebrewServiceLandingProps) {
   };
 
   return (
-    <div className="h3d-split-hero min-h-screen bg-white" dir="rtl">
+    <div className={t('tpl')} dir="rtl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -110,98 +112,66 @@ export default function HebrewServiceLanding(props: HebrewServiceLandingProps) {
         ]}
       />
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <div className={`rounded-xl border-r-4 ${props.accentClass} ${props.accentBgClass} p-6`}>
-            <h2 className="mb-3 text-2xl font-bold text-gray-900">{props.introTitle}</h2>
-            <div className="space-y-4 text-lg leading-relaxed text-gray-800">{props.introBody}</div>
-          </div>
-          {props.afterIntro}
-        </div>
-      </section>
+      <Article tocCta={{ text: props.whatTitle, href: '/contact', label: 'לייעוץ והצעת מחיר' }}>
+        <h2>{props.introTitle}</h2>
+        <div className={t('ib8')}>{props.introBody}</div>
+        {props.afterIntro}
+      </Article>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">{props.whatTitle}</h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {props.whatYouGet.map((item) => (
-              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                <item.icon className={`mb-3 h-8 w-8 ${props.iconClass}`} aria-hidden />
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Band tone="mi">
+        <BandHead index={1} title={props.whatTitle} />
+        <Grid cols={3}>
+          {props.whatYouGet.map((item, i) => (
+            <Card key={item.title} n={i + 1} title={item.title} tone={i === 0 ? 'nv' : undefined}>
+              <span className={t('ic8')} aria-hidden="true">
+                <item.icon />
+              </span>
+              <p>{item.description}</p>
+            </Card>
+          ))}
+        </Grid>
+      </Band>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">{props.whoTitle}</h2>
-          <ul className="list-disc space-y-2 pr-6 text-lg text-gray-700">
-            {props.whoItems.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Band tone="dk">
+        <BandHead index={2} title={props.whoTitle} />
+        <Checks items={props.whoItems} />
+      </Band>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">{props.processTitle}</h2>
-          <div className="grid gap-6 md:grid-cols-4">
-            {props.process.map((step, index) => (
-              <div key={step.title} className="rounded-xl bg-white p-6 text-center shadow-sm">
-                <div
-                  className={`mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full ${props.stepBgClass} font-bold text-white`}
-                >
-                  {index + 1}
-                </div>
-                <h3 className="mb-2 text-lg font-semibold text-gray-900">{step.title}</h3>
-                <p className="text-sm text-gray-600">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Band tone="wt">
+        <BandHead index={3} title={props.processTitle} />
+        <Grid cols={props.process.length === 3 ? 3 : 4} className={t('steps6')}>
+          {props.process.map((step, index) => (
+            <Card key={step.title} n={index + 1} title={step.title} big={String(index + 1)}>
+              <p>{step.description}</p>
+            </Card>
+          ))}
+        </Grid>
+      </Band>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">{props.whyTitle}</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {props.whyItems.map((item) => (
-              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 text-right shadow-sm">
-                <item.icon className={`mb-3 h-8 w-8 ${props.iconClass}`} aria-hidden />
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Band tone="mi">
+        <BandHead index={4} title={props.whyTitle} />
+        <Grid cols={2}>
+          {props.whyItems.map((item, i) => (
+            <Card key={item.title} n={i + 1} title={item.title}>
+              <span className={t('ic8')} aria-hidden="true">
+                <item.icon />
+              </span>
+              <p>{item.description}</p>
+            </Card>
+          ))}
+        </Grid>
+      </Band>
 
       {props.beforeFaq}
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-3xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">שאלות נפוצות</h2>
-          <div className="space-y-4">
-            {props.faq.map((item) => (
-              <article key={item.question} className="rounded-xl border border-gray-100 bg-white p-6 text-right shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.question}</h3>
-                <p className="leading-relaxed text-gray-700">{item.answer}</p>
-              </article>
-            ))}
-          </div>
+      <Band tone="wt">
+        <BandHead index={5} title="שאלות נפוצות" />
+        <Accordion qAs="h3" items={props.faq.map((item) => ({ q: item.question, a: <p>{item.answer}</p> }))} />
+        <div className={t('fqm8')}>
           <FaqTopicMoreLink servicePath={props.path} />
         </div>
-      </section>
-
-      {props.related ? (
-        <section data-reveal className="px-4 pb-4 text-center">
-          <p className="text-gray-600">{props.related}</p>
-        </section>
-      ) : null}
+        {props.related ? <p className={t('rel8')}>{props.related}</p> : null}
+      </Band>
 
       <ServiceCtaBanner serviceKey={props.serviceKey} />
       <p className="sr-only">

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { NavigationItem } from '../../components/navigation-data';
@@ -11,7 +11,23 @@ import { t } from '../cx';
 import HeaderSearch from './HeaderSearch';
 
 type SubItem = NonNullable<NavigationItem['submenu']>[number];
-export type MegaProject = { name: string; slug: string; image: string | null; width?: number; height?: number };
+export type MegaProject = {
+  name: string;
+  slug: string;
+  image: string | null;
+  width?: number;
+  height?: number;
+  href?: string;
+  category?: string;
+};
+
+/** Service href -> demo category whose poster fits that service best. */
+function serviceCategory(href: string): string | null {
+  if (/landing/.test(href)) return 'landing';
+  if (/business-card|card/.test(href)) return 'card';
+  if (/ecommerce|store|shop|chanut/.test(href)) return 'shop';
+  return null;
+}
 
 /** Mega-menu columns. Links come from the CMS menu; this only decides which column each one sits in. */
 const MEGA_GROUPS: { title: string; hrefs: string[] }[] = [
@@ -44,7 +60,15 @@ const PhoneIcon = () => (
   </svg>
 );
 
-export default function Header({ items, featured }: { items?: NavigationItem[] | null; featured?: MegaProject | null }) {
+export default function Header({
+  items,
+  featured,
+  gallery = [],
+}: {
+  items?: NavigationItem[] | null;
+  featured?: MegaProject | null;
+  gallery?: MegaProject[];
+}) {
   const navItems = withRequiredHeaderMenu(items);
   const pathname = usePathname() || '/';
   const [megaOpen, setMegaOpen] = useState(false);
@@ -63,6 +87,34 @@ export default function Header({ items, featured }: { items?: NavigationItem[] |
   const whatsappHref = whatsappHrefForPath(pathname);
   const servicesItem = navItems.find(isServices);
   const megaGroups = groupServices(servicesItem?.submenu ?? []);
+  // Each service gets its own picture: a matching demo when there is one, else the next project in turn.
+  const megaImages = useMemo(() => {
+    const map = new Map<string, string>();
+    const pool = gallery.filter((g) => g.image);
+    if (pool.length === 0) return map;
+    const subs = megaGroups.flatMap((group) => group.items);
+    const used = new Set<string>();
+    // First the services that have a matching demo (landing page, card, shop)...
+    for (const sub of subs) {
+      const cat = serviceCategory(sub.href);
+      const pick = cat ? pool.find((g) => g.category === cat && !used.has(g.image as string)) : undefined;
+      if (pick?.image) {
+        used.add(pick.image);
+        map.set(sub.href + sub.name, pick.image);
+      }
+    }
+    // ...then the rest take the remaining sites in turn.
+    const rest = pool.filter((g) => !used.has(g.image as string));
+    let next = 0;
+    for (const sub of subs) {
+      const key = sub.href + sub.name;
+      if (map.has(key)) continue;
+      const pick = (rest.length ? rest : pool)[next++ % (rest.length || pool.length)];
+      if (pick?.image) map.set(key, pick.image);
+    }
+    return map;
+  }, [megaGroups, gallery]);
+  const megaImage = (hovered && megaImages.get(hovered.href + hovered.name)) || featured?.image || null;
   const landing = PRICING_PACKAGES.find((p) => p.id === 'landing');
   const brochure = PRICING_PACKAGES.find((p) => p.id === 'brochure');
 
@@ -289,9 +341,9 @@ export default function Header({ items, featured }: { items?: NavigationItem[] |
                 tabIndex={megaOpen ? undefined : -1}
               >
                 <span className={t('mi')}>
-                  {featured?.image ? (
+                  {megaImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={featured.image} alt="" loading="lazy" width={600} height={396} />
+                    <img key={megaImage} src={megaImage} alt="" loading="lazy" width={600} height={396} />
                   ) : null}
                 </span>
                 <span className={t('k')}>

@@ -142,7 +142,7 @@ export default async function SeoServicePage() {
   };
 
   return (
-    <div className="min-h-screen bg-white" dir="rtl">
+    <div className="t8-tpl t8-cvp8" dir="rtl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -159,36 +159,36 @@ export default async function SeoServicePage() {
       />
 
       {/* Intro */}
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <div className="rounded-xl border-r-4 border-green-600 bg-green-50 p-6">
-            <h2 className="mb-3 text-2xl font-bold text-gray-900">מה זה שירותי SEO?</h2>
-            <p className="text-lg leading-relaxed text-gray-800">
+      <section className="t8-zs t8-wt t8-cv8 t8-sheet">
+        <div className="t8-w t8-nar8">
+          <div className="t8-callout8">
+            <h2 className="t8-h8">מה זה שירותי SEO?</h2>
+            <p className="t8-p8">
               Top Webstack היא חברה לקידום אתרים שעובדת עם עסקים על שירותי SEO מקצועיים — מחקר,
               אופטימיזציה טכנית, תוכן ומדידה. שירותי SEO הם תהליך של שיפור האתר והתוכן כדי שהעסק
               יופיע גבוה יותר בתוצאות החיפוש. בניגוד לקידום ממומן, התנועה ממשיכה להגיע לאורך זמן
               גם מבלי לשלם על כל קליק. להגדרה קצרה קראו{' '}
-              <Link href="/blog/mh-zh-kydvm-avrgny" className="text-green-700 underline">
+              <Link href="/blog/mh-zh-kydvm-avrgny">
                 מה זה קידום אורגני
               </Link>
               .
             </p>
           </div>
-          <p className="mt-6 text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8 t8-mt8">
             רוצים טיפים מעשיים להתחלה? קראו את המדריך שלנו:{' '}
-            <Link href="/blog/seo-tips-google-ranking-guide" className="text-green-700 underline">
+            <Link href="/blog/seo-tips-google-ranking-guide">
               טיפים לקידום אתרים בגוגל
             </Link>
             , את{' '}
-            <Link href="/blog/mh-zh-seo" className="text-green-700 underline">
+            <Link href="/blog/mh-zh-seo">
               מדריך SEO למתחילים
             </Link>
             {' '}ואת{' '}
-            <Link href="/blog/ayk-lbchvr-chbrt-kydvm-atrym" className="text-green-700 underline">
+            <Link href="/blog/ayk-lbchvr-chbrt-kydvm-atrym">
               איך לבחור חברת קידום אתרים
             </Link>
             . לחיפוש במנועי שיחה:{' '}
-            <Link href="/services/aeo-geo" className="text-green-700 underline">
+            <Link href="/services/aeo-geo">
               קידום במנועי AI
             </Link>
             .
@@ -196,27 +196,27 @@ export default async function SeoServicePage() {
         </div>
       </section>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">איך לבחור חברה לשירותי SEO</h2>
-          <ul className="list-disc space-y-3 pr-6 text-lg text-gray-700">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">איך לבחור חברה לשירותי SEO</h2>
+          <ul className="t8-ul8">
             <li>דיווח שקוף וקבוע — מה נעשה, מה השתנה, ומה היעדים להמשך (בלי הבטחות דירוג).</li>
             <li>גישה משולבת: SEO טכני, תוכן איכותי וחיזוק סמכות — לא קיצורי דרך חד-פעמיים.</li>
             <li>ניסיון בשוק הישראלי, בעברית ובקידום מקומי כשהעסק תלוי באזור גיאוגרפי.</li>
             <li>יעדים מדידים: תנועה אורגנית, פניות והמרות — לא רק מיקום של ביטוי בודד.</li>
             <li>התאמה לתחרות בתחום ולמשאבים של העסק, עם ציפיות ריאליות לטווח הארוך.</li>
           </ul>
-          <p className="mt-6 text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8 t8-mt8">
             להעמקה:{' '}
-            <Link href="/blog/ayk-lbchvr-chbrt-kydvm-atrym" className="text-green-700 underline">
+            <Link href="/blog/ayk-lbchvr-chbrt-kydvm-atrym">
               איך לבחור חברת קידום אתרים
             </Link>
             ,{' '}
-            <Link href="/blog/mh-zh-seo" className="text-green-700 underline">
+            <Link href="/blog/mh-zh-seo">
               מדריך SEO למתחילים
             </Link>
             {' '}ו{' '}
-            <Link href="/blog/seo-tips-google-ranking-guide" className="text-green-700 underline">
+            <Link href="/blog/seo-tips-google-ranking-guide">
               טיפים לקידום אתרים בגוגל
             </Link>
             .
@@ -225,14 +225,14 @@ export default async function SeoServicePage() {
       </section>
 
       {/* What's included */}
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">מה כולל השירות</h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">מה כולל השירות</h2>
+          <div className="t8-g8 t8-g8-3">
             {INCLUDED.map((item) => (
-              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
+              <div key={item.title} className="t8-c6 t8-c8">
+                <h3 className="t8-h38">{item.title}</h3>
+                <p>{item.description}</p>
               </div>
             ))}
           </div>
@@ -240,10 +240,10 @@ export default async function SeoServicePage() {
       </section>
 
       {/* Who it's for */}
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">למי מתאים קידום אורגני?</h2>
-          <ul className="list-disc space-y-2 pr-6 text-lg text-gray-700">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">למי מתאים קידום אורגני?</h2>
+          <ul className="t8-ul8">
             <li>עסקים שרוצים להגיע ללקוחות שכבר מחפשים את השירות או המוצר שלהם בגוגל.</li>
             <li>עסקים מקומיים שרוצים להופיע בחיפושים באזור שלהם ובמפות גוגל.</li>
             <li>חנויות אונליין שרוצות תנועה אורגנית לעמודי קטגוריה ומוצר.</li>
@@ -252,50 +252,46 @@ export default async function SeoServicePage() {
         </div>
       </section>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">
             קידום אתרים לעסקים בצפון, בשרון ובמרכז
           </h2>
-          <p className="mx-auto mb-10 max-w-3xl text-center text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8 t8-ctr8">
             Top Webstack עובדת מפרדס חנה עם עסקים בצפון, בשרון ובמרכז: מחקר מקומי, נוכחות בגוגל
             ומפות, ותוכן שמדבר על אזור השירות האמיתי. לכל יישוב יש עמוד שירות נפרד — לא העתק של
             אותו טקסט עם שם עיר אחר.
           </p>
-          <div className="grid gap-6 md:grid-cols-2">
-            <Link
-              href="/services/bniyat-atarim-haifa"
-              className="rounded-xl border border-gray-100 bg-white p-6 text-right shadow-sm transition-shadow hover:shadow-md"
+          <div className="t8-g8 t8-g8-2">
+            <Link href="/services/bniyat-atarim-haifa"
+              className="t8-c6 t8-c8"
             >
-              <h3 className="mb-2 text-xl font-semibold text-gray-900">בניית אתרים בחיפה והקריות</h3>
-              <p className="text-gray-600">
+              <h3 className="t8-h38">בניית אתרים בחיפה והקריות</h3>
+              <p>
                 לעסקים בכרמל, בהדר, בנמל ובקריות — אתר ברור ואזור שירות מדויק, כבסיס לקידום מקומי.
               </p>
             </Link>
-            <Link
-              href="/services/bniyat-atarim-hadera"
-              className="rounded-xl border border-gray-100 bg-white p-6 text-right shadow-sm transition-shadow hover:shadow-md"
+            <Link href="/services/bniyat-atarim-hadera"
+              className="t8-c6 t8-c8"
             >
-              <h3 className="mb-2 text-xl font-semibold text-gray-900">בניית אתרים בחדרה וגבעת אולגה</h3>
-              <p className="text-gray-600">
+              <h3 className="t8-h38">בניית אתרים בחדרה וגבעת אולגה</h3>
+              <p>
                 בעלי מקצוע, קליניקות ומשרדים בחדרה ובאזור התעשייה — נוכחות מקומית שאפשר לקדם בגוגל.
               </p>
             </Link>
-            <Link
-              href="/services/bniyat-atarim-pardes-hana"
-              className="rounded-xl border border-gray-100 bg-white p-6 text-right shadow-sm transition-shadow hover:shadow-md"
+            <Link href="/services/bniyat-atarim-pardes-hana"
+              className="t8-c6 t8-c8"
             >
-              <h3 className="mb-2 text-xl font-semibold text-gray-900">בניית אתרים בפרדס חנה-כרכור</h3>
-              <p className="text-gray-600">
+              <h3 className="t8-h38">בניית אתרים בפרדס חנה-כרכור</h3>
+              <p>
                 הסוכנות יושבת כאן. אתר לעסק מקומי, עם פרופיל גוגל ועמודי שירות שמדברים על היישוב.
               </p>
             </Link>
-            <Link
-              href="/services/bniyat-atarim-afula"
-              className="rounded-xl border border-gray-100 bg-white p-6 text-right shadow-sm transition-shadow hover:shadow-md"
+            <Link href="/services/bniyat-atarim-afula"
+              className="t8-c6 t8-c8"
             >
-              <h3 className="mb-2 text-xl font-semibold text-gray-900">בניית אתרים בעפולה ובעמק</h3>
-              <p className="text-gray-600">
+              <h3 className="t8-h38">בניית אתרים בעפולה ובעמק</h3>
+              <p>
                 עסקים בעפולה ובעמק יזרעאל — ליווי מרחוק מפרדס חנה, ואתר שמתאים לחיפוש באזור.
               </p>
             </Link>
@@ -304,17 +300,17 @@ export default async function SeoServicePage() {
       </section>
 
       {/* Process */}
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">תהליך העבודה על קידום האתר בגוגל</h2>
-          <div className="grid gap-6 md:grid-cols-4">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">תהליך העבודה על קידום האתר בגוגל</h2>
+          <div className="t8-g8 t8-g8-4">
             {PROCESS.map((step, index) => (
-              <div key={step.title} className="rounded-xl bg-white p-6 text-center shadow-sm">
-                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-green-600 font-bold text-white">
+              <div key={step.title} className="t8-c6 t8-c8 t8-ctr8">
+                <div className="t8-sn8">
                   {index + 1}
                 </div>
-                <h3 className="mb-2 text-lg font-semibold text-gray-900">{step.title}</h3>
-                <p className="text-sm text-gray-600">{step.description}</p>
+                <h3 className="t8-h38">{step.title}</h3>
+                <p className="t8-sm8">{step.description}</p>
               </div>
             ))}
           </div>
@@ -322,10 +318,10 @@ export default async function SeoServicePage() {
       </section>
 
       {/* How results are measured */}
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">איך מודדים תוצאות?</h2>
-          <p className="text-lg leading-relaxed text-gray-700">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">איך מודדים תוצאות?</h2>
+          <p className="t8-p8">
             אנחנו עובדים בשקיפות מלאה. ההתקדמות נמדדת לפי דירוג מילות המפתח המרכזיות, כמות
             התנועה האורגנית לאתר, מדדי חוויית המשתמש (כולל Core Web Vitals), ובעיקר לפי כמות
             הפניות וההמרות שמגיעות מחיפוש אורגני. אנחנו משתמשים ב-Google Search Console
@@ -334,22 +330,22 @@ export default async function SeoServicePage() {
         </div>
       </section>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">כמה עולה קידום אתרים</h2>
-          <p className="mx-auto mb-10 max-w-3xl text-right text-lg leading-relaxed text-gray-700">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">כמה עולה קידום אתרים</h2>
+          <p className="t8-p8">
             ניהול קידום אתרים אורגני מתחיל מ-999 ₪ לחודש. ההצעה המדויקת נבנית אחרי ניתוח של האתר ושל המתחרים,
             ולכן שני עסקים באותו תחום יכולים לקבל הצעות שונות. אלה הגורמים המרכזיים שמשפיעים:
           </p>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="t8-g8 t8-g8-3">
             {PRICE_FACTORS.map((item) => (
-              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
+              <div key={item.title} className="t8-c6 t8-c8">
+                <h3 className="t8-h38">{item.title}</h3>
+                <p>{item.description}</p>
               </div>
             ))}
           </div>
-          <p className="mx-auto mt-10 max-w-3xl text-right text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8 t8-mt8">
             אחרי שיחת ייעוץ חינם תקבלו הצעה מותאמת להיקף שלכם, עם סדר עדיפויות ברור: מה עושים קודם
             ומה אפשר לדחות.
           </p>
@@ -357,14 +353,14 @@ export default async function SeoServicePage() {
       </section>
 
       {/* FAQ */}
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-3xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">שאלות נפוצות</h2>
-          <div className="space-y-4">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">שאלות נפוצות</h2>
+          <div className="t8-stk8">
             {FAQ.map((item) => (
-              <div key={item.question} className="rounded-xl border border-gray-100 bg-white p-6 text-right shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.question}</h3>
-                <p className="text-gray-700">{item.answer}</p>
+              <div key={item.question} className="t8-c6 t8-c8">
+                <h3 className="t8-h38">{item.question}</h3>
+                <p>{item.answer}</p>
               </div>
             ))}
           </div>
@@ -372,17 +368,17 @@ export default async function SeoServicePage() {
         </div>
       </section>
 
-      <section data-reveal className="px-4 pb-4 text-center">
-        <p className="text-gray-600">
+      <section className="t8-zs t8-mi t8-cv8 t8-tight">
+        <p>
           קשור:{' '}
-          <Link href="/services/local-seo" className="underline">קידום אתרים לוקאלי</Link> ·{' '}
-          <Link href="/services/ppc" className="underline">קידום ממומן (PPC)</Link> ·{' '}
-          <Link href="/services/aeo-geo" className="underline">קידום במנועי AI (AEO/GEO)</Link>
+          <Link href="/services/local-seo">קידום אתרים לוקאלי</Link> ·{' '}
+          <Link href="/services/ppc">קידום ממומן (PPC)</Link> ·{' '}
+          <Link href="/services/aeo-geo">קידום במנועי AI (AEO/GEO)</Link>
         </p>
       </section>
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w">
           <GoogleReviews heading="מה הלקוחות אומרים" reviews={SEO_SERVICE_PAGE_REVIEWS} />
         </div>
       </section>

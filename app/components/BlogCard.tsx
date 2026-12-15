@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { isRetiredHomeTag } from '../../lib/blogTagUrl';
+import { t } from '../t8/cx';
 
 interface BlogPost {
   id: string;
@@ -24,9 +24,10 @@ interface BlogPost {
 
 interface BlogCardProps {
   post: BlogPost;
+  index?: number;
 }
 
-export default function BlogCard({ post }: BlogCardProps) {
+export default function BlogCard({ post, index = 0 }: BlogCardProps) {
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('he-IL', {
@@ -35,78 +36,29 @@ export default function BlogCard({ post }: BlogCardProps) {
       day: 'numeric'
     });
   };
+  const tags = (post.tags || []).filter((tag) => !isRetiredHomeTag(tag)).slice(0, 3);
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
-      <Link href={`/blog/${post.slug}`} className="block">
-        <div className="relative h-80 bg-gray-100 dark:bg-gray-700 mx-[-1.5rem]">
-          <Image
-            src={post.mainImage || '/images/blog/nextjs-guide.jpg'}
-            alt={post.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 40vw"
-            className="object-contain"
-          />
-          <div className="absolute top-4 right-4">
-            <span
-              className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium"
-              style={post.categoryColor ? { backgroundColor: post.categoryColor } : undefined}
-            >
-              {post.category}
-            </span>
-          </div>
-        </div>
-      </Link>
-      
-      <div className="p-6">
-        <div className="flex items-center gap-4 mb-3 text-sm text-gray-500 dark:text-gray-400">
-          <span>{formatDate(post.createdAt)}</span>
-          {post.authorName && (
-            <span>על ידי {post.authorName}</span>
-          )}
-        </div>
-        
-        <Link href={`/blog/${post.slug}`} className="block">
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-            {post.title}
-          </h3>
-        </Link>
-        
-        <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
-          {post.excerpt}
-        </p>
-        
-        {post.tags && post.tags.filter((tag) => !isRetiredHomeTag(tag)).length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-4">
-            {post.tags.filter((tag) => !isRetiredHomeTag(tag)).slice(0, 3).map((tag, index) => (
-              <span 
-                key={index} 
-                className="text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full"
-              >
-                {tag}
-              </span>
+    <Link href={`/blog/${post.slug}`} className={t('m bm8')}>
+      <span className={t('dt')}>
+        {formatDate(post.createdAt)}
+        {post.authorName ? <span className={t('by8')}> · על ידי {post.authorName}</span> : null}
+      </span>
+      <span className={t('mc', `c${index % 3}`)}>{post.category}</span>
+      <div className={t('tt')}>
+        <h3 className={t('mt3')}>{post.title}</h3>
+        {post.excerpt ? <small>{post.excerpt}</small> : null}
+        {tags.length > 0 ? (
+          <span className={t('tg8')}>
+            {tags.map((tag, i) => (
+              <span key={i}>{tag}</span>
             ))}
-          </div>
-        )}
-        
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-            {post.views > 0 && (
-              <span>👁️ {post.views} צפיות</span>
-            )}
-            {post.likes > 0 && (
-              <span>❤️ {post.likes} לייקים</span>
-            )}
-          </div>
-          
-          <Link
-            href={`/blog/${post.slug}`}
-            className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium transition-colors"
-          >
-            קרא עוד →
-          </Link>
-        </div>
+          </span>
+        ) : null}
       </div>
-    </div>
+      <span className={t('go')} aria-hidden="true">
+        ←
+      </span>
+    </Link>
   );
-} 
+}

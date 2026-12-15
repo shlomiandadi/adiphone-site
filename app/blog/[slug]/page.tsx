@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import ReactDOM from 'react-dom';
 import { notFound } from 'next/navigation';
@@ -11,6 +10,7 @@ import RelatedArticleLinks from '../../components/RelatedArticleLinks';
 import ServiceCtaBanner from '../../components/ServiceCtaBanner';
 import BlogPostToc from '../../components/BlogPostToc';
 import BlogKeyTakeaways from '../../components/BlogKeyTakeaways';
+import { t } from '../../t8/cx';
 import {
   applyHardcodedBlogMetadata,
   BLOG_META_OVERRIDES,
@@ -66,7 +66,7 @@ function demoteContentHeadings(html: string): string {
     .replace(/<\/h1>/gi, '</h2>');
 }
 
-const HERO_SIZES = '100vw';
+const HERO_SIZES = '(max-width: 1199px) 100vw, 640px';
 
 const CV_FAQ_ITEM = 'auto 72px';
 const CV_CTA = 'auto 520px';
@@ -90,7 +90,7 @@ const AEO_DIRECT_ANSWER =
 const SEO_AGENT_HERO_AVIF_QUALITY = 50;
 const SEO_AGENT_HERO_WIDTHS = [640, 828, 1080, 1200];
 
-/** Hero is full-bleed. Eager + high priority, and no fake srcset for hosts we cannot resize. */
+/** Hero image sits beside the headline (8.1). Eager + high priority, and no fake srcset for hosts we cannot resize. */
 function blogHeroImage(src: string): ResponsiveImageAttrs {
   if (!isOptimizableImageUrl(src)) {
     return {
@@ -306,7 +306,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
   const isAeoArticle = post.slug === AEO_BLOG_SLUG;
 
   return (
-    <main className="pt-24">
+    <main className={t('tpl post8')}>
       <SetBreadcrumbLeaf title={post.title} />
       <PageBreadcrumbJsonLd pathname={`/blog/${post.slug}`} leafTitle={post.title} />
       {picture ? (
@@ -316,75 +316,60 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       <BlogPostSchema post={post} />
       <style dangerouslySetInnerHTML={{ __html: BLOG_BELOW_FOLD_CSS }} />
       {/* Hero Section */}
-      <section className="blog-post-hero relative h-[500px] flex items-center justify-center text-white overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {picture ? (
-            <picture className="absolute inset-0">
-              <source type="image/avif" srcSet={picture.avif.srcSet} sizes={picture.avif.sizes} />
-              <img
-                alt={post.title}
-                className="absolute inset-0 h-full w-full object-cover"
-                src={picture.webp.src}
-                srcSet={picture.webp.srcSet}
-                sizes={picture.webp.sizes}
-                width={1600}
-                height={900}
-                loading={picture.webp.loading}
-                fetchPriority={picture.webp.fetchPriority}
-                decoding={picture.webp.decoding}
-              />
-            </picture>
-          ) : heroImage ? (
-            <img
-              alt={post.title}
-              className="absolute inset-0 h-full w-full object-cover"
-              width={1600}
-              height={900}
-              {...heroImage}
-            />
-          ) : (
-            <div className="w-full h-full bg-gradient-to-br from-blue-600 to-purple-700" />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-blue-600/80" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center">
+      <section className={`blog-post-hero ${t('ahz8')}`}>
+        <div className={t('w')}>
+          <div className={t('tx')}>
             <span
-              className="inline-block bg-blue-500 text-white px-4 py-2 rounded-full text-sm mb-4"
+              className={t('cat8')}
               style={post.categoryColor ? { backgroundColor: post.categoryColor } : undefined}
             >
               {post.category}
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              {blogVisibleHeadline(post.slug, post.title)}
-            </h1>
-            <div className="flex items-center justify-center space-x-4">
+            <h1>{blogVisibleHeadline(post.slug, post.title)}</h1>
+            <div className={t('meta8')}>
               <span>{formatDate(post.createdAt)}</span>
-              <span>•</span>
+              <span aria-hidden="true">•</span>
               <span>{Math.ceil(post.content.length / 1000)} דקות קריאה</span>
             </div>
+          </div>
+          <div className={t('hm8')}>
+            {picture ? (
+              <picture>
+                <source type="image/avif" srcSet={picture.avif.srcSet} sizes={picture.avif.sizes} />
+                <img
+                  alt={post.title}
+                  src={picture.webp.src}
+                  srcSet={picture.webp.srcSet}
+                  sizes={picture.webp.sizes}
+                  width={1600}
+                  height={900}
+                  loading={picture.webp.loading}
+                  fetchPriority={picture.webp.fetchPriority}
+                  decoding={picture.webp.decoding}
+                />
+              </picture>
+            ) : heroImage ? (
+              <img alt={post.title} width={1600} height={900} {...heroImage} />
+            ) : (
+              <div className={t('hmf8')} aria-hidden="true" />
+            )}
           </div>
         </div>
       </section>
       {isAeoArticle ? (
-        <section className="px-4 pb-4 pt-2">
-          <div className="container mx-auto max-w-[42rem] text-right">
-            <div className="rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6">
-              <h2 className="mb-3 text-2xl font-bold text-gray-900">מה זה AEO?</h2>
-              <p className="text-lg leading-relaxed text-gray-800">{AEO_DIRECT_ANSWER}</p>
+        <section className={t('aeo8')}>
+          <div className={t('w')}>
+            <div className={t('aeb8')}>
+              <h2>מה זה AEO?</h2>
+              <p>{AEO_DIRECT_ANSWER}</p>
             </div>
-            <aside className="mt-6 rounded-xl border border-blue-100 bg-blue-50 p-6 text-right">
-              <p className="mb-2 text-sm font-medium text-blue-800">רוצים ליישם את זה בעסק?</p>
-              <Link
-                href="/services/aeo-geo"
-                className="inline-flex items-center text-xl font-semibold text-blue-700 underline-offset-4 hover:text-blue-900 hover:underline"
-              >
+            <aside className={t('aes8')}>
+              <p className={t('ael8')}>רוצים ליישם את זה בעסק?</p>
+              <Link href="/services/aeo-geo" className={t('aea8')}>
                 שירותי AEO ו-GEO לעסקים
-                <span className="mr-2" aria-hidden>
-                  ←
-                </span>
+                <span aria-hidden> ←</span>
               </Link>
-              <p className="mt-3 text-gray-700">
+              <p>
                 ליווי מקצועי להופעה בתשובות של ChatGPT, Gemini ו-Google AI Overviews – לצד SEO קלאסי.
               </p>
             </aside>
@@ -396,49 +381,27 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       )}
 
       {/* Content Section */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-6xl">
-            <div className="flex flex-col gap-10 lg:flex-row-reverse">
-              <div className="hidden lg:block lg:w-64 lg:flex-shrink-0">
-                <BlogPostToc headings={prepared.takeawayHeadings} variant="desktop" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="mx-auto max-w-[42rem]">
-                  <BlogPostToc headings={prepared.takeawayHeadings} variant="mobile" />
-                  <BlogKeyTakeaways items={takeaways} />
-                  {post.mainImage && (
-                    <div className="mb-8">
-                      <Image
-                        src={post.mainImage}
-                        alt={post.title}
-                        width={800}
-                        height={400}
-                        sizes="(max-width: 768px) 100vw, 768px"
-                        className="h-auto w-full rounded-lg shadow-lg"
-                        loading="lazy"
-                        fetchPriority="low"
-                        unoptimized={!isOptimizableImageUrl(post.mainImage)}
-                      />
-                    </div>
-                  )}
-                  <div
-                    className="blog-post-article prose prose-lg dark:prose-invert max-w-none prose-img:max-w-full prose-img:h-auto prose-img:rounded-lg prose-img:shadow-lg prose-img:my-6 prose-img:mx-auto"
-                    dangerouslySetInnerHTML={{ __html: prepared.html }}
-                  />
-                  <div className="mt-10">
-                    <div style={belowFoldStyle(CV_CTA)}>
-                      <ServiceCtaBanner serviceKey={override?.relatedService} />
-                    </div>
-                  </div>
-                  <RelatedArticleLinks slug={post.slug} category={post.category} />
-                  <RelatedServiceCTA slug={post.slug} />
-                </div>
-              </div>
-            </div>
+      <section className={t('pst8')}>
+        <div className={t('w pgr8')}>
+          <div className={t('ptc8')}>
+            <BlogPostToc headings={prepared.takeawayHeadings} variant="desktop" />
+          </div>
+          <div className={t('pbd8')}>
+            <BlogPostToc headings={prepared.takeawayHeadings} variant="mobile" />
+            <BlogKeyTakeaways items={takeaways} />
+            <div
+              className="blog-post-article prose prose-lg max-w-none prose-img:max-w-full prose-img:h-auto prose-img:rounded-lg prose-img:my-6 prose-img:mx-auto"
+              dangerouslySetInnerHTML={{ __html: prepared.html }}
+            />
+            <RelatedArticleLinks slug={post.slug} category={post.category} />
+            <RelatedServiceCTA slug={post.slug} />
           </div>
         </div>
       </section>
+
+      <div style={belowFoldStyle(CV_CTA)}>
+        <ServiceCtaBanner serviceKey={override?.relatedService} />
+      </div>
 
       {/* Blog Navigation */}
       <BlogNavigation previousPost={previousPost} nextPost={nextPost} />

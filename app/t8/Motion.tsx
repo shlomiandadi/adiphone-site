@@ -271,7 +271,26 @@ function run(signal: AbortSignal): () => void {
       }),
     { threshold: 0, rootMargin: '0px 0px -8% 0px' }
   );
-  all('.split,.rv,.media,.rz,[data-st],.bars,.bento .c6,.pm7,.pp7,.ru7,.nm7,.pb7,.rl7r,.tg73').forEach((el) => rev.observe(el));
+  const REV = '.split,.rv,.media,.rz,[data-st],.bars,.bento .c6,.pm7,.pp7,.ru7,.nm7,.pb7,.rl7r,.tg73';
+  all(REV).forEach((el) => rev.observe(el));
+  // blocks rendered later (client data, suspense) get watched too, so nothing stays hidden
+  const revSel = q(REV);
+  const mo = new MutationObserver((ms) => {
+    ms.forEach((m) =>
+      m.addedNodes.forEach((n) => {
+        if (!(n instanceof Element)) return;
+        if (n.matches(revSel) && !n.classList.contains(C('in'))) rev.observe(n);
+        n.querySelectorAll(revSel).forEach((el) => {
+          if (!el.classList.contains(C('in'))) rev.observe(el);
+        });
+      })
+    );
+  });
+  const mainEl = document.getElementById('main-content');
+  if (mainEl) {
+    mo.observe(mainEl, { childList: true, subtree: true });
+    cleanups.push(() => mo.disconnect());
+  }
 
   // statement + lit words: words light up as the block crosses the screen
   const lus = all('.lu,.sw');

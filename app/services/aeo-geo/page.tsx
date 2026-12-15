@@ -60,7 +60,7 @@ export default async function AeoGeoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white" dir="rtl">
+    <div className="t8-tpl t8-cvp8" dir="rtl">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
@@ -82,24 +82,24 @@ export default async function AeoGeoPage() {
       />
 
       {/* Direct-answer intro (GEO-friendly) */}
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <div className="rounded-xl border-r-4 border-blue-600 bg-blue-50 p-6">
-            <h2 className="mb-3 text-2xl font-bold text-gray-900">מה זה AEO ו-GEO?</h2>
-            <p className="text-lg leading-relaxed text-gray-800">
+      <section className="t8-zs t8-wt t8-cv8 t8-sheet">
+        <div className="t8-w t8-nar8">
+          <div className="t8-callout8">
+            <h2 className="t8-h8">מה זה AEO ו-GEO?</h2>
+            <p className="t8-p8">
               <strong>AEO</strong> (Answer Engine Optimization) ו-<strong>GEO</strong>{' '}
               (Generative Engine Optimization) הם אופטימיזציה של האתר והתוכן כך שהעסק יופיע
               בתשובות שמנועי AI מספקים למשתמשים – ולא רק ברשימת הקישורים של גוגל. במקום לקוות
               שהגולש יקליק על התוצאה, המטרה היא שהעסק יוזכר כבר בתוך התשובה עצמה.
             </p>
           </div>
-          <p className="mt-6 text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8 t8-mt8">
             להסבר מעמיק יותר על המושג עצמו קראו את המדריך{' '}
-            <Link href={AEO_BLOG_HREF} className="text-blue-700 underline">
+            <Link href={AEO_BLOG_HREF}>
               מה זה AEO ולמה זה משנה
             </Link>
             . לחיזוק הנראות בחיפוש הקלאסי של גוגל ראו את{' '}
-            <Link href="/services/seo" className="text-blue-700 underline">
+            <Link href="/services/seo">
               שירות הקידום האורגני (SEO)
             </Link>
             — שני המסלולים עובדים יחד.
@@ -107,15 +107,15 @@ export default async function AeoGeoPage() {
         </div>
       </section>
 
-      <section data-reveal className="border-y border-blue-100 bg-blue-50 px-4 py-10">
-        <div className="container mx-auto max-w-3xl text-center">
-          <p className="text-lg text-gray-800">
+      <section className="t8-zs t8-mi t8-cv8 t8-tight">
+        <div className="t8-w t8-nar8 t8-ctr8">
+          <p className="t8-p8">
             רוצים גם לנהל את הפרופיל הרשמי ב-ChatGPT?{' '}
-            <Link href="/services/chatgpt-business-hub" className="font-semibold text-blue-700 underline">
+            <Link href="/services/chatgpt-business-hub">
               הקמת פרופיל עסקי ב-ChatGPT
             </Link>
             — שירות נפרד ל-Business Hub. מודעה בתשלום מתחת לתשובה היא{' '}
-            <Link href="/services/chatgpt-ads" className="font-semibold text-blue-700 underline">
+            <Link href="/services/chatgpt-ads">
               פרסום ממומן ב-ChatGPT
             </Link>
             , לא אותו דבר כמו AEO/GEO.
@@ -124,21 +124,21 @@ export default async function AeoGeoPage() {
       </section>
 
       {/* Why it matters */}
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">למה זה חשוב לעסק שלכם?</h2>
-          <p className="mb-4 text-lg leading-relaxed text-gray-700">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">למה זה חשוב לעסק שלכם?</h2>
+          <p className="t8-p8">
             הרגלי החיפוש משתנים: חלק מהלקוחות כבר שואלים שאלות ישירות עוזרי AI ומקבלים תשובה
             מסוכמת. אם העסק שלכם לא מופיע בתשובות האלה, ייתכן שתפספסו לקוחות שבעבר היו מגיעים
             דרך חיפוש רגיל. AEO ו-GEO עוזרים לעסק להישאר נוכח גם בעולם החדש הזה, לצד{' '}
-            <Link href="/services/seo" className="text-blue-700 underline">
+            <Link href="/services/seo">
               קידום אורגני (SEO)
             </Link>{' '}
             קלאסי.
           </p>
-          <p className="text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8">
             רוצים להבין לעומק? קראו את המדריך שלנו:{' '}
-            <Link href={AEO_BLOG_HREF} className="text-blue-700 underline">
+            <Link href={AEO_BLOG_HREF}>
               מה זה AEO ולמה זה משנה
             </Link>
             .
@@ -147,14 +147,14 @@ export default async function AeoGeoPage() {
       </section>
 
       {/* What's included */}
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">מה כולל השירות</h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">מה כולל השירות</h2>
+          <div className="t8-g8 t8-g8-3">
             {WHATS_INCLUDED.map((item) => (
-              <div key={item.title} className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
+              <div key={item.title} className="t8-c6 t8-c8">
+                <h3 className="t8-h38">{item.title}</h3>
+                <p>{item.description}</p>
               </div>
             ))}
           </div>
@@ -162,27 +162,27 @@ export default async function AeoGeoPage() {
       </section>
 
       {/* Illustrative examples */}
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-3 text-3xl font-bold text-gray-900">איך נראית עבודת AEO ו-GEO בפועל</h2>
-          <p className="mb-10 text-lg leading-relaxed text-gray-700">
+      <section className="t8-zs t8-wt t8-cv8">
+        <div className="t8-w t8-nar8">
+          <h2 className="t8-h8">איך נראית עבודת AEO ו-GEO בפועל</h2>
+          <p className="t8-p8">
             אלה תרחישים להמחשה בלבד — לא תיאורי לקוחות, לא תוצאות מדידות ולא הבטחות. המטרה היא
             להראות איך נראית העבודה: תוכן שעונה קודם, נתונים מובנים, קובץ llms.txt ועקביות של
             זהות העסק. לפירוט המושגים ראו את{' '}
-            <Link href={AEO_BLOG_HREF} className="text-blue-700 underline">
+            <Link href={AEO_BLOG_HREF}>
               מדריך ה-AEO
             </Link>
             .
           </p>
-          <ol className="space-y-6">
+          <ol className="t8-stk8">
             {EXAMPLES.map((item, index) => (
               <li
                 key={item.title}
-                className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm"
+                className="t8-c6 t8-c8"
               >
-                <p className="mb-2 text-sm font-semibold text-blue-700">תרחיש {index + 1}</p>
-                <h3 className="mb-3 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="leading-relaxed text-gray-700">{item.body}</p>
+                <p className="t8-sm8 t8-b8">תרחיש {index + 1}</p>
+                <h3 className="t8-h38">{item.title}</h3>
+                <p>{item.body}</p>
               </li>
             ))}
           </ol>
@@ -190,17 +190,17 @@ export default async function AeoGeoPage() {
       </section>
 
       {/* Process */}
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">תהליך העבודה על הקידום במנועי AI</h2>
-          <div className="grid gap-6 md:grid-cols-4">
+      <section className="t8-zs t8-mi t8-cv8">
+        <div className="t8-w">
+          <h2 className="t8-h8">תהליך העבודה על הקידום במנועי AI</h2>
+          <div className="t8-g8 t8-g8-4">
             {PROCESS.map((step, index) => (
-              <div key={step.title} className="rounded-xl bg-gray-50 p-6 text-center shadow-sm">
-                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-bold text-white">
+              <div key={step.title} className="t8-c6 t8-c8 t8-ctr8">
+                <div className="t8-sn8">
                   {index + 1}
                 </div>
-                <h3 className="mb-2 text-lg font-semibold text-gray-900">{step.title}</h3>
-                <p className="text-sm text-gray-600">{step.description}</p>
+                <h3 className="t8-h38">{step.title}</h3>
+                <p className="t8-sm8">{step.description}</p>
               </div>
             ))}
           </div>
@@ -209,50 +209,50 @@ export default async function AeoGeoPage() {
 
       <section
         id="ai-visibility-report"
-        data-reveal
-        className="bg-white px-4 py-16"
+       
+        className="t8-zs t8-wt t8-cv8"
         aria-labelledby="ai-visibility-report-heading"
       >
-        <div className="container mx-auto max-w-5xl">
+        <div className="t8-w">
           <h2
             id="ai-visibility-report-heading"
-            className="mb-4 text-center text-3xl font-bold text-gray-900"
+            className="t8-h8"
           >
             דוח נראות חודשי בתשובות ה-AI של גוגל
           </h2>
-          <p className="mx-auto mb-10 max-w-3xl text-right text-lg leading-relaxed text-gray-700">
+          <p className="t8-p8">
             כל חודש תקבלו דוח קצר וברור שמראה איך העסק שלכם מופיע בתשובות ה-AI של גוגל.
             הנתונים מגיעים מהדוחות הרשמיים של Google Search Console, כך שאתם רואים מדידה
             אמיתית ולא רק בדיקות ידניות.
           </p>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="t8-g8 t8-g8-3">
             {AI_VISIBILITY_REPORT_CARDS.map((item) => (
-              <div key={item.title} className="rounded-xl border border-gray-200 bg-gray-50 p-6 shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
+              <div key={item.title} className="t8-c6 t8-c8">
+                <h3 className="t8-h38">{item.title}</h3>
+                <p>{item.description}</p>
               </div>
             ))}
           </div>
-          <p className="mx-auto mt-8 max-w-3xl text-right text-sm leading-relaxed text-gray-500">
+          <p className="t8-sm8 t8-mt8">
             חלק מהנתונים נפתחים בהדרגה על ידי גוגל, והדוח מציג את מה שזמין לאתר שלכם.
           </p>
         </div>
       </section>
 
       {/* FAQ — always visible, matches FAQPage JSON-LD */}
-      <section data-reveal className="bg-gray-50 px-4 py-16" aria-labelledby="aeo-faq-heading">
-        <div className="container mx-auto max-w-3xl">
-          <h2 id="aeo-faq-heading" className="mb-10 text-center text-3xl font-bold text-gray-900">
+      <section className="t8-zs t8-mi t8-cv8" aria-labelledby="aeo-faq-heading">
+        <div className="t8-w t8-nar8">
+          <h2 id="aeo-faq-heading" className="t8-h8">
             שאלות נפוצות
           </h2>
-          <div className="space-y-4">
+          <div className="t8-stk8">
             {FAQ.map((item) => (
               <article
                 key={item.question}
-                className="rounded-xl border border-gray-100 bg-white p-6 text-right shadow-sm"
+                className="t8-c6 t8-c8"
               >
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.question}</h3>
-                <p className="leading-relaxed text-gray-700">{item.answer}</p>
+                <h3 className="t8-h38">{item.question}</h3>
+                <p>{item.answer}</p>
               </article>
             ))}
           </div>

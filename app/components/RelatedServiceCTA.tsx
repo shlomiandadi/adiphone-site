@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { t } from '../t8/cx';
 import { BLOG_META_OVERRIDES, SERVICE_CANONICALS } from '../../lib/seo';
 import { CHATGPT_HUB_CALLOUT_SLUGS } from '../../lib/related-content';
 
@@ -16,19 +17,19 @@ function ServiceAside({
 }) {
   return (
     <aside
-      className="mt-12 rounded-xl border border-blue-100 bg-blue-50 p-6 text-right"
+      className={t('rsc8')}
       style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 220px' }}
     >
-      <p className="text-sm font-medium text-blue-800 mb-2">{lead}</p>
-      <p className="text-gray-700 mb-4">
+      <p className={t('rsl8')}>{lead}</p>
+      <p>
         המדריך הזה משלים את השירות שלנו. לעבודה מלאה מול צוות מומחים:
       </p>
       <Link
         href={href}
-        className="inline-flex items-center font-semibold text-blue-700 hover:text-blue-900 underline-offset-4 hover:underline"
+        className={t('btn wh')}
       >
         {label}
-        <span className="mr-2" aria-hidden>
+        <span aria-hidden>
           ←
         </span>
       </Link>

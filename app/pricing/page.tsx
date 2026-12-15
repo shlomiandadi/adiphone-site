@@ -3,6 +3,9 @@ import { BUSINESS_ALTERNATE_NAMES, BUSINESS_EMAILS, BUSINESS_NAME, ORGANIZATION_
 import { getSiteUrl, organizationLogo } from '../../lib/seo';
 import Hero3D from '../components/hero3d/Hero3D';
 import LeadFormSection from '../components/LeadFormSection';
+import { PackageCard } from '../components/ServicePricing';
+import { t } from '../t8/cx';
+import { Accordion, Band, BandHead, Card, Grid } from '../t8/inner';
 import {
   PHONE_DISPLAY,
   PHONE_TEL,
@@ -124,7 +127,7 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white" dir="rtl">
+    <div className={t('tpl')} dir="rtl">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(offerSchema) }}
@@ -145,13 +148,11 @@ export default function PricingPage() {
         ]}
       />
 
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">כמה עולה לבנות אתר?</h2>
-          <p className="mb-4 text-lg leading-relaxed text-gray-700">
-            ב-Top Webstack בפרדס חנה, בניית אתר מתחילה במחירים האלה:
-          </p>
-          <ul className="mb-6 list-disc space-y-2 pr-6 text-lg text-gray-800">
+      <Band tone="wt" sheet>
+        <BandHead index={1} title="כמה עולה לבנות אתר?" />
+        <div className={t('txt8 pz8')}>
+          <p>ב-Top Webstack בפרדס חנה, בניית אתר מתחילה במחירים האלה:</p>
+          <ul className={t('pl8')}>
             <li>
               <strong>דף נחיתה</strong> - החל מ-799 ₪ (מוכן ביום אחד)
             </li>
@@ -168,308 +169,194 @@ export default function PricingPage() {
               <strong>כרטיס ביקור דיגיטלי</strong> - החל מ-399 ₪ (מוכן ביום אחד)
             </li>
           </ul>
-          <p className="text-lg leading-relaxed text-gray-700">
+          <p>
             אלה לא מחירים סגורים בלי גמישות. אחרי שיחת אפיון קצרה תקבלו הצעה מדויקת להיקף שלכם.
             אפשר להתקשר ל-{PHONE_DISPLAY} או{' '}
-            <Link href="/contact" className="text-blue-700 underline">
-              להשאיר פרטים בעמוד יצירת הקשר
-            </Link>
+            <Link href="/contact">להשאיר פרטים בעמוד יצירת הקשר</Link>
             .
           </p>
         </div>
-      </section>
+      </Band>
 
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-6xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">חבילות בניית אתרים</h2>
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {PRICING_PACKAGES.map((pkg) => (
-              <article
+      <Band tone="mi">
+        <BandHead index={2} title="חבילות בניית אתרים" />
+        <div className={t('ru7 rz')}>
+          <div className={t('scale')} aria-hidden="true">
+            <i />
+          </div>
+          <div className={t('rcs')}>
+            {PRICING_PACKAGES.map((pkg, i) => (
+              <PackageCard
                 key={pkg.id}
-                className={`flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ${
-                  pkg.highlighted ? 'ring-2 ring-blue-600' : 'ring-1 ring-gray-100'
-                }`}
-              >
-                {pkg.highlighted && (
-                  <p className="mb-2 text-sm font-semibold text-blue-700">הבחירה הנפוצה לעסק מקומי</p>
-                )}
-                <h3 className="mb-2 text-2xl font-bold text-gray-900">{pkg.name}</h3>
-                <p className="mb-1 text-3xl font-bold text-blue-700">
-                  {pkg.priceLabel}
-                </p>
-                <p className="mb-6 text-gray-600">{pkg.summary}</p>
-                <ul className="mb-6 flex-1 space-y-2 text-gray-700">
-                  {pkg.includes.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span className="mt-1 text-blue-600" aria-hidden>
-                        •
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="space-y-3">
-                  <a
-                    href={whatsappUrl(pkg.whatsappText)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-package-name={pkg.name}
-                    data-cta-location="pricing"
-                    className="block rounded-full bg-green-600 px-4 py-3 text-center font-semibold text-white transition-colors hover:bg-green-700"
-                  >
-                    וואטסאפ: {PHONE_DISPLAY}
-                  </a>
-                  <Link
-                    href="/contact"
-                    data-cta="true"
-                    data-package-name={pkg.name}
-                    data-cta-location="pricing"
-                    className="block rounded-full border border-blue-700 px-4 py-3 text-center font-semibold text-blue-700 transition-colors hover:bg-blue-50"
-                  >
-                    השאירו פרטים
-                  </Link>
-                  <Link href={pkg.serviceHref} className="block text-center text-sm text-blue-700 underline">
-                    עוד על {pkg.serviceLabel}
-                  </Link>
-                </div>
-              </article>
-            ))}
-            <article className="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
-              <h3 className="mb-2 text-2xl font-bold text-gray-900">אפליקציות לעסקים</h3>
-              <p className="mb-1 text-3xl font-bold text-blue-700">מחיר לפי פרויקט</p>
-              <p className="mb-6 text-gray-600">בהתאם לפיצ׳רים; ייעוץ ללא עלות.</p>
-              <ul className="mb-6 flex-1 space-y-2 text-gray-700">
-                <li className="flex items-start gap-2">
-                  <span className="mt-1 text-blue-600" aria-hidden>
-                    •
-                  </span>
-                  <span>היקף לפי פלטפורמות, מסכים ופיצ׳רים</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-1 text-blue-600" aria-hidden>
-                    •
-                  </span>
-                  <span>הצעה אחרי שיחת אפיון, בלי מחירון קבוע</span>
-                </li>
-              </ul>
-              <div className="space-y-3">
-                <a
-                  href={whatsappUrl('שלום, אשמח לשיחת ייעוץ על פיתוח אפליקציה.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-package-name="אפליקציות לעסקים"
-                  data-cta-location="pricing"
-                  className="block rounded-full bg-green-600 px-4 py-3 text-center font-semibold text-white transition-colors hover:bg-green-700"
-                >
-                  וואטסאפ: {PHONE_DISPLAY}
-                </a>
-                <Link
-                  href="/contact"
-                  data-cta="true"
-                  data-package-name="אפליקציות לעסקים"
-                  data-cta-location="pricing"
-                  className="block rounded-full border border-blue-700 px-4 py-3 text-center font-semibold text-blue-700 transition-colors hover:bg-blue-50"
-                >
-                  השאירו פרטים
-                </Link>
-                <Link href="/services/mobile-apps" className="block text-center text-sm text-blue-700 underline">
-                  עוד על פיתוח אפליקציות
-                </Link>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section data-reveal className="px-4 pb-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h3 className="mb-3 text-xl font-semibold text-gray-900">כמה עולה חנות אינטרנטית?</h3>
-          <p className="text-lg leading-relaxed text-gray-700">
-            חנות אונליין מתחילה מ-2,999 ₪ לעד כ-50 מוצרים עם סליקה ישראלית ומשלוחים.
-            המחיר המדויק תלוי במספר המוצרים, בחיבורים למלאי או למשלוחים ובעיצוב הקטלוג - אחרי אפיון קצר תקבלו הצעת מחיר מותאמת.
-            לפירוט על הקמה וסליקה ראו{' '}
-            <Link href="/services/ecommerce" className="font-semibold text-blue-700 underline">
-              בניית חנות אינטרנטית
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
-
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-6xl">
-          <h2 className="mb-8 text-center text-3xl font-bold text-gray-900">השוואת חבילות</h2>
-          <div className="overflow-x-auto rounded-2xl ring-1 ring-gray-100">
-            <table className="min-w-full text-right text-sm md:text-base">
-              <thead className="bg-blue-700 text-white">
-                <tr>
-                  <th className="px-4 py-3 font-semibold">מה כלול</th>
-                  {PRICING_PACKAGES.map((pkg) => (
-                    <th key={pkg.id} className="px-4 py-3 font-semibold">
-                      {pkg.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARISON_ROWS.map((row, index) => (
-                  <tr key={row.feature} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                    <th className="px-4 py-3 font-semibold text-gray-900">{row.feature}</th>
-                    {row.values.map((value, valueIndex) => (
-                      <td key={`${row.feature}-${valueIndex}`} className="px-4 py-3 text-gray-700">
-                        {value}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section data-reveal className="bg-gray-50 px-4 py-16">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">מה משפיע על המחיר</h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {PRICE_FACTORS.map((item) => (
-              <div key={item.title} className="rounded-xl bg-white p-6 shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.title}</h3>
-                <p className="text-gray-600">{item.text}</p>
-              </div>
+                pkg={pkg}
+                i={i}
+                more={{ href: pkg.serviceHref, label: `עוד על ${pkg.serviceLabel}` }}
+              />
             ))}
           </div>
         </div>
-      </section>
-
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-4xl">
-          <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">עלויות שוטפות ותוספות</h2>
-          <p className="mx-auto mb-10 max-w-3xl text-center text-lg text-gray-700">
-            בניית האתר היא עלות חד-פעמית. אלה השירותים הנפרדים שאפשר להוסיף:
-          </p>
-          <div className="overflow-hidden rounded-2xl ring-1 ring-gray-100">
-            <table className="min-w-full text-right">
-              <thead className="bg-gray-50">
-                <tr>
-                  <th className="px-4 py-3 font-semibold text-gray-900">תוספת</th>
-                  <th className="px-4 py-3 font-semibold text-gray-900">מחיר</th>
-                  <th className="px-4 py-3 font-semibold text-gray-900">מה זה כולל</th>
-                </tr>
-              </thead>
-              <tbody>
-                {PRICING_ADDONS.map((addon, index) => (
-                  <tr key={addon.name} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                    <td className="px-4 py-3 font-medium text-gray-900">{addon.name}</td>
-                    <td className="px-4 py-3 text-gray-800">{addon.priceLabel}</td>
-                    <td className="px-4 py-3 text-gray-600">{addon.detail}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <article className={t('ap8')}>
+          <div className={t('apt8')}>
+            <h3>אפליקציות לעסקים</h3>
+            <p className={t('price')}>מחיר לפי פרויקט</p>
+            <p>בהתאם לפיצ׳רים; ייעוץ ללא עלות.</p>
           </div>
-        </div>
-      </section>
-
-      <section data-reveal className="bg-blue-50 px-4 py-16">
-        <div className="container mx-auto max-w-3xl text-right">
-          <h2 className="mb-4 text-3xl font-bold text-gray-900">רוצים לראות עבודות או להעמיק בשירות?</h2>
-          <p className="mb-6 text-lg text-gray-700">
-            המחירון משלים את דפי השירות. אפשר לעבור לדוגמאות או לקרוא מה כולל כל סוג אתר:
-          </p>
-          <ul className="space-y-2 text-lg">
-            <li>
-              <Link href="/portfolio" className="font-semibold text-blue-700 underline">
-                תיק עבודות
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/web-development" className="font-semibold text-blue-700 underline">
-                בניית אתרים
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/wordpress" className="font-semibold text-blue-700 underline">
-                אתרי וורדפרס
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/ecommerce" className="font-semibold text-blue-700 underline">
-                חנויות אונליין
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/software-development" className="font-semibold text-blue-700 underline">
-                פיתוח מערכות
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/landing-pages" className="font-semibold text-blue-700 underline">
-                בניית דף נחיתה
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/crm" className="font-semibold text-blue-700 underline">
-                מערכת CRM מותאמת
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/local-seo" className="font-semibold text-blue-700 underline">
-                קידום אתרים לוקאלי
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/bniyat-atarim-pardes-hana" className="font-semibold text-blue-700 underline">
-                בניית אתרים בפרדס חנה
-              </Link>
-            </li>
+          <ul className={t('pl8')}>
+            <li>היקף לפי פלטפורמות, מסכים ופיצ׳רים</li>
+            <li>הצעה אחרי שיחת אפיון, בלי מחירון קבוע</li>
           </ul>
-        </div>
-      </section>
-
-      <section data-reveal className="px-4 py-16">
-        <div className="container mx-auto max-w-3xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900">שאלות נפוצות על מחירים</h2>
-          <div className="space-y-4">
-            {FAQ.map((item) => (
-              <div key={item.question} className="rounded-xl border border-gray-100 p-6 text-right shadow-sm">
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">{item.question}</h3>
-                <p className="text-gray-700">{item.answer}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <LeadFormSection formName="pricing_page" />
-
-      <section data-reveal className="bg-blue-700 px-4 py-16 text-white">
-        <div className="container mx-auto max-w-3xl text-center">
-          <h2 className="mb-4 text-3xl font-bold">רוצים הצעה מדויקת לעסק שלכם?</h2>
-          <p className="mb-8 text-lg text-white/90">
-            שלחו הודעה בוואטסאפ או השאירו פרטים. נחזור עם הצעת מחיר לפי האפיון – בלי התחייבות.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className={t('apb8')}>
             <a
-              href={whatsappUrl('שלום, אשמח לקבל הצעת מחיר לבניית אתר.')}
+              href={whatsappUrl('שלום, אשמח לשיחת ייעוץ על פיתוח אפליקציה.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-white px-8 py-3 text-lg font-semibold text-blue-700 transition-colors hover:bg-blue-50"
+              data-package-name="אפליקציות לעסקים"
+              data-cta-location="pricing"
+              className={t('btn nv')}
             >
-              וואטסאפ: {PHONE_DISPLAY}
-            </a>
-            <a
-              href={`tel:${PHONE_TEL}`}
-              className="rounded-full border border-white px-8 py-3 text-lg font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              חייגו: {PHONE_DISPLAY}
+              וואטסאפ: <bdi dir="ltr">{PHONE_DISPLAY}</bdi>
             </a>
             <Link
               href="/contact"
-              className="rounded-full border border-white px-8 py-3 text-lg font-semibold text-white transition-colors hover:bg-white/10"
+              data-cta="true"
+              data-package-name="אפליקציות לעסקים"
+              data-cta-location="pricing"
+              className={t('btn ol')}
             >
-              עמוד יצירת קשר
+              השאירו פרטים
             </Link>
+            <Link href="/services/mobile-apps" className={t('rcm8')}>
+              עוד על פיתוח אפליקציות
+            </Link>
+          </div>
+        </article>
+        <div className={t('shp8')}>
+          <h3>כמה עולה חנות אינטרנטית?</h3>
+          <p>
+            חנות אונליין מתחילה מ-2,999 ₪ לעד כ-50 מוצרים עם סליקה ישראלית ומשלוחים.
+            המחיר המדויק תלוי במספר המוצרים, בחיבורים למלאי או למשלוחים ובעיצוב הקטלוג - אחרי אפיון קצר תקבלו הצעת מחיר מותאמת.
+            לפירוט על הקמה וסליקה ראו{' '}
+            <Link href="/services/ecommerce">בניית חנות אינטרנטית</Link>
+            .
+          </p>
+        </div>
+      </Band>
+
+      <Band tone="wt">
+        <BandHead index={3} title="השוואת חבילות" />
+        <div className={t('tw8')} role="region" aria-label="השוואת חבילות" tabIndex={0}>
+          <table className={t('tb8 cmp8')}>
+            <thead>
+              <tr>
+                <th>מה כלול</th>
+                {PRICING_PACKAGES.map((pkg) => (
+                  <th key={pkg.id}>{pkg.name}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARISON_ROWS.map((row) => (
+                <tr key={row.feature}>
+                  <th>{row.feature}</th>
+                  {row.values.map((value, valueIndex) => (
+                    <td key={`${row.feature}-${valueIndex}`}>{value}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Band>
+
+      <Band tone="mi">
+        <BandHead index={4} title="מה משפיע על המחיר" />
+        <Grid cols={3}>
+          {PRICE_FACTORS.map((item, i) => (
+            <Card key={item.title} n={i + 1} title={item.title}>
+              <p>{item.text}</p>
+            </Card>
+          ))}
+        </Grid>
+      </Band>
+
+      <Band tone="wt">
+        <BandHead
+          index={5}
+          title="עלויות שוטפות ותוספות"
+          side="בניית האתר היא עלות חד-פעמית. אלה השירותים הנפרדים שאפשר להוסיף:"
+        />
+        <div className={t('tw8')} role="region" aria-label="עלויות שוטפות ותוספות" tabIndex={0}>
+          <table className={t('tb8 add8')}>
+            <thead>
+              <tr>
+                <th>תוספת</th>
+                <th>מחיר</th>
+                <th>מה זה כולל</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRICING_ADDONS.map((addon) => (
+                <tr key={addon.name}>
+                  <td className={t('nm8')}>{addon.name}</td>
+                  <td className={t('pr8')}>{addon.priceLabel}</td>
+                  <td>{addon.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Band>
+
+      <Band tone="dk">
+        <BandHead
+          title="רוצים לראות עבודות או להעמיק בשירות?"
+          side="המחירון משלים את דפי השירות. אפשר לעבור לדוגמאות או לקרוא מה כולל כל סוג אתר:"
+        />
+        <ul className={t('chips6 big lnk8')}>
+          <li><Link href="/portfolio">תיק עבודות</Link></li>
+          <li><Link href="/services/web-development">בניית אתרים</Link></li>
+          <li><Link href="/services/wordpress">אתרי וורדפרס</Link></li>
+          <li><Link href="/services/ecommerce">חנויות אונליין</Link></li>
+          <li><Link href="/services/software-development">פיתוח מערכות</Link></li>
+          <li><Link href="/services/landing-pages">בניית דף נחיתה</Link></li>
+          <li><Link href="/services/crm">מערכת CRM מותאמת</Link></li>
+          <li><Link href="/services/local-seo">קידום אתרים לוקאלי</Link></li>
+          <li><Link href="/services/bniyat-atarim-pardes-hana">בניית אתרים בפרדס חנה</Link></li>
+        </ul>
+      </Band>
+
+      <Band tone="wt">
+        <BandHead title="שאלות נפוצות על מחירים" />
+        <Accordion qAs="h3" items={FAQ.map((item) => ({ q: item.question, a: <p>{item.answer}</p> }))} />
+      </Band>
+
+      <LeadFormSection formName="pricing_page" />
+
+      <section className={t('zs bl cta8')}>
+        <div className={t('w')}>
+          <div className={t('cta6 ctc8')}>
+            <div className={t('l')}>
+              <h2>רוצים הצעה מדויקת לעסק שלכם?</h2>
+              <p className={t('lead')}>
+                שלחו הודעה בוואטסאפ או השאירו פרטים. נחזור עם הצעת מחיר לפי האפיון – בלי התחייבות.
+              </p>
+              <div className={t('cta')}>
+                <a
+                  href={whatsappUrl('שלום, אשמח לקבל הצעת מחיר לבניית אתר.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={t('btn wh')}
+                >
+                  וואטסאפ: <bdi dir="ltr">{PHONE_DISPLAY}</bdi>
+                </a>
+                <a href={`tel:${PHONE_TEL}`} className={t('btn o')}>
+                  חייגו: <bdi dir="ltr">{PHONE_DISPLAY}</bdi>
+                </a>
+                <Link href="/contact" className={t('btn o')}>
+                  עמוד יצירת קשר
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

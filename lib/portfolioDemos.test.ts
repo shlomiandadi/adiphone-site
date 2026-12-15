@@ -195,7 +195,7 @@ describe('portfolio demo videos', () => {
     assert.match(cardSource, /bg-blue-50/);
     assert.match(cardSource, /text-blue-700/);
     assert.doesNotMatch(showcaseUi, /bg-primary|text-primary|border-l-primary/);
-    assert.match(sectionSource, /flex flex-col gap-8/);
+    assert.match(sectionSource, /t\('pdf8'\)/);
     assert.match(sectionSource, /reverse=\{index % 2 === 1\}/);
     assert.doesNotMatch(sectionSource, /md:grid-cols-2/);
     assert.match(cardSource, /pb-24 md:pb-6/);

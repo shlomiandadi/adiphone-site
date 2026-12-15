@@ -36,7 +36,21 @@ const shot = (p: ShowcaseProject, w: number) =>
     ? cld(p.image, `c_fill,g_north,w_${Math.round(w / 2)},h_${Math.round((w / 2) * (758 / 366))},f_auto,q_auto`)
     : cld(p.image, `c_fill,g_north,w_${w},h_${Math.round(w / 1.5)},f_auto,q_auto:eco`);
 
-function Frame({ p, w, alt = '', eager, priority }: { p: ShowcaseProject; w: number; alt?: string; eager?: boolean; priority?: boolean }) {
+function Frame({
+  p,
+  w,
+  alt = '',
+  eager,
+  priority,
+  sizes,
+}: {
+  p: ShowcaseProject;
+  w: number;
+  alt?: string;
+  eager?: boolean;
+  priority?: boolean;
+  sizes?: string;
+}) {
   const phone = PHONE_SLUGS.has(p.slug);
   const src = shot(p, w) || '';
   if (phone)
@@ -52,7 +66,17 @@ function Frame({ p, w, alt = '', eager, priority }: { p: ShowcaseProject; w: num
         <i />
         <i />
       </div>
-      <img src={src} alt={alt} width={w} height={Math.round(w / 1.5)} loading={eager ? 'eager' : 'lazy'} decoding={priority ? 'sync' : 'async'} fetchPriority={priority ? 'high' : 'auto'} />
+      <img
+        src={src}
+        srcSet={sizes ? `${shot(p, 360)} 360w, ${shot(p, 540)} 540w` : undefined}
+        sizes={sizes}
+        alt={alt}
+        width={w}
+        height={Math.round(w / 1.5)}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchPriority={priority ? 'high' : 'auto'}
+      />
     </div>
   );
 }
@@ -60,7 +84,9 @@ function Frame({ p, w, alt = '', eager, priority }: { p: ShowcaseProject; w: num
 /* ---------- hero ---------- */
 function Hero({ projects }: { projects: ShowcaseProject[] }) {
   const withImages = projects.filter((p) => p.image);
-  const wall = withImages.length ? Array.from({ length: 15 }, (_, i) => withImages[i % withImages.length]) : [];
+  // the wall is decorative: browser-frame screenshots only (a tall phone shot would become the LCP element)
+  const wallSrc = withImages.filter((p) => !PHONE_SLUGS.has(p.slug));
+  const wall = wallSrc.length ? Array.from({ length: 15 }, (_, i) => wallSrc[i % wallSrc.length]) : [];
   const cols = [wall.slice(0, 5), wall.slice(5, 10), wall.slice(10, 15)];
   const featured = withImages.find((p) => !PHONE_SLUGS.has(p.slug)) || withImages[0];
   const landing = PRICING_PACKAGES.find((p) => p.id === 'landing')!;
@@ -80,7 +106,7 @@ function Hero({ projects }: { projects: ShowcaseProject[] }) {
                 {cols.map((col, c) => (
                   <div key={c} className={t('col', `c${c + 1}`)}>
                     {col.map((p, i) => (
-                      <Frame key={`${p.slug}-${i}`} p={p} w={420} eager={c === 1 && i < 2} priority={c === 1 && i === 0} />
+                      <Frame key={`${p.slug}-${i}`} p={p} w={540} sizes="(max-width: 1199px) 180px, 270px" eager={c === 1 && i < 2} priority={c === 1 && i === 0} />
                     ))}
                   </div>
                 ))}
@@ -241,7 +267,7 @@ function Projects({ projects }: { projects: ShowcaseProject[] }) {
                 </Link>
               </div>
               <div className={t('media tilt', PHONE_SLUGS.has(p.slug) && 'phm')} data-cur="צפייה">
-                <Frame p={p} w={1080} alt={p.name} eager />
+                <Frame p={p} w={1080} alt={p.name} />
               </div>
             </article>
           ))}

@@ -233,7 +233,7 @@ function Projects({ projects }: { projects: ShowcaseProject[] }) {
           {cases.map((p, i) => (
             <article key={p.slug} className={t('case w')}>
               <div className={t('ct')}>
-                <div className={t('cn')}>{pad2(i + 1)}</div>
+                <div className={t('cn')} data-n={pad2(i + 1)} aria-hidden="true" />
                 <h3>{p.name}</h3>
                 {p.description ? <p>{p.description}</p> : null}
                 {p.technologies?.length ? (
@@ -257,7 +257,7 @@ function Projects({ projects }: { projects: ShowcaseProject[] }) {
           {rest.length ? (
             <article className={t('case idx w')}>
               <div className={t('ct')}>
-                <div className={t('cn')}>+</div>
+                <div className={t('cn')} data-n="+" aria-hidden="true" />
                 <p className={t('hx3')}>עוד מהתיק</p>
                 <Link className={t('btn wh mag')} href="/portfolio" prefetch={false}>
                   לכל הפרויקטים <Arrow />

@@ -392,6 +392,7 @@ function run(signal: AbortSignal): () => void {
       const p = clamp((vh - r.top) / (vh * 0.95));
       disc.style.transform = `scale(${0.04 + 0.96 * ease(p)})`;
       revs.classList.toggle(C('full'), p >= 1);
+      revs.classList.toggle(C('lit'), p >= 0.45);
     }
     if (lt && !mobile) lt.style.transform = `translate3d(${mx * 80}px,${my * 60}px,0)`;
     if (!mobile && cases && track && pbar && cnt) {

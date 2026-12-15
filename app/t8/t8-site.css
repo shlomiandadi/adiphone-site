@@ -620,7 +620,7 @@ main#main-content {
 .t8-srch input {
   width: 128px;
   height: 36px;
-  padding: 0 34px 0 12px;
+  padding: 0 38px 0 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.08);
@@ -646,11 +646,15 @@ main#main-content {
 .t8-srch input:focus ~ button { color: #35C6F4; }
 .t8-srch form > button {
   position: absolute;
-  right: 10px;
+  right: 4px;
   top: 50%;
   transform: translateY(-50%);
-  width: 18px;
-  height: 18px;
+  /* 28px touch target (Lighthouse target-size) */
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
   color: #B9C4D6;
   background: none;
   border: 0;
@@ -825,4 +829,18 @@ main#main-content {
   html.t8-fw #t8-htxt {
     visibility: hidden;
   }
+}
+
+/* reviews: the white disc grows with scroll; the caption shows once the disc covers it
+   (before that it was navy text on the dark page - low contrast) */
+.t8-js .t8-rev .t8-bq figcaption {
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.t8-js .t8-rev.t8-lit .t8-bq figcaption {
+  opacity: 1;
+}
+/* project numbers are decorative: drawn from data-n so they are not read as text */
+.t8-cn::before {
+  content: attr(data-n);
 }

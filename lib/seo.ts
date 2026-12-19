@@ -310,6 +310,11 @@ export const PAGE_META_OVERRIDES: Record<string, { title: string; description: s
     description:
       'בניית חנות וירטואלית לעסק החל מ-2,999 ₪: קטלוג, סליקה ישראלית ומשלוחים, ניהול קל מהנייד ועיצוב שמוכר. השאירו פרטים לייעוץ חינם על החנות.',
   },
+  '/services/wordpress': {
+    title: 'בניית אתר וורדפרס החל מ-1,499 ₪ – מוכן ביום אחד | Top Webstack',
+    description:
+      'בניית אתר וורדפרס לעסק החל מ-1,499 ₪ – מוכן ביום אחד, מהיר ומאובטח, עם מערכת ניהול שתוכלו לעדכן לבד. קבלו הצעת מחיר.',
+  },
   '/pricing': {
     title: 'מחירון בניית אתרים ודפי נחיתה | Top Webstack',
     description:

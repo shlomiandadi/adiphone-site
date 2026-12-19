@@ -6,7 +6,7 @@ import { IconType } from 'react-icons';
 import ServicePricing from './ServicePricing';
 import Hero3D from './hero3d/Hero3D';
 import type { HeroCta, HeroTheme } from './hero3d/types';
-import { buildServiceJsonLd, servicePathForType } from '../../lib/service-schema';
+import { buildServiceJsonLd, servicePathForType, type ServiceJsonLdOffer } from '../../lib/service-schema';
 import { matchesPortfolioTopic, type PortfolioTopic, type PublishedProject } from '../../lib/website-projects';
 import { getServiceCta } from '../../lib/service-cta';
 import ServiceCtaBanner from './ServiceCtaBanner';
@@ -42,6 +42,8 @@ interface ServiceLayoutProps {
   serviceType?: string; // Add service type for pricing
   /** Canonical service path for JSON-LD when it differs from serviceType. */
   servicePath?: string;
+  /** Optional Service JSON-LD Offer (price + ILS). */
+  schemaOffer?: ServiceJsonLdOffer;
   features: Array<{
     title: string;
     description: string;
@@ -112,6 +114,7 @@ export default function ServiceLayout({
   heroAlign = 'start',
   serviceType,
   servicePath,
+  schemaOffer,
   features,
   featuresHeading = 'היתרונות שלנו',
   benefits,
@@ -179,6 +182,7 @@ export default function ServiceLayout({
     name: title,
     description: intro || subtitle,
     path: servicePathForType(serviceType, servicePath),
+    offers: schemaOffer,
   });
 
   const faqSchema = faq && faq.length > 0

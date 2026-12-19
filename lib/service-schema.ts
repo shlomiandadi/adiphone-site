@@ -60,15 +60,30 @@ export function servicePathForType(serviceType?: string, explicitPath?: string):
   return '/services';
 }
 
+export type ServiceJsonLdOffer = {
+  price: string;
+  priceCurrency?: string;
+};
+
 export function buildServiceJsonLd({
   name,
   description,
   path,
+  offers,
 }: {
   name: string;
   description: string;
   path: string;
+  offers?: ServiceJsonLdOffer | ServiceJsonLdOffer[];
 }) {
+  const offerList = offers ? (Array.isArray(offers) ? offers : [offers]) : [];
+  const mappedOffers = offerList.map((offer) => ({
+    '@type': 'Offer' as const,
+    price: offer.price,
+    priceCurrency: offer.priceCurrency || 'ILS',
+    url: absoluteUrl(path),
+  }));
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -77,6 +92,11 @@ export function buildServiceJsonLd({
     url: absoluteUrl(path),
     provider: AGENCY_PROVIDER,
     areaServed: DEFAULT_AREA_SERVED,
+    ...(mappedOffers.length === 1
+      ? { offers: mappedOffers[0] }
+      : mappedOffers.length > 1
+        ? { offers: mappedOffers }
+        : {}),
   };
 }
 

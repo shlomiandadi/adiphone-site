@@ -1,12 +1,26 @@
 import type { Metadata } from 'next';
-import { absoluteUrl } from '../../../lib/seo';
+import { absoluteUrl, PAGE_META_OVERRIDES } from '../../../lib/seo';
+
+const { title, description } = PAGE_META_OVERRIDES['/services/wordpress'];
 
 export const metadata: Metadata = {
-  title: 'פיתוח אתרי וורדפרס | Top Webstack | מומחים לבניית אתרי WordPress',
-  description:
-    'מחפשים מומחי וורדפרס? Top Webstack מתמחה בבניית אתרי וורדפרס מותאמים אישית, מהירים ומאובטחים. פתרון גמיש וחזק לאתרי תדמית, בלוגים וחנויות.',
+  title: { absolute: title },
+  description,
   alternates: {
     canonical: absoluteUrl('/services/wordpress'),
+  },
+  openGraph: {
+    title,
+    description,
+    url: absoluteUrl('/services/wordpress'),
+    type: 'website',
+    locale: 'he_IL',
+    siteName: 'Top Webstack',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
   },
 };
 

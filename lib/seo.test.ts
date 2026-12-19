@@ -261,6 +261,20 @@ describe('service page meta overrides', () => {
     assert.ok(row.title.length <= 60, `ppc title is ${row.title.length} chars`);
   });
 
+  test('wordpress title and description win over a CMS row', () => {
+    const row = PAGE_META_OVERRIDES['/services/wordpress'];
+    const merged = applyHardcodedPageMetadata('/services/wordpress', {
+      title: { absolute: 'פיתוח אתרי וורדפרס | Top Webstack | מומחים לבניית אתרי WordPress' },
+      description: 'old',
+      alternates: { canonical: 'https://adi-phone.co.il/services/wordpress' },
+    });
+    assert.deepEqual(merged.title, { absolute: row.title });
+    assert.equal(merged.description, row.description);
+    assert.equal(merged.alternates?.canonical, 'https://topwebstack.co.il/services/wordpress');
+    assert.match(row.title, /בניית אתר וורדפרס החל מ-1,499 ₪/);
+    assert.match(row.description, /בניית אתר וורדפרס לעסק החל מ-1,499 ₪/);
+  });
+
   test('web-development description and self canonical win over the CMS row', () => {
     const row = PAGE_META_OVERRIDES['/services/web-development'];
     const merged = applyHardcodedPageMetadata('/services/web-development', {

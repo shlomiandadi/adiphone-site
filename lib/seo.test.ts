@@ -215,7 +215,7 @@ describe('blog category meta', () => {
 describe('service page meta overrides', () => {
   test('titles stay within 60 characters and keep the keyword first', () => {
     const expectedStart: Record<string, string> = {
-      '/services/seo': 'חברת קידום אתרים אורגני',
+      '/services/seo': 'קידום אתרים בגוגל',
       '/services/web-development': 'בניית אתר תדמית',
       '/services/ecommerce': 'בניית חנות וירטואלית',
     };

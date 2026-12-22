@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '../../lib/seo';
 
 export const metadata: Metadata = {
-  title: { absolute: 'מחירון בניית אתרים ודפי נחיתה | Top Webstack' },
+  title: { absolute: 'כמה עולה בניית אתר? מחירון בניית אתרים החל מ-799 ₪ | Top Webstack' },
   description:
     'כמה עולה לבנות אתר? דף נחיתה החל מ-799 ₪ ואתר תדמית החל מ-1,499 ₪ - מוכן ביום אחד. חנות אונליין החל מ-2,999 ₪. מחירים שקופים לעסקים.',
   keywords:
@@ -11,13 +11,19 @@ export const metadata: Metadata = {
     canonical: absoluteUrl('/pricing'),
   },
   openGraph: {
-    title: 'מחירון בניית אתרים ודפי נחיתה | Top Webstack',
+    title: 'כמה עולה בניית אתר? מחירון בניית אתרים החל מ-799 ₪ | Top Webstack',
     description:
       'כמה עולה לבנות אתר? דף נחיתה החל מ-799 ₪ ואתר תדמית החל מ-1,499 ₪ - מוכן ביום אחד. חנות אונליין החל מ-2,999 ₪. מחירים שקופים לעסקים.',
     url: absoluteUrl('/pricing'),
     type: 'website',
     locale: 'he_IL',
     siteName: 'Top Webstack',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'כמה עולה בניית אתר? מחירון בניית אתרים החל מ-799 ₪ | Top Webstack',
+    description:
+      'כמה עולה לבנות אתר? דף נחיתה החל מ-799 ₪ ואתר תדמית החל מ-1,499 ₪ - מוכן ביום אחד. חנות אונליין החל מ-2,999 ₪. מחירים שקופים לעסקים.',
   },
 };
 

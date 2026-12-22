@@ -296,7 +296,7 @@ export const PAGE_META_OVERRIDES: Record<string, { title: string; description: s
       'בניית אתרים וקידום לעסקים: דף נחיתה החל מ-799 ₪ ואתר תדמית החל מ-1,499 ₪ - מוכן ביום אחד. קידום בגוגל (SEO/AI) וקמפיינים. ייעוץ: 050-9159951.',
   },
   '/services/seo': {
-    title: 'חברת קידום אתרים אורגני לעסקים | Top Webstack',
+    title: 'קידום אתרים בגוגל (SEO) לעסקים | Top Webstack',
     description:
       'קידום אתרים אורגני בגוגל ובמנועי AI החל מ-999 ₪ לחודש: מחקר מילות מפתח, תוכן ו-SEO טכני שמביאים פניות. דברו איתנו לתוכנית קידום מותאמת לעסק.',
   },
@@ -316,7 +316,7 @@ export const PAGE_META_OVERRIDES: Record<string, { title: string; description: s
       'בניית אתר וורדפרס לעסק החל מ-1,499 ₪ – מוכן ביום אחד, מהיר ומאובטח, עם מערכת ניהול שתוכלו לעדכן לבד. קבלו הצעת מחיר.',
   },
   '/pricing': {
-    title: 'מחירון בניית אתרים ודפי נחיתה | Top Webstack',
+    title: 'כמה עולה בניית אתר? מחירון בניית אתרים החל מ-799 ₪ | Top Webstack',
     description:
       'כמה עולה לבנות אתר? דף נחיתה החל מ-799 ₪ ואתר תדמית החל מ-1,499 ₪ - מוכן ביום אחד. חנות אונליין החל מ-2,999 ₪. מחירים שקופים לעסקים.',
   },
@@ -326,7 +326,7 @@ export const PAGE_META_OVERRIDES: Record<string, { title: string; description: s
       'פיתוח תוכנה ומערכות Web בהתאמה אישית החל מ-4,999 ₪ לפי אפיון: פורטלים, ממשקי ניהול ואינטגרציות שחוסכים זמן. ספרו לנו על הצורך ונאפיין יחד.',
   },
   '/services/aeo-geo': {
-    title: 'קידום GEO ו-AEO – הופעה בתשובות AI | Top Webstack',
+    title: 'קידום במנועי AI (קידום אתרים GEO ו-AEO) | Top Webstack',
     description:
       'קידום GEO ו-AEO לעסקים: הופעה בתשובות של ChatGPT, Perplexity ו-Google AI Overviews. בדיקת נראות AI לעסק שלכם — דברו איתנו.',
   },

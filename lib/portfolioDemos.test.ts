@@ -241,7 +241,7 @@ describe('portfolio demo videos', () => {
     assert.match(serviceExampleSource, /portfolioDemoVideoObject/);
     assert.match(serviceExampleSource, /PortfolioDemoCard/);
     assert.doesNotMatch(landingExampleSource, noPriceOrVat);
-    assert.match(landingMetaSource, /בניית דף נחיתה לקמפיין \| Top Webstack/);
+    assert.match(landingMetaSource, /בניית ועיצוב דף נחיתה לעסק החל מ-799 ₪ \| Top Webstack/);
     assert.match(landingContentSource, /דף נחיתה החל מ-799 ₪/);
     assert.match(landingExampleSource, /ServiceDemosStrip/);
     assert.match(landingExampleSource, /drive/);

@@ -9,12 +9,11 @@ import {
 } from 'react-icons/fa';
 import HebrewServiceLanding from '../../../components/HebrewServiceLanding';
 import { Band, BandHead, Card, Grid } from '../../../t8/inner';
-import { t } from '../../../t8/cx';
 import { cld } from '../../../components/showcase/data';
 import { getPublishedPortfolioBySlug } from '../../../../lib/portfolioPublic';
 import { FAQ, PAGE } from './content';
 
-/** Live cover already used on /portfolio/panda-bot (phone screenshot). */
+/** Live cover already used on /portfolio/panda-bot. */
 const PANDA_COVER_FALLBACK =
   'https://res.cloudinary.com/dooxg35gj/image/upload/v1796764780/portfolio/panda-bot-cover.png';
 
@@ -88,7 +87,7 @@ export default async function WhatsappAiBotView() {
     // Keep the live cover already used on /portfolio/panda-bot.
   }
   const pandaSrc =
-    cld(pandaImage, 'c_fill,g_north,w_366,h_758,f_auto,q_auto') || pandaImage;
+    cld(pandaImage, 'f_auto,q_auto,w_800,h_450,c_fill,g_center') || pandaImage;
 
   return (
     <HebrewServiceLanding
@@ -154,17 +153,19 @@ export default async function WhatsappAiBotView() {
           <BandHead title="פרויקטים אמיתיים בוואטסאפ" />
           <Grid cols={2}>
             <Card n={1} title="פנדה בוט — לוח נסיעות מקבוצות וואטסאפ">
-              <Link href="/portfolio/panda-bot" className={t('pfl8')}>
-                <span className={t('fr ph')}>
-                  <img
-                    src={pandaSrc}
-                    alt="מסך פנדה בוט: לוח נסיעות לנהגים במובייל"
-                    width={366}
-                    height={758}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
+              <Link
+                href="/portfolio/panda-bot"
+                className="my-4 block aspect-video w-full overflow-hidden rounded-xl"
+              >
+                <img
+                  src={pandaSrc}
+                  alt="פנדה בוט — לוח נסיעות מקבוצות וואטסאפ"
+                  width={800}
+                  height={450}
+                  className="h-full w-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
+                />
               </Link>
               <p>
                 מערכת לנהגי מוניות שקולטת הודעות מקבוצות וואטסאפ, מפענחת מוצא, יעד ומחיר, ומפרסמת

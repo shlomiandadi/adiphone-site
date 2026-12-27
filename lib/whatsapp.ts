@@ -20,6 +20,7 @@ const PATH_WHATSAPP_TEXT: Record<string, string> = {
   '/services/seo': 'שלום שלומי, אשמח לשמוע על קידום אתרים אורגני',
   '/services/ecommerce': 'שלום שלומי, אשמח להצעת מחיר לחנות אינטרנטית',
   '/services/ppc': 'שלום שלומי, אשמח לשמוע על קידום ממומן בגוגל',
+  '/services/automation/whatsapp-ai-bot': 'שלום שלומי, אשמח לשיחת ייעוץ על בוט AI לוואטסאפ',
 };
 
 /**

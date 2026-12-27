@@ -133,6 +133,12 @@ export const SERVICES_HUB: HubService[] = [
     features: ["WhatsApp Business", "בוט וואטסאפ", "צ׳אט בוט", "חיבור מערכות"]
   },
   {
+    title: "בוט AI לוואטסאפ",
+    description: "מענה 24/7, קליטת לידים, שאלות נפוצות והעברה לנציג בוואטסאפ",
+    link: "/services/automation/whatsapp-ai-bot",
+    features: ["בוט AI לוואטסאפ", "קליטת לידים", "העברה לנציג", "WhatsApp Business"]
+  },
+  {
     title: "שירותי ענן",
     description: "פתרונות ענן מתקדמים לעסקים צומחים",
     link: "/services/cloud",

@@ -16,6 +16,7 @@ export const SERVICE_CANONICALS = {
   mobileApps: '/services/mobile-apps',
   software: '/services/software-development',
   softwareDevelopment: '/services/software-development',
+  whatsappAiBot: '/services/automation/whatsapp-ai-bot',
 } as const;
 
 export const DEFAULT_OG_IMAGE = {

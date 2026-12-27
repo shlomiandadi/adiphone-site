@@ -116,6 +116,7 @@ export const PORTFOLIO_RELATED_SERVICE: Record<string, PortfolioRelated> = {
   'work-accidents': { serviceHref: '/services/web-development', serviceLabel: 'אתר תדמית' },
   'topwebstack-landing': { serviceHref: '/services/landing-pages', serviceLabel: 'דף נחיתה' },
   'leads-wa-system': { serviceHref: '/services/crm', serviceLabel: 'מערכת CRM מותאמת' },
+  'panda-bot': { serviceHref: '/services/automation/whatsapp-ai-bot', serviceLabel: 'בוט AI לוואטסאפ' },
 };
 
 export const FEATURED_HOME_PORTFOLIO: RelatedLink[] = [

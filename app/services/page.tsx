@@ -185,6 +185,14 @@ export default function ServicesPage() {
       features: ["WhatsApp Business", "בוט וואטסאפ", "צ׳אט בוט", "חיבור מערכות"]
     },
     {
+      title: "בוט AI לוואטסאפ",
+      description: "מענה 24/7, קליטת לידים, שאלות נפוצות והעברה לנציג בוואטסאפ",
+      icon: <FaRobot className="w-8 h-8 text-blue-600" />,
+      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800",
+      link: "/services/automation/whatsapp-ai-bot",
+      features: ["בוט AI לוואטסאפ", "קליטת לידים", "העברה לנציג", "WhatsApp Business"]
+    },
+    {
       title: "שירותי ענן",
       description: "פתרונות ענן מתקדמים לעסקים צומחים",
       icon: <FaCloud className="w-8 h-8 text-blue-600" />,

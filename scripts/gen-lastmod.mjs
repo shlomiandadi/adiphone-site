@@ -105,6 +105,7 @@ const ROUTES = [
   '/services/crm',
   '/services/local-seo',
   '/services/automation',
+  '/services/automation/whatsapp-ai-bot',
   '/services/ppc/meta-ads',
   '/services/ppc/tiktok-ads',
   '/services/software-development',
@@ -215,7 +216,12 @@ for (const route of ROUTES) {
     .map(lastCommitIso)
     .filter(Boolean)
     .sort();
-  if (dates.length === 0) continue;
+  if (dates.length === 0) {
+    if (typeof fallback.routes?.[route] === 'string' && fallback.routes[route].trim()) {
+      routes[route] = fallback.routes[route];
+    }
+    continue;
+  }
   routes[route] = dates[dates.length - 1];
 }
 

@@ -206,6 +206,7 @@ const RELATED_BY_TOPIC: Record<string, FaqRelatedLink[]> = {
   ],
   automation: [
     { href: '/services/automation', label: 'אוטומציה לעסקים' },
+    { href: '/services/automation/whatsapp-ai-bot', label: 'בוט AI לוואטסאפ' },
     { href: '/services/ai', label: 'פתרונות AI' },
     { href: '/services/crm', label: 'מערכת CRM מותאמת' },
     { href: '/contact', label: 'צור קשר' },

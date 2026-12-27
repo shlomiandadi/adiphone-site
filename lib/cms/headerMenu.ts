@@ -85,6 +85,15 @@ const REQUIRED_SERVICE_NAV_INSERTS: Array<{
       description: 'בוט וואטסאפ, צ׳אט בוט ותהליכים חוזרים',
     },
   },
+  {
+    after: '/services/automation',
+    link: {
+      name: 'בוט AI לוואטסאפ',
+      href: '/services/automation/whatsapp-ai-bot',
+      icon: 'code',
+      description: 'מענה 24/7, קליטת לידים והעברה לנציג',
+    },
+  },
 ];
 
 function servicesSubmenu(item: NavigationItem): NavigationItem['submenu'] | undefined {

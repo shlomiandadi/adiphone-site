@@ -128,6 +128,12 @@ const SERVICE_CTA_BY_KEY: Record<string, ServiceCtaCopy> = {
     whatsappText: 'שלום, אשמח לשיחת ייעוץ על אוטומציה לעסקים.',
     topic: 'software',
   },
+  'whatsapp-ai-bot': {
+    title: 'בוט AI לוואטסאפ עם מענה ראשון והעברה לנציג',
+    text: 'שיחת ייעוץ של 15 דקות – בחינם. נאפיין מה הבוט עונה ומה עובר לאדם.',
+    whatsappText: 'שלום, אשמח לשיחת ייעוץ על בוט AI לוואטסאפ.',
+    topic: 'software',
+  },
   'meta-ads': {
     title: 'קמפיין פייסבוק ואינסטגרם עם מעקב פניות',
     text: 'שיחת ייעוץ של 15 דקות – בחינם. החשבון נשאר על שם העסק.',
@@ -176,6 +182,7 @@ const PATH_TO_KEY: Record<string, string> = {
   '/services/crm': 'crm',
   '/services/local-seo': 'local-seo',
   '/services/automation': 'automation',
+  '/services/automation/whatsapp-ai-bot': 'whatsapp-ai-bot',
   '/services/ppc/meta-ads': 'meta-ads',
   '/services/ppc/tiktok-ads': 'tiktok-ads',
 };

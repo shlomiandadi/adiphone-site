@@ -49,6 +49,7 @@ const SEGMENT_TITLES: Record<string, string> = {
   crm: 'מערכת CRM מותאמת',
   'local-seo': 'קידום אתרים לוקאלי',
   automation: 'אוטומציה לעסקים',
+  'whatsapp-ai-bot': 'בוט AI לוואטסאפ',
   'meta-ads': 'פרסום בפייסבוק ובאינסטגרם',
   'tiktok-ads': 'פרסום בטיקטוק',
   'bniyat-atarim-pardes-hana': 'בניית אתרים בפרדס חנה',

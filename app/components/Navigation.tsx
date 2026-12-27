@@ -19,6 +19,7 @@ export default function Navigation() {
         { title: 'מערכת CRM מותאמת', href: '/services/crm' },
         { title: 'פתרונות AI', href: '/services/ai' },
         { title: 'אוטומציה לעסקים', href: '/services/automation' },
+        { title: 'בוט AI לוואטסאפ', href: '/services/automation/whatsapp-ai-bot' },
         { title: 'שירותי ענן', href: '/services/cloud' },
       ]
     },

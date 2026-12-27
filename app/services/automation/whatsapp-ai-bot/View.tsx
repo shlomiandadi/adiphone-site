@@ -9,7 +9,14 @@ import {
 } from 'react-icons/fa';
 import HebrewServiceLanding from '../../../components/HebrewServiceLanding';
 import { Band, BandHead, Card, Grid } from '../../../t8/inner';
+import { t } from '../../../t8/cx';
+import { cld } from '../../../components/showcase/data';
+import { getPublishedPortfolioBySlug } from '../../../../lib/portfolioPublic';
 import { FAQ, PAGE } from './content';
+
+/** Live cover already used on /portfolio/panda-bot (phone screenshot). */
+const PANDA_COVER_FALLBACK =
+  'https://res.cloudinary.com/dooxg35gj/image/upload/v1796764780/portfolio/panda-bot-cover.png';
 
 const WHAT = [
   {
@@ -27,52 +34,62 @@ const WHAT = [
   {
     title: 'שאלות נפוצות מנתוני העסק',
     description:
-      'שעות, מחירים שסיפקתם, שירותים וכתובת — מתוך מידע שכתבנו יחד, לא ממודל חופשי בלי גבול.',
+      'שעות פעילות, מחירים שסיפקתם, שירותים וכתובת — מתוך המידע שכתבנו יחד, לא מתשובות חופשיות בלי גבול.',
     icon: FaDatabase,
   },
   {
     title: 'הפניה לוואטסאפ, ל-CRM או לנציג',
     description:
-      'תיוג שיחה והעברה לאדם, לגיליון או למערכת לידים. WhatsApp Business נשאר אצל העסק.',
+      'תיוג שיחה והעברה לאדם, לגיליון או למערכת לידים. חשבון WhatsApp Business נשאר אצל העסק.',
     icon: FaWhatsapp,
   },
   {
     title: 'תיאום והעברה לאדם',
     description:
-      'כשהפנייה חורגת מהכלל — עוצרים ומעבירים. תזכורת מעקב רק אם סיכמנו אותה מראש.',
+      'כשהפנייה חורגת מהכלל — עוצרים ומעבירים לנציג. תזכורת מעקב רק אם סיכמנו אותה מראש.',
     icon: FaUserFriends,
   },
   {
     title: 'אוטומציה לוואטסאפ כצינור',
     description:
-      'טופס או מודעה יכולים להגיע כהודעת וואטסאפ. זה תהליך, לא «סוכן שמנהל את החברה».',
+      'טופס או מודעה יכולים להגיע כהודעת וואטסאפ. זה תהליך מסודר, לא בוט שמנהל את כל העסק לבד.',
     icon: FaRobot,
   },
 ];
 
 const PROCESS = [
   { title: 'אפיון ערוץ', description: 'איזה מספר, אילו שאלות, ומתי אסור לבוט לענות.' },
-  { title: 'כללי מענה', description: 'תשובות מנתוני העסק, מסלול לנציג, ומה קורה בהודעה מוזרה.' },
+  { title: 'כללי מענה', description: 'תשובות מנתוני העסק, מסלול לנציג, ומה קורה בהודעה לא צפויה.' },
   { title: 'בנייה ובדיקה', description: 'תרחישי לילה, כפילויות, והעברה לאדם — לפני השקה.' },
-  { title: 'הפעלה וליווי', description: 'לוג של מה נענה אוטומטית ומה עבר לנציג. מתקנים כללים.' },
+  { title: 'הפעלה וליווי', description: 'רואים כמה פניות נענו אוטומטית וכמה עברו לנציג, ומתקנים את הכללים.' },
 ];
 
 const WHY = [
   {
     title: 'ערוץ אחד, תהליך ברור',
     description:
-      'בוט וואטסאפ לעסקים כאן. סוכנים רחבים ומודלים נשארים בפתרונות AI. אוטומציה רחבה יותר בעמוד האוטומציה.',
+      'כאן המיקוד הוא בוט וואטסאפ לעסקים. סוכנים רחבים נשארים בפתרונות AI, ותהליכים רחבים יותר בעמוד האוטומציה.',
     icon: FaRobot,
   },
   {
     title: 'עבודה אמיתית סביב וואטסאפ',
     description:
-      'יש פרויקטים בתיק: פנדה בוט (קליטת הודעות מקבוצות) ומערכת לידים לוואטסאפ (Facebook Lead Ads ל-Cloud API). תיאור מוצר, לא אחוזי הצלחה.',
+      'בתיק העבודות יש את פנדה בוט (קליטת הודעות מקבוצות) ואת מערכת לידים לוואטסאפ (פניות מפייסבוק שמגיעות כהודעה). מה שבנינו בפועל — בלי הבטחות על אחוזי מכירה.',
     icon: FaWhatsapp,
   },
 ];
 
-export default function WhatsappAiBotView() {
+export default async function WhatsappAiBotView() {
+  let pandaImage = PANDA_COVER_FALLBACK;
+  try {
+    const project = await getPublishedPortfolioBySlug('panda-bot');
+    if (project?.image) pandaImage = project.image;
+  } catch {
+    // Keep the live cover already used on /portfolio/panda-bot.
+  }
+  const pandaSrc =
+    cld(pandaImage, 'c_fill,g_north,w_366,h_758,f_auto,q_auto') || pandaImage;
+
   return (
     <HebrewServiceLanding
       path={PAGE.path}
@@ -80,6 +97,7 @@ export default function WhatsappAiBotView() {
       serviceName={PAGE.serviceName}
       description={PAGE.description}
       heroTheme="analytics"
+      cityName="בוט וואטסאפ"
       h1={PAGE.h1}
       subtitle={PAGE.subtitle}
       priceLine={PAGE.priceLine}
@@ -93,8 +111,8 @@ export default function WhatsappAiBotView() {
           <p>
             בוט AI לוואטסאפ יושב בתוך WhatsApp Business: הלקוח שולח הודעה, מקבל מענה ראשון גם מחוץ
             לשעות, ממלא פרטים, ושואל שאלות שחוזרות כל יום. כשצריך אדם — השיחה עוברת לנציג. Top
-            Webstack בונה צ׳אטבוט AI לוואטסאפ סביב כללים שאפשר להסביר לעובד חדש, לא סביב הבטחה
-            שמודל «ידע הכול».
+            Webstack בונה צ׳אטבוט AI לוואטסאפ לפי כללים שאפשר להסביר לעובד חדש, בלי להבטיח שמודל
+            «ידע הכול».
           </p>
           <p>
             אוטומציה לוואטסאפ משלימה את הבוט: ליד מטופס או ממודעה יכול להגיע כהודעה, להישמר במסך
@@ -102,7 +120,7 @@ export default function WhatsappAiBotView() {
             <Link href="/services/automation" className="text-blue-700 underline">
               אוטומציה לעסקים
             </Link>
-            . סוכן שמסכם מסמכים או עונה ממאגר ידע רחב שייך ל
+            . סוכן שמסכם מסמכים או עונה מתוך מאגר ידע רחב שייך ל
             <Link href="/services/ai" className="text-blue-700 underline">
               פתרונות AI
             </Link>
@@ -111,7 +129,7 @@ export default function WhatsappAiBotView() {
           <p>
             עסקים מגיעים לבוט וואטסאפ לעסקים כשיש עשרות הודעות זהות ביום, כשלידים מקמפיין נענים
             באיחור, או כשרוצים שכבה ראשונה עם אדם מאחורי הקלעים. לא מבטיחים חיסכון באחוזים ולא
-            «בוט שמחליף מוקד». מבטיחים זרימה לפי הכללים שכתבנו יחד, עם לוג כשזה נכשל.
+            «בוט שמחליף מוקד». מבטיחים זרימה לפי הכללים שכתבנו יחד, ורואים איפה זה נכשל כדי לתקן.
           </p>
           <p>
             אם חסר עמוד יעד לקמפיין שמזין את הוואטסאפ, אפשר לבנות{' '}
@@ -119,15 +137,15 @@ export default function WhatsappAiBotView() {
               דף נחיתה
             </Link>{' '}
             (דף נחיתה החל מ-799 ₪, מוכן ביום אחד). אתר תדמית החל מ-1,499 ₪, חנות וירטואלית החל
-            מ-2,999 ₪. המדריך{' '}
+            מ-2,999 ₪. להסבר כללי ראו את{' '}
             <Link href="/blog/ai-bot-for-businesses" className="text-blue-700 underline">
-              בוט AI לעסקים
+              מדריך בוט AI לעסקים
             </Link>{' '}
-            ו
+            ואת{' '}
             <Link href="/faq/automation" className="text-blue-700 underline">
               השאלות על אוטומציה
-            </Link>{' '}
-            נשארים מידע; כאן מזמינים הקמה.
+            </Link>
+            . מכאן אפשר לקבוע שיחת ייעוץ ולהקים את הבוט.
           </p>
         </>
       }
@@ -136,14 +154,26 @@ export default function WhatsappAiBotView() {
           <BandHead title="פרויקטים אמיתיים בוואטסאפ" />
           <Grid cols={2}>
             <Card n={1} title="פנדה בוט — לוח נסיעות מקבוצות וואטסאפ">
+              <Link href="/portfolio/panda-bot" className={t('pfl8')}>
+                <span className={t('fr ph')}>
+                  <img
+                    src={pandaSrc}
+                    alt="מסך פנדה בוט: לוח נסיעות לנהגים במובייל"
+                    width={366}
+                    height={758}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </Link>
               <p>
                 מערכת לנהגי מוניות שקולטת הודעות מקבוצות וואטסאפ, מפענחת מוצא, יעד ומחיר, ומפרסמת
                 כרטיסי נסיעה עם כפתור «בקש». מסננים לפי ערים, מסירים כפילויות, ויש פאנל מנהל עם תור
-                פענוח, מנויים ותשלום בביט. זה תיאור המוצר שבנינו — לא אחוזי הצלחה.
+                פענוח, מנויים ותשלום בביט.
               </p>
               <p>
                 <Link href="/portfolio/panda-bot" className="text-blue-700 underline">
-                  פנדה בוט בתיק העבודות
+                  לפרויקט פנדה בוט בתיק העבודות
                 </Link>
               </p>
             </Card>

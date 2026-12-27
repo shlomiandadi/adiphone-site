@@ -37,6 +37,7 @@ const EXACT_SERVICE_FAQ_TOPIC: Record<string, string> = {
   '/services/crm': 'crm',
   '/services/local-seo': 'local-seo',
   '/services/automation': 'automation',
+  '/services/automation/whatsapp-ai-bot': 'automation',
   '/services/paid-promotion': 'ppc',
   '/services/aeo-geo': 'aeo-geo',
   '/services/chatgpt-ads': 'chatgpt-ads',

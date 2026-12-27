@@ -47,6 +47,7 @@ export const REQUIRED_SITEMAP_PATHS = [
   '/services/crm',
   '/services/local-seo',
   '/services/automation',
+  '/services/automation/whatsapp-ai-bot',
   '/services/ppc/meta-ads',
   '/services/ppc/tiktok-ads',
   '/faq/automation',

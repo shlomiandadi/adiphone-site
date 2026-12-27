@@ -23,7 +23,8 @@ const services = [
   { title: 'חנויות אינטרנט', href: '/services/ecommerce', icon: FaShoppingCart },
   { title: 'עיצוב ממשק', href: '/services/ui-design', icon: FaPaintBrush },
   { title: 'אנליטיקס', href: '/services/analytics', icon: FaChartLine },
-  { title: 'אוטומציה לעסקים', href: '/services/automation', icon: FaRocket }
+  { title: 'אוטומציה לעסקים', href: '/services/automation', icon: FaRocket },
+  { title: 'בוט AI לוואטסאפ', href: '/services/automation/whatsapp-ai-bot', icon: FaRocket }
 ];
 
 export default function Navbar() {

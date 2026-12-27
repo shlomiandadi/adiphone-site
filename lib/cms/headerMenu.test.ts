@@ -32,6 +32,7 @@ describe('withRequiredHeaderMenu', () => {
       '/services/ppc/tiktok-ads',
       '/services/crm',
       '/services/automation',
+      '/services/automation/whatsapp-ai-bot',
     ]);
   });
 

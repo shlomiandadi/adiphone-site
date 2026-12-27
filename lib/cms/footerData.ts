@@ -62,6 +62,7 @@ export const FOOTER_SERVICE_LINKS: FooterLinkView[] = [
   { title: 'אנליטיקס', url: '/services/analytics' },
   { title: 'פתרונות AI', url: '/services/ai' },
   { title: 'אוטומציה לעסקים', url: '/services/automation' },
+  { title: 'בוט AI לוואטסאפ', url: '/services/automation/whatsapp-ai-bot' },
   { title: 'שירותי ענן', url: '/services/cloud' },
   { title: 'בלוג', url: '/blog' },
   { title: 'כמה עולה בניית אתר ב-2026', url: '/blog/kama-oleh-bniyat-atar-2026' },
@@ -198,6 +199,7 @@ const REQUIRED_FOOTER_SERVICE_INSERTS: Array<{ after: string; link: FooterLinkVi
   { after: '/services/ppc/meta-ads', link: { title: 'פרסום בטיקטוק', url: '/services/ppc/tiktok-ads' } },
   { after: '/services/software-development', link: { title: 'מערכת CRM מותאמת', url: '/services/crm' } },
   { after: '/services/ai', link: { title: 'אוטומציה לעסקים', url: '/services/automation' } },
+  { after: '/services/automation', link: { title: 'בוט AI לוואטסאפ', url: '/services/automation/whatsapp-ai-bot' } },
 ];
 
 /** Ensure CMS quick links include the FAQ hub. */

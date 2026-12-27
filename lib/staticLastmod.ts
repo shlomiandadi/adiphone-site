@@ -49,6 +49,7 @@ export const STATIC_ROUTES = [
   '/services/crm',
   '/services/local-seo',
   '/services/automation',
+  '/services/automation/whatsapp-ai-bot',
   '/services/ppc/meta-ads',
   '/services/ppc/tiktok-ads',
   '/services/software-development',

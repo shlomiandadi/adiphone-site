@@ -70,6 +70,10 @@ describe('fallbackBreadcrumbItems', () => {
     assert.equal(fallbackBreadcrumbItems('/services/landing-pages').at(-1)?.title, 'בניית דף נחיתה');
     assert.equal(fallbackBreadcrumbItems('/services/ppc/meta-ads').at(-1)?.title, 'פרסום בפייסבוק ובאינסטגרם');
     assert.equal(fallbackBreadcrumbItems('/services/ppc/tiktok-ads').at(-1)?.title, 'פרסום בטיקטוק');
+    assert.equal(
+      fallbackBreadcrumbItems('/services/automation/whatsapp-ai-bot').at(-1)?.title,
+      'בוט AI לוואטסאפ'
+    );
   });
 
   test('chatgpt-business-hub uses the Hebrew service name', () => {

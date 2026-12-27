@@ -226,6 +226,12 @@ export const navigation: NavigationItem[] = [
         description: "בוט וואטסאפ, צ׳אט בוט ותהליכים חוזרים"
       },
       {
+        name: "בוט AI לוואטסאפ",
+        href: "/services/automation/whatsapp-ai-bot",
+        icon: "code",
+        description: "מענה 24/7, קליטת לידים והעברה לנציג"
+      },
+      {
         name: "שירותי ענן",
         href: "/services/cloud",
         icon: "globe",

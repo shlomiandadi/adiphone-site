@@ -116,6 +116,7 @@ export const SERVICES_HUB_ITEMS = [
   { name: 'מערכת CRM מותאמת', path: '/services/crm' },
   { name: 'קידום אתרים לוקאלי', path: '/services/local-seo' },
   { name: 'אוטומציה לעסקים', path: '/services/automation' },
+  { name: 'בוט AI לוואטסאפ', path: '/services/automation/whatsapp-ai-bot' },
   { name: 'פרסום בפייסבוק ובאינסטגרם', path: '/services/ppc/meta-ads' },
   { name: 'פרסום בטיקטוק', path: '/services/ppc/tiktok-ads' },
 ] as const;

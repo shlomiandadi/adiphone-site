@@ -89,7 +89,11 @@ export default function AutomationView() {
             . שני העמודים מקשרים זה לזה כדי שלא תבלבלו בין מוצרים.
           </p>
           <p>
-            להסבר כללי קראו את{' '}
+            לפירוט על{' '}
+            <Link href="/services/automation/whatsapp-ai-bot" className="text-blue-700 underline">
+              בוט AI לוואטסאפ
+            </Link>
+            {' '}יש עמוד ייעודי. להסבר כללי קראו את{' '}
             <Link href="/blog/ai-bot-for-businesses" className="text-blue-700 underline">
               בוט AI לעסקים
             </Link>{' '}
@@ -141,6 +145,10 @@ export default function AutomationView() {
           קשור:{' '}
           <Link href="/services/ai" className="underline">
             פתרונות AI
+          </Link>{' '}
+          ·{' '}
+          <Link href="/services/automation/whatsapp-ai-bot" className="underline">
+            בוט AI לוואטסאפ
           </Link>{' '}
           ·{' '}
           <Link href="/faq/ai-bots" className="underline">

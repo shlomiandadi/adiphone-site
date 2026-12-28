@@ -1,5 +1,8 @@
 import { neon } from '@neondatabase/serverless';
+import { parseSeoAgentPayload, serializeSeoAgentState } from './payload.ts';
 import type { SeoAgentStoreState } from './types';
+
+export { parseSeoAgentPayload };
 
 const ROW_ID = 'state';
 
@@ -50,25 +53,6 @@ function asRows(result: unknown): Array<{ payload?: unknown }> {
   return [];
 }
 
-export function parseSeoAgentPayload(payload: unknown): SeoAgentStoreState | null {
-  if (!payload) return null;
-  let value: unknown = payload;
-  if (typeof payload === 'string') {
-    try {
-      value = JSON.parse(payload);
-    } catch {
-      return null;
-    }
-  }
-  if (!value || typeof value !== 'object') return null;
-  const row = value as Partial<SeoAgentStoreState>;
-  return {
-    pages: row.pages && typeof row.pages === 'object' ? { ...row.pages } : {},
-    redirects: Array.isArray(row.redirects) ? [...row.redirects] : [],
-    llms: typeof row.llms === 'string' ? row.llms : '',
-  };
-}
-
 /** null when Neon is unreachable or DATABASE_URL is missing. Empty state when no row exists. */
 export async function readDbState(): Promise<SeoAgentStoreState | null> {
   if (!databaseUrl()) return null;
@@ -91,15 +75,34 @@ export async function readDbState(): Promise<SeoAgentStoreState | null> {
 export async function writeDbState(state: SeoAgentStoreState): Promise<void> {
   const sql = requireSql();
   await ready(sql);
-  const payload = JSON.stringify({
-    pages: state.pages || {},
-    redirects: state.redirects || [],
-    llms: state.llms || '',
-  });
+  const payload = serializeSeoAgentState(state);
   await sql`
     INSERT INTO "seo_agent_state" ("id", "payload", "updated_at")
     VALUES (${ROW_ID}, ${payload}, NOW())
     ON CONFLICT ("id")
     DO UPDATE SET "payload" = EXCLUDED."payload", "updated_at" = NOW()
   `;
+}
+
+/** Row as stored now, with the text that `replaceDbState` compares against. Throws when Neon cannot be read. */
+export async function readDbRow(): Promise<{ raw: string | null; state: SeoAgentStoreState }> {
+  const sql = requireSql();
+  await ready(sql);
+  const rows = asRows(await sql`
+    SELECT "payload" FROM "seo_agent_state" WHERE "id" = ${ROW_ID} LIMIT 1
+  `);
+  const raw = rows.length ? String(rows[0].payload) : null;
+  return { raw, state: parseSeoAgentPayload(raw) || { pages: {}, redirects: [], llms: '' } };
+}
+
+/** Saves only if the row still holds `raw`. False when another request saved in between. */
+export async function replaceDbState(raw: string, state: SeoAgentStoreState): Promise<boolean> {
+  const sql = requireSql();
+  await ready(sql);
+  const rows = asRows(await sql`
+    UPDATE "seo_agent_state" SET "payload" = ${serializeSeoAgentState(state)}, "updated_at" = NOW()
+    WHERE "id" = ${ROW_ID} AND "payload" = ${raw}
+    RETURNING "payload"
+  `);
+  return rows.length > 0;
 }

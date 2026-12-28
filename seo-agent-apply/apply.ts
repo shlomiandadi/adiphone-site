@@ -6,7 +6,8 @@ import {
   reduceSeoAgentState,
   revalidatePlan,
 } from './reduce';
-import { readSeoAgentState, writeSeoAgentState } from './state';
+import { recordSeoAgentChange, revertSeoAgentChange, unsupportedTextPath } from './changes';
+import { updateSeoAgentState } from './state';
 import type { SeoAgentApplyPayload } from './types';
 
 export const SEO_AGENT_PROTECTED_SKIP = 'skipped: protected path';
@@ -32,22 +33,49 @@ export function revalidateSeoAgentPaths(paths: string[]) {
   }
 }
 
+export const SEO_AGENT_UNKNOWN_CHANGE = 'unknown change: nothing was reverted';
+export const SEO_AGENT_NO_TEXT_SLOT = 'this page has no place for a short answer or FAQ';
+
+async function revertSeoAgentPayload(changeId: string) {
+  const { reverted } = await updateSeoAgentState((current) => {
+    const result = revertSeoAgentChange(current, changeId);
+    return { reverted: result, save: result && !result.already ? result.state : null };
+  });
+  if (!reverted) return { success: false as const, status: 404, error: SEO_AGENT_UNKNOWN_CHANGE };
+  revalidateSeoAgentPaths(reverted.touched);
+  return {
+    success: true as const,
+    id: changeId,
+    reverted: { changeId, already: reverted.already, restored: reverted.restored, kept: reverted.kept },
+    revalidated: reverted.touched,
+    storage: 'neon' as const,
+  };
+}
+
 export async function applySeoAgentPayload(payload: SeoAgentApplyPayload) {
   const action = String(payload.action || payload.type || 'apply').toLowerCase();
-  const current = await readSeoAgentState();
-  const reduced = reduceSeoAgentState(current, payload);
-  const pageWrites = reduced.touched.filter((path) => path !== '/llms.txt');
-  const wrotePagesOrStore =
-    pageWrites.length > 0 || reduced.redirectsUpdated || reduced.llmsUpdated;
-
-  if (action !== 'revalidate' && wrotePagesOrStore) {
-    await writeSeoAgentState(reduced.state);
+  const changeId = String(payload.changeId || '').trim();
+  if (action === 'revert_change') return revertSeoAgentPayload(changeId);
+  if (unsupportedTextPath(payload)) {
+    return { success: false as const, status: 422, error: SEO_AGENT_NO_TEXT_SLOT };
   }
+  const { reduced, pageWrites, wrotePagesOrStore } = await updateSeoAgentState((current) => {
+    const reduced = reduceSeoAgentState(current, payload);
+    const pageWrites = reduced.touched.filter((path) => path !== '/llms.txt');
+    const wrotePagesOrStore =
+      pageWrites.length > 0 || reduced.redirectsUpdated || reduced.llmsUpdated;
+    const save =
+      action !== 'revalidate' && wrotePagesOrStore
+        ? recordSeoAgentChange(current, reduced.state, changeId)
+        : null;
+    return { reduced, pageWrites, wrotePagesOrStore, save };
+  });
 
   if (action !== 'revalidate' && !wrotePagesOrStore && reduced.skippedProtected.length > 0) {
     return {
       success: false as const,
-      skipped: SEO_AGENT_PROTECTED_SKIP,
+      status: 403,
+      error: SEO_AGENT_PROTECTED_SKIP,
       paths: reduced.skippedProtected,
       storage: 'neon' as const,
     };
@@ -59,6 +87,7 @@ export async function applySeoAgentPayload(payload: SeoAgentApplyPayload) {
 
   return {
     success: true as const,
+    ...(changeId ? { id: changeId } : {}),
     applied: {
       pages: pageWrites,
       redirects: reduced.redirectsUpdated ? reduced.state.redirects.length : 0,

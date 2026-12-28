@@ -1,5 +1,5 @@
 import { contentCache, SEO_AGENT_CACHE_TAG } from '../lib/contentCache';
-import { readDbState, writeDbState } from './db';
+import { readDbRow, readDbState, replaceDbState, writeDbState } from './db';
 import { readSeoAgentBlobState as readBlobState, writeSeoAgentBlobState as writeBlobState } from './store';
 import type { SeoAgentPageOverride, SeoAgentStoreState } from './types';
 import { hasPageOverride, resolveSeoAgentPageOverride } from './override';
@@ -9,6 +9,8 @@ const EMPTY: SeoAgentStoreState = { pages: {}, redirects: [], llms: '' };
 export function hasStoredContent(state: SeoAgentStoreState | null | undefined): boolean {
   if (!state) return false;
   if (state.llms.trim()) return true;
+  // An undo can leave no overrides at all. That is not an empty store to refill from Blobs.
+  if (state.changes?.length) return true;
   if (state.redirects.some((item) => item?.from && item?.to)) return true;
   return Object.values(state.pages).some((page) => hasPageOverride(page));
 }
@@ -57,13 +59,44 @@ export const readSeoAgentState = contentCache(
   readSeoAgentStateUncached
 );
 
-export async function writeSeoAgentState(state: SeoAgentStoreState): Promise<void> {
-  await writeDbState(state);
+const SAVE_TRIES = 6;
+
+/**
+ * Changes the stored state. `change` gets the row read straight from Neon, never the page
+ * cache, and returns the state to save (null saves nothing). When another request saved in
+ * between, it runs again on the new row, so two changes at once cannot drop each other.
+ */
+export async function updateSeoAgentState<T extends { save: SeoAgentStoreState | null }>(
+  change: (current: SeoAgentStoreState) => T
+): Promise<T> {
+  for (let attempt = 0; attempt < SAVE_TRIES; attempt += 1) {
+    const row = await readDbRow();
+    const stored = hasStoredContent(row.state);
+    const result = change(stored ? row.state : await readSeoAgentStateUncached());
+    if (!result.save) return result;
+    if (row.raw === null || !stored) {
+      await writeSeoAgentState(result.save);
+      return result;
+    }
+    if (await replaceDbState(row.raw, result.save)) {
+      await mirrorToBlobs(result.save);
+      return result;
+    }
+  }
+  throw new Error('SEO agent state kept changing; nothing was saved, try again');
+}
+
+async function mirrorToBlobs(state: SeoAgentStoreState): Promise<void> {
   try {
     await writeBlobState(state);
   } catch (error) {
     console.warn('seo-agent: Blobs mirror failed; Neon copy was saved', error);
   }
+}
+
+export async function writeSeoAgentState(state: SeoAgentStoreState): Promise<void> {
+  await writeDbState(state);
+  await mirrorToBlobs(state);
 }
 
 export { resolveSeoAgentPageOverride };

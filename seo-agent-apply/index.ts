@@ -13,7 +13,8 @@ export {
 } from './merge-metadata';
 export { applySeoAgentRedirects } from './middleware';
 export { buildLlmsTxt } from './llms';
-export { SeoAgentPageExtras } from './components';
+export { SEO_AGENT_CAPABILITIES, SEO_AGENT_TEXT_PATHS } from './changes';
+export { SeoAgentFaq, SeoAgentPageExtras, SeoAgentShortAnswer } from './components';
 export { hasPageOverride, resolveSeoAgentPageOverride } from './override';
 export { probeSeoAgentBlobs } from './store';
 export { getSeoAgentPageOverride, readSeoAgentState, syncSeoAgentStore } from './state';

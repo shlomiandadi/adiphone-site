@@ -21,10 +21,11 @@ import {
 } from '../../../lib/seo';
 import { cleanupBlogHtml, extractAndStripAioSummary } from '../../../lib/blog-content-cleanup';
 import { enhanceBlogHtml } from '../../../lib/blog-article-enhance';
+import { BLOG_CODE_FAQS } from '../../../lib/code-faq';
 import { isRedirectedBlogSlug } from '../../../lib/blogAliasMap';
 import { getPostBySlug, getPublishedNavPosts, getPublishedPosts } from '../../../lib/posts';
 import { adjacentBlogPosts } from '../../../lib/blogNav';
-import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
+import { mergeSeoAgentMetadata, SeoAgentFaq, SeoAgentShortAnswer } from '@/seo-agent-apply';
 import { SetBreadcrumbLeaf } from '../../components/BreadcrumbLeaf';
 import PageBreadcrumbJsonLd from '../../components/PageBreadcrumbJsonLd';
 import {
@@ -77,6 +78,10 @@ const belowFoldStyle = (containIntrinsicSize: string): React.CSSProperties => ({
 });
 
 const BLOG_BELOW_FOLD_CSS = `.blog-post-article .faq-section .faq-item,.blog-post-article .faq-section .blog-faq-item,.blog-post-article .blog-faq-section .faq-item,.blog-post-article .blog-faq-section .blog-faq-item{content-visibility:auto;contain-intrinsic-size:${CV_FAQ_ITEM}}`;
+
+/** The article's own JSON-LD (stored, or added in code) already carries a FAQPage. */
+const articleHasFaqSchema = (slug: string, schemaMarkup?: string | null) =>
+  Boolean(schemaMarkup?.includes('FAQPage') || BLOG_CODE_FAQS[slug]?.length);
 
 const AEO_BLOG_SLUG = 'What-is-AEO-Answer-Engine-Optimization-and-Why-Does-It-Change';
 
@@ -312,7 +317,6 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       {picture ? (
         <link rel="preconnect" href={SEO_AGENT_IMAGE_ORIGIN} crossOrigin="anonymous" />
       ) : null}
-      <SeoAgentPageExtras path={`/blog/${post.slug}`} />
       <BlogPostSchema post={post} />
       <style dangerouslySetInnerHTML={{ __html: BLOG_BELOW_FOLD_CSS }} />
       {/* Hero Section */}
@@ -388,10 +392,16 @@ export default async function BlogPost({ params }: { params: { slug: string } })
           </div>
           <div className={t('pbd8')}>
             <BlogPostToc headings={prepared.takeawayHeadings} variant="mobile" />
+            <SeoAgentShortAnswer path={`/blog/${post.slug}`} />
             <BlogKeyTakeaways items={takeaways} />
             <div
               className="blog-post-article prose prose-lg max-w-none prose-img:max-w-full prose-img:h-auto prose-img:rounded-lg prose-img:my-6 prose-img:mx-auto"
               dangerouslySetInnerHTML={{ __html: prepared.html }}
+            />
+            <SeoAgentFaq
+              path={`/blog/${post.slug}`}
+              articleHtml={prepared.html}
+              articleHasFaqSchema={articleHasFaqSchema(post.slug, post.schemaMarkup)}
             />
             <RelatedArticleLinks slug={post.slug} category={post.category} />
             <RelatedServiceCTA slug={post.slug} />

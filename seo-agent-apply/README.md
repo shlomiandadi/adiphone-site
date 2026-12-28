@@ -31,6 +31,10 @@ https://topwebstack.co.il/api/seo-agent/webhook
 
 - Title / meta / OG / canonical overrides via `generateMetadata`
 - FAQ + JSON-LD via `<SeoAgentPageExtras path="..." />`
+- Short answer and FAQ inside blog articles (`/blog/{slug}`): `<SeoAgentShortAnswer>` before the article, `<SeoAgentFaq>` after it. Payload fields: `shortAnswer`, `faq`. Any other page answers 422, because it has no place for them
+- FAQPage JSON-LD is printed only when all its questions can be read on the page, and at most once per page
+- `revert_change` + `changeId`: puts back the exact values that stood before that change (last 60 changes are kept in the same row). An unknown id answers 404 and changes nothing
+- `GET` on the webhook lists `capabilities` and `textPaths`
 - 301/302 redirects in `middleware.ts` (existing `next.config.js` / `netlify.toml` redirects stay)
 - `/llms.txt` served by `app/llms.txt/route.ts` (same body as the previous public file; store additions are appended)
 - `revalidatePath` for the page, its layout, and the parent layout after each successful apply (service metadata lives on the nested layout)

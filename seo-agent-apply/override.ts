@@ -26,6 +26,7 @@ export function hasPageOverride(override: SeoAgentPageOverride | null | undefine
       override.ogTitle ||
       override.ogDescription ||
       override.ogImage ||
+      override.shortAnswer ||
       override.schemaMarkup ||
       (override.faq && override.faq.length > 0)
   );

@@ -11,6 +11,7 @@ import type {
 const APPLY_ACTIONS = new Set([
   'apply',
   'apply_change',
+  'revert_change',
   'upsert',
   'update',
   'set',
@@ -73,6 +74,7 @@ function compactOverride(override: SeoAgentPageOverride): SeoAgentPageOverride {
   const ogTitle = override.ogTitle?.trim();
   const ogDescription = override.ogDescription?.trim();
   const ogImage = override.ogImage?.trim();
+  const shortAnswer = override.shortAnswer?.trim();
   const schemaMarkup = override.schemaMarkup?.trim();
   if (title) next.title = title;
   if (description) next.description = description;
@@ -81,6 +83,7 @@ function compactOverride(override: SeoAgentPageOverride): SeoAgentPageOverride {
   if (ogTitle) next.ogTitle = ogTitle;
   if (ogDescription) next.ogDescription = ogDescription;
   if (ogImage) next.ogImage = ogImage;
+  if (shortAnswer) next.shortAnswer = shortAnswer;
   if (schemaMarkup) next.schemaMarkup = schemaMarkup;
   if (override.faq && override.faq.length > 0) next.faq = override.faq;
   return next;
@@ -101,6 +104,7 @@ export function pageFromPayload(payload: Partial<SeoAgentApplyPayload>): SeoAgen
     ogTitle: payload.ogTitle || payload.title || payload.seoTitle,
     ogDescription: payload.ogDescription || payload.description || payload.metaDescription,
     ogImage: payload.ogImage,
+    shortAnswer: typeof payload.shortAnswer === 'string' ? payload.shortAnswer : undefined,
     faq: faq.length ? faq : undefined,
     schemaMarkup:
       stringifySchema(payload.schemaMarkup) ||

@@ -11,6 +11,8 @@ export type SeoAgentPageOverride = {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  /** Plain text shown at the start of a blog article. */
+  shortAnswer?: string;
   faq?: SeoAgentFaqItem[];
   schemaMarkup?: string;
 };
@@ -21,15 +23,30 @@ export type SeoAgentRedirect = {
   status?: 301 | 302;
 };
 
+export type SeoAgentFieldChange = { before?: unknown; after?: unknown };
+
+/** What one `apply_change` wrote, field by field, so `revert_change` can put the earlier values back. */
+export type SeoAgentChange = {
+  changeId: string;
+  at: string;
+  revertedAt?: string;
+  pages: Record<string, Record<string, SeoAgentFieldChange>>;
+  redirects?: SeoAgentFieldChange;
+  llms?: SeoAgentFieldChange;
+};
+
 export type SeoAgentStoreState = {
   pages: Record<string, SeoAgentPageOverride>;
   redirects: SeoAgentRedirect[];
   llms: string;
+  /** Newest last. Kept in Neon only; page rendering and the Blobs mirror never carry it. */
+  changes?: SeoAgentChange[];
 };
 
 export type SeoAgentApplyPayload = {
   action?: string;
   type?: string;
+  changeId?: string;
   path?: string;
   url?: string;
   title?: string;
@@ -43,6 +60,7 @@ export type SeoAgentApplyPayload = {
   ogDescription?: string;
   ogImage?: string;
   canonical?: string;
+  shortAnswer?: string;
   faq?: SeoAgentFaqItem[];
   faqs?: SeoAgentFaqItem[];
   schema?: unknown;

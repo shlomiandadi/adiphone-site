@@ -8,6 +8,8 @@ import {
   isSeoAgentApplyPayload,
   isSeoAgentArticlePayload,
   probeSeoAgentBlobs,
+  SEO_AGENT_CAPABILITIES,
+  SEO_AGENT_TEXT_PATHS,
   revalidateSeoAgentPaths,
   syncSeoAgentStore,
   verifySeoAgentSignature,
@@ -228,8 +230,8 @@ export async function POST(request: NextRequest) {
       const result = await applySeoAgentPayload(payload);
       if (!result.success) {
         return NextResponse.json(
-          { error: result.skipped, paths: result.paths },
-          { status: 403 }
+          { error: result.error, paths: 'paths' in result ? result.paths : undefined },
+          { status: result.status }
         );
       }
       return NextResponse.json(result);
@@ -269,6 +271,8 @@ export async function GET() {
     message: 'SEO Agent webhook is live. Send POST with X-SEO-Agent-Signature (HMAC-SHA256).',
     urlPattern: `${getSiteUrl()}/blog/{slug}`,
     apply: 'Title/meta/FAQ/schema overrides, redirects, llms.txt (Neon Postgres)',
+    capabilities: SEO_AGENT_CAPABILITIES,
+    textPaths: SEO_AGENT_TEXT_PATHS,
     storage,
     blobs,
     signatureHeader: 'X-SEO-Agent-Signature',

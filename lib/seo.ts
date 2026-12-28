@@ -332,7 +332,7 @@ export const PAGE_META_OVERRIDES: Record<string, { title: string; description: s
       'קידום GEO ו-AEO לעסקים: הופעה בתשובות של ChatGPT, Perplexity ו-Google AI Overviews. בדיקת נראות AI לעסק שלכם — דברו איתנו.',
   },
   '/services/bniyat-atarim-haifa': {
-    title: 'בניית וקידום אתרים בחיפה והצפון | Top Webstack',
+    title: 'בניית אתרים בחיפה והקריות – החל מ-799 ₪ | Top Webstack',
     description:
       'בניית אתרים בחיפה, בקריות ובצפון: דף נחיתה החל מ-799 ₪ ואתר תדמית החל מ-1,499 ₪ - מוכן ביום אחד, מהיר ומוכן לגוגל. השאירו פרטים לייעוץ.',
   },

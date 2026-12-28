@@ -36,7 +36,7 @@ export const CITY_SERVICE_AREAS: readonly ServiceAreaLink[] = [
   {
     href: '/services/bniyat-atarim-netanya',
     name: 'בניית אתרים בנתניה',
-    blurb: 'אתרים לעסקים בנתניה, בפולג ובאייר פורט סיטי.',
+    blurb: 'אתרים לעסקים בנתניה, בפולג ובקריית ספיר.',
   },
   {
     href: '/services/bniyat-atarim-or-akiva',

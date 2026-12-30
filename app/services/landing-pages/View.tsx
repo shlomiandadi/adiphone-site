@@ -2,7 +2,11 @@ import Link from 'next/link';
 import { FaBullseye, FaCheck, FaMobileAlt, FaPaintBrush, FaRocket, FaWpforms } from 'react-icons/fa';
 import HebrewServiceLanding from '../../components/HebrewServiceLanding';
 import LandingPageDemoExample from '../../components/LandingPageDemoExample';
+import { whatsappUrl } from '../../../lib/pricing';
+import { getServiceCta } from '../../../lib/service-cta';
 import { FAQ, PAGE } from './content';
+
+const LANDING_WHATSAPP = whatsappUrl(getServiceCta('landing-pages').whatsappText);
 
 const WHAT = [
   {
@@ -11,7 +15,7 @@ const WHAT = [
     icon: FaBullseye,
   },
   {
-    title: 'טופס ווואטסאפ',
+    title: 'טופס וואטסאפ',
     description: 'שדות קצרים וכפתור וואטסאפ. המטרה היא פנייה, לא הרשמה מיותרת.',
     icon: FaWpforms,
   },
@@ -123,8 +127,38 @@ export default function LandingPagesView() {
           <p>
             אחרי העלייה לאוויר בודקים שהמודעה נוחתת בכתובת הנכונה, שהפיקסל רושם המרה, ושכפתור
             הוואטסאפ נפתח עם טקסט מוכן. תיקוני ניסוח קצרים אחרי הימים הראשונים הם חלק מהמסירה,
-            כי המסר האמיתי מתגלה רק כשיש קליקים. דף נחיתה החל מ-799 ₪ הוא נקודת הפתיחה; היקף חריג
-            - טפסי תורים מורכבים או כמה שפות - יוגדר בהצעה, בלי להמציא מחירון נסתר בעמוד.
+            כי המסר האמיתי מתגלה רק כשיש קליקים. דף נחיתה החל מ-799 ₪ הוא נקודת הפתיחה; היקף חריג,
+            כמו טפסי תורים מורכבים או כמה שפות, מתומחר בהצעה שקופה מראש.
+          </p>
+        </>
+      }
+      afterIntro={
+        <>
+          <h2>כמה עולה דף נחיתה?</h2>
+          <p>
+            מחפשים דף נחיתה מחיר ברור לפני שמתחילים? דף נחיתה החל מ-799 ₪ הוא נקודת הפתיחה אצל
+            Top Webstack. במחיר הזה כלולים עיצוב ייחודי, התאמה לנייד, טופס, כפתור וואטסאפ ומדידה —
+            והדף מוכן ביום אחד.
+          </p>
+          <p>
+            מה יכול להעלות את המחיר: כתיבת תוכן, חיבור ל-CRM, וריאנטים ל-A/B, טפסי הזמנת תורים
+            מורכבים, או כמה שפות. אם העסק צריך כמה עמודי שירות, המסלול הבא הוא אתר תדמית החל מ-1,499 ₪.
+          </p>
+          <p>
+            רוצים לדעת כמה עולה דף נחיתה לפרויקט שלכם? כתבו ב{' '}
+            <a
+              href={LANDING_WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-700 underline"
+            >
+              וואטסאפ
+            </a>
+            {' '}או{' '}
+            <Link href="/contact" className="text-blue-700 underline">
+              השאירו פרטים בטופס יצירת קשר
+            </Link>
+            .
           </p>
         </>
       }

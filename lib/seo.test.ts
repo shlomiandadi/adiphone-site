@@ -272,7 +272,21 @@ describe('service page meta overrides', () => {
     assert.equal(merged.description, row.description);
     assert.equal(merged.alternates?.canonical, 'https://topwebstack.co.il/services/wordpress');
     assert.match(row.title, /בניית אתר וורדפרס החל מ-1,499 ₪/);
-    assert.match(row.description, /בניית אתר וורדפרס לעסק החל מ-1,499 ₪/);
+    assert.match(row.description, /בניית אתר וורדפרס \(WordPress\) לעסק החל מ-1,499 ₪/);
+    assert.match(row.description, /WordPress/);
+  });
+
+  test('local-seo description includes קידום בגוגל מפות and wins over a CMS row', () => {
+    const row = PAGE_META_OVERRIDES['/services/local-seo'];
+    const merged = applyHardcodedPageMetadata('/services/local-seo', {
+      title: { absolute: 'old title | Top Webstack' },
+      description: 'old',
+    });
+    assert.deepEqual(merged.title, { absolute: row.title });
+    assert.equal(merged.description, row.description);
+    assert.match(row.description, /קידום בגוגל מפות/);
+    assert.equal(merged.openGraph?.description, row.description);
+    assert.equal(merged.twitter?.description, row.description);
   });
 
   test('web-development description and self canonical win over the CMS row', () => {

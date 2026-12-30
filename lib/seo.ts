@@ -314,7 +314,7 @@ export const PAGE_META_OVERRIDES: Record<string, { title: string; description: s
   '/services/wordpress': {
     title: 'בניית אתר וורדפרס החל מ-1,499 ₪ – מוכן ביום אחד | Top Webstack',
     description:
-      'בניית אתר וורדפרס לעסק החל מ-1,499 ₪ – מוכן ביום אחד, מהיר ומאובטח, עם מערכת ניהול שתוכלו לעדכן לבד. קבלו הצעת מחיר.',
+      'בניית אתר וורדפרס (WordPress) לעסק החל מ-1,499 ₪ – מוכן ביום אחד, מהיר ומאובטח, עם מערכת ניהול שתוכלו לעדכן לבד. קבלו הצעת מחיר.',
   },
   '/pricing': {
     title: 'כמה עולה בניית אתר? מחירון בניית אתרים החל מ-799 ₪ | Top Webstack',
@@ -340,6 +340,11 @@ export const PAGE_META_OVERRIDES: Record<string, { title: string; description: s
     title: 'בניית אתר לעורך דין ומשרדי עורכי דין | Top Webstack',
     description:
       'בניית אתר לעורך דין החל מ-1,499 ₪ (מוכן ביום אחד): עמודי תחומי עיסוק, טופס פנייה קצר, התאמה לנייד וקידום בגוגל. דברו איתנו לשיחת אפיון.',
+  },
+  '/services/local-seo': {
+    title: 'קידום אתרים לוקאלי וגוגל לעסק שלי (גוגל ביזנס) | Top Webstack',
+    description:
+      'קידום אתרים לוקאלי וגוגל לעסק שלי: ניהול גוגל ביזנס, קידום בגוגל מפות ועמודי אזור. Top Webstack מטפלת בפרופיל ובנתונים.',
   },
   '/services/ppc': {
     title: 'שירותי קידום ממומן (PPC) - קמפיינים בגוגל | Top Webstack',

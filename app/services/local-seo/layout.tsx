@@ -1,7 +1,11 @@
 import { metadata as pageMetadata, viewport as pageViewport } from './metadata';
-import { createSeoAgentGenerateMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
+import { mergeSeoAgentMetadata, SeoAgentPageExtras } from '@/seo-agent-apply';
+import { applyHardcodedPageMetadata } from '../../../lib/seo';
 
-export const generateMetadata = createSeoAgentGenerateMetadata("/services/local-seo", pageMetadata);
+export async function generateMetadata() {
+  const merged = await mergeSeoAgentMetadata('/services/local-seo', pageMetadata);
+  return applyHardcodedPageMetadata('/services/local-seo', merged);
+}
 export const viewport = pageViewport;
 
 export default function LocalSeoLayout({ children }: { children: React.ReactNode }) {

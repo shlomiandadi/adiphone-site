@@ -331,6 +331,11 @@ export const PAGE_META_OVERRIDES: Record<string, { title: string; description: s
     description:
       'קידום GEO ו-AEO לעסקים: הופעה בתשובות של ChatGPT, Perplexity ו-Google AI Overviews. בדיקת נראות AI לעסק שלכם — דברו איתנו.',
   },
+  '/services/ai': {
+    title: 'AI לעסקים – בינה מלאכותית, בוטים והטמעה | Top Webstack',
+    description:
+      'AI לעסקים: בינה מלאכותית, בוטים והטמעה בעסק. Top Webstack מפתחת ומטמיעה פתרונות AI לאופטימיזציה, מכירות ושיפור חווית הלקוח.',
+  },
   '/services/bniyat-atarim-haifa': {
     title: 'בניית אתרים בחיפה והקריות – החל מ-799 ₪ | Top Webstack',
     description:
